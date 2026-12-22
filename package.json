@@ -1,0 +1,9 @@
+{
+  "name": "thai-lab",
+  "private": true,
+  "description": "Learn Thai from English, or English from Thai. A static site with no build step.",
+  "scripts": {
+    "test": "node tests/tonetest.js && node tests/quiztest.js && node tests/synctest.js",
+    "start": "python -m http.server 8080"
+  }
+}
