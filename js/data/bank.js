@@ -1,0 +1,259 @@
+/* More vocabulary, plus the sentence and conversation bank both courses share.
+ * Words: Thai syllables ; romanisation ; English ; English sound in Thai letters.
+ * Sentences and lines: Thai words separated by spaces, each of them in the dictionary. */
+(function (g) {
+  "use strict";
+  const D = g.DICT;
+  D.add("animals", `
+หมา;mǎa;dog;ด็อก
+แมว;maaeo;cat;แคท
+ช้าง;cháang;elephant;เอ-เล-เฟินท์
+ม้า;máa;horse;ฮอร์ส
+นก;nók;bird;เบิร์ด
+วัว;wuua;cow;คาว
+ลิง;ling;monkey;มัง-คี
+เสือ;sǔuea;tiger;ไท-เกอร์
+กบ;gòp;frog;ฟร็อก
+มด;mót;ant;แอนท์
+งู;nguu;snake;สเนค
+หนู;nǔu;mouse;เมาส์`);
+  D.add("home", `
+ห้อง;hâawng;room;รูม
+ประ|ตู;bprà-dtuu;door;ดอร์
+โต๊ะ;dtó;table;เท-เบิล
+เก้า|อี้;gâo-îi;chair;แชร์
+เตียง;dtiiang;bed;เบด
+จาน;jaan;plate;เพลท
+ชาม;chaam;bowl;โบวล์
+แก้ว;gâaeo;glass;กลาส
+ช้อน;cháawn;spoon;สปูน
+ไฟ;fai;light / fire;ไลท์
+กุญ|แจ;gun-jaae;key;คีย์
+โทร|ศัพท์;thoo-rá-sàp;telephone;โฟน`);
+  D.TOPICS.home.pop();
+  D.WORDS.delete("โทรศัพท์");
+  D.add("clothes", `
+เสื้อ;sûuea;shirt;เชิร์ต
+กาง|เกง;gaang-geeng;trousers;แพนท์ส
+รอง|เท้า;raawng-tháao;shoes;ชูส์
+หมวก;mùuak;hat;แฮท
+ถุง;thǔng;bag;แบ็ก
+ร่ม;rôm;umbrella;อัม-เบรล-ลา
+ใส่;sài;wear / put in;แวร์`);
+  D.add("weather", `
+อา|กาศ;aa-gàat;weather / air;เว-เธอร์
+ฝน;fǒn;rain;เรน
+แดด;dàaet;sunshine;ซัน-ไชน์
+ลม;lom;wind;วินด์
+ฟ้า;fáa;sky;สกาย
+ดาว;daao;star;สตาร์
+ต้น|ไม้;dtôn-máai;tree;ทรี
+ดอก|ไม้;dàawk-máai;flower;ฟลาว-เวอร์
+ทะ|เล;thá-lee;sea;ซี
+ภู|เขา;phuu-khǎo;mountain;เมาน์-เทน`);
+  D.add("feelings", `
+ดี|ใจ;dii-jai;glad;แกลด
+เสีย|ใจ;sǐia-jai;sorry / sad;แซด
+โกรธ;gròot;angry;แอง-กรี้
+กลัว;gluua;afraid;อะ-เฟรด
+ง่วง;ngûuang;sleepy;สลี-พี
+ป่วย;bpùuai;ill;ซิก
+เจ็บ;jèp;hurt;เฮิร์ท
+สบาย|ดี;sà-baai-dii;fine / well;ไฟน์`);
+  const sd = D.TOPICS.feelings[7]; sd.syl = "ส|บาย|ดี";
+  D.add("travel", `
+ซ้าย;sáai;left;เลฟท์
+ขวา;khwǎa;right;ไรท์
+ตรง|ไป;dtrong-bpai;straight on;สเตรท ออน
+ใกล้;glâi;near;เนียร์
+ไกล;glai;far;ฟาร์
+ที่|นี่;thîi-nîi;here;เฮียร์
+ที่|นั่น;thîi-nân;there;แธร์
+ตั๋ว;dtǔua;ticket;ทิก-เก็ต
+ถึง;thǔng;arrive;อะ-ไรฟ์
+กลับ;glàp;go back;โก แบ็ก`);
+  D.add("shopping", `
+ราคา;raa-khaa;price;ไพรซ์
+บาท;bàat;baht;บาท
+ลด;lót;reduce;รี-ดิวซ์
+เอา;ao;take / want;เทค
+ขอ;khǎaw;ask for;พลีส
+จ่าย;jàai;pay;เพย์
+สด;sòt;fresh;เฟรช
+ผล|ไม้;phǒn-lá-máai;fruit;ฟรุต
+กล้วย;glûuai;banana;บะ-นา-นา
+ส้ม;sôm;orange;ออ-เรนจ์
+มะ|ม่วง;má-mûuang;mango;แมง-โก`);
+  const r = D.TOPICS.shopping[0]; r.syl = "รา|คา";
+  const f = D.TOPICS.shopping[7]; f.syl = "ผล|ละ|ไม้";
+  D.add("glue", `
+นั่น;nân;that;แดท
+นี่;nîi;this (thing);ดิส
+ทุก;thúk;every;เอฟ-รี
+ขึ้น;khûen;up;อัพ
+ลง;long;down;ดาวน์
+นั่ง;nâng;sit;ซิท
+เดิน;dooen;walk;วอล์ค
+วิ่ง;wîng;run;รัน
+ถาม;thǎam;ask;อาสก์
+บอก;bàawk;tell;เทล
+เห็น;hěn;see;ซี
+หา;hǎa;look for;ลุค ฟอร์
+เปิด;bpòoet;open;โอ-เพิน
+ปิด;bpìt;close;โคลส
+รอ;raaw;wait;เวท
+อาบ|น้ำ;àap-náam;bathe;เทค อะ บาธ
+ตื่น;dtùuen;wake up;เวค อัพ
+โมง;moong;o'clock;โอ-คล็อก
+กี่;gìi;how many;ฮาว เมนี
+ครึ่ง;khrûeng;half;ฮาล์ฟ`);
+
+  const T = (t) => t.trim().split("\n").map((l) => { const [th, en] = l.split(";"); return { th: th.split(" "), en }; });
+  /* Conversations: speaker (m or f) ; Thai ; English */
+  const C = (t) => t.trim().split("\n").map((l) => { const [who, th, en] = l.split(";"); return { who, th: th.split(" "), en }; });
+
+  const theme = (id, th, en, icon, topics, sentences, talk) => ({ id, title: { th, en }, icon, topics, sentences: T(sentences), talk: C(talk) });
+  /* title.th is shown to the learner of Thai (English); title.en to the learner of English (Thai). */
+  g.THEMES = [
+    theme("hello", "Say hello", "ทักทาย", "👋", ["greetings"], `
+สวัสดี ครับ;Hello
+ขอบคุณ ค่ะ;Thank you
+ขอโทษ ครับ;I am sorry
+ไม่เป็นไร ค่ะ;Never mind
+สบายดี ไหม;Are you well?
+ผม สบายดี;I am fine`, `
+m;สวัสดี ครับ;Hello
+f;สวัสดี ค่ะ;Hello
+m;สบายดี ไหม ครับ;Are you well?
+f;สบายดี ค่ะ ขอบคุณ;I am fine, thank you
+m;ลาก่อน ครับ;Goodbye`),
+    theme("people", "People and family", "ผู้คนและครอบครัว", "👨‍👩‍👧", ["people"], `
+นี่ แม่ ของ ฉัน;This is my mother
+พ่อ ของ ผม เป็น ครู;My father is a teacher
+เขา เป็น เพื่อน ของ ผม;He is my friend
+ฉัน มี น้อง;I have a younger sibling
+คุณ เป็น หมอ ไหม;Are you a doctor?
+เด็ก คน นี้ ชื่อ อะไร;What is this child's name?`, `
+f;คุณ ชื่อ อะไร คะ;What is your name?
+m;ผม ชื่อ ต้น ครับ;My name is Ton
+f;นี่ ใคร คะ;Who is this?
+m;นี่ น้อง ของ ผม ครับ;This is my younger sibling
+f;น่ารัก มาก ค่ะ;Very cute`),
+    theme("numbers", "Numbers and prices", "ตัวเลขและราคา", "🔢", ["numbers", "shopping"], `
+อัน นี้ ราคา เท่าไหร่;How much is this?
+ห้า สิบ บาท;Fifty baht
+แพง มาก;Very expensive
+ลด หน่อย ได้ ไหม;Can you lower the price?
+เอา สอง อัน;I will take two
+ขอ กล้วย สาม ใบ;Three bananas, please`, `
+f;มะม่วง ราคา เท่าไหร่ คะ;How much are the mangoes?
+m;ร้อย บาท ครับ;One hundred baht
+f;แพง ค่ะ ลด หน่อย ได้ ไหม;That is expensive. Can you lower it?
+m;เก้า สิบ บาท ครับ;Ninety baht
+f;เอา ค่ะ;I will take them`),
+    theme("food", "Food and drink", "อาหารและเครื่องดื่ม", "🍜", ["food"], `
+ผม หิว ข้าว;I am hungry
+ฉัน ชอบ กิน ผลไม้;I like eating fruit
+ขอ น้ำ หนึ่ง แก้ว;A glass of water, please
+ไก่ นี้ อร่อย มาก;This chicken is very tasty
+คุณ กิน เผ็ด ได้ ไหม;Can you eat spicy food?
+เรา ไป กิน ข้าว กัน;Let us go and eat`, `
+m;กิน อะไร ดี ครับ;What shall we eat?
+f;ฉัน อยาก กิน ปลา ค่ะ;I want to eat fish
+m;เผ็ด ได้ ไหม ครับ;Is spicy all right?
+f;ได้ ค่ะ แต่ ไม่ เผ็ด มาก;Yes, but not very spicy
+m;อร่อย ไหม ครับ;Is it tasty?
+f;อร่อย มาก ค่ะ;Very tasty`),
+    theme("home", "At home", "ที่บ้าน", "🏠", ["home"], `
+บ้าน ของ ฉัน เล็ก;My house is small
+แมว อยู่ บน เตียง;The cat is on the bed
+เปิด ประตู หน่อย;Please open the door
+ปิด ไฟ ด้วย;Turn off the light too
+กุญแจ อยู่ ที่ไหน;Where is the key?
+นั่ง ที่นี่ ได้;You can sit here`, `
+m;กุญแจ อยู่ ที่ไหน ครับ;Where is the key?
+f;อยู่ บน โต๊ะ ค่ะ;It is on the table
+m;ไม่ เห็น ครับ;I do not see it
+f;หา ใน ถุง;Look in the bag
+m;มี แล้ว ขอบคุณ ครับ;Found it, thank you`),
+    theme("travel", "Getting around", "การเดินทาง", "🛺", ["places", "travel"], `
+ห้องน้ำ อยู่ ที่ไหน;Where is the bathroom?
+ตรงไป แล้ว เลี้ยว ซ้าย;Go straight and turn left
+โรงเรียน อยู่ ใกล้ บ้าน;The school is near the house
+สนามบิน ไกล มาก;The airport is very far
+ผม จะ กลับ บ้าน;I will go home
+รถไฟ ถึง กี่ โมง;What time does the train arrive?`, `
+f;ขอโทษ ค่ะ ตลาด อยู่ ที่ไหน;Excuse me, where is the market?
+m;ตรงไป แล้ว เลี้ยว ขวา ครับ;Go straight, then turn right
+f;ไกล ไหม คะ;Is it far?
+m;ไม่ ไกล ครับ เดิน ไป ได้;Not far. You can walk
+f;ขอบคุณ มาก ค่ะ;Thank you very much`),
+    theme("time", "Time and daily life", "เวลาและกิจวัตร", "⏰", ["time", "verbs"], `
+ผม ตื่น หก โมง;I wake up at six o'clock
+ฉัน อาบน้ำ ตอน เช้า;I bathe in the morning
+เขา ทำงาน ทุก วัน;He works every day
+ตอน เย็น เรา ดู ทีวี;In the evening we watch television
+คุณ นอน กี่ โมง;What time do you go to bed?
+วันนี้ ฉัน ไม่ ทำงาน;Today I am not working`, `
+m;พรุ่งนี้ ว่าง ไหม ครับ;Are you free tomorrow?
+f;ว่าง ค่ะ ทำไม คะ;Yes. Why?
+m;ไป ดู หนัง กัน ไหม ครับ;Shall we go to a film?
+f;ดี ค่ะ กี่ โมง;Good. What time?
+m;หก โมง เย็น ครับ;Six in the evening`),
+    theme("describe", "Describing things", "การบรรยายสิ่งต่าง ๆ", "🎨", ["describing", "colors", "animals"], `
+ช้าง ตัว ใหญ่;The elephant is big
+มด ตัว เล็ก;The ant is small
+เสื้อ สี แดง สวย;The red shirt is pretty
+หมา วิ่ง เร็ว;The dog runs fast
+รองเท้า ใหม่ แพง;New shoes are expensive
+แมว สี ดำ ของ ใคร;Whose is the black cat?`, `
+f;คุณ ชอบ สี อะไร คะ;What colour do you like?
+m;ผม ชอบ สี เขียว ครับ;I like green
+f;เสื้อ ตัว นี้ สวย ไหม คะ;Is this shirt pretty?
+m;สวย ครับ แต่ ใหญ่ มาก;Pretty, but very big
+f;เอา ตัว เล็ก ดี กว่า;The small one is better`),
+    theme("feel", "Feelings and health", "ความรู้สึกและสุขภาพ", "💪", ["feelings", "body"], `
+ฉัน ง่วง แล้ว;I am sleepy now
+ผม ปวด หัว;I have a headache
+น้อง กลัว หมา;My little sibling is afraid of dogs
+ดีใจ ที่ ได้ พบ คุณ;Glad to meet you
+เขา ป่วย ต้อง ไป หา หมอ;He is ill and must see a doctor
+คุณ เจ็บ ที่ไหน;Where does it hurt?`, `
+m;คุณ เป็น อะไร ครับ;What is wrong?
+f;ฉัน ปวด ท้อง ค่ะ;I have a stomach ache
+m;ไป หา หมอ ไหม ครับ;Will you see a doctor?
+f;ไม่เป็นไร ค่ะ อยาก นอน;It is all right. I want to sleep
+m;หาย เร็ว เร็ว นะ ครับ;Get well soon`),
+    theme("weather", "Weather and nature", "อากาศและธรรมชาติ", "🌦️", ["weather", "clothes"], `
+วันนี้ อากาศ ดี;The weather is good today
+ฝน ตก หนัก;It is raining heavily
+ลม แรง มาก;The wind is very strong
+ใส่ หมวก เพราะ แดด ร้อน;Wear a hat because the sun is hot
+ฉัน ชอบ ทะเล มาก กว่า ภูเขา;I like the sea more than mountains
+อย่า ลืม ร่ม;Do not forget the umbrella`, `
+f;ข้างนอก ฝน ตก ไหม คะ;Is it raining outside?
+m;ตก ครับ;Yes, it is
+f;คุณ มี ร่ม ไหม คะ;Do you have an umbrella?
+m;มี ครับ ไป ด้วย กัน;Yes. Let us go together
+f;ขอบคุณ ค่ะ;Thank you`),
+  ];
+  D.add("extra2", `
+น่า|รัก;nâa-rák;cute;คิวท์
+เลี้ยว;líiao;turn;เทิร์น
+บน;bon;on;ออน
+ใน;nai;in;อิน
+ว่าง;wâang;free (not busy);ฟรี
+หนัง;nǎng;film;มูฟ-วี
+ที|วี;thii-wii;television;ที-วี
+พบ;phóp;meet;มีท
+ปวด;bpùuat;ache;เอค
+ท้อง;tháawng;stomach;สตั๊ม-มัค
+หาย;hǎai;recover / lost;รี-คัฟ-เวอร์
+นะ;ná;softening particle;นะ
+หนัก;nàk;heavy;เฮฟ-วี
+แรง;raaeng;strong;สตรอง
+อย่า;yàa;do not;โดนท์
+ลืม;luuem;forget;ฟอร์-เก็ต
+ข้าง|นอก;khâang-nâawk;outside;เอาท์-ไซด์
+ต้น;dtôn;Ton (a name);ต้น`);
+})(typeof window !== "undefined" ? window : globalThis);

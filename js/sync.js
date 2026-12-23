@@ -20,6 +20,8 @@
         const newer = num(y && y.last) > num(x && x.last) ? y : x;
         return Object.assign({}, newer, { misses: Math.max(num(x && x.misses), num(y && y.misses)) });
       }),
+      daily: String((mine.daily || {}).day || "") > String((theirs.daily || {}).day || "") ? mine.daily
+        : (mine.daily || {}).day === (theirs.daily || {}).day ? { day: (mine.daily || {}).day, xp: Math.max(num((mine.daily || {}).xp), num((theirs.daily || {}).xp)) } : theirs.daily,
       settings: (theirsNewer ? theirs.settings : mine.settings) || mine.settings,
     });
   }
