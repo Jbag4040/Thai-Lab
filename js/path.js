@@ -129,7 +129,27 @@
     }
   });
   const paint = (s) => s.map((x, i) => ({ ...x, color: colors[i % colors.length] }));
+  /* Each section's "can do" goal and level; a checkpoint test ends each level (js/data/goals.js). */
+  const CHECK = { th: (id, name) => `${id} checkpoint: ${name}`, en: (id, name) => `ทดสอบระดับ ${id}: ${name}` };
+  function levels(course, sections) {
+    const G = (g.GOALS || {})[course];
+    if (!G) return;
+    let at = 0, mine = [];
+    for (const s of sections) {
+      s.can = G.can[s.title] || null;
+      if (s.abc) continue;
+      const lvl = G.levels[at];
+      if (!lvl) continue;
+      s.level = lvl.id;
+      mine.push(s);
+      if (s.title !== lvl.last) continue;
+      const pool = [...new Set(mine.flatMap((x) => x.lessons.flatMap((l) => l.items)))].filter((it) => ["word", "enword", "sent", "ensent"].includes(it.kind));
+      s.lessons.push({ id: "check-" + lvl.id, title: CHECK[course](lvl.id, lvl.name), icon: "🏅", kind: "checkpoint", level: lvl.id, items: pool });
+      at++; mine = [];
+    }
+  }
   const th = thPath(), en = enPath();
   fill("th", th); fill("en", en);
-  g.PATH = { th: paint(th), en: paint(en), items };
+  levels("th", th); levels("en", en);
+  g.PATH = { th: paint(th), en: paint(en), items, levels: { th: (g.GOALS || {}).th, en: (g.GOALS || {}).en } };
 })(typeof window !== "undefined" ? window : globalThis);

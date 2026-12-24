@@ -1,9 +1,10 @@
 /* Thai Lab interface: a lesson path, short lessons, and rewards. No framework, no build step. */
 (function () {
   "use strict";
-  const { Thai, DICT, ALPHABET_EN, I18N, PATH, Quiz, LR, TSync, LabAccount } = window;
+  const { Thai, DICT, ALPHABET_EN, I18N, PATH, Quiz, LR, TSync, LabAccount, Reader } = window;
   const app = document.getElementById("app"), top_ = document.getElementById("top"), tabs = document.getElementById("tabs");
-  const GOAL = 40;
+  /* Daily goal in XP: about 5, 10 or 20 minutes. */
+  const GOALS_XP = [20, 40, 80];
   const LabAI = window.LabAI;
 
   /* ── storage and account ── */
@@ -49,8 +50,9 @@
     document.body.append(box); setTimeout(() => box.remove(), 7000);
   }
   /* auto: played without a tap, so stay silent about a missing voice. */
-  function speak(text, slow, auto) {
-    const v = voice();
+  function speak(text, slow, auto, which) {
+    const all = which != null && synth ? synth.getVoices().filter((x) => x.lang.toLowerCase().startsWith(course === "en" ? "en" : "th")) : [];
+    const v = all.length ? all[which % all.length] : voice();
     if (!v && !auto) tell(noVoice());
     /* Some phones list no voices yet still speak when given only the language. */
     if (!synth || (!v && synth.getVoices().length)) return;
@@ -170,9 +172,26 @@
   /* ── rewards ── */
   const today = (back = 0) => { const d = new Date(); d.setDate(d.getDate() - back); return d.toLocaleDateString("en-CA"); };
   const todayXp = () => (state.daily.day === today() ? state.daily.xp : 0);
-  const streakNow = () => (state.lastDay === today() || state.lastDay === today(1) ? state.streak : 0);
+  const goal = () => state.settings.goal || 40;
+  const gapDays = (from) => (from ? Math.round((Date.parse(today()) - Date.parse(from)) / 864e5) : Infinity);
+  /* A streak survives missed days while there are streak freezes to cover them. */
+  const streakNow = () => (gapDays(state.lastDay) - 1 <= (state.freezes || 0) ? state.streak : 0);
+  /* One free streak freeze each week (Monday to Sunday), holding at most two. */
+  function weeklyFreeze() {
+    const d = new Date(), week = today((d.getDay() + 6) % 7);
+    if (state.freezeWeek === week) return;
+    state.freezes = Math.min(2, (state.freezes || 0) + 1); state.freezeWeek = week; save();
+  }
+  let froze = 0; /* freezes used by the latest reward, shown on the end screen */
   function reward(xp) {
-    if (state.lastDay !== today()) { state.streak = state.lastDay === today(1) ? state.streak + 1 : 1; state.lastDay = today(); }
+    froze = 0;
+    if (state.lastDay !== today()) {
+      const missed = gapDays(state.lastDay) - 1;
+      if (missed <= 0) state.streak += 1;
+      else if (missed <= (state.freezes || 0) && state.streak) { state.freezes -= missed; froze = missed; state.streak += 1; }
+      else state.streak = 1;
+      state.lastDay = today();
+    }
     state.daily = { day: today(), xp: todayXp() + xp };
     state.xp += xp;
     save();
@@ -193,9 +212,9 @@
     const face = (top, label) => [h("b", {}, top), h("small", {}, label)];
     top_.replaceChildren(h("div", { class: "col bar-row" },
       btn(face((course === "th" ? "🇹🇭" : "🇬🇧") + " ⇄", t().chipCourse), () => { course = course === "th" ? "en" : "th"; write("thailab.course", course); location.hash = "#/"; route(); }, "chip", { title: t().switchTo, "aria-label": t().switchTo }),
-      h("span", { class: "chip", title: t().streak }, face("🔥 " + streakNow(), t().chipStreak)),
+      h("span", { class: "chip", title: `${t().streak} · ${t().freezes(state.freezes || 0)}` }, face("🔥 " + streakNow(), t().chipStreak + (state.freezes ? " ❄️" + state.freezes : ""))),
       h("span", { class: "chip", title: "XP" }, face("⭐ " + state.xp, t().chipXp)),
-      h("span", { class: "chip goal", title: t().goal, style: `--p:${Math.min(100, Math.round(100 * todayXp() / GOAL))}%` }, face(`🎯 ${Math.min(todayXp(), GOAL)}/${GOAL}`, t().chipGoal)),
+      h("span", { class: "chip goal", title: t().goal, style: `--p:${Math.min(100, Math.round(100 * todayXp() / goal()))}%` }, face(`🎯 ${Math.min(todayXp(), goal())}/${goal()}`, t().chipGoal)),
       voice() ? null : btn(face("🔇", t().chipSound), () => tell(noVoice()), "chip warn", { "aria-label": noVoice() })));
     const due = dueRecs().length;
     tabs.replaceChildren(...[["", "🏠", t().learn], ["practise", "🔁", t().practise], ["ai", "✨", "AI"], ["letters", "🔤", t().letters], ["me", "🐘", t().me]].map(([k, icon, label]) =>
@@ -211,7 +230,7 @@
       btn([Guide.draw(w.id === now ? "wave" : "idle", w.id), h("b", {}, w[lang].replace(/^Nong |^น้อง/, "")), h("small", {}, w.what[lang])], () => { Guide.set(w.id); onPick(); }, "pick" + (w.id === now ? " sel" : ""), { role: "radio", "aria-checked": String(w.id === now), "aria-label": `${w[lang]} (${w.what[lang]})` })));
   }
   function chooser() {
-    const pick = (c) => () => { course = c; write("thailab.course", c); location.hash = "#/"; route(); };
+    const pick = (c) => () => { course = c; write("thailab.course", c); location.hash = state.settings.goal ? "#/" : "#/goal"; route(); };
     return h("div", { class: "col center pad" }, Guide.says(Guide.SAY.th.welcome, "wave", "stack"),
       h("h3", {}, "Choose your guide · เลือกผู้ช่วย"), guidePicker("th", route),
       h("h1", {}, "What would you like to learn?"), h("h2", {}, "คุณอยากเรียนอะไร"),
@@ -229,19 +248,24 @@
     const due = abc ? [] : dueRecs();
     if (current) root.append(h("div", { class: "today" }, Guide.says(lines().start, "idle", "mini"),
       h("a", { class: "btn main", href: "#/lesson/" + current.id }, `${t().resume}: ${current.title}`),
-      due.length ? h("div", { class: "due" }, h("span", {}, t().reviewDue(due.length)), btn(t().reviewNow, () => startRun(reviewSteps(due)), "btn")) : null));
+      due.length ? h("div", { class: "due" }, h("span", {}, t().reviewDue(due.length)), btn(t().reviewNow, () => startRun(reviewSteps(due)), "btn")) : null,
+      abc ? null : h("div", { class: "due" }, h("span", {}, (gymDone() ? "✅ " : "") + t().gymLine), btn(t().gymGo, startGym, "btn")),
+      abc ? null : storyOfDay()));
     /* Only the section being worked on is open; the rest fold to one bar each. */
     const secs = PATH[course].filter((s) => s.abc === abc);
     const openSec = current ? secs.find((s) => s.lessons.includes(current)) : secs[secs.length - 1];
     const past = secs.indexOf(openSec);
+    let lastLevel = null;
     secs.forEach((s, si) => {
+      /* A heading where each level starts, with its progress and certificate. */
+      if (s.level && s.level !== lastLevel) { lastLevel = s.level; root.append(levelHead(s.level)); }
       const n = s.lessons.filter((l) => done(l.id)).length;
       const pic = Scenes.get(order.indexOf(s.lessons[0].id), course);
       const sec = h("section", { class: "sec" + (s === openSec ? " open" : "") });
       const state_ = n === s.lessons.length ? " · " + t().sectionDone : si > past ? " · " + t().sectionLocked : "";
       const toggle = () => { sec.classList.toggle("open"); banner.setAttribute("aria-expanded", sec.classList.contains("open")); };
       const banner = h("div", { class: "banner photo", style: `--c:${s.color}`, role: "button", tabindex: "0", "aria-expanded": String(s === openSec), onclick: toggle, onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } } },
-        h("small", {}, `${t().section} ${si + 1} · ${n}/${s.lessons.length}${state_}`), h("h2", {}, s.title), pic.caption ? h("em", {}, pic.caption) : null, h("span", { class: "chev", "aria-hidden": "true" }, "⌄"));
+        h("small", {}, `${t().section} ${si + 1} · ${n}/${s.lessons.length}${state_}`), h("h2", {}, s.title), s.can ? h("p", { class: "can" }, "🎯 " + s.can) : pic.caption ? h("em", {}, pic.caption) : null, h("span", { class: "chev", "aria-hidden": "true" }, "⌄"));
       banner.style.backgroundImage = `linear-gradient(90deg, ${s.color}ee, ${s.color}66), url("${pic.url}")`;
       sec.append(banner);
       root.append(sec);
@@ -250,7 +274,7 @@
         const stars = d ? (d.pct >= 90 ? 3 : d.pct >= 70 ? 2 : 1) : 0;
         const stop = h("div", { class: "stop", style: `--x:${Math.round(Math.sin(i * 0.9) * 90)}px;--c:${s.color}` },
           here ? h("span", { class: "flag" }, t().start) : null,
-          btn(l.icon, () => { if (!locked || confirm(t().jump)) location.hash = "#/lesson/" + l.id; }, "node" + (locked ? " locked" : d ? " done" : " here"), { "aria-label": l.title }),
+          btn(l.icon, () => { if (!locked || confirm(t().jump)) location.hash = "#/lesson/" + l.id; }, "node" + (l.kind === "checkpoint" ? " cup" : "") + (locked ? " locked" : d ? " done" : " here"), { "aria-label": l.title }),
           d ? h("span", { class: "stars" }, "★".repeat(stars) + "☆".repeat(3 - stars)) : null,
           h("span", { class: "label" }, l.title));
         nodes.set(l.id, stop);
@@ -269,7 +293,8 @@
     stop.append(h("div", { class: "perch" + (left ? " left" : "") }, buddy, bubble));
     setTimeout(() => {
       if (!buddy.isConnected) return; /* the page was redrawn; the newer one does the hop */
-      if (all.indexOf(at) > 2) stop.scrollIntoView({ block: "center" });
+      /* Scroll down to the current lesson only: scrollIntoView would also shift the page sideways. */
+      if (all.indexOf(at) > 2) window.scrollTo(0, stop.getBoundingClientRect().top + window.scrollY - window.innerHeight / 2);
       const spot = "thailab.at." + course + (abc ? ".abc" : "");
       const from = nodes.get(read(spot));
       if (from && from !== stop && from.offsetParent) {
@@ -281,6 +306,51 @@
       setTimeout(() => { if (buddy.isConnected) write(spot, at.id); }, 1200);
     }, 30);
     return root;
+  }
+
+  /* ── levels and certificates ── */
+  const levelInfo = (id) => PATH.levels[course].levels.find((x) => x.id === id);
+  const levelSecs = (id) => PATH[course].filter((s) => s.level === id);
+  const cert = (id) => (state.certs || {})[course + "." + id];
+  function levelHead(id) {
+    const L = levelInfo(id), secs = levelSecs(id), n = secs.filter((s) => s.lessons.every((l) => done(l.id))).length;
+    return h("div", { class: "levelhead" }, h("b", {}, `${id} · ${L.name}`), h("span", {}, t().levelProgress(n, secs.length)),
+      cert(id) ? h("a", { class: "btn", href: "#/cert/" + id }, "🏅 " + t().certificate) : null);
+  }
+  function certView(id) {
+    const L = levelInfo(id), c = cert(id);
+    if (!L || !c) return h("div", { class: "col pad" }, h("p", {}, t().noCert), h("a", { href: "#/" }, "← " + t().learn));
+    const name = h("input", { class: "certname", value: state.settings.name || LabAccount.user() || "", placeholder: t().yourName, "aria-label": t().yourName, onchange: (e) => { state.settings.name = e.target.value.trim(); save(); } });
+    return h("div", { class: "col pad certpage" }, h("p", { class: "noprint" }, h("a", { href: "#/" }, "← " + t().learn)),
+      h("div", { class: "cert" }, Guide.draw("happy"), h("small", {}, "Thai Lab"), h("h1", {}, t().certTitle), h("p", {}, t().certThat), name,
+        h("p", {}, t().certDid(`${id} · ${L.name}`)), h("ul", {}, levelSecs(id).filter((s) => s.can).map((s) => h("li", {}, s.can))),
+        h("p", { class: "muted" }, `${new Date(c.at).toLocaleDateString()} · ${t().score} ${c.pct}%`), h("p", { class: "muted small" }, t().certNote(id))),
+      h("p", { class: "noprint" }, btn("🖨️ " + t().print, () => window.print(), "btn main")));
+  }
+
+  /* ── daily goal and reminder ── */
+  function goalPicker(after) {
+    const labels = t().goalNames;
+    return h("div", { class: "options goals" }, GOALS_XP.map((xp, i) => btn([h("strong", {}, labels[i][0]), h("small", {}, labels[i][1])], () => { state.settings.goal = xp; save(); after(); }, "opt" + (goal() === xp && state.settings.goal ? " sel" : ""))));
+  }
+  /* A repeating calendar event works on every phone and computer, with no server to send reminders. */
+  function reminderFile(time) {
+    const [hh, mm] = (time || "19:00").split(":"), d = today().replace(/-/g, "");
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    const url = location.href.split("#")[0];
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Thai Lab//Reminder//EN", "BEGIN:VEVENT", `UID:thailab-${Date.now()}@thailab`, `DTSTAMP:${stamp}`,
+      `DTSTART:${d}T${hh}${mm}00`, "DURATION:PT10M", "RRULE:FREQ=DAILY", `SUMMARY:${t().remindTitle}`, `DESCRIPTION:${url}`, `URL:${url}`,
+      "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", `DESCRIPTION:${t().remindTitle}`, "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = h("a", { href: URL.createObjectURL(new Blob([ics], { type: "text/calendar" })), download: "thai-lab-reminder.ics" });
+    document.body.append(a); a.click(); a.remove();
+  }
+  function reminderBox() {
+    const time = h("input", { type: "time", value: state.settings.remindAt || "19:00", "aria-label": t().remindAt });
+    return h("div", { class: "remind" }, h("label", {}, t().remindAt + " ", time), btn("📅 " + t().remindAdd, () => { state.settings.remindAt = time.value; save(); reminderFile(time.value); }, "btn"), h("p", { class: "muted small" }, t().remindHow));
+  }
+  function goalView() {
+    return h("div", { class: "col pad" }, Guide.says(t().goalAsk, "wave", "stack"), h("h1", {}, t().goalTitle), goalPicker(() => { location.hash = "#/"; }),
+      h("h2", {}, t().remindTitle2), reminderBox(), h("p", {}, h("a", { href: "#/" }, t().skipForNow)));
   }
 
   function itemFace(it) {
@@ -319,7 +389,8 @@
     const due = dueRecs().map((r) => Quiz.items.get(r.sid)).filter((it) => it && track.has(it) && !l.items.includes(it) && it.kind !== "tone");
     const warm = [...Quiz.shuffle(due), ...Quiz.shuffle(older)];
     startRun([{ type: "hello", title: l.title, pic }, ...Quiz.lesson(l, !!voice(), older, warm)], l.id, l.tip);
-    run.items = l.items;
+    run.items = l.kind === "checkpoint" ? [] : l.items;
+    run.check = l.kind === "checkpoint" ? l.level : null;
   }
   const quit = () => { if (!run || confirm(t().quit)) leave(); };
   function screen(body, footer) {
@@ -373,7 +444,7 @@
       foot.querySelector(".main").focus();
     };
     const head = [h("h2", {}, q.ask), q.big ? h("div", { class: "glyph" + (show(q.big).length > 3 ? " word" : "") }, show(q.big), under(q.big)) : null, q.big && q.say && q.type === "choice" ? h("div", { class: "hear" }, sound(q.say)) : null, q.show ? h("div", { class: "bubble th" }, show(q.show)) : null,
-      q.hear ? h("div", { class: "hear" }, btn("🔊", () => speak(q.hear), "btn ear", { "aria-label": t().listen }), btn("🐢", () => speak(q.hear, true), "btn round", { "aria-label": t().slow })) : null];
+      q.hear ? h("div", { class: "hear" }, btn("🔊", () => speak(q.hear, false, false, q.voice), "btn ear", { "aria-label": t().listen }), btn("🐢", () => speak(q.hear, true, false, q.voice), "btn round", { "aria-label": t().slow })) : null];
     if (q.type === "choice") {
       screen([...head, h("div", { class: "options" }, q.options.filter((o) => o === q.answer || show(o) !== show(q.answer)).map((o) => btn([show(o), under(o)], (e) => judge(o, e.currentTarget), "opt")))], foot);
     } else if (q.type === "type") {
@@ -413,7 +484,7 @@
       screen([...head, q.recall ? typed : null, reveal, tray, bank, q.recall ? null : typed], foot);
       if (q.recall) typed.focus();
     }
-    if (q.hear) speak(q.hear, false, true);
+    if (q.hear) speak(q.hear, false, true, q.voice);
   }
 
   function matching(s) {
@@ -437,8 +508,12 @@
 
   function finish() {
     const pct = run.asked ? Math.round(100 * run.first / run.asked) : 100;
-    const xp = 10 + Math.round(pct / 10) + (run.lessonId ? 0 : 0);
-    if (run.lessonId) { const k = course + "." + run.lessonId; if (!state.best[k] || pct > state.best[k].pct) state.best[k] = { pct, at: Date.now() }; }
+    const xp = 10 + Math.round(pct / 10) + (run.check ? 20 : 0);
+    /* A checkpoint counts as done, and earns the certificate, only at 80% or more. */
+    const passed = !run.check || pct >= 80;
+    if (run.lessonId && passed) { const k = course + "." + run.lessonId; if (!state.best[k] || pct > state.best[k].pct) state.best[k] = { pct, at: Date.now() }; }
+    if (run.check && passed) { state.certs = state.certs || {}; const k = course + "." + run.check; if (!state.certs[k] || pct > state.certs[k].pct) state.certs[k] = { pct, at: Date.now() }; }
+    if (run.gym) state.gym = { day: today(), course };
     reward(xp);
     run.i = run.steps.length;
     const items = (run.items || []).filter((it) => recapFace(it));
@@ -448,7 +523,8 @@
       return h("div", { class: "rrow" + (miss ? " miss" : "") }, h("div", {}, h("b", {}, f.a), h("small", {}, f.b + (miss ? " · ✗ " + t().missed : ""))), f.say ? btn("🔊", () => speak(f.say), "btn round", { "aria-label": t().listen }) : null);
     })) : null;
     const again = items.length ? btn(t().again, () => startRun(Quiz.shuffle(items).slice(0, 10).map((it, i) => Quiz.question(it, !!voice(), [0, 3, 1][i % 3])), null, null, back), "btn") : null;
-    screen([Guide.says(lines().done, "happy", "stack"), h("h1", {}, t().done), h("div", { class: "scores" }, h("div", { class: "score" }, h("b", {}, "+" + xp), "XP"), h("div", { class: "score" }, h("b", {}, pct + "%"), t().accuracy), h("div", { class: "score" }, h("b", {}, "🔥 " + streakNow()), t().streak)), recap],
+    const checkNote = run.check ? (passed ? h("div", { class: "passed" }, h("h2", {}, "🏅 " + t().levelPassed(run.check)), h("a", { class: "btn", href: "#/cert/" + run.check }, t().seeCert)) : h("p", { class: "bubble" }, t().notYet)) : null;
+    screen([Guide.says(passed ? lines().done : Guide.one(lines().bad), passed ? "happy" : "sad", "stack"), h("h1", {}, t().done), checkNote, froze ? h("p", { class: "bubble" }, t().frozeUsed(froze)) : null, h("div", { class: "scores" }, h("div", { class: "score" }, h("b", {}, "+" + xp), "XP"), h("div", { class: "score" }, h("b", {}, pct + "%"), t().accuracy), h("div", { class: "score" }, h("b", {}, "🔥 " + streakNow()), t().streak)), recap],
       h("div", { class: "row2" }, again, mainBtn(t().cont, leave)));
     confetti(); chime([523, 659, 784, 1046]);
   }
@@ -474,7 +550,24 @@
     chrome();
     const tr = h("p", { hidden: true }, other), foot = h("div", {});
     let answered = 0;
-    screen([Guide.says(lines().intro(l.title, pic && pic.caption), "wave", "react"), h("h2", {}, t().read), h("div", { class: "card" }, h("p", { class: "th" }, text), sound(text), btn(t().showTr, () => { tr.hidden = !tr.hidden; }), tr),
+    /* Every word can be tapped for its meaning; words not met yet are underlined. */
+    const known = knownWords(), tokens = course === "en" ? Reader.english(text) : Reader.thai(text);
+    const gloss = h("div", { class: "gloss", role: "status" });
+    const lookup = (x) => (course === "en" ? enLookup(x.k) : x.w);
+    let roman = course === "th" && plain() && !tokens.every((x) => x.sep || canRead(x.t));
+    const body = h("p", { class: course === "th" ? "story th" : "story" });
+    const draw = () => body.replaceChildren(...tokens.flatMap((x) => {
+      if (x.sep) return roman ? x.t.replace(/\s+/g, " ") : x.t;
+      const w = lookup(x), isNew = !known.has(x.w ? x.w.th : x.k || x.t);
+      const label = roman && x.w ? x.w.rom : x.t;
+      const b = h("button", { type: "button", class: "wd" + (isNew && w ? " unk" : ""), onclick: () => {
+        gloss.replaceChildren(w ? h("div", {}, h("b", {}, course === "en" ? x.t : `${x.t}  ${w.rom}`), " = ", course === "en" ? w.th : w.en, w.gloss ? h("small", { class: "muted" }, " · " + t().notTaught) : null, sound(course === "en" ? x.t : x.t)) : h("div", {}, x.t));
+      } }, label);
+      return roman ? [b, " "] : b;
+    }));
+    draw();
+    const romBtn = course === "th" ? btn(t().romToggle, () => { roman = !roman; draw(); }, "btn") : null;
+    screen([Guide.says(lines().intro(l.title, pic && pic.caption), "wave", "react"), h("h2", {}, t().read), h("div", { class: "card" }, body, gloss, h("p", { class: "muted small" }, t().tapWords), sound(text), romBtn, btn(t().showTr, () => { tr.hidden = !tr.hidden; }), tr),
       r.q.map(([q, opts]) => {
         const box = h("div", { class: "options" }, Quiz.shuffle(opts).map((o) => btn(o, (e) => {
           if (box.dataset.done) return;
@@ -487,6 +580,85 @@
         }, "opt")));
         return h("div", {}, h("h3", {}, q), box);
       })], foot);
+  }
+
+  /* ── reading room ── */
+  /* Words the learner has met in lessons they finished. */
+  function knownWords() {
+    const k = new Set();
+    for (const l of lessons()) if (done(l.id)) for (const it of l.items) {
+      if (it.kind === "word" || it.kind === "read") k.add(it.w.th);
+      else if (it.kind === "sent") it.s.th.forEach((w) => k.add(w));
+      else if (it.kind === "enword") Quiz.speakable(it.w.en).toLowerCase().split(/[^a-z']+/).forEach((w) => w && k.add(w));
+      else if (it.kind === "enread") k.add(it.w.en.toLowerCase());
+      else if (it.kind === "ensent") Reader.english(it.s.en).forEach((x) => x.k && k.add(x.k));
+    }
+    return k;
+  }
+  /* English course: which English words the course teaches at all, and a Thai meaning for each. */
+  let enVocab = null;
+  function enLookup(k) {
+    if (!enVocab) {
+      enVocab = new Map();
+      for (const w of DICT.WORDS.values()) { const e = Quiz.speakable(w.en).toLowerCase(); if (/^[a-z']+$/.test(e) && !enVocab.has(e)) enVocab.set(e, { th: w.th, rom: w.enth || "", en: e }); }
+      for (const it of Quiz.items.values()) if (it.kind === "ensent") for (const x of Reader.english(it.s.en)) if (x.k && !enVocab.has(x.k)) enVocab.set(x.k, null);
+    }
+    return enVocab.get(k) || null;
+  }
+  const stories = () => lessons().filter((l) => l.kind === "story");
+  function fit(l, known) {
+    const r = l.read;
+    if (course === "en") return Reader.coverage(Reader.english(r.en), known, (x) => enVocab.has(x.k));
+    return Reader.coverage(Reader.thai(r.th), known);
+  }
+  const fitLabel = (p) => (p >= 0.95 ? ["good", t().fitGood] : p >= 0.85 ? ["stretch", t().fitStretch] : ["hard", t().fitHard]);
+  function ranked() {
+    const known = knownWords();
+    enLookup("");
+    return stories().map((l) => ({ l, p: fit(l, known), read: !!done(l.id) })).sort((a, b) => (a.read - b.read) || (b.p - a.p));
+  }
+  /* The best-fitting unread story; the same one all day. */
+  function storyOfDay() {
+    const pick = ranked().filter((x) => !x.read && x.p >= 0.85);
+    if (!pick.length) return null;
+    const best = pick.filter((x) => x.p >= pick[0].p - 0.03), x = best[Date.parse(today()) / 864e5 % best.length | 0];
+    return h("div", { class: "due" }, h("span", {}, `📖 ${t().storyToday}: ${x.l.title.replace(/^(Story|Reading): /, "")}`), h("a", { class: "btn", href: "#/lesson/" + x.l.id }, t().readNow));
+  }
+  function readingRoom() {
+    return h("div", { class: "col pad" }, h("p", {}, h("a", { href: "#/practise" }, "← " + t().practise)), h("h1", {}, "📖 " + t().room), h("p", {}, t().roomIntro),
+      h("div", { class: "rooms" }, ranked().map(({ l, p, read }) => {
+        const [cls, label] = fitLabel(p);
+        return h("a", { class: "room " + cls, href: "#/lesson/" + l.id }, h("b", {}, (read ? "✅ " : "") + l.title.replace(/^(Story|Reading): /, "")),
+          h("span", { class: "bar" }, h("i", { style: `width:${Math.round(p * 100)}%` })), h("small", {}, `${Math.round(p * 100)}% ${t().wordsKnown} · ${label}`));
+      })));
+  }
+
+  /* ── tone gym (sound gym in the English course) ── */
+  const gymDone = () => state.gym && state.gym.day === today() && state.gym.course === course;
+  const thaiVoices = () => (synth ? synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith(course === "en" ? "en" : "th")) : []);
+  function startGym() {
+    const audio = !!voice(), steps = [];
+    if (course === "en") {
+      steps.push(...Quiz.shuffle([...Quiz.items.values()].filter((it) => it.kind === "pair")).slice(0, 10).map((it) => Quiz.question(it, audio)));
+    } else {
+      const sets = Quiz.shuffle(window.TONE_SETS), TN = t().tones;
+      const show = (x) => `${x[1]} (${x[2]})`;
+      sets.slice(0, 8).forEach((set, i) => {
+        const x = set[Math.floor(Math.random() * set.length)];
+        const note = set.map((y) => `${y[0]} ${y[1]} = ${y[2]} (${TN[Thai.romTone(y[1])]})`).join(" · ");
+        steps.push(audio
+          ? { id: "gym:p" + i, ai: true, type: "choice", ask: t().gymHear, hear: x[0], voice: i, answer: show(x), options: Quiz.shuffle(set.map(show)), say: x[0], note }
+          : { id: "gym:p" + i, ai: true, type: "choice", ask: t().gymWhich(x[2]), big: x[2], answer: x[1], options: Quiz.shuffle(set.map((y) => y[1])), say: x[0], note });
+      });
+      sets.slice(8, 12).forEach((set, i) => {
+        const x = set[0], tone = TN[Thai.romTone(x[1])];
+        steps.push(audio
+          ? { id: "gym:t" + i, ai: true, type: "choice", ask: t().gymTone, hear: x[0], voice: i + 1, answer: tone, options: Object.values(TN), say: x[0], note: `${x[0]} ${x[1]} = ${x[2]}` }
+          : { id: "gym:t" + i, ai: true, type: "choice", ask: t().gymToneRead, big: x[1], answer: tone, options: Object.values(TN), say: x[0], note: `${x[0]} = ${x[2]}` });
+      });
+    }
+    startRun(steps, null, audio ? null : t().gymNoVoice);
+    run.gym = true;
   }
 
   /* Items from lessons already finished; before that, from the first few lessons. */
@@ -524,7 +696,9 @@
     const matchRound = () => { const steps = []; for (let i = 0; i < 4; i++) { const m = Quiz.match(Quiz.shuffle(learned()).slice(0, 12)); if (m) steps.push(m); } return steps; };
     modes.push(["🧩", th ? "Matching pairs" : "จับคู่", matchRound]);
     const go = (make) => () => { const steps = make(); if (steps.length) startRun(steps); else alert(t().nothing); };
-    return h("div", { class: "col pad" }, h("h1", {}, t().practise), h("h2", {}, t().review),
+    return h("div", { class: "col pad" }, h("h1", {}, t().practise),
+      h("div", { class: "options" }, btn((gymDone() ? "✅ " : "🎵 ") + t().gymName, startGym, "opt"), h("a", { class: "opt link", href: "#/read" }, "📖 " + t().room)),
+      h("h2", {}, t().review),
       due.length ? [h("p", {}, `${due.length} ${t().due}`), mainBtn(t().review, go(() => reviewSteps(due)))] : h("p", { class: "muted" }, t().nothing),
       h("h2", {}, th ? "Practice sessions" : "ฝึกตามหัวข้อ"), h("div", { class: "options" }, modes.map(([icon, label, make]) => btn(icon + " " + label, go(make), "opt"))));
   }
@@ -575,7 +749,9 @@
   function accountView() {
     const msg = h("p", { role: "alert" });
     const root = h("div", { class: "col pad" }, mascot(), h("h1", {}, t().me),
-      h("h2", {}, course === "en" ? "ผู้ช่วยของคุณ" : "Your guide"), guidePicker(course === "en" ? "en" : "th", route), toggle("sounds", "fx"), course === "th" ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, h("p", {}, btn(t().switchTo, () => { course = course === "th" ? "en" : "th"; write("thailab.course", course); location.hash = "#/"; })), h("h2", {}, t().signIn), h("p", { class: "muted" }, t().sharedNote));
+      h("h2", {}, course === "en" ? "ผู้ช่วยของคุณ" : "Your guide"), guidePicker(course === "en" ? "en" : "th", route),
+      h("h2", {}, t().goalTitle), goalPicker(route), h("p", { class: "muted small" }, t().freezes(state.freezes || 0)), h("h2", {}, t().remindTitle2), reminderBox(),
+      h("h2", {}, t().levels), h("div", {}, PATH.levels[course].levels.map((L) => levelHead(L.id))), toggle("sounds", "fx"), course === "th" ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, h("p", {}, btn(t().switchTo, () => { course = course === "th" ? "en" : "th"; write("thailab.course", course); location.hash = "#/"; })), h("h2", {}, t().signIn), h("p", { class: "muted" }, t().sharedNote));
     const who = LabAccount.user();
     const fail = (e) => { msg.textContent = t().errors[e && e.code] || t().errors.other; };
     if (who) root.append(h("p", {}, h("strong", {}, who)), btn(t().signOut, () => LabAccount.signOut().then(() => { state = load(); route(); })));
@@ -611,19 +787,20 @@
   function route() {
     run = null;
     const [, name = "", arg] = location.hash.split("/");
+    if (course) weeklyFreeze();
     document.documentElement.lang = course === "en" ? "th" : "en";
     if (!course) { chrome(); setBg(pageSlot("chooser")); app.replaceChildren(chooser()); return; }
     if (name === "lesson") {
       const l = lessons().find((x) => x.id === arg);
       if (l) return startLesson(l);
     }
-    const view = name === "practise" || name === "review" ? practiseView() : name === "ai" ? (arg === "write" && LabAI.ready() ? ai.write() : arg && arg.startsWith("talk-") && ai.scenes.includes(arg.slice(5)) && LabAI.ready() ? ai.talk(arg.slice(5)) : ai.menu()) : name === "letters" ? alphabetArea() : name === "chart" ? lettersView() : name === "tones" && course === "th" ? analyserView()
+    const view = name === "goal" ? goalView() : name === "cert" ? certView(arg) : name === "read" ? readingRoom() : name === "practise" || name === "review" ? practiseView() : name === "ai" ? (arg === "write" && LabAI.ready() ? ai.write() : arg && arg.startsWith("talk-") && ai.scenes.includes(arg.slice(5)) && LabAI.ready() ? ai.talk(arg.slice(5)) : ai.menu()) : name === "letters" ? alphabetArea() : name === "chart" ? lettersView() : name === "tones" && course === "th" ? analyserView()
       : name === "write" && arg ? writeView(decodeURIComponent(arg).slice(0, 1)) : name === "me" ? accountView() : home();
-    const tab = name === "review" ? "practise" : ["practise", "ai", "letters", "me"].includes(name) ? name : name === "write" || name === "tones" || name === "chart" ? "letters" : "";
+    const tab = name === "review" || name === "read" ? "practise" : ["practise", "ai", "letters", "me"].includes(name) ? name : name === "write" || name === "tones" || name === "chart" ? "letters" : "";
     setBg(pageSlot(tab));
     const hint = tab && !name.startsWith("write") && name !== "chart" && !arg ? Guide.says(lines()[tab], "idle", "col pagehint") : null;
     app.replaceChildren(...[hint, view].filter(Boolean));
-    chrome(name === "review" ? "practise" : ["practise", "ai", "letters", "me"].includes(name) ? name : name === "write" || name === "tones" || name === "chart" ? "letters" : "");
+    chrome(tab);
   }
   window.addEventListener("hashchange", () => { window.scrollTo(0, 0); route(); });
   route();

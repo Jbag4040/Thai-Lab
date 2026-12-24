@@ -1,6 +1,6 @@
 /* Reading lessons only use letters already taught, every lesson can be played, every answer is accepted. */
 "use strict";
-for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/reading", "i18n", "path", "quiz"]) require(`../js/${f}.js`);
+for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/reading", "data/goals", "i18n", "path", "quiz"]) require(`../js/${f}.js`);
 const { Quiz, PATH, Thai, DICT, THEMES, READ_TH } = globalThis;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; if (fails < 30) console.log("FAIL " + m); } };
@@ -56,6 +56,19 @@ for (const it of Quiz.items.values()) {
 }
 for (const l of PATH.th.flatMap((s) => s.lessons).slice(0, 40)) if (l.kind !== "story") ok(Quiz.lesson(l, true, [], [...l.items]).every(Boolean), l.id + " steps with warm-up");
 Quiz.setMic(false);
+/* Levels: every word section has a goal and a level, and each level ends in a checkpoint. */
+for (const course of ["th", "en"]) {
+  for (const s of PATH[course]) { ok(!!s.can, `${course} section "${s.title}" has a can-do goal`); if (!s.abc) ok(!!s.level, `${course} section "${s.title}" has a level`); }
+  for (const L of PATH.levels[course].levels) {
+    const c = PATH[course].flatMap((s) => s.lessons).find((l) => l.id === "check-" + L.id);
+    ok(c && c.items.length >= 20 && Quiz.lesson(c, false).length === 20, `${course} ${L.id} checkpoint`);
+  }
+}
+/* Tone gym: each word's marked tone matches what the Thai spelling rules give. */
+for (const set of globalThis.TONE_SETS) {
+  ok(new Set(set.map((x) => Thai.romTone(x[1]))).size === set.length, "tone set has different tones: " + set.map((x) => x[0]));
+  for (const [th, rom] of set) { const a = Thai.analyse(th); ok(a && a.tone === Thai.romTone(rom), `tone gym ${th} ${rom} (${a && a.tone})`); }
+}
 for (const course of ["th", "en"]) for (const s of PATH[course].filter((x) => !x.abc)) for (const l of s.lessons) {
   ok(l.kind !== "story", `${course} ${l.id}: reading belongs in the alphabet area`);
   ok(!l.items.some((x) => ["cons", "vowel", "mark", "read", "alpha", "enread"].includes(x.kind) || x.rules), `${course} ${l.id}: script lesson on the word path`);

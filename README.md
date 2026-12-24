@@ -22,6 +22,14 @@ Use port 8080: it is the only localhost origin the account server accepts.
   letter tracing, a tone checker, export and import.
 
 - **Practise** tab: review, words, sentences, reading, letters, tones, listening and matching sessions.
+- Each section has an "I can…" goal; sections are grouped into levels aimed at A1, A2 and B1
+  (`js/data/goals.js`), and each level ends with a checkpoint test (80% to pass) and a printable certificate.
+- A daily **tone gym** (`TONE_SETS` in `js/data/goals.js`): words that differ only by tone, heard in every
+  Thai voice the device has; without a Thai voice it trains spotting tone marks instead.
+- A **reading room**: stories sorted by the share of their words the learner knows (`js/reader.js` splits
+  Thai into words), with a story of the day and tap-a-word meanings (`js/data/gloss.js` for untaught words).
+- A daily goal of 5, 10 or 20 minutes, one free streak freeze a week, and a daily reminder added to the
+  learner's own calendar (a downloaded .ics file).
 - **AI** tab (signed-in users): conversation practice, writing correction, fresh drills, and a "Why?"
   button on answers. See below.
 

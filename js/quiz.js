@@ -116,6 +116,8 @@
       const rounds = [0, 1, 2].map(() => match(shuffle(les.items).slice(0, 15))).filter(Boolean);
       return [...rounds, ...asked.slice(0, 5)];
     }
+    /* A level checkpoint: 20 questions across the whole level, half of them recalled from memory. */
+    if (les.kind === "checkpoint") return shuffle(les.items).slice(0, 20).map((it, i) => ask(it, [0, 3, 1, 3, 2][i % 5]));
     if (les.kind === "talk") return [{ type: "talk", talk: les.talk }, ...les.items.map((it, i) => ask(it, i % 3 === 2 ? 3 : 0))];
     /* A warm-up: two older words first, so nothing is left to fade. */
     const steps = warm.slice(0, 2).map((it) => ask(it, 0));

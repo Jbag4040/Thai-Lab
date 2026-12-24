@@ -1,0 +1,97 @@
+/* What each section lets the learner do ("can do" goals), and which level it belongs to.
+ * Levels are aimed at the European framework's A1, A2 and B1; they are a guide, not an exam result.
+ * Keyed by section title as built in js/path.js. A level ends with the section named in `last`. */
+(function (g) {
+  "use strict";
+  g.GOALS = {
+    th: {
+      levels: [
+        { id: "A1", name: "Beginner", last: "Time and daily life" },
+        { id: "A2", name: "Elementary", last: "Intermediate" },
+        { id: "B1", name: "Intermediate", last: "Advanced" },
+      ],
+      can: {
+        "Say hello": "I can greet people, say thank you and sorry, and introduce myself.",
+        "People": "I can talk about my family and the people around me.",
+        "Numbers and shopping": "I can count, ask prices and buy things at a market.",
+        "Food": "I can name common foods and say what I like to eat and drink.",
+        "At home": "I can talk about my home and the things in it.",
+        "Getting around": "I can ask the way and get a taxi, bus or train.",
+        "Time and daily life": "I can tell the time and describe my day.",
+        "Describing things": "I can describe people and things: size, colour and more.",
+        "Feelings and health": "I can say how I feel and what hurts.",
+        "Weather and nature": "I can talk about the weather and the world outside.",
+        "How sentences work": "I can make questions, say no, and talk about time.",
+        "Intermediate": "I can understand and make longer everyday sentences.",
+        "School and study": "I can talk about studying, classes and exams.",
+        "At work": "I can talk about my job and arrange a meeting.",
+        "At a restaurant": "I can order a meal, ask about dishes and pay the bill.",
+        "At the doctor": "I can explain symptoms and follow simple advice.",
+        "At a hotel": "I can book a room, check in and ask for help.",
+        "Free time": "I can talk about hobbies, sport and plans.",
+        "On the phone": "I can make and answer a simple phone call.",
+        "Festivals and temples": "I can talk about Thai festivals and act politely at a temple.",
+        "Advanced": "I can follow and use more complex Thai sentences.",
+        "Start reading": "I can read my first Thai letters and short words.",
+        "Whole syllables": "I can read whole Thai syllables.",
+        "High and low letters": "I can tell the three letter classes apart.",
+        "Tones on the page": "I can work out a word's tone from its spelling.",
+        "The rest of the alphabet": "I know every Thai consonant.",
+        "Reading and stories": "I can read short stories in Thai.",
+      },
+    },
+    en: {
+      levels: [
+        { id: "A1", name: "ระดับเริ่มต้น", last: "ชีวิตประจำวัน" },
+        { id: "A2", name: "ระดับพื้นฐาน", last: "ขั้นกลาง" },
+        { id: "B1", name: "ระดับกลาง", last: "ขั้นสูง" },
+      ],
+      can: {
+        "ทักทาย": "ฉันทักทาย ขอบคุณ ขอโทษ และแนะนำตัวเป็นภาษาอังกฤษได้",
+        "ผู้คนและครอบครัว": "ฉันพูดถึงครอบครัวและคนรอบตัวได้",
+        "ตัวเลขและราคา": "ฉันนับเลข ถามราคา และซื้อของได้",
+        "อาหาร": "ฉันบอกชื่ออาหารและบอกว่าชอบกินอะไรได้",
+        "ที่บ้าน": "ฉันพูดถึงบ้านและของในบ้านได้",
+        "การเดินทาง": "ฉันถามทางและเดินทางด้วยรถหรือรถไฟได้",
+        "ชีวิตประจำวัน": "ฉันบอกเวลาและเล่าเรื่องในแต่ละวันได้",
+        "การบรรยายสิ่งต่าง ๆ": "ฉันบรรยายคนและสิ่งของได้ เช่น ขนาดและสี",
+        "ความรู้สึกและสุขภาพ": "ฉันบอกความรู้สึกและอาการเจ็บป่วยได้",
+        "อากาศและธรรมชาติ": "ฉันพูดถึงอากาศและธรรมชาติได้",
+        "ขั้นกลาง": "ฉันเข้าใจและพูดประโยคที่ยาวขึ้นได้",
+        "โรงเรียนและการเรียน": "ฉันพูดเรื่องการเรียนและการสอบได้",
+        "ที่ทำงาน": "ฉันพูดเรื่องงานและนัดประชุมได้",
+        "ที่ร้านอาหาร": "ฉันสั่งอาหาร ถามเรื่องเมนู และขอเช็กบิลได้",
+        "ไปหาหมอ": "ฉันอธิบายอาการและเข้าใจคำแนะนำง่าย ๆ ได้",
+        "ที่โรงแรม": "ฉันจองห้อง เช็กอิน และขอความช่วยเหลือได้",
+        "เวลาว่าง": "ฉันพูดถึงงานอดิเรก กีฬา และแผนต่าง ๆ ได้",
+        "คุยโทรศัพท์": "ฉันโทรและรับโทรศัพท์ง่าย ๆ ได้",
+        "เทศกาลและวัด": "ฉันเล่าเรื่องเทศกาลไทยเป็นภาษาอังกฤษได้",
+        "ขั้นสูง": "ฉันเข้าใจและใช้ประโยคที่ซับซ้อนขึ้นได้",
+        "ตัวอักษรแรก": "ฉันอ่านตัวอักษรภาษาอังกฤษตัวแรก ๆ ได้",
+        "ตัวอักษรที่เหลือ": "ฉันรู้จักตัวอักษรภาษาอังกฤษครบทุกตัว",
+        "ผสมเสียง": "ฉันผสมเสียงอ่านคำภาษาอังกฤษสั้น ๆ ได้",
+        "การอ่านและเรื่องสั้น": "ฉันอ่านเรื่องสั้นภาษาอังกฤษได้",
+      },
+    },
+  };
+
+  /* Tone gym: Thai words that differ only (or almost only) by tone. Thai, romanisation, meaning. */
+  g.TONE_SETS = [
+    [["มา", "maa", "come"], ["ม้า", "máa", "horse"], ["หมา", "mǎa", "dog"]],
+    [["ใหม่", "mài", "new"], ["ไม่", "mâi", "not"], ["ไม้", "máai", "wood"], ["ไหม", "mǎi", "question word"]],
+    [["ข้าว", "khâao", "rice"], ["ขาว", "khǎao", "white"]],
+    [["เข้า", "khâo", "enter"], ["เขา", "khǎo", "he / she"]],
+    [["เสือ", "sǔuea", "tiger"], ["เสื้อ", "sûuea", "shirt"]],
+    [["ใกล้", "glâi", "near"], ["ไกล", "glai", "far"]],
+    [["ปา", "bpaa", "throw"], ["ป่า", "bpàa", "forest"], ["ป้า", "bpâa", "aunt"]],
+    [["คา", "khaa", "stuck"], ["ข่า", "khàa", "galangal"], ["ค่า", "khâa", "value"], ["ค้า", "kháa", "trade"], ["ขา", "khǎa", "leg"]],
+    [["หมอ", "mǎaw", "doctor"], ["หม้อ", "mâaw", "pot"]],
+    [["สวย", "sǔuai", "beautiful"], ["ซวย", "suuai", "unlucky"]],
+    [["นา", "naa", "rice field"], ["หน้า", "nâa", "face"], ["น้า", "náa", "mother's younger sibling"]],
+    [["มี", "mii", "have"], ["หมี", "mǐi", "bear"]],
+    [["ห้า", "hâa", "five"], ["หา", "hǎa", "look for"]],
+    [["ไข่", "khài", "egg"], ["ไข้", "khâi", "fever"]],
+    [["ปู", "bpuu", "crab"], ["ปู่", "bpùu", "grandfather"]],
+    [["ยา", "yaa", "medicine"], ["อย่า", "yàa", "don't"], ["ย่า", "yâa", "grandmother"]],
+  ];
+})(typeof window !== "undefined" ? window : globalThis);
