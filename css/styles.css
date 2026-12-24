@@ -27,7 +27,7 @@ a{color:var(--sel-b)}button,input{font:inherit;color:inherit}button{cursor:point
 .stars{color:var(--gold);letter-spacing:2px;margin-top:6px}.label{font-size:.82rem;font-weight:700;color:var(--ink2);margin-top:6px;max-width:220px;text-align:center}
 .mascot svg{width:120px;height:120px;display:block;margin:0 auto}
 .lesson{display:flex;flex-direction:column;min-height:100dvh;text-align:center}
-.lbar{display:flex;gap:12px;align-items:center;padding-top:14px}.x{border:0;background:none;font-size:1.3rem;color:var(--ink2)}
+.lbar{display:flex;gap:12px;align-items:center;padding-top:14px}
 .prog{flex:1;height:16px;background:var(--line);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--main);border-radius:99px;transition:width .3s}
 .stage{flex:1;padding:18px 0}.foot{padding:12px 0 20px;position:sticky;bottom:0;background:var(--bg)}
 .btn{border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);border-radius:14px;padding:7px 16px;font-weight:800;margin:4px}
@@ -122,6 +122,17 @@ button.chip{cursor:pointer}.chip.warn{border-color:var(--gold)}
 a.chip.labs{flex-direction:row;gap:5px;color:inherit;text-decoration:none;font-size:.85rem}a.chip.labs b{font-size:1.2rem;line-height:1}
 .tolabs{display:flex;justify-content:space-between;gap:8px}.labslink{color:inherit;text-decoration:none}
 @media (max-width:599px){a.chip.labs{display:none}} /* on a phone the bar is full; the link is on the first screen and the Me tab */
+/* ── moving around inside a lesson ── */
+:root{--tabs:calc(62px + env(safe-area-inset-bottom))}
+.lesson{padding-bottom:var(--tabs)}.lesson .foot{bottom:var(--tabs);padding-bottom:10px}
+.lbar{gap:8px}
+.lbtn{flex:none;min-width:42px;height:42px;padding:0 12px;border:2px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg) 94%,transparent);font-weight:800;font-size:.95rem}.lbtn:disabled{opacity:.45;cursor:default}
+.lmenubox{position:relative;flex:none}
+.lmenu{position:absolute;right:0;top:48px;z-index:6;width:min(290px,calc(100vw - 32px));background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:left;box-shadow:0 10px 30px #0006}.lmenu strong{display:block;padding:2px 8px 8px}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;border:0;border-radius:12px;background:none;padding:6px 8px;text-align:left;font-weight:700}.mrow:hover,.mrow:focus-visible{background:var(--soft)}.mrow small{display:block;font-weight:400;color:var(--ink2)}
+.sheet.past{background:var(--soft);border-color:var(--line)}
+/* while typing on a phone the keyboard needs the room */
+@media (max-width:600px){body:has(.lesson input:focus) .tabs{display:none}body:has(.lesson input:focus) .lesson .foot{bottom:0}}
 /* ── unfinished lessons ── */
 .partbar{display:block;width:76px;height:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:10px}.partbar i{display:block;height:100%;background:var(--c)}
 /* ── today card and folding sections ── */

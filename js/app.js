@@ -259,9 +259,9 @@
   const labsLink = (cls) => h("a", { class: cls, href: LABS_HOME, title: t().labsTitle }, h("b", { "aria-hidden": "true" }, "‹"), " " + t().labs);
   const adminChip = () => (ADMIN ? btn([h("b", {}, "🔓"), h("small", {}, t().adminOn)], () => { try { sessionStorage.removeItem("labs-admin"); } catch (e) { /* ignore */ } location.reload(); }, "chip warn", { title: t().adminLeave, "aria-label": t().adminLeave }) : null);
   function chrome(tab) {
-    const show = !!course && !run;
-    top_.hidden = tabs.hidden = !show;
-    if (!show) return;
+    /* The tabs stay on screen inside a lesson, so every part of the program is one tap away. */
+    top_.hidden = !course || !!run; tabs.hidden = !course;
+    if (!course) return;
     /* Each badge says what it counts. */
     const face = (top, label) => [h("b", {}, top), h("small", {}, label)];
     top_.replaceChildren(h("div", { class: "col bar-row" },
@@ -273,7 +273,7 @@
       voice() ? null : btn(face("🔇", t().chipSound), () => tell(noVoice()), "chip warn", { "aria-label": noVoice() })));
     const due = dueRecs().length;
     tabs.replaceChildren(...[["", "🏠", t().learn], ["practice", "🔁", t().practice], ["ai", "✨", "AI"], ["letters", "🔤", t().letters], ["me", "🐘", t().me]].map(([k, icon, label]) =>
-      h("a", { href: "#/" + k, "aria-current": k === tab ? "page" : null }, h("span", { class: "ti" }, icon), label, k === "practice" && due ? h("b", { class: "badge" }, String(due)) : null)));
+      h("a", { href: "#/" + k, onclick: (e) => { if (run) { e.preventDefault(); goTo("#/" + k); } }, "aria-current": k === tab ? "page" : null }, h("span", { class: "ti" }, icon), label, k === "practice" && due ? h("b", { class: "badge" }, String(due)) : null)));
   }
 
   /* ── views ── */
@@ -327,11 +327,11 @@
       sec.append(banner);
       root.append(sec);
       s.lessons.forEach((l, i) => {
-        const d = done(l.id), here = l === current, part = partPct(l), locked = !d && !here && !part && !ADMIN;
+        const d = done(l.id), here = l === current, part = partPct(l), locked = isLocked(l);
         const stars = d ? (d.pct >= 90 ? 3 : d.pct >= 70 ? 2 : 1) : 0;
         const stop = h("div", { class: "stop", style: `--x:${Math.round(Math.sin(i * 0.9) * 90)}px;--c:${s.color}` },
           here ? h("span", { class: "flag" }, part ? t().cont : t().start) : null,
-          btn(l.icon, () => { if (!locked || confirm(t().jump)) location.hash = "#/lesson/" + l.id; }, "node" + (l.kind === "checkpoint" ? " cup" : "") + (locked ? " locked" : d ? " done" : " here"), { "aria-label": l.title }),
+          btn(l.icon, () => openLesson(l), "node" + (l.kind === "checkpoint" ? " cup" : "") + (locked ? " locked" : d ? " done" : " here"), { "aria-label": l.title }),
           d ? h("span", { class: "stars" }, "★".repeat(stars) + "☆".repeat(3 - stars)) : null,
           part ? h("span", { class: "partbar", role: "img", "aria-label": part + "%" }, h("i", { style: `width:${part}%` })) : null,
           h("span", { class: "label" }, l.title));
@@ -430,13 +430,29 @@
 
   /* ── the lesson player ── */
   const trackOf = (id) => PATH[course].some((s) => s.abc && s.lessons.some((l) => l.id === id));
-  const home_ = (id) => (id && trackOf(id) ? "#/letters" : !id && location.hash.startsWith("#/letters") ? "#/letters" : "#/");
-  const leave = () => { const to = run ? run.back : "#/"; run = null; location.hash === to ? route() : (location.hash = to); };
+  /* Where closing goes: a lesson to its path, a practice session to the page it was started from. */
+  const home_ = (id) => (id ? (trackOf(id) ? "#/letters" : "#/") : /^#\/(letters|practice|ai)$/.test(location.hash) ? location.hash : "#/");
+  /* Leave for another page. Lessons are kept, so they need no warning; practice sessions are not. */
+  function goTo(to) {
+    let kept = false;
+    if (run && !run.over) {
+      if (!run.lessonId) { if (!confirm(t().quit)) return; } else { kept = !!partOf(run.lessonId); save(); }
+    }
+    run = null;
+    if (location.hash === to) { window.scrollTo(0, 0); route(); } else location.hash = to;
+    if (kept) tell(t().kept);
+  }
+  const leave = () => goTo(run ? run.back : "#/");
+  /* The lessons before and after one, on the same path. */
+  const beside = (id, by) => { const all = lessonsIn(trackOf(id)); return all[all.findIndex((l) => l.id === id) + by]; };
+  const isLocked = (l) => !ADMIN && !done(l.id) && !partOf(l.id) && l !== lessonsIn(trackOf(l.id)).find((x) => !done(x.id));
+  const openLesson = (l) => { if (!isLocked(l) || confirm(t().jump)) goTo("#/lesson/" + l.id); };
+  const tabNow = () => (run.back === "#/letters" ? "letters" : run.back.startsWith("#/practice") ? "practice" : run.back.startsWith("#/ai") ? "ai" : "");
   function startRun(steps, lessonId, tip, back) {
     if (!lessonId) setBg(Math.floor(Math.random() * 221));
-    run = { steps, i: 0, lessonId, back: back || home_(lessonId), first: 0, asked: 0, retried: new Set() };
+    run = { steps, i: 0, lessonId, back: back || home_(lessonId), first: 0, asked: 0, retried: new Set(), far: 0, given: {} };
     if (tip) run.steps = steps[0] && steps[0].type === "hello" ? [steps[0], { type: "tip", tip }, ...steps.slice(1)] : [{ type: "tip", tip }, ...steps];
-    chrome(); step();
+    chrome(tabNow()); step();
   }
   function startLesson(l) {
     const all = lessonsIn(trackOf(l.id)), older = [...new Set(all.slice(0, all.findIndex((x) => x.id === l.id)).flatMap((x) => x.items))].filter((it) => it.kind !== "sent" && it.kind !== "ensent" && !l.items.includes(it));
@@ -445,10 +461,10 @@
     /* Unfinished: carry on from the same step, or start over. */
     const old = partOf(l.id), back = old && Resume.unpack(old, l, pic, Quiz, !!voice());
     if (back) {
-      run = Object.assign(back, { lessonId: l.id, back: home_(l.id), items: l.kind === "checkpoint" ? [] : l.items, check: l.kind === "checkpoint" ? l.level : null });
-      chrome();
+      run = Object.assign(back, { lessonId: l.id, back: home_(l.id), items: l.kind === "checkpoint" ? [] : l.items, check: l.kind === "checkpoint" ? l.level : null, far: back.i, given: {}, waiting: true });
+      chrome(tabNow());
       return screen([Guide.says(t().backAgain(partPct(l)), "wave", "stack"), h("h1", {}, l.title)],
-        h("div", { class: "row2" }, btn(t().startOver, () => { keepPart(l.id, { at: Date.now() }); startLesson(l); }, "btn"), mainBtn(t().resume, step)));
+        h("div", { class: "row2" }, btn(t().startOver, () => startOver(l), "btn"), mainBtn(t().resume, () => { run.waiting = false; step(); })));
     }
     /* Warm-up: words due for review first, otherwise older words from this track. */
     const track = new Set(all.flatMap((x) => x.items));
@@ -458,22 +474,40 @@
     run.items = l.kind === "checkpoint" ? [] : l.items;
     run.check = l.kind === "checkpoint" ? l.level : null;
   }
-  /* Lessons are kept, so leaving one needs no warning; practice sessions are not. */
-  const quit = () => {
-    if (!run || run.over) return leave();
-    if (!run.lessonId) { if (confirm(t().quit)) leave(); return; }
-    const kept = !!partOf(run.lessonId);
-    save(); leave();
-    if (kept) tell(t().kept);
-  };
+  const startOver = (l) => { keepPart(l.id, { at: Date.now() }); startLesson(l); };
+  /* Look back at an earlier step. Answers already given stay as they were and are not scored again. */
+  const goBack = () => { if (run.i > 0) { run.i--; step(); } };
+  /* The lesson menu: the lessons on either side, and starting again. */
+  function lessonMenu() {
+    const l = run.lessonId && lessons().find((x) => x.id === run.lessonId);
+    if (!l) return null;
+    const row = (icon, label, fn, sub) => btn([h("span", { "aria-hidden": "true" }, icon), h("span", {}, label, sub ? h("small", {}, sub) : null)], fn, "mrow");
+    const prev = beside(l.id, -1), after = beside(l.id, 1);
+    const list = h("div", { class: "lmenu", hidden: true }, h("strong", {}, l.title),
+      after ? row("⏭", t().nextLesson, () => openLesson(after), (isLocked(after) ? "🔒 " : "") + after.title) : null,
+      prev ? row("⏮", t().prevLesson, () => openLesson(prev), prev.title) : null,
+      row("↺", t().startOver, () => { if (!run.far || run.over || confirm(t().overSure)) startOver(l); }));
+    const open = (on) => { list.hidden = !on; b.setAttribute("aria-expanded", String(on)); };
+    const b = btn("☰", () => open(list.hidden), "lbtn", { "aria-label": t().lessonMenu, title: t().lessonMenu, "aria-expanded": "false" });
+    const box = h("div", { class: "lmenubox" }, b, list);
+    box.addEventListener("keydown", (e) => { if (e.key === "Escape") { open(false); b.focus(); } });
+    box.addEventListener("focusout", (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) open(false); });
+    return box;
+  }
+  document.addEventListener("pointerdown", (e) => { const m = document.querySelector(".lmenu:not([hidden])"); if (m && !m.parentNode.contains(e.target)) { m.hidden = true; m.previousSibling.setAttribute("aria-expanded", "false"); } });
   function screen(body, footer) {
-    const pct = Math.round(100 * run.i / run.steps.length);
+    const pct = Math.round(100 * Math.max(run.i, run.far || 0) / run.steps.length);
+    const canBack = run.i > 0 && !run.over && !run.waiting;
     app.replaceChildren(h("div", { class: "lesson col" },
-      h("div", { class: "lbar" }, btn("✕", quit, "x", { "aria-label": "Close" }), h("div", { class: "prog" }, h("i", { style: `width:${pct}%` }))),
+      h("div", { class: "lbar" }, btn("✕", leave, "lbtn", { "aria-label": t().close, title: t().close }),
+        run.story || run.over || run.waiting ? null : btn("‹ " + t().stepBack, goBack, "lbtn", { disabled: !canBack }),
+        h("div", { class: "prog" }, h("i", { style: `width:${pct}%` })), lessonMenu()),
       h("div", { class: "stage" }, body), h("div", { class: "foot" }, footer)));
     window.scrollTo(0, 0);
   }
-  const next = () => { run.i++; keepRun(run.i); step(); };
+  /* run.far is the furthest step reached; run.i is the one on screen. */
+  const reach = (i) => { if (i > run.far) { run.far = i; keepRun(i); } };
+  const next = () => { run.i++; reach(run.i); step(); };
   const mainBtn = (label, fn) => btn(label, fn, "btn main");
 
   function step() {
@@ -496,6 +530,7 @@
 
   function ask(q) {
     let answered = false;
+    const past = run.i < run.far; /* being looked back at */
     const foot = h("div", {});
     const hide = plain() && !scripted(q.id);
     const show = (x) => (hide && !canRead(x) ? latin(x) : x);
@@ -506,21 +541,27 @@
       answered = true;
       const g = Quiz.grade(q, given), ok = g.ok, again = run.retried.has(q.id);
       if (!again) { run.asked++; if (ok) run.first++; }
-      if (el) el.classList.add(ok ? "right" : "wrong");
       if (!q.ai) record(q.id, ok);
       if (!ok && !again) { run.retried.add(q.id); run.steps.push(q); }
       chime(ok ? "right" : "wrong");
-      keepRun(run.i + 1); /* answered, so go on from the next one */
-      foot.replaceChildren(Guide.says(Guide.one(ok ? lines().good : lines().bad), ok ? "happy" : "sad", "react"), h("div", { class: "sheet " + (ok ? "right" : "wrong"), role: "status" },
-        h("strong", {}, ok ? t().great : t().oops), ok ? null : h("div", {}, `${t().answerIs} ${q.type === "build" && hide ? romLine(q.words) : show(q.answer)}`),
+      run.given[run.i] = given;
+      reach(run.i + 1); /* answered, so a later visit goes on from the next one */
+      reveal(g, given, el);
+    };
+    /* Show how it went. g is null for an answer from an earlier visit, which is not remembered. */
+    const reveal = (g, given, el) => {
+      const ok = !!g && g.ok;
+      if (el) el.classList.add(ok ? "right" : "wrong");
+      foot.replaceChildren(past ? "" : Guide.says(Guide.one(ok ? lines().good : lines().bad), ok ? "happy" : "sad", "react"), h("div", { class: "sheet " + (g ? (ok ? "right" : "wrong") : "past"), role: "status" },
+        h("strong", {}, !g ? t().answeredBefore : ok ? t().great : t().oops), ok ? null : h("div", {}, `${t().answerIs} ${q.type === "build" && hide ? romLine(q.words) : show(q.answer)}`),
         /* Typed answers: point out a slip, and show the tones that were not typed. */
-        ok && g.near ? h("div", {}, `${t().spelling} ${q.type === "build" && hide ? romLine(q.words) : q.answer}`) : ok && q.type === "type" && course === "th" ? h("div", {}, `${t().withTones} ${q.answer}`) : null, note ? h("div", { class: "note" }, note) : null, q.say ? sound(q.say) : null, ai.why(q, given), mainBtn(t().cont, next)));
+        ok && g.near ? h("div", {}, `${t().spelling} ${q.type === "build" && hide ? romLine(q.words) : q.answer}`) : ok && q.type === "type" && course === "th" ? h("div", {}, `${t().withTones} ${q.answer}`) : null, note ? h("div", { class: "note" }, note) : null, q.say ? sound(q.say) : null, past ? null : ai.why(q, given), mainBtn(t().cont, next)));
       foot.querySelector(".main").focus();
     };
     const head = [h("h2", {}, q.ask), q.big ? h("div", { class: "glyph" + (show(q.big).length > 3 ? " word" : "") }, show(q.big), under(q.big)) : null, q.big && q.say && q.type === "choice" ? h("div", { class: "hear" }, sound(q.say)) : null, q.show ? h("div", { class: "bubble th" }, show(q.show)) : null,
       q.hear ? h("div", { class: "hear" }, btn("🔊", () => speak(q.hear, false, false, q.voice), "btn ear", { "aria-label": t().listen }), btn("🐢", () => speak(q.hear, true, false, q.voice), "btn round", { "aria-label": t().slow })) : null];
     if (q.type === "choice") {
-      screen([...head, h("div", { class: "options" }, q.options.filter((o) => o === q.answer || show(o) !== show(q.answer)).map((o) => btn([show(o), under(o)], (e) => judge(o, e.currentTarget), "opt")))], foot);
+      screen([...head, h("div", { class: "options" }, q.options.filter((o) => o === q.answer || show(o) !== show(q.answer)).map((o) => btn([show(o), under(o)], (e) => judge(o, e.currentTarget), "opt" + (past && o === q.answer ? " right" : ""), { "data-o": o })))], foot);
     } else if (q.type === "type") {
       const go = () => { if (box.value.trim()) judge(box.value); };
       const box = h("input", { class: "typein", placeholder: t().typeHere, "aria-label": q.ask, autocomplete: "off", autocapitalize: "off", spellcheck: "false", onkeydown: (e) => { if (e.key === "Enter") go(); } });
@@ -558,6 +599,12 @@
       screen([...head, q.recall ? typed : null, reveal, tray, bank, q.recall ? null : typed], foot);
       if (q.recall) typed.focus();
     }
+    if (past) {
+      answered = true;
+      const given = run.given[run.i];
+      for (const x of app.querySelectorAll(".stage input, .stage .mic")) { x.disabled = true; if (x.matches("input") && typeof given === "string") x.value = given; }
+      return reveal(typeof given === "string" ? Quiz.grade(q, given) : null, given, [...app.querySelectorAll(".opt")].find((b) => b.dataset.o === given));
+    }
     if (q.hear) speak(q.hear, false, true, q.voice);
   }
 
@@ -572,12 +619,13 @@
       const a = first; first = null; a.el.classList.remove("sel");
       if (a.id === id) {
         a.el.classList.add("right"); el.classList.add("right"); chime("right");
-        if (!--left) { keepRun(run.i + 1); foot.replaceChildren(mainBtn(t().cont, next)); }
+        if (!--left) { reach(run.i + 1); foot.replaceChildren(mainBtn(t().cont, next)); }
       } else { for (const x of [a.el, el]) { x.classList.add("wrong"); setTimeout(() => x.classList.remove("wrong"), 500); } chime("wrong"); }
     }, "opt");
     const label = (p, side) => (side === "left" && plain() && !scripted(p.id) && !canRead(p.left) ? latin(p[side]) : p[side]);
     const col = (side) => h("div", {}, Quiz.shuffle(s.pairs).map((p) => tile(label(p, side), p.id, side)));
     screen([h("h2", {}, s.ask), h("div", { class: "match" }, col("left"), col("right"))], foot);
+    if (run.i < run.far) { for (const x of app.querySelectorAll(".match .opt")) x.classList.add("right"); foot.replaceChildren(mainBtn(t().cont, next)); }
   }
 
   function finish() {
@@ -599,9 +647,10 @@
       return h("div", { class: "rrow" + (miss ? " miss" : "") }, h("div", {}, h("b", {}, f.a), h("small", {}, f.b + (miss ? " · ✗ " + t().missed : ""))), f.say ? btn("🔊", () => speak(f.say), "btn round", { "aria-label": t().listen }) : null);
     })) : null;
     const again = items.length ? btn(t().again, () => startRun(Quiz.shuffle(items).slice(0, 10).map((it, i) => Quiz.question(it, !!voice(), [0, 3, 1][i % 3])), null, null, back), "btn") : null;
+    const after = run.lessonId && passed && beside(run.lessonId, 1);
     const checkNote = run.check ? (passed ? h("div", { class: "passed" }, h("h2", {}, "🏅 " + t().levelPassed(run.check)), h("a", { class: "btn", href: "#/cert/" + run.check }, t().seeCert)) : h("p", { class: "bubble" }, t().notYet)) : null;
-    screen([Guide.says(passed ? lines().done : Guide.one(lines().bad), passed ? "happy" : "sad", "stack"), h("h1", {}, t().done), checkNote, froze ? h("p", { class: "bubble" }, t().frozeUsed(froze)) : null, h("div", { class: "scores" }, h("div", { class: "score" }, h("b", {}, "+" + xp), "XP"), h("div", { class: "score" }, h("b", {}, pct + "%"), t().accuracy), h("div", { class: "score" }, h("b", {}, "🔥 " + streakNow()), t().streak)), recap],
-      h("div", { class: "row2" }, again, mainBtn(t().cont, leave)));
+    screen([Guide.says(passed ? lines().done : Guide.one(lines().bad), passed ? "happy" : "sad", "stack"), h("h1", {}, t().done), checkNote, froze ? h("p", { class: "bubble" }, t().frozeUsed(froze)) : null, h("div", { class: "scores" }, h("div", { class: "score" }, h("b", {}, "+" + xp), "XP"), h("div", { class: "score" }, h("b", {}, pct + "%"), t().accuracy), h("div", { class: "score" }, h("b", {}, "🔥 " + streakNow()), t().streak)), recap, again],
+      after ? h("div", { class: "row2" }, btn(t().toPath, leave, "btn"), mainBtn(t().nextLesson + " ▶", () => openLesson(after))) : mainBtn(t().cont, leave));
     confetti(); chime("done");
   }
 
@@ -622,9 +671,9 @@
 
   function story(l, pic) {
     const r = l.read, text = course === "en" ? r.en : r.th, other = course === "en" ? r.th : r.en;
-    run = { steps: [1], i: 0, lessonId: l.id, back: home_(l.id), first: 0, asked: r.q.length, story: true };
+    run = { steps: [1], i: 0, lessonId: l.id, back: home_(l.id), first: 0, asked: r.q.length, story: true, given: {} };
     const ans = Object.assign({}, (partOf(l.id) || {}).ans); /* questions answered on an earlier visit */
-    chrome();
+    chrome(tabNow());
     const tr = h("p", { hidden: true }, other), foot = h("div", {});
     let answered = 0;
     /* Every word can be tapped for its meaning; words not met yet are underlined. */
