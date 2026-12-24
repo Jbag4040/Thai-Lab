@@ -1,6 +1,6 @@
 /* Reading lessons only use letters already taught, every lesson can be played, every answer is accepted. */
 "use strict";
-for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/reading", "i18n", "path", "quiz"]) require(`../js/${f}.js`);
+for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/reading", "i18n", "path", "quiz"]) require(`../js/${f}.js`);
 const { Quiz, PATH, Thai, DICT, THEMES, READ_TH } = globalThis;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; if (fails < 30) console.log("FAIL " + m); } };
@@ -14,7 +14,7 @@ READ_TH.forEach((p, i) => {
     ok(a.length === r.length && a.every((x, n) => x && x.tone === Thai.romTone(r[n])), "tone " + w.th + " " + w.rom);
   }
 });
-for (const t of THEMES) for (const s of [...t.sentences, ...t.talk]) for (const w of s.th) ok(DICT.WORDS.has(w), `${t.id}: ${w} not in dictionary`);
+for (const t of THEMES) for (const s of [...t.sentences, ...t.talk, ...(t.more || []).flat()]) for (const w of s.th) ok(DICT.WORDS.has(w), `${t.id}: ${w} not in dictionary`);
 for (const course of ["th", "en"]) {
   const ids = new Set();
   for (const l of PATH[course].flatMap((s) => s.lessons)) {

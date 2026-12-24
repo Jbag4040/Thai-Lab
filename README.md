@@ -12,7 +12,7 @@ Use port 8080: it is the only localhost origin the account server accepts.
 
 ## What is in it
 
-- **A lesson path** for each course (109 Thai lessons, 95 English): short lessons that show new things
+- **A lesson path** for each course (160 Thai lessons, 146 English): short lessons that show new things
   one at a time and then drill them. Wrong answers come back before the lesson ends.
 - **Thai course**: themed words, sentences and conversations, decodable reading lessons that add a few
   letters at a time, the tone rules, grammar, intermediate and advanced reading.
@@ -21,7 +21,25 @@ Use port 8080: it is the only localhost origin the account server accepts.
 - Stars, XP, daily goal and streak; spaced review (the same ladder as Latin Lab); a letters chart,
   letter tracing, a tone checker, export and import.
 
+- **Practise** tab: review, words, sentences, reading, letters, tones, listening and matching sessions.
+- **AI** tab (signed-in users): conversation practice, writing correction, fresh drills, and a "Why?"
+  button on answers. See below.
+
 `js/path.js` decides the lesson order; content lives in `js/data/`.
+
+## Turning on the AI
+
+The AI runs on Cloudflare Workers AI through a small worker in `worker/`. Deploy it once, from that
+folder, signed in to the same Cloudflare account as the Linux Lab API:
+
+    cd worker
+    npx wrangler login
+    npx wrangler deploy
+
+`js/ai.js` expects the address `https://thai-lab-ai.jmayo-dev.workers.dev`; change it there if
+wrangler prints a different one. It checks sign-ins with the existing account server, which is not
+changed. Daily limits (60 requests a user, 400 in total) are in `worker/wrangler.toml`. What learners
+type is sent to the model to get an answer and is not stored by the worker.
 
 ## Publishing
 
@@ -30,6 +48,8 @@ origins listed in `linux-lab/worker/wrangler.toml`. Progress is saved under `lab
 is needed. `js/vendor/linuxlab/` is a verbatim copy from Latin Lab.
 
 ## Limits worth knowing
+
+- **AI answers can be wrong**, especially Thai tones and romanisation.
 
 - **Audio is the device's own speech voice.** Without a Thai voice installed, listening exercises are
   skipped. There is no pronunciation scoring or recording.

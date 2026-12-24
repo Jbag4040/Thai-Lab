@@ -4,6 +4,7 @@
   const { Thai, DICT, ALPHABET_EN, I18N, PATH, Quiz, LR, TSync, LabAccount } = window;
   const app = document.getElementById("app"), top_ = document.getElementById("top"), tabs = document.getElementById("tabs");
   const GOAL = 40;
+  const LabAI = window.LabAI;
 
   /* ── storage and account ── */
   const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
@@ -116,11 +117,12 @@
       h("span", { class: "chip", title: "XP" }, "⭐ " + state.xp),
       h("span", { class: "chip goal", title: t().goal, style: `--p:${Math.min(100, Math.round(100 * todayXp() / GOAL))}%` }, `🎯 ${Math.min(todayXp(), GOAL)}/${GOAL}`)));
     const due = dueRecs().length;
-    tabs.replaceChildren(...[["", "🏠", t().learn], ["review", "🔁", t().review], ["letters", "🔤", t().letters], ["me", "🐘", t().me]].map(([k, icon, label]) =>
-      h("a", { href: "#/" + k, "aria-current": k === tab ? "page" : null }, h("span", { class: "ti" }, icon), label, k === "review" && due ? h("b", { class: "badge" }, String(due)) : null)));
+    tabs.replaceChildren(...[["", "🏠", t().learn], ["practise", "🔁", t().practise], ["ai", "✨", "AI"], ["letters", "🔤", t().letters], ["me", "🐘", t().me]].map(([k, icon, label]) =>
+      h("a", { href: "#/" + k, "aria-current": k === tab ? "page" : null }, h("span", { class: "ti" }, icon), label, k === "practise" && due ? h("b", { class: "badge" }, String(due)) : null)));
   }
 
   /* ── views ── */
+  const ai = window.aiViews({ h, btn, course: () => course, sound, drillItems, runDrill, LabAI });
   function chooser() {
     const pick = (c) => () => { course = c; write("thailab.course", c); location.hash = "#/"; route(); };
     return h("div", { class: "col center pad" }, mascot(), h("h1", {}, "What would you like to learn?"), h("h2", {}, "คุณอยากเรียนอะไร"),
@@ -212,11 +214,11 @@
       const ok = Quiz.correct(q, given), again = run.retried.has(q.id);
       if (!again) { run.asked++; if (ok) run.first++; }
       if (el) el.classList.add(ok ? "right" : "wrong");
-      record(q.id, ok);
+      if (!q.ai) record(q.id, ok);
       if (!ok && !again) { run.retried.add(q.id); run.steps.push(q); }
       chime(ok ? [660, 880] : [220, 180]);
       foot.replaceChildren(h("div", { class: "sheet " + (ok ? "right" : "wrong"), role: "status" },
-        h("strong", {}, ok ? t().great : t().oops), ok ? null : h("div", {}, `${t().answerIs} ${q.answer}`), q.note ? h("div", { class: "note" }, q.note) : null, q.say ? sound(q.say) : null, mainBtn(t().cont, next)));
+        h("strong", {}, ok ? t().great : t().oops), ok ? null : h("div", {}, `${t().answerIs} ${q.answer}`), q.note ? h("div", { class: "note" }, q.note) : null, q.say ? sound(q.say) : null, ai.why(q, given), mainBtn(t().cont, next)));
       foot.querySelector(".main").focus();
     };
     const head = [h("h2", {}, q.ask), q.big ? h("div", { class: "glyph" + (q.big.length > 3 ? " word" : "") }, q.big) : null, q.show ? h("div", { class: "bubble th" }, q.show) : null,
@@ -288,10 +290,42 @@
       })], foot);
   }
 
-  function reviewView() {
-    const due = dueRecs();
-    return h("div", { class: "col center pad" }, mascot(due.length ? "" : "sad"), h("h1", {}, t().review),
-      due.length ? [h("p", {}, `${due.length} ${t().due}`), mainBtn(t().practise, () => startRun(Quiz.shuffle(due).slice(0, 15).map((r) => Quiz.question(Quiz.items.get(r.sid), !!voice()))))] : h("p", {}, t().nothing));
+  /* Items from lessons already finished; before that, from the first few lessons. */
+  function learned() {
+    const all = lessons(), mine = all.filter((l) => done(l.id));
+    return [...new Set((mine.length >= 3 ? mine : all.slice(0, 6)).flatMap((l) => l.items))];
+  }
+  function session(kinds, variant, size = 12) {
+    let have = learned().filter((it) => kinds.includes(it.kind));
+    /* Nothing of this kind reached yet: use the first ones in the course. */
+    if (!have.length) have = lessons().flatMap((l) => l.items).filter((it) => kinds.includes(it.kind)).slice(0, 24);
+    const pool = Quiz.shuffle(have).slice(0, size);
+    return pool.map((it) => Quiz.question(it, !!voice(), variant === undefined ? Math.floor(Math.random() * 3) : variant));
+  }
+  function drillItems() {
+    const face = (it) => (it.w ? `${it.w.th} = ${it.w.en}` : it.s ? `${Array.isArray(it.s.th) ? it.s.th.join("") : it.s.th} = ${it.s.en}` : it.c ? it.c.ch : null);
+    const weak = dueRecs().map((r) => Quiz.items.get(r.sid));
+    return [...Quiz.shuffle(weak).slice(0, 6), ...Quiz.shuffle(learned()).slice(0, 12)].map(face).filter(Boolean).slice(0, 12);
+  }
+  function runDrill(questions) {
+    startRun(questions.map((q, i) => ({ id: "ai:" + i, ai: true, type: "choice", ask: q.ask || t().whatMeans, show: q.prompt, answer: q.answer, options: Quiz.shuffle(q.options), note: q.note })));
+  }
+  function practiseView() {
+    const due = dueRecs(), th = course === "th";
+    const modes = [
+      ["📚", th ? "Words" : "คำศัพท์", () => session(["word", "enword"])],
+      ["💬", th ? "Sentence building" : "แต่งประโยค", () => session(["sent", "ensent"], 0, 8)],
+      ["📖", th ? "Reading" : "การอ่าน", () => session(["read", "enread"])],
+      ["🔤", th ? "Letters and vowels" : "ตัวอักษร", () => session(th ? ["cons", "vowel", "mark"] : ["alpha"])],
+      th ? ["🎵", "Tones", () => { const all = [...Quiz.items.values()].filter((it) => it.kind === "tone"); return Quiz.shuffle(all).slice(0, 12).map((it) => Quiz.question(it, !!voice())); }] : ["👂", "คู่เสียง", () => Quiz.shuffle([...Quiz.items.values()].filter((it) => it.kind === "pair")).slice(0, 12).map((it) => Quiz.question(it, !!voice()))],
+      voice() ? ["🎧", th ? "Listening" : "การฟัง", () => session(th ? ["word", "read", "cons"] : ["enword", "enread", "alpha"], 2)] : null,
+    ].filter(Boolean);
+    const matchRound = () => { const steps = []; for (let i = 0; i < 4; i++) { const m = Quiz.match(Quiz.shuffle(learned()).slice(0, 12)); if (m) steps.push(m); } return steps; };
+    modes.push(["🧩", th ? "Matching pairs" : "จับคู่", matchRound]);
+    const go = (make) => () => { const steps = make(); if (steps.length) startRun(steps); else alert(t().nothing); };
+    return h("div", { class: "col pad" }, h("h1", {}, t().practise), h("h2", {}, t().review),
+      due.length ? [h("p", {}, `${due.length} ${t().due}`), mainBtn(t().review, go(() => Quiz.shuffle(due).slice(0, 15).map((r) => Quiz.question(Quiz.items.get(r.sid), !!voice()))))] : h("p", { class: "muted" }, t().nothing),
+      h("h2", {}, th ? "Practice sessions" : "ฝึกตามหัวข้อ"), h("div", { class: "options" }, modes.map(([icon, label, make]) => btn(icon + " " + label, go(make), "opt"))));
   }
 
   function lettersView() {
@@ -362,10 +396,10 @@
       const l = lessons().find((x) => x.id === arg);
       if (l) return startLesson(l);
     }
-    const view = name === "review" ? reviewView() : name === "letters" ? lettersView() : name === "tones" && course === "th" ? analyserView()
+    const view = name === "practise" || name === "review" ? practiseView() : name === "ai" ? (arg === "write" && LabAI.ready() ? ai.write() : arg && arg.startsWith("talk-") && ai.scenes.includes(arg.slice(5)) && LabAI.ready() ? ai.talk(arg.slice(5)) : ai.menu()) : name === "letters" ? lettersView() : name === "tones" && course === "th" ? analyserView()
       : name === "write" && arg ? writeView(decodeURIComponent(arg).slice(0, 1)) : name === "me" ? accountView() : home();
     app.replaceChildren(...[!voice() && (name === "" || name === "letters") ? h("p", { class: "col notice" }, t().noVoice) : null, view].filter(Boolean));
-    chrome(["review", "letters", "me"].includes(name) ? name : name === "write" || name === "tones" ? "letters" : "");
+    chrome(name === "review" ? "practise" : ["practise", "ai", "letters", "me"].includes(name) ? name : name === "write" || name === "tones" ? "letters" : "");
   }
   window.addEventListener("hashchange", () => { window.scrollTo(0, 0); route(); });
   route();

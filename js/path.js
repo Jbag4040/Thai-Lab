@@ -2,7 +2,7 @@
  * { id, title, icon, items, tip?, kind? }. Items are teach-then-drill units. */
 (function (g) {
   "use strict";
-  const { Thai, DICT, THEMES, READ_TH, READ_EN, COURSE_TH, COURSE_EN, ALPHABET_EN } = g;
+  const { Thai, DICT, STORIES, THEMES, READ_TH, READ_EN, COURSE_TH, COURSE_EN, ALPHABET_EN } = g;
   const items = new Map();
   const add = (it) => { if (!items.has(it.id)) items.set(it.id, it); return items.get(it.id); };
   const chunk = (a, n) => { const out = []; for (let i = 0; i < a.length; i += n) out.push(a.slice(i, i + n)); if (out.length > 1 && out[out.length - 1].length < 3) out[out.length - 2].push(...out.pop()); return out; };
@@ -32,6 +32,7 @@
       chunk(t.sentences.map((s, i) => add({ id: `th.s.${t.id}.${i}`, kind: "sent", s, pool: t.sentences })), 3)
         .forEach((ss, i) => out.push({ id: `${t.id}-s${i}`, title: `${t.title.th}: sentences ${i + 1}`, icon: "💬", items: ss }));
       out.push({ id: t.id + "-talk", title: t.title.th + ": conversation", icon: "🗣️", kind: "talk", talk: t.talk, items: t.talk.map((l, i) => add({ id: `th.d.${t.id}.${i}`, kind: "sent", s: l, pool: t.talk })) });
+      (t.more || []).forEach((talk, n) => out.push({ id: `${t.id}-talk${n + 2}`, title: `${t.title.th}: conversation ${n + 2}`, icon: "🗣️", kind: "talk", talk, items: talk.map((l, i) => add({ id: `th.d.${t.id}${n + 2}.${i}`, kind: "sent", s: l, pool: talk })) }));
       return out;
     };
     const reads = READ_TH.map(readLesson);
@@ -58,7 +59,10 @@
     const readingLesson = (u) => ({ id: u.id, title: u.title, icon: "📖", tip: u.notes.join("\n"), kind: "story", read: u.read, items: [] });
     sec("How sentences work", ["s-order", "s-question", "s-negation", "s-time", "s-want", "s-class"].map((id) => sentLesson(old(id), "🧩")));
     sec("Intermediate", [...["s-compare", "s-link"].map((id) => sentLesson(old(id), "🔗")), readingLesson(old("r-inter"))]);
-    sec("Advanced", [sentLesson(old("s-formal"), "📰"), readingLesson(old("r-adv"))]);
+    for (const id of ["school", "work", "restaurant", "health", "hotel", "hobbies", "phone", "festival"]) sec(theme(id).title.th, themeLessons(theme(id)));
+    const tale = (x) => ({ id: x.id, title: x.title.th, icon: "📖", kind: "story", items: [], read: { th: x.th, en: x.en, q: x.qEn } });
+    sec("Short stories", STORIES.filter((x) => x.level < 4).map(tale));
+    sec("Advanced", [sentLesson(old("s-formal"), "📰"), readingLesson(old("r-adv")), ...STORIES.filter((x) => x.level === 4).map(tale)]);
     return sections;
   }
 
@@ -79,6 +83,7 @@
       chunk(t.sentences.map((s, i) => add({ id: `en.s.${t.id}.${i}`, kind: "ensent", s: { en: s.en, th: s.th.join("") }, pool: t.sentences })), 3)
         .forEach((ss, i) => out.push({ id: `${t.id}-s${i}`, title: `${t.title.en}: ประโยค ${i + 1}`, icon: "💬", items: ss }));
       out.push({ id: t.id + "-talk", title: t.title.en + ": บทสนทนา", icon: "🗣️", kind: "talk", talk: t.talk, items: t.talk.map((l, i) => add({ id: `en.d.${t.id}.${i}`, kind: "ensent", s: { en: l.en, th: l.th.join("") }, pool: t.talk })) });
+      (t.more || []).forEach((talk, n) => out.push({ id: `${t.id}-talk${n + 2}`, title: `${t.title.en}: บทสนทนา ${n + 2}`, icon: "🗣️", kind: "talk", talk, items: talk.map((l, i) => add({ id: `en.d.${t.id}${n + 2}.${i}`, kind: "ensent", s: { en: l.en, th: l.th.join("") }, pool: talk })) }));
       return out;
     };
     const pairs = (u) => ({ id: u.id, title: u.title, icon: "👂", tip: u.notes.join("\n"), items: u.pairs.map(([a, b, why]) => add({ id: `en.p.${a}-${b}`, kind: "pair", a, b, why })) });
@@ -97,7 +102,10 @@
     sec("ชีวิตประจำวัน", [...themeLessons(theme("time")), grammar(old("s-past"))]);
     for (const id of ["describe", "feel", "weather"]) sec(theme(id).title.en, themeLessons(theme(id)));
     sec("ขั้นกลาง", [grammar(old("s-perfect")), grammar(old("s-link")), story(old("r-inter"))]);
-    sec("ขั้นสูง", [grammar(old("s-adv")), story(old("r-adv"))]);
+    for (const id of ["school", "work", "restaurant", "health", "hotel", "hobbies", "phone", "festival"]) sec(theme(id).title.en, themeLessons(theme(id)));
+    const tale = (x) => ({ id: x.id, title: x.title.en, icon: "📖", kind: "story", items: [], read: { th: x.th, en: x.en, q: x.qTh } });
+    sec("เรื่องสั้น", STORIES.filter((x) => x.level < 4).map(tale));
+    sec("ขั้นสูง", [grammar(old("s-adv")), story(old("r-adv")), ...STORIES.filter((x) => x.level === 4).map(tale)]);
     return sections;
   }
 

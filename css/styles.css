@@ -62,3 +62,8 @@ canvas{border:2px solid var(--line);border-radius:16px;touch-action:none;max-wid
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}.confetti i{position:absolute;top:-12px;width:9px;height:14px;animation:fall 2.4s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.flag{animation:none}.prog i{transition:none}}
+.opt.link{display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit;text-align:center}
+.btn.sel{background:var(--sel);border-color:var(--sel-b)}.btn:disabled{opacity:.5}.small{font-size:.82rem}
+textarea{width:100%;font:inherit;color:inherit;border:2px solid var(--line);border-radius:12px;background:var(--soft);padding:9px 12px;margin-bottom:10px}
+.col>input{width:100%;margin-bottom:10px}.fix{font-size:.9rem;border-top:2px dashed var(--line);margin-top:6px;padding-top:6px}
+.why p{margin:.5em 0}.why input{width:100%}.foot .sheet{max-height:65dvh;overflow-y:auto}
