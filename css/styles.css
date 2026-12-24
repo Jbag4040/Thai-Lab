@@ -69,12 +69,12 @@ textarea{width:100%;font:inherit;color:inherit;border:2px solid var(--line);bord
 .why p{margin:.5em 0}.why input{width:100%}.foot .sheet{max-height:65dvh;overflow-y:auto}
 /* ── pictures behind everything ── */
 #bg{position:fixed;inset:0;z-index:-1;background:var(--soft)}
-#bg .layer{position:absolute;inset:0;background-size:cover;background-position:center;animation:fadein .6s both}
-#bg::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(color-mix(in srgb,var(--bg) 45%,transparent),color-mix(in srgb,var(--bg) 20%,transparent))}
+#bg .layer{position:absolute;inset:0;background-size:cover;background-position:center bottom;animation:fadein .6s both}
+#bg::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(color-mix(in srgb,var(--bg) 28%,transparent),color-mix(in srgb,var(--bg) 6%,transparent))}
 @keyframes fadein{from{opacity:0}}
 html{background:var(--bg)}body{background:transparent}
 .top,.tabs{background:color-mix(in srgb,var(--bg) 94%,transparent)}.foot{background:none}
-.stage>*:not(.peek):not(.guide):not(.new):not(.options):not(.match):not(.hear):not(.tray):not(.bank):not(.credit),.pad:not(.path){background-color:color-mix(in srgb,var(--bg) 90%,transparent)}
+.stage>*:not(.peek):not(.guide):not(.new):not(.options):not(.match):not(.hear):not(.tray):not(.bank),.pad:not(.path){background-color:color-mix(in srgb,var(--bg) 90%,transparent)}
 .stage>h1,.stage>h2,.stage>p,.stage>.glyph{border-radius:16px;padding:4px 14px}
 .stage>.card{background-color:color-mix(in srgb,var(--bg) 93%,transparent)}
 .opt,.tile{background:color-mix(in srgb,var(--bg) 93%,transparent)}
@@ -82,8 +82,7 @@ html{background:var(--bg)}body{background:transparent}
 .label{background:var(--bg);border-radius:10px;padding:0 8px}
 .banner.photo{background-size:cover;background-position:center;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 3px #000a}
 .banner em{font-size:.75rem;opacity:.95}
-.credit{display:block;width:fit-content;margin:8px auto;padding:1px 10px;border-radius:99px;background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--ink2);font-size:.68rem;text-decoration:none}
-.peek{height:30vh}.credits li{font-size:.8rem}
+.peek{height:30vh}
 /* ── the guide ── */
 .chang svg{width:100%;height:100%;overflow:visible}.chang{width:110px;height:121px;margin:0 auto}
 .chang .shadow{fill:#0003}

@@ -115,10 +115,9 @@
     }
     return p;
   }
-  const credit = (p) => (p.page ? h("a", { class: "credit", href: p.page, target: "_blank", rel: "noopener" }, `📷 ${p.caption} · ${p.credit}`) : null);
   /* Pages other than lessons take slots after the last lesson. */
   const PAGE = { "": 0, practise: 1, ai: 2, letters: 3, me: 4, chooser: 5 };
-  const pageSlot = (name) => 221 + (PAGE[name] ?? 0);
+  const pageSlot = (name) => 221 + (PAGE[name] ?? 0); /* 221 = lessons in the longer course */
 
   function confetti() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -266,7 +265,7 @@
   function step() {
     const s = run.steps[run.i];
     if (!s) return finish();
-    if (s.type === "hello") return screen([Guide.says(lines().intro(s.title, s.pic.caption), "wave", "stack"), h("div", { class: "peek" }), credit(s.pic)], mainBtn(t().cont, next));
+    if (s.type === "hello") return screen([Guide.says(lines().intro(s.title, s.pic.caption), "wave", "stack"), h("div", { class: "peek" })], mainBtn(t().cont, next));
     if (s.type === "tip") return screen([mascot(), h("div", { class: "bubble" }, s.tip.split("\n").map((p) => h("p", {}, p)))], mainBtn(t().gotIt, next));
     if (s.type === "teach") {
       const it = s.item;
@@ -357,7 +356,7 @@
     chrome();
     const tr = h("p", { hidden: true }, other), foot = h("div", {});
     let answered = 0;
-    screen([Guide.says(lines().intro(l.title, pic && pic.caption), "wave", "react"), credit(pic || {}), h("h2", {}, t().read), h("div", { class: "card" }, h("p", { class: "th" }, text), sound(text), btn(t().showTr, () => { tr.hidden = !tr.hidden; }), tr),
+    screen([Guide.says(lines().intro(l.title, pic && pic.caption), "wave", "react"), h("h2", {}, t().read), h("div", { class: "card" }, h("p", { class: "th" }, text), sound(text), btn(t().showTr, () => { tr.hidden = !tr.hidden; }), tr),
       r.q.map(([q, opts]) => {
         const box = h("div", { class: "options" }, Quiz.shuffle(opts).map((o) => btn(o, (e) => {
           if (box.dataset.done) return;
@@ -454,8 +453,6 @@
   function accountView() {
     const msg = h("p", { role: "alert" });
     const root = h("div", { class: "col pad" }, mascot(), h("h1", {}, t().me), toggle("sounds", "fx"), course === "th" ? h("p", {}, btn("Thai letters in word lessons: " + (state.settings.script ? t().on : t().off), () => { state.settings.script = !state.settings.script; save(); route(); })) : null, h("p", {}, btn(t().switchTo, () => { course = course === "th" ? "en" : "th"; write("thailab.course", course); location.hash = "#/"; })), h("p", {}, h("a", { href: "../" }, "Labs")), h("h2", {}, t().signIn), h("p", { class: "muted" }, t().sharedNote));
-    const pics = window.PHOTOS || [];
-    if (pics.length) root.append(h("details", { class: "credits" }, h("summary", {}, (course === "en" ? "เครดิตรูปภาพ" : "Photo credits") + ` (${pics.length})`), h("ol", {}, pics.map((p) => h("li", {}, h("a", { href: p.page, target: "_blank", rel: "noopener" }, `${p.en} · ${p.artist} · ${p.license}`))))));
     const who = LabAccount.user();
     const fail = (e) => { msg.textContent = t().errors[e && e.code] || t().errors.other; };
     if (who) root.append(h("p", {}, h("strong", {}, who)), btn(t().signOut, () => LabAccount.signOut().then(() => { state = load(); route(); })));
@@ -500,9 +497,9 @@
     const view = name === "practise" || name === "review" ? practiseView() : name === "ai" ? (arg === "write" && LabAI.ready() ? ai.write() : arg && arg.startsWith("talk-") && ai.scenes.includes(arg.slice(5)) && LabAI.ready() ? ai.talk(arg.slice(5)) : ai.menu()) : name === "letters" ? alphabetArea() : name === "chart" ? lettersView() : name === "tones" && course === "th" ? analyserView()
       : name === "write" && arg ? writeView(decodeURIComponent(arg).slice(0, 1)) : name === "me" ? accountView() : home();
     const tab = name === "review" ? "practise" : ["practise", "ai", "letters", "me"].includes(name) ? name : name === "write" || name === "tones" || name === "chart" ? "letters" : "";
-    const pic = setBg(pageSlot(tab));
+    setBg(pageSlot(tab));
     const hint = tab && !name.startsWith("write") && name !== "chart" && !arg ? Guide.says(lines()[tab], "idle", "col pagehint") : null;
-    app.replaceChildren(...[hint, credit(pic), !voice() && (name === "" || name === "letters") ? h("p", { class: "col notice" }, t().noVoice) : null, view].filter(Boolean));
+    app.replaceChildren(...[hint, !voice() && (name === "" || name === "letters") ? h("p", { class: "col notice" }, t().noVoice) : null, view].filter(Boolean));
     chrome(name === "review" ? "practise" : ["practise", "ai", "letters", "me"].includes(name) ? name : name === "write" || name === "tones" || name === "chart" ? "letters" : "");
   }
   window.addEventListener("hashchange", () => { window.scrollTo(0, 0); route(); });

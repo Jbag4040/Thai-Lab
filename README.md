@@ -27,17 +27,10 @@ Use port 8080: it is the only localhost origin the account server accepts.
 
 `js/path.js` decides the lesson order; content lives in `js/data/`.
 
-## Photos
+## Pictures
 
-Each lesson and page has its own background. Until you download photos, the app draws Thai scenes.
-To get openly licensed photographs of Thailand from Wikimedia Commons (about 240, with credits shown
-in the app), run this once and commit the result:
-
-    node tools/fetch-photos.js
-
-To swap out ones you do not like, use their numbers from the file names:
-
-    node tools/fetch-photos.js --drop 17 42
+`js/scenes.js` draws 64 cartoon scenes of Thailand, each in four times of day, so every lesson has
+its own background. To add one, add a line to the list of scenes there.
 
 ## Turning on the AI
 
