@@ -31,7 +31,7 @@
   /** One question about one item. `audio`: a voice is available. `variant` picks the form. */
   function question(it, audio, variant = Math.floor(Math.random() * 3), near) {
     const course = it.id.slice(0, 2), t = I18N[course];
-    const q = { id: it.id, type: "choice" };
+    const q = { id: it.id, type: "choice", v: variant };
     if (it.kind === "cons") {
       const c = it.c;
       if (variant === 1) return { ...q, ask: t.whatClass, big: c.ch, answer: t.classes[c.cls], options: Object.values(t.classes), note: c.rom };

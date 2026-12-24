@@ -21,6 +21,7 @@ Use port 8080: it is the only localhost origin the account server accepts.
 - Stars, XP, daily goal and streak; spaced review (the same ladder as Latin Lab); a letters chart,
   letter tracing, a tone checker, export and import.
 
+- An unfinished lesson is kept (`js/resume.js`) and synced: it reopens at the same step, on any device.
 - **Practice** tab: review, words, sentences, reading, letters, tones, listening and matching sessions.
 - Each section has an "I can…" goal; sections are grouped into levels aimed at A1, A2 and B1
   (`js/data/goals.js`), and each level ends with a checkpoint test (80% to pass) and a printable certificate.

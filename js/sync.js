@@ -23,6 +23,7 @@
       daily: String((mine.daily || {}).day || "") > String((theirs.daily || {}).day || "") ? mine.daily
         : (mine.daily || {}).day === (theirs.daily || {}).day ? { day: (mine.daily || {}).day, xp: Math.max(num((mine.daily || {}).xp), num((theirs.daily || {}).xp)) } : theirs.daily,
       settings: (theirsNewer ? theirs.settings : mine.settings) || mine.settings,
+      part: mergeMap(mine.part, theirs.part, (x, y) => (num(y && y.at) > num(x && x.at) ? y : x)), /* unfinished lessons: the latest wins */
       certs: mergeMap(mine.certs, theirs.certs, (x, y) => (num(y && y.pct) > num(x && x.pct) ? y : x)),
       gym: String(((mine.gym || {}).day) || "") >= String(((theirs.gym || {}).day) || "") ? mine.gym : theirs.gym,
       freezes: day.freezes, freezeWeek: String(mine.freezeWeek || "") >= String(theirs.freezeWeek || "") ? mine.freezeWeek : theirs.freezeWeek,

@@ -1,7 +1,7 @@
 /* Thai Lab interface: a lesson path, short lessons, and rewards. No framework, no build step. */
 (function () {
   "use strict";
-  const { Thai, DICT, ALPHABET_EN, I18N, PATH, Quiz, LR, TSync, LabAccount, Reader } = window;
+  const { Thai, DICT, ALPHABET_EN, I18N, PATH, Quiz, LR, TSync, LabAccount, Reader, Resume } = window;
   const app = document.getElementById("app"), top_ = document.getElementById("top"), tabs = document.getElementById("tabs");
   /* Daily goal in XP: about 5, 10 or 20 minutes. */
   const GOALS_XP = [20, 40, 80];
@@ -25,6 +25,22 @@
   const lessonsIn = (abc) => PATH[course].filter((s) => s.abc === abc).flatMap((s) => s.lessons);
   const done = (id) => state.best[course + "." + id];
 
+  /* ── unfinished lessons (js/resume.js) ── */
+  const partKey = (id) => course + "." + id;
+  const partOf = (id) => { const p = (state.part || {})[partKey(id)]; return Resume.live(p) ? p : null; };
+  const partPct = (l) => Resume.pct(partOf(l.id), l.read && l.read.q.length);
+  /* Written to this browser at every step; sent to the account when the learner leaves (see route). */
+  function keepPart(id, p) {
+    state.part = Resume.prune(Object.assign({}, state.part, { [partKey(id)]: p }), Date.now());
+    state.savedAt = Date.now();
+    write(key(), state);
+  }
+  function keepRun(i) {
+    const p = run && run.lessonId && !run.story && !run.over && Resume.pack(run, i, Date.now());
+    if (p) keepPart(run.lessonId, p);
+  }
+  document.addEventListener("visibilitychange", () => { if (document.hidden && run && run.lessonId) save(); });
+
   function pull() {
     const who = LabAccount.user();
     if (!who || ADMIN) return Promise.resolve();
@@ -38,7 +54,7 @@
   /* Offer to keep what was learned before signing in. Asked once per account. */
   function adoptGuest() {
     const guest = read("thailab.p.guest");
-    if (ADMIN || !owner || !guest || !guest.xp || read("thailab.guestkept") === owner) return;
+    if (ADMIN || !owner || !guest || (!guest.xp && !Object.values(guest.part || {}).some(Resume.live)) || read("thailab.guestkept") === owner) return;
     if (confirm(t().mergeGuest)) {
       state = TSync.mergeState(state, guest, false);
       try { localStorage.removeItem("thailab.p.guest"); } catch (e) { /* ignore */ }
@@ -286,7 +302,9 @@
     /* Today: the next lesson and any reviews, at the top so nothing needs scrolling. */
     const due = abc ? [] : dueRecs();
     if (current) root.append(h("div", { class: "today" }, Guide.says(lines().start, "idle", "mini"),
-      h("a", { class: "btn main", href: "#/lesson/" + current.id }, `${t().resume}: ${current.title}`),
+      h("a", { class: "btn main", href: "#/lesson/" + current.id }, `${t().resume}: ${current.title}${partOf(current.id) ? ` · ${partPct(current)}%` : ""}`),
+      /* A lesson left unfinished somewhere else on the path. */
+      all.filter((l) => l !== current && partOf(l.id)).sort((a, b) => partOf(b.id).at - partOf(a.id).at).slice(0, 1).map((l) => h("div", { class: "due" }, h("span", {}, `⏸️ ${t().unfinished}: ${l.title} · ${partPct(l)}%`), h("a", { class: "btn", href: "#/lesson/" + l.id }, t().cont))),
       due.length ? h("div", { class: "due" }, h("span", {}, t().reviewDue(due.length)), btn(t().reviewNow, () => startRun(reviewSteps(due)), "btn")) : null,
       abc ? null : h("div", { class: "due" }, h("span", {}, (gymDone() ? "✅ " : "") + t().gymLine), btn(t().gymGo, startGym, "btn")),
       abc ? null : storyOfDay()));
@@ -309,12 +327,13 @@
       sec.append(banner);
       root.append(sec);
       s.lessons.forEach((l, i) => {
-        const d = done(l.id), here = l === current, locked = !d && !here && !ADMIN;
+        const d = done(l.id), here = l === current, part = partPct(l), locked = !d && !here && !part && !ADMIN;
         const stars = d ? (d.pct >= 90 ? 3 : d.pct >= 70 ? 2 : 1) : 0;
         const stop = h("div", { class: "stop", style: `--x:${Math.round(Math.sin(i * 0.9) * 90)}px;--c:${s.color}` },
-          here ? h("span", { class: "flag" }, t().start) : null,
+          here ? h("span", { class: "flag" }, part ? t().cont : t().start) : null,
           btn(l.icon, () => { if (!locked || confirm(t().jump)) location.hash = "#/lesson/" + l.id; }, "node" + (l.kind === "checkpoint" ? " cup" : "") + (locked ? " locked" : d ? " done" : " here"), { "aria-label": l.title }),
           d ? h("span", { class: "stars" }, "★".repeat(stars) + "☆".repeat(3 - stars)) : null,
+          part ? h("span", { class: "partbar", role: "img", "aria-label": part + "%" }, h("i", { style: `width:${part}%` })) : null,
           h("span", { class: "label" }, l.title));
         nodes.set(l.id, stop);
         sec.append(stop);
@@ -423,6 +442,14 @@
     const all = lessonsIn(trackOf(l.id)), older = [...new Set(all.slice(0, all.findIndex((x) => x.id === l.id)).flatMap((x) => x.items))].filter((it) => it.kind !== "sent" && it.kind !== "ensent" && !l.items.includes(it));
     const pic = setBg(lessons().indexOf(l));
     if (l.kind === "story") return story(l, pic);
+    /* Unfinished: carry on from the same step, or start over. */
+    const old = partOf(l.id), back = old && Resume.unpack(old, l, pic, Quiz, !!voice());
+    if (back) {
+      run = Object.assign(back, { lessonId: l.id, back: home_(l.id), items: l.kind === "checkpoint" ? [] : l.items, check: l.kind === "checkpoint" ? l.level : null });
+      chrome();
+      return screen([Guide.says(t().backAgain(partPct(l)), "wave", "stack"), h("h1", {}, l.title)],
+        h("div", { class: "row2" }, btn(t().startOver, () => { keepPart(l.id, { at: Date.now() }); startLesson(l); }, "btn"), mainBtn(t().resume, step)));
+    }
     /* Warm-up: words due for review first, otherwise older words from this track. */
     const track = new Set(all.flatMap((x) => x.items));
     const due = dueRecs().map((r) => Quiz.items.get(r.sid)).filter((it) => it && track.has(it) && !l.items.includes(it) && it.kind !== "tone");
@@ -431,7 +458,14 @@
     run.items = l.kind === "checkpoint" ? [] : l.items;
     run.check = l.kind === "checkpoint" ? l.level : null;
   }
-  const quit = () => { if (!run || confirm(t().quit)) leave(); };
+  /* Lessons are kept, so leaving one needs no warning; practice sessions are not. */
+  const quit = () => {
+    if (!run || run.over) return leave();
+    if (!run.lessonId) { if (confirm(t().quit)) leave(); return; }
+    const kept = !!partOf(run.lessonId);
+    save(); leave();
+    if (kept) tell(t().kept);
+  };
   function screen(body, footer) {
     const pct = Math.round(100 * run.i / run.steps.length);
     app.replaceChildren(h("div", { class: "lesson col" },
@@ -439,7 +473,7 @@
       h("div", { class: "stage" }, body), h("div", { class: "foot" }, footer)));
     window.scrollTo(0, 0);
   }
-  const next = () => { run.i++; step(); };
+  const next = () => { run.i++; keepRun(run.i); step(); };
   const mainBtn = (label, fn) => btn(label, fn, "btn main");
 
   function step() {
@@ -476,6 +510,7 @@
       if (!q.ai) record(q.id, ok);
       if (!ok && !again) { run.retried.add(q.id); run.steps.push(q); }
       chime(ok ? "right" : "wrong");
+      keepRun(run.i + 1); /* answered, so go on from the next one */
       foot.replaceChildren(Guide.says(Guide.one(ok ? lines().good : lines().bad), ok ? "happy" : "sad", "react"), h("div", { class: "sheet " + (ok ? "right" : "wrong"), role: "status" },
         h("strong", {}, ok ? t().great : t().oops), ok ? null : h("div", {}, `${t().answerIs} ${q.type === "build" && hide ? romLine(q.words) : show(q.answer)}`),
         /* Typed answers: point out a slip, and show the tones that were not typed. */
@@ -537,7 +572,7 @@
       const a = first; first = null; a.el.classList.remove("sel");
       if (a.id === id) {
         a.el.classList.add("right"); el.classList.add("right"); chime("right");
-        if (!--left) { foot.replaceChildren(mainBtn(t().cont, next)); }
+        if (!--left) { keepRun(run.i + 1); foot.replaceChildren(mainBtn(t().cont, next)); }
       } else { for (const x of [a.el, el]) { x.classList.add("wrong"); setTimeout(() => x.classList.remove("wrong"), 500); } chime("wrong"); }
     }, "opt");
     const label = (p, side) => (side === "left" && plain() && !scripted(p.id) && !canRead(p.left) ? latin(p[side]) : p[side]);
@@ -553,6 +588,8 @@
     if (run.lessonId && passed) { const k = course + "." + run.lessonId; if (!state.best[k] || pct > state.best[k].pct) state.best[k] = { pct, at: Date.now() }; }
     if (run.check && passed) { state.certs = state.certs || {}; const k = course + "." + run.check; if (!state.certs[k] || pct > state.certs[k].pct) state.certs[k] = { pct, at: Date.now() }; }
     if (run.gym) state.gym = { day: today(), course };
+    run.over = true;
+    if (run.lessonId) keepPart(run.lessonId, { at: Date.now() });
     reward(xp);
     run.i = run.steps.length;
     const items = (run.items || []).filter((it) => recapFace(it));
@@ -585,7 +622,8 @@
 
   function story(l, pic) {
     const r = l.read, text = course === "en" ? r.en : r.th, other = course === "en" ? r.th : r.en;
-    run = { steps: [1], i: 0, lessonId: l.id, back: home_(l.id), first: 0, asked: r.q.length };
+    run = { steps: [1], i: 0, lessonId: l.id, back: home_(l.id), first: 0, asked: r.q.length, story: true };
+    const ans = Object.assign({}, (partOf(l.id) || {}).ans); /* questions answered on an earlier visit */
     chrome();
     const tr = h("p", { hidden: true }, other), foot = h("div", {});
     let answered = 0;
@@ -607,16 +645,23 @@
     draw();
     const romBtn = course === "th" ? btn(t().romToggle, () => { roman = !roman; draw(); }, "btn") : null;
     screen([Guide.says(lines().intro(l.title, pic && pic.caption), "wave", "react"), h("h2", {}, t().read), h("div", { class: "card" }, body, gloss, h("p", { class: "muted small" }, t().tapWords), sound(text), romBtn, btn(t().showTr, () => { tr.hidden = !tr.hidden; }), tr),
-      r.q.map(([q, opts]) => {
-        const box = h("div", { class: "options" }, Quiz.shuffle(opts).map((o) => btn(o, (e) => {
-          if (box.dataset.done) return;
+      r.q.map(([q, opts], n) => {
+        const face = (o) => [...box.children].find((b) => b.textContent === o);
+        const pick = (o) => {
           box.dataset.done = "1";
           const ok = o === opts[0];
-          e.currentTarget.classList.add(ok ? "right" : "wrong");
-          if (ok) run.first++; else [...box.children].find((b) => b.textContent === opts[0]).classList.add("right");
-          chime(ok ? "right" : "wrong");
+          face(o).classList.add(ok ? "right" : "wrong");
+          if (ok) run.first++; else face(opts[0]).classList.add("right");
           if (++answered === r.q.length) foot.replaceChildren(mainBtn(t().cont, finish));
+          return ok;
+        };
+        const box = h("div", { class: "options" }, Quiz.shuffle(opts).map((o) => btn(o, () => {
+          if (box.dataset.done) return;
+          chime(pick(o) ? "right" : "wrong");
+          ans[n] = opts.indexOf(o);
+          keepPart(l.id, { at: Date.now(), ans: { ...ans } });
         }, "opt")));
+        if (opts[ans[n]] !== undefined) pick(opts[ans[n]]);
         return h("div", {}, h("h3", {}, q), box);
       })], foot);
   }
@@ -823,6 +868,7 @@
 
   /* ── routing ── */
   function route() {
+    if (run && run.lessonId && !run.over) save(); /* left with the browser's Back button */
     run = null;
     const [, name = "", arg] = location.hash.split("/");
     if (course) weeklyFreeze();

@@ -122,6 +122,8 @@ button.chip{cursor:pointer}.chip.warn{border-color:var(--gold)}
 a.chip.labs{flex-direction:row;gap:5px;color:inherit;text-decoration:none;font-size:.85rem}a.chip.labs b{font-size:1.2rem;line-height:1}
 .tolabs{display:flex;justify-content:space-between;gap:8px}.labslink{color:inherit;text-decoration:none}
 @media (max-width:599px){a.chip.labs{display:none}} /* on a phone the bar is full; the link is on the first screen and the Me tab */
+/* ── unfinished lessons ── */
+.partbar{display:block;width:76px;height:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:10px}.partbar i{display:block;height:100%;background:var(--c)}
 /* ── today card and folding sections ── */
 .today{background:color-mix(in srgb,var(--bg) 94%,transparent);border:2px solid var(--line);border-radius:20px;padding:12px 14px;margin-top:14px}
 .today .btn.main{text-align:center;text-decoration:none;margin-top:8px;text-transform:none}
