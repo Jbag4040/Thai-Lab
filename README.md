@@ -53,7 +53,7 @@ folder, signed in to the same Cloudflare account as the Linux Lab API:
 
 `js/ai.js` expects the address `https://thai-lab-ai.jmayo-dev.workers.dev`; change it there if
 wrangler prints a different one. It checks sign-ins with the existing account server, which is not
-changed. Daily limits (60 requests a user, 400 in total) are in `worker/wrangler.toml`. What learners
+changed. Daily limits (60 requests a user, 400 in total) are in `worker/wrangler.jsonc`. What learners
 type is sent to the model to get an answer and is not stored by the worker.
 
 ## Publishing

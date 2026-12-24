@@ -1,0 +1,23 @@
+// Thai Lab's AI helper. Deploy from this folder:  npx wrangler login   then   npx wrangler deploy
+//
+// Keep this file named wrangler.jsonc. Wrangler prefers any wrangler.jsonc in a parent folder to a
+// wrangler.toml here, so as a .toml it was skipped and the website was deployed instead of the AI.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "thai-lab-ai",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "ai": { "binding": "AI" },
+  // Sign-ins are checked by asking the existing Lab account server, which is not changed.
+  "services": [{ "binding": "LAB", "service": "linux-lab-api" }],
+  "durable_objects": { "bindings": [{ "name": "LIMIT", "class_name": "Counter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://jbag4040.github.io,https://jmayo-dev.com,https://www.jmayo-dev.com,http://localhost:8080",
+    "MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "DAILY_PER_USER": "60",
+    "DAILY_TOTAL": "400"
+  }
+}
