@@ -67,3 +67,52 @@ canvas{border:2px solid var(--line);border-radius:16px;touch-action:none;max-wid
 textarea{width:100%;font:inherit;color:inherit;border:2px solid var(--line);border-radius:12px;background:var(--soft);padding:9px 12px;margin-bottom:10px}
 .col>input{width:100%;margin-bottom:10px}.fix{font-size:.9rem;border-top:2px dashed var(--line);margin-top:6px;padding-top:6px}
 .why p{margin:.5em 0}.why input{width:100%}.foot .sheet{max-height:65dvh;overflow-y:auto}
+/* ── pictures behind everything ── */
+#bg{position:fixed;inset:0;z-index:-1;background:var(--soft)}
+#bg .layer{position:absolute;inset:0;background-size:cover;background-position:center;animation:fadein .6s both}
+#bg::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(color-mix(in srgb,var(--bg) 45%,transparent),color-mix(in srgb,var(--bg) 20%,transparent))}
+@keyframes fadein{from{opacity:0}}
+html{background:var(--bg)}body{background:transparent}
+.top,.tabs{background:color-mix(in srgb,var(--bg) 94%,transparent)}.foot{background:none}
+.stage>*:not(.peek):not(.guide):not(.new):not(.options):not(.match):not(.hear):not(.tray):not(.bank):not(.credit),.pad:not(.path){background-color:color-mix(in srgb,var(--bg) 90%,transparent)}
+.stage>h1,.stage>h2,.stage>p,.stage>.glyph{border-radius:16px;padding:4px 14px}
+.stage>.card{background-color:color-mix(in srgb,var(--bg) 93%,transparent)}
+.opt,.tile{background:color-mix(in srgb,var(--bg) 93%,transparent)}
+.pad:not(.path){border-radius:22px;margin-top:12px;margin-bottom:96px;padding-bottom:20px}
+.label{background:var(--bg);border-radius:10px;padding:0 8px}
+.banner.photo{background-size:cover;background-position:center;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 3px #000a}
+.banner em{font-size:.75rem;opacity:.95}
+.credit{display:block;width:fit-content;margin:8px auto;padding:1px 10px;border-radius:99px;background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--ink2);font-size:.68rem;text-decoration:none}
+.peek{height:30vh}.credits li{font-size:.8rem}
+/* ── the guide ── */
+.chang svg{width:100%;height:100%;overflow:visible}.chang{width:110px;height:121px;margin:0 auto}
+.chang .shadow{fill:#0003}
+.chang .body{animation:breathe 2.4s ease-in-out infinite;transform-origin:60px 122px}
+.chang .ear{animation:flap 3s ease-in-out infinite}.chang .ear.left{transform-origin:42px 54px}.chang .ear.right{transform-origin:78px 54px;animation-name:flapr}
+.chang .trunk{animation:swing 3.4s ease-in-out infinite;transform-origin:60px 62px}
+.chang .eyes{animation:blink 4.2s infinite;transform-origin:60px 50px}
+.chang.wave .trunk{animation:wave 1.1s ease-in-out 3}
+.chang.happy .body{animation:jump .6s ease-out 3}
+.chang.sad .body{animation:shake .4s ease-in-out 2}
+@keyframes breathe{50%{transform:scale(1.02,.97)}}
+@keyframes flap{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-12deg)}90%{transform:rotate(3deg)}}
+@keyframes flapr{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(12deg)}90%{transform:rotate(-3deg)}}
+@keyframes swing{50%{transform:rotate(6deg)}}
+@keyframes wave{35%{transform:rotate(-40deg)}70%{transform:rotate(10deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes jump{40%{transform:translateY(-22px) scale(.95,1.06)}70%{transform:translateY(0) scale(1.08,.92)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.speech{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:8px 14px;font-weight:700;font-size:.95rem;line-height:1.4;text-align:center}
+.guide{display:flex;align-items:center;gap:10px}.guide.stack{flex-direction:column}.guide.stack .speech{max-width:320px}
+.guide.react,.guide.pagehint{margin-bottom:6px}.guide.react .chang,.guide.pagehint .chang{width:64px;height:70px;flex:none;margin:0}.guide.pagehint{margin-top:10px}
+.stop{position:relative}
+.perch{position:absolute;top:8px;left:calc(50% + 46px);z-index:2;width:76px;pointer-events:none}
+.perch.left{left:auto;right:calc(50% + 46px)}
+.buddy{border:0;background:none;padding:0;width:76px;pointer-events:auto}.buddy .chang{width:76px;height:84px}
+.perch .speech{position:absolute;bottom:100%;left:-16px;width:108px;font-size:.72rem;padding:4px 8px}
+@media (prefers-reduced-motion:reduce){.chang *,#bg .layer{animation:none!important}}
+/* ── sound buttons and notices ── */
+.snd{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}.snd .btn{width:auto;border-radius:99px;padding:8px 16px;white-space:nowrap}
+.say{display:block;font-size:1rem;font-weight:400;color:var(--ink2)}
+.toast{position:fixed;left:12px;right:12px;bottom:90px;z-index:20;max-width:480px;margin:auto;background:var(--bg);border:2px solid var(--main);border-radius:14px;padding:12px 16px;box-shadow:0 6px 24px #0005}
+.area>.pad{margin-bottom:12px}

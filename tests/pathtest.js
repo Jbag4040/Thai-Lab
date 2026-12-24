@@ -38,5 +38,10 @@ for (const it of Quiz.items.values()) for (const audio of [true, false]) for (co
   if (!audio) ok(!q.hear, it.id + " listening without a voice");
 }
 for (const course of ["th", "en"]) for (const l of PATH[course].flatMap((s) => s.lessons)) if (l.kind !== "story") ok(Quiz.lesson(l, false).every(Boolean), l.id + " steps");
+for (const course of ["th", "en"]) for (const s of PATH[course].filter((x) => !x.abc)) for (const l of s.lessons) {
+  ok(l.kind !== "story", `${course} ${l.id}: reading belongs in the alphabet area`);
+  ok(!l.items.some((x) => ["cons", "vowel", "mark", "read", "alpha", "enread"].includes(x.kind) || x.rules), `${course} ${l.id}: script lesson on the word path`);
+}
+for (const it of Quiz.items.values()) if (it.kind === "word") ok(it.w.rom, it.w.th + " has no romanisation");
 console.log(`${checks} checks, ${fails} failures`);
 process.exit(fails ? 1 : 0);

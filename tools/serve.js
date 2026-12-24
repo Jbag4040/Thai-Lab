@@ -2,7 +2,8 @@
 "use strict";
 const http = require("http"), fs = require("fs"), path = require("path");
 const root = path.resolve(__dirname, "..");
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".jpg": "image/jpeg" };
+const port = Number(process.env.PORT) || 8080; /* sign-in only works on 8080 */
 
 http.createServer((req, res) => {
   let file;
@@ -13,4 +14,4 @@ http.createServer((req, res) => {
     if (err) { res.writeHead(404).end("Not found"); return; }
     res.writeHead(200, { "Content-Type": (types[path.extname(file)] || "application/octet-stream") + "; charset=utf-8", "Cache-Control": "no-store" }).end(data);
   });
-}).listen(8080, "localhost", () => console.log("Thai Lab is at http://localhost:8080  (Ctrl+C to stop)"));
+}).listen(port, "localhost", () => console.log(`Thai Lab is at http://localhost:${port}  (Ctrl+C to stop)`));

@@ -27,6 +27,18 @@ Use port 8080: it is the only localhost origin the account server accepts.
 
 `js/path.js` decides the lesson order; content lives in `js/data/`.
 
+## Photos
+
+Each lesson and page has its own background. Until you download photos, the app draws Thai scenes.
+To get openly licensed photographs of Thailand from Wikimedia Commons (about 240, with credits shown
+in the app), run this once and commit the result:
+
+    node tools/fetch-photos.js
+
+To swap out ones you do not like, use their numbers from the file names:
+
+    node tools/fetch-photos.js --drop 17 42
+
 ## Turning on the AI
 
 The AI runs on Cloudflare Workers AI through a small worker in `worker/`. Deploy it once, from that

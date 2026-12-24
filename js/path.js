@@ -14,7 +14,7 @@
 
   function thPath() {
     const sections = [];
-    const sec = (title, lessons) => sections.push({ title, lessons });
+    const sec = (title, lessons, abc) => sections.push({ title, lessons, abc: !!abc });
 
     const readLesson = (p, i) => {
       const letters = [];
@@ -45,30 +45,30 @@
     };
 
     sec("Say hello", [...themeLessons(theme("hello")), tone("tones-ear", "Hear the five tones", false)]);
-    sec("Start reading", reads.slice(0, 7));
+    sec("Start reading", reads.slice(0, 7), true);
     sec("People", themeLessons(theme("people")));
-    sec("Whole syllables", reads.slice(7, 13));
+    sec("Whole syllables", reads.slice(7, 13), true);
     sec("Numbers and shopping", themeLessons(theme("numbers")));
-    sec("High and low letters", reads.slice(13, 17));
+    sec("High and low letters", reads.slice(13, 17), true);
     sec("Food", themeLessons(theme("food")));
-    sec("Tones on the page", [...reads.slice(17, 23), tone("tone-rules", "The tone rules", true)]);
+    sec("Tones on the page", [...reads.slice(17, 23), tone("tone-rules", "The tone rules", true)], true);
     for (const id of ["home", "travel", "time", "describe", "feel", "weather"]) sec(theme(id).title.th, themeLessons(theme(id)));
     const rare = old("rare").letters.map((ch) => add({ id: "th.c." + ch, kind: "cons", c: Thai.BY.get(ch) }));
-    sec("The rest of the alphabet", chunk(rare, 4).map((ls, i) => ({ id: "rare" + i, title: "Rare letters " + (i + 1), icon: ls[0].c.ch, tip: old("rare").notes.join("\n"), items: ls })));
+    sec("The rest of the alphabet", chunk(rare, 4).map((ls, i) => ({ id: "rare" + i, title: "Rare letters " + (i + 1), icon: ls[0].c.ch, tip: old("rare").notes.join("\n"), items: ls })), true);
     const sentLesson = (u, icon) => ({ id: u.id, title: u.title, icon, tip: u.notes.join("\n"), items: u.sentences.map((s, i) => add({ id: `th.s.${u.id}.${i}`, kind: "sent", s, pool: u.sentences })) });
     const readingLesson = (u) => ({ id: u.id, title: u.title, icon: "📖", tip: u.notes.join("\n"), kind: "story", read: u.read, items: [] });
     sec("How sentences work", ["s-order", "s-question", "s-negation", "s-time", "s-want", "s-class"].map((id) => sentLesson(old(id), "🧩")));
-    sec("Intermediate", [...["s-compare", "s-link"].map((id) => sentLesson(old(id), "🔗")), readingLesson(old("r-inter"))]);
+    sec("Intermediate", ["s-compare", "s-link"].map((id) => sentLesson(old(id), "🔗")));
     for (const id of ["school", "work", "restaurant", "health", "hotel", "hobbies", "phone", "festival"]) sec(theme(id).title.th, themeLessons(theme(id)));
     const tale = (x) => ({ id: x.id, title: x.title.th, icon: "📖", kind: "story", items: [], read: { th: x.th, en: x.en, q: x.qEn } });
-    sec("Short stories", STORIES.filter((x) => x.level < 4).map(tale));
-    sec("Advanced", [sentLesson(old("s-formal"), "📰"), readingLesson(old("r-adv")), ...STORIES.filter((x) => x.level === 4).map(tale)]);
+    sec("Advanced", [sentLesson(old("s-formal"), "📰")]);
+    sec("Reading and stories", [...STORIES.filter((x) => x.level < 4).map(tale), readingLesson(old("r-inter")), readingLesson(old("r-adv")), ...STORIES.filter((x) => x.level === 4).map(tale)], true);
     return sections;
   }
 
   function enPath() {
     const sections = [];
-    const sec = (title, lessons) => sections.push({ title, lessons });
+    const sec = (title, lessons, abc) => sections.push({ title, lessons, abc: !!abc });
     const theme = (id) => THEMES.find((t) => t.id === id);
     const old = (id) => COURSE_EN.find((u) => u.id === id);
     const letter = (ch) => add({ id: "en.a." + ch, kind: "alpha", a: ALPHABET_EN.find((a) => a.ch === ch) });
@@ -91,21 +91,21 @@
     const story = (u) => ({ id: u.id, title: u.title, icon: "📖", tip: u.notes.join("\n"), kind: "story", read: u.read, items: [] });
 
     sec("ทักทาย", themeLessons(theme("hello")));
-    sec("ตัวอักษรแรก", reads.slice(0, 4));
+    sec("ตัวอักษรแรก", reads.slice(0, 4), true);
     sec("ผู้คนและครอบครัว", [...themeLessons(theme("people")), grammar(old("s-be"))]);
-    sec("ตัวอักษรที่เหลือ", reads.slice(4, 8));
+    sec("ตัวอักษรที่เหลือ", reads.slice(4, 8), true);
     sec("ตัวเลขและราคา", [...themeLessons(theme("numbers")), grammar(old("s-articles"))]);
-    sec("ผสมเสียง", [...reads.slice(8), pairs(old("pairs")), pairs(old("endings"))]);
+    sec("ผสมเสียง", [...reads.slice(8), pairs(old("pairs")), pairs(old("endings"))], true);
     sec("อาหาร", [...themeLessons(theme("food")), grammar(old("s-present"))]);
     sec("ที่บ้าน", [...themeLessons(theme("home")), grammar(old("s-question"))]);
     sec("การเดินทาง", themeLessons(theme("travel")));
     sec("ชีวิตประจำวัน", [...themeLessons(theme("time")), grammar(old("s-past"))]);
     for (const id of ["describe", "feel", "weather"]) sec(theme(id).title.en, themeLessons(theme(id)));
-    sec("ขั้นกลาง", [grammar(old("s-perfect")), grammar(old("s-link")), story(old("r-inter"))]);
+    sec("ขั้นกลาง", [grammar(old("s-perfect")), grammar(old("s-link"))]);
     for (const id of ["school", "work", "restaurant", "health", "hotel", "hobbies", "phone", "festival"]) sec(theme(id).title.en, themeLessons(theme(id)));
     const tale = (x) => ({ id: x.id, title: x.title.en, icon: "📖", kind: "story", items: [], read: { th: x.th, en: x.en, q: x.qTh } });
-    sec("เรื่องสั้น", STORIES.filter((x) => x.level < 4).map(tale));
-    sec("ขั้นสูง", [grammar(old("s-adv")), story(old("r-adv")), ...STORIES.filter((x) => x.level === 4).map(tale)]);
+    sec("ขั้นสูง", [grammar(old("s-adv"))]);
+    sec("การอ่านและเรื่องสั้น", [...STORIES.filter((x) => x.level < 4).map(tale), story(old("r-inter")), story(old("r-adv")), ...STORIES.filter((x) => x.level === 4).map(tale)], true);
     return sections;
   }
 

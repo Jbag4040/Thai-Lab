@@ -11,7 +11,7 @@
   };
   const LEVELS = ["beginner", "intermediate", "advanced"];
 
-  g.aiViews = function ({ h, btn, course, sound, drillItems, runDrill, LabAI }) {
+  g.aiViews = function ({ h, btn, course, plain, sound, drillItems, runDrill, LabAI }) {
     const x = () => TEXT[course()];
     const level = () => { try { return localStorage.getItem("thailab.ailevel") || "beginner"; } catch (e) { return "beginner"; } };
     const problem = (e) => x().errors[e.message] || x().errors.other;
@@ -55,7 +55,7 @@
           if (d.correction && mine) mine.querySelector(".said").append(h("div", { class: "fix" }, "✏️ " + d.correction));
           messages.push({ role: "assistant", content: d.reply });
           const meaning = h("div", { hidden: true }, d.meaning);
-          bubble("m", h("div", { class: "th" }, d.reply), d.rom ? h("div", { class: "rom" }, d.rom) : null, d.meaning ? btn(x().meaning, () => { meaning.hidden = !meaning.hidden; }, "btn") : null, meaning, sound(d.reply));
+          bubble("m", plain() && d.rom ? null : h("div", { class: "th" }, d.reply), d.rom ? h("div", { class: "rom" }, d.rom) : null, d.meaning ? btn(x().meaning, () => { meaning.hidden = !meaning.hidden; }, "btn") : null, meaning, sound(d.reply));
         });
       }
       turn("");

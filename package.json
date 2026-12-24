@@ -3,12 +3,7 @@
   "private": true,
   "description": "Learn Thai from English, or English from Thai. A static site with no build step.",
   "scripts": {
-    "test": "node tests/tonetest.js && node tests/pathtest.js && node tests/synctest.js && node tests/workertest.js",
-    "start": "node tools/serve.js",
-    "deploy": "wrangler deploy",
-    "preview": "wrangler dev"
-  },
-  "devDependencies": {
-    "wrangler": "^4.177.0"
+    "test": "node tests/tonetest.js && node tests/pathtest.js && node tests/synctest.js && node tests/workertest.js && node tests/phototest.js",
+    "start": "node tools/serve.js"
   }
 }
