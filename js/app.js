@@ -204,9 +204,17 @@
 
   /* ── views ── */
   const ai = window.aiViews({ h, btn, course: () => course, sound, plain: () => plain(), drillItems, runDrill, LabAI });
+  /* Five guides to choose from; the choice shows straight away. */
+  function guidePicker(lang, onPick) {
+    const now = Guide.current().id;
+    return h("div", { class: "picker", role: "radiogroup", "aria-label": lang === "en" ? "เลือกผู้ช่วย" : "Choose your guide" }, Guide.WHO.map((w) =>
+      btn([Guide.draw(w.id === now ? "wave" : "idle", w.id), h("b", {}, w[lang].replace(/^Nong |^น้อง/, "")), h("small", {}, w.what[lang])], () => { Guide.set(w.id); onPick(); }, "pick" + (w.id === now ? " sel" : ""), { role: "radio", "aria-checked": String(w.id === now), "aria-label": `${w[lang]} (${w.what[lang]})` })));
+  }
   function chooser() {
     const pick = (c) => () => { course = c; write("thailab.course", c); location.hash = "#/"; route(); };
-    return h("div", { class: "col center pad" }, Guide.says(Guide.SAY.th.welcome, "wave", "stack"), h("h1", {}, "What would you like to learn?"), h("h2", {}, "คุณอยากเรียนอะไร"),
+    return h("div", { class: "col center pad" }, Guide.says(Guide.SAY.th.welcome, "wave", "stack"),
+      h("h3", {}, "Choose your guide · เลือกผู้ช่วย"), guidePicker("th", route),
+      h("h1", {}, "What would you like to learn?"), h("h2", {}, "คุณอยากเรียนอะไร"),
       btn([h("strong", {}, "🇹🇭 Learn Thai"), h("small", {}, "From zero, in English")], pick("th"), "big-choice"),
       btn([h("strong", {}, "🇬🇧 เรียนภาษาอังกฤษ"), h("small", {}, "เริ่มจากศูนย์ สำหรับคนไทย")], pick("en"), "big-choice"));
   }
@@ -566,7 +574,8 @@
 
   function accountView() {
     const msg = h("p", { role: "alert" });
-    const root = h("div", { class: "col pad" }, mascot(), h("h1", {}, t().me), toggle("sounds", "fx"), course === "th" ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, h("p", {}, btn(t().switchTo, () => { course = course === "th" ? "en" : "th"; write("thailab.course", course); location.hash = "#/"; })), h("h2", {}, t().signIn), h("p", { class: "muted" }, t().sharedNote));
+    const root = h("div", { class: "col pad" }, mascot(), h("h1", {}, t().me),
+      h("h2", {}, course === "en" ? "ผู้ช่วยของคุณ" : "Your guide"), guidePicker(course === "en" ? "en" : "th", route), toggle("sounds", "fx"), course === "th" ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, h("p", {}, btn(t().switchTo, () => { course = course === "th" ? "en" : "th"; write("thailab.course", course); location.hash = "#/"; })), h("h2", {}, t().signIn), h("p", { class: "muted" }, t().sharedNote));
     const who = LabAccount.user();
     const fail = (e) => { msg.textContent = t().errors[e && e.code] || t().errors.other; };
     if (who) root.append(h("p", {}, h("strong", {}, who)), btn(t().signOut, () => LabAccount.signOut().then(() => { state = load(); route(); })));

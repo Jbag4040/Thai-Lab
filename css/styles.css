@@ -147,3 +147,8 @@ button.chip{cursor:pointer}.chip.warn{border-color:var(--gold)}
 .row2{display:flex;gap:10px;align-items:stretch}.row2 .btn:not(.main){flex:1;margin:0}.row2 .btn.main{flex:1.3}
 a.btn.main{text-align:center;text-decoration:none}
 .foot .row2{background:color-mix(in srgb,var(--bg) 92%,transparent);border-radius:18px;padding:8px}
+/* ── choosing a guide ── */
+.picker{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 14px}
+.pick{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:color-mix(in srgb,var(--bg) 93%,transparent);padding:6px 2px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.pick .chang{width:56px;height:62px}.pick b{font-size:.85rem}.pick small{font-size:.62rem;color:var(--ink2)}
+.pick.sel{background:var(--sel);border-color:var(--sel-b)}
