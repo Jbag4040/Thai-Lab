@@ -29,8 +29,8 @@ Use port 8080: it is the only localhost origin the account server accepts.
 
 ## Pictures
 
-`js/scenes.js` draws 64 cartoon scenes of Thailand, each in four times of day, so every lesson has
-its own background. To add one, add a line to the list of scenes there.
+`js/scenes.js` draws 128 cartoon scenes of Thailand, each in four times of day. They are shuffled
+across the lessons and pages each time the site is opened. To add one, add a line to the list of scenes there.
 
 ## Turning on the AI
 
