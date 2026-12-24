@@ -94,18 +94,8 @@
   const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   Quiz.setMic(!!Rec && window.isSecureContext !== false);
   if (synth && synth.addEventListener) synth.addEventListener("voiceschanged", () => { if (!run) route(); });
-  let actx = null;
-  function chime(notes) {
-    if (!state.settings.fx) return;
-    try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      notes.forEach((f, i) => {
-        const o = actx.createOscillator(), a = actx.createGain(), at = actx.currentTime + i * 0.09;
-        o.type = "triangle"; o.frequency.value = f; a.gain.setValueAtTime(0.12, at); a.gain.exponentialRampToValueAtTime(0.001, at + 0.22);
-        o.connect(a); a.connect(actx.destination); o.start(at); o.stop(at + 0.23);
-      });
-    } catch (e) { /* no audio */ }
-  }
+  /* Chimes for right, wrong and finished (js/chimes.js); switched off on the Me tab. */
+  const chime = (name) => { if (state.settings.fx !== false) window.Chimes.play(name); };
 
   /* ── DOM ── */
   function h(tag, props, ...kids) {
@@ -485,7 +475,7 @@
       if (el) el.classList.add(ok ? "right" : "wrong");
       if (!q.ai) record(q.id, ok);
       if (!ok && !again) { run.retried.add(q.id); run.steps.push(q); }
-      chime(ok ? [660, 880] : [220, 180]);
+      chime(ok ? "right" : "wrong");
       foot.replaceChildren(Guide.says(Guide.one(ok ? lines().good : lines().bad), ok ? "happy" : "sad", "react"), h("div", { class: "sheet " + (ok ? "right" : "wrong"), role: "status" },
         h("strong", {}, ok ? t().great : t().oops), ok ? null : h("div", {}, `${t().answerIs} ${q.type === "build" && hide ? romLine(q.words) : show(q.answer)}`),
         /* Typed answers: point out a slip, and show the tones that were not typed. */
@@ -546,9 +536,9 @@
       if (!first || first.side === side) { if (first) first.el.classList.remove("sel"); first = { el, id, side }; el.classList.add("sel"); return; }
       const a = first; first = null; a.el.classList.remove("sel");
       if (a.id === id) {
-        a.el.classList.add("right"); el.classList.add("right"); chime([660, 880]);
+        a.el.classList.add("right"); el.classList.add("right"); chime("right");
         if (!--left) { foot.replaceChildren(mainBtn(t().cont, next)); }
-      } else { for (const x of [a.el, el]) { x.classList.add("wrong"); setTimeout(() => x.classList.remove("wrong"), 500); } chime([200]); }
+      } else { for (const x of [a.el, el]) { x.classList.add("wrong"); setTimeout(() => x.classList.remove("wrong"), 500); } chime("wrong"); }
     }, "opt");
     const label = (p, side) => (side === "left" && plain() && !scripted(p.id) && !canRead(p.left) ? latin(p[side]) : p[side]);
     const col = (side) => h("div", {}, Quiz.shuffle(s.pairs).map((p) => tile(label(p, side), p.id, side)));
@@ -575,7 +565,7 @@
     const checkNote = run.check ? (passed ? h("div", { class: "passed" }, h("h2", {}, "🏅 " + t().levelPassed(run.check)), h("a", { class: "btn", href: "#/cert/" + run.check }, t().seeCert)) : h("p", { class: "bubble" }, t().notYet)) : null;
     screen([Guide.says(passed ? lines().done : Guide.one(lines().bad), passed ? "happy" : "sad", "stack"), h("h1", {}, t().done), checkNote, froze ? h("p", { class: "bubble" }, t().frozeUsed(froze)) : null, h("div", { class: "scores" }, h("div", { class: "score" }, h("b", {}, "+" + xp), "XP"), h("div", { class: "score" }, h("b", {}, pct + "%"), t().accuracy), h("div", { class: "score" }, h("b", {}, "🔥 " + streakNow()), t().streak)), recap],
       h("div", { class: "row2" }, again, mainBtn(t().cont, leave)));
-    confetti(); chime([523, 659, 784, 1046]);
+    confetti(); chime("done");
   }
 
   /* One line per item for the end-of-lesson recap. */
@@ -624,7 +614,7 @@
           const ok = o === opts[0];
           e.currentTarget.classList.add(ok ? "right" : "wrong");
           if (ok) run.first++; else [...box.children].find((b) => b.textContent === opts[0]).classList.add("right");
-          chime(ok ? [660, 880] : [200]);
+          chime(ok ? "right" : "wrong");
           if (++answered === r.q.length) foot.replaceChildren(mainBtn(t().cont, finish));
         }, "opt")));
         return h("div", {}, h("h3", {}, q), box);
@@ -828,7 +818,7 @@
   }
 
   function toggle(label, k) {
-    return h("p", {}, btn(`${t()[label]}: ${state.settings[k] !== false ? t().on : t().off}`, () => { state.settings[k] = state.settings[k] === false; save(); route(); }));
+    return h("p", {}, btn(`${t()[label]}: ${state.settings[k] !== false ? t().on : t().off}`, () => { state.settings[k] = state.settings[k] === false; if (k === "fx") chime("right"); save(); route(); }));
   }
 
   /* ── routing ── */
