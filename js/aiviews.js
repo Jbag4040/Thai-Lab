@@ -2,10 +2,10 @@
 (function (g) {
   "use strict";
   const TEXT = {
-    th: { ai: "AI", title: "AI tutor", warn: "AI answers can be wrong, especially tones and romanisation.", signin: "Sign in to use the AI features. It is the same account as Latin Lab.", talk: "Conversation practice", write: "Writing check", drill: "Fresh drills", drillHint: "New questions built from words you have met and missed.", make: "Make my drill", type: "Type in Thai or English…", send: "Send", writeHint: "Write a sentence in Thai and get it corrected.", check: "Check my writing", good: "Looks good!", meaning: "Meaning", why: "✨ Why?", more: "Ask a follow-up…", wait: "Thinking…", level: "Level", levels: ["beginner", "intermediate", "advanced"],
+    th: { ai: "AI", title: "AI tutor", warn: "AI answers can be wrong, especially tones and romanisation.", signin: "Chat with Nong Chang, get your mistakes explained and make fresh drills. You need a free account first.", signinBtn: "Sign in to use the AI tutor", talk: "Conversation practice", write: "Writing check", drill: "Fresh drills", drillHint: "New questions built from words you have met and missed.", make: "Make my drill", type: "Type in Thai or English…", send: "Send", writeHint: "Write a sentence in Thai and get it corrected.", check: "Check my writing", good: "Looks good!", meaning: "Meaning", why: "✨ Why?", more: "Ask a follow-up…", wait: "Thinking…", level: "Level", levels: ["beginner", "intermediate", "advanced"],
       scenes: { meet: "👋 Meet someone", food: "🍜 Order food", market: "🥭 At the market", directions: "🗺️ Ask the way", doctor: "🩺 See a doctor", hotel: "🏨 Check in", friend: "💬 Free chat" },
       errors: { session: "Please sign in again (Me tab).", limit: "You have reached today's AI limit. It resets at midnight UTC.", offline: "Cannot reach the AI helper. Check your connection, or it may not be set up yet.", ai: "The AI gave an unusable answer. Try again.", other: "Something went wrong. Try again." } },
-    en: { ai: "AI", title: "ครู AI", warn: "คำตอบของ AI อาจผิดได้", signin: "เข้าสู่ระบบเพื่อใช้ AI (บัญชีเดียวกับ Latin Lab)", talk: "ฝึกสนทนา", write: "ตรวจการเขียน", drill: "แบบฝึกหัดใหม่", drillHint: "สร้างข้อใหม่จากคำที่คุณเรียนและเคยตอบผิด", make: "สร้างแบบฝึกหัด", type: "พิมพ์ภาษาอังกฤษหรือไทย…", send: "ส่ง", writeHint: "เขียนประโยคภาษาอังกฤษแล้วให้ช่วยแก้", check: "ตรวจ", good: "ถูกต้องแล้ว!", meaning: "คำแปล", why: "✨ ทำไม", more: "ถามต่อ…", wait: "กำลังคิด…", level: "ระดับ", levels: ["เริ่มต้น", "กลาง", "สูง"],
+    en: { ai: "AI", title: "ครู AI", warn: "คำตอบของ AI อาจผิดได้", signin: "คุยกับครู AI ให้ช่วยอธิบายข้อผิด และสร้างแบบฝึกหัดใหม่ ต้องมีบัญชีฟรีก่อน", signinBtn: "เข้าสู่ระบบเพื่อใช้ครู AI", talk: "ฝึกสนทนา", write: "ตรวจการเขียน", drill: "แบบฝึกหัดใหม่", drillHint: "สร้างข้อใหม่จากคำที่คุณเรียนและเคยตอบผิด", make: "สร้างแบบฝึกหัด", type: "พิมพ์ภาษาอังกฤษหรือไทย…", send: "ส่ง", writeHint: "เขียนประโยคภาษาอังกฤษแล้วให้ช่วยแก้", check: "ตรวจ", good: "ถูกต้องแล้ว!", meaning: "คำแปล", why: "✨ ทำไม", more: "ถามต่อ…", wait: "กำลังคิด…", level: "ระดับ", levels: ["เริ่มต้น", "กลาง", "สูง"],
       scenes: { meet: "👋 ทำความรู้จัก", food: "🍜 สั่งอาหาร", market: "🥭 ที่ตลาด", directions: "🗺️ ถามทาง", doctor: "🩺 หาหมอ", hotel: "🏨 เช็กอิน", friend: "💬 คุยทั่วไป" },
       errors: { session: "กรุณาเข้าสู่ระบบอีกครั้ง", limit: "วันนี้ใช้ AI ครบโควตาแล้ว", offline: "ติดต่อ AI ไม่ได้", ai: "AI ตอบผิดรูปแบบ ลองอีกครั้ง", other: "เกิดข้อผิดพลาด ลองอีกครั้ง" } },
   };
@@ -25,7 +25,7 @@
     };
 
     function menu() {
-      if (!LabAI.ready()) return page(h("h1", {}, "✨ " + x().title), h("p", {}, x().signin), h("p", {}, h("a", { href: "#/me" }, "→")));
+      if (!LabAI.ready()) return page(h("h1", {}, "✨ " + x().title), h("p", {}, x().signin), h("p", {}, h("a", { class: "btn main", href: "#/me" }, x().signinBtn)));
       const status = h("p", { role: "status" });
       const make = btn(x().make, () => busy(make, status, async () => {
         const { questions } = await LabAI.ask({ mode: "drill", course: course(), level: level(), items: drillItems() });

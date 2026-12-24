@@ -1,5 +1,5 @@
 /* Turns items into questions. Pure functions, so tests/pathtest.js can run every one.
- * Question types: "choice", "build", "match". */
+ * Question types: "choice", "build" (with recall: typed from memory), "type", "speak", "match". */
 (function (g) {
   "use strict";
   const { Thai, DICT, ALPHABET_EN, I18N, PATH, READ_TH, READ_EN } = g;
@@ -12,9 +12,24 @@
   const vowelLabel = (v) => `${v.rom} (${v.length})`;
   const enTiles = (s) => s.replace(/[.?!,]/g, "").split(/\s+/);
   const speakable = (s) => s.replace(/\(.*?\)/g, "").trim();
+  /* Can this browser listen? app.js sets it; tests leave it off. */
+  let mic = false;
+  const setMic = (on) => { mic = !!on; };
+
+  /* Wrong choices that look or sound like the answer, so it has to be remembered, not guessed.
+   * `near`: words from this lesson and the ones before it. */
+  const bare = (rom) => rom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const syls = (rom) => rom.split(/[-\s]+/).length;
+  function closeWords(w, pool, near) {
+    const b = bare(w.rom), n = syls(w.rom);
+    const score = (x) => (near && near.has(x.th) ? 3 : 0) + (bare(x.rom) === b ? 4 : 0) + (syls(x.rom) === n ? 1 : 0) + (bare(x.rom)[0] === b[0] ? 1 : 0) + Math.random() * 1.5;
+    return pool.map((x) => [score(x), x]).sort((a, c) => c[0] - a[0]).map((p) => p[1]);
+  }
+  /* Like options(), but keeps the closest few instead of a random few. */
+  const closeOptions = (answer, ranked, n = 4) => { const out = []; for (const x of ranked) { if (x && x !== answer && !out.includes(x)) out.push(x); if (out.length === n - 1) break; } return shuffle([answer, ...out]); };
 
   /** One question about one item. `audio`: a voice is available. `variant` picks the form. */
-  function question(it, audio, variant = Math.floor(Math.random() * 3)) {
+  function question(it, audio, variant = Math.floor(Math.random() * 3), near) {
     const course = it.id.slice(0, 2), t = I18N[course];
     const q = { id: it.id, type: "choice" };
     if (it.kind === "cons") {
@@ -43,12 +58,15 @@
     if (it.kind === "word" || it.kind === "enword") {
       const w = it.w, en = it.kind === "enword";
       const front = en ? w.en : w.th, back = en ? w.th : w.en;
-      const others = allWords().filter((x) => x.th !== w.th && x.en !== w.en && (!en || x.enth));
+      const others = closeWords(w, allWords().filter((x) => x.th !== w.th && x.en !== w.en && (!en || x.enth)), near);
       const note = en ? `${w.en} = ${w.th} (อ่านว่า ${w.enth})` : `${w.th} ${w.rom} = ${w.en}`;
       const say = en ? speakable(w.en) : w.th;
-      if (variant === 2 && audio) return { ...q, ask: t.listenPick, hear: say, answer: back, options: options(back, others.map((x) => (en ? x.th : x.en))), note };
-      if (variant === 1) return { ...q, ask: t.howSay, big: back, answer: front, options: options(front, others.map((x) => (en ? x.en : x.th))), note };
-      return { ...q, ask: t.whatMeans, big: front, say, answer: back, options: options(back, others.map((x) => (en ? x.th : x.en))), note };
+      /* Recall: type the word from its meaning (English letters for Thai words). */
+      if (variant === 3) return { ...q, type: "type", ask: t.typeIt, big: back, answer: en ? speakable(w.en) : w.rom, say, note };
+      if (variant === 4 && mic) return { ...q, type: "speak", ask: t.sayIt, big: back, answer: en ? speakable(w.en) : w.th, hint: en ? w.enth : w.rom, say, lang: en ? "en-US" : "th-TH", note };
+      if (variant === 2 && audio) return { ...q, ask: t.listenPick, hear: say, answer: back, options: closeOptions(back, others.map((x) => (en ? x.th : x.en))), note };
+      if (variant === 1) return { ...q, ask: t.howSay, big: back, answer: front, options: closeOptions(front, others.map((x) => (en ? x.en : x.th))), note };
+      return { ...q, ask: t.whatMeans, big: front, say, answer: back, options: closeOptions(back, others.map((x) => (en ? x.th : x.en))), note };
     }
     if (it.kind === "tone") {
       const w = it.w, a = Thai.analyse(w.syl);
@@ -69,7 +87,9 @@
     const answer = en ? enTiles(it.s.en) : it.s.th;
     const others = uniq(it.pool.flatMap((s) => (en ? enTiles(s.en) : s.th))).filter((x) => !answer.includes(x));
     const prompt = en ? (Array.isArray(it.s.th) ? it.s.th.join("") : it.s.th) : it.s.en;
-    return { ...q, type: "build", ask: t.build, big: undefined, show: prompt, tiles: shuffle([...answer, ...shuffle(others).slice(0, 3)]), words: answer, answer: answer.join(en ? " " : ""), joiner: en ? " " : "", say: en ? it.s.en : it.s.th.join(""), note: en ? it.s.en : it.s.th.map((w) => DICT.WORDS.get(w).rom).join(" ") };
+    const rom = en ? null : it.s.th.map((w) => DICT.WORDS.get(w).rom).join(" ");
+    /* variant 3: from memory. The word tiles stay hidden until asked for. */
+    return { ...q, type: "build", recall: variant === 3, ask: t.build, big: undefined, show: prompt, tiles: shuffle([...answer, ...shuffle(others).slice(0, 3)]), words: answer, answer: answer.join(en ? " " : ""), rom, joiner: en ? " " : "", say: en ? it.s.en : it.s.th.join(""), note: en ? it.s.en : rom };
   }
 
   /** A tap-the-pairs round from up to five items, or null if too few can be paired. */
@@ -85,7 +105,9 @@
   }
 
   /** The steps of a lesson: meet a few things, drill them, then mix in older ones. */
-  function lesson(les, audio, older = []) {
+  function lesson(les, audio, older = [], warm = []) {
+    const near = new Set([...les.items, ...older].map((it) => it.w && it.w.th).filter(Boolean));
+    const ask = (it, v) => question(it, audio, v, near);
     if (les.kind === "practice") {
       const pick = shuffle(les.items).slice(0, les.mode === "check" ? 15 : 10);
       const variant = { recall: 1, listen: 2 }[les.mode];
@@ -94,23 +116,55 @@
       const rounds = [0, 1, 2].map(() => match(shuffle(les.items).slice(0, 15))).filter(Boolean);
       return [...rounds, ...asked.slice(0, 5)];
     }
-    if (les.kind === "talk") return [{ type: "talk", talk: les.talk }, ...les.items.map((it) => question(it, audio))];
-    const steps = [];
+    if (les.kind === "talk") return [{ type: "talk", talk: les.talk }, ...les.items.map((it, i) => ask(it, i % 3 === 2 ? 3 : 0))];
+    /* A warm-up: two older words first, so nothing is left to fade. */
+    const steps = warm.slice(0, 2).map((it) => ask(it, 0));
     const teachable = (it) => it.kind !== "tone";
     for (let i = 0; i < les.items.length; i += 3) {
       const group = les.items.slice(i, i + 3);
       for (const it of group) if (teachable(it)) steps.push({ type: "teach", item: it });
-      for (const it of shuffle(group)) steps.push(question(it, audio, 0));
+      for (const it of shuffle(group)) steps.push(ask(it, 0));
     }
     const m = match(les.items);
     if (m) steps.push(m);
-    for (const it of shuffle(les.items).slice(0, 5)) steps.push(question(it, audio, 1 + Math.floor(Math.random() * 2)));
-    for (const it of shuffle(older).slice(0, 3)) steps.push(question(it, audio));
+    /* The last round asks for more: at least two answers typed from memory, one spoken if possible. */
+    const kinds = shuffle([3, 3, 1, 2, mic ? 4 : 1]);
+    shuffle(les.items).slice(0, 5).forEach((it, i) => steps.push(ask(it, kinds[i])));
+    for (const it of shuffle(older).slice(0, 2)) steps.push(ask(it));
     return steps;
   }
 
   const norm = (s, joiner) => (joiner ? s.toLowerCase().replace(/[.?!,']/g, "").replace(/\s+/g, " ").trim() : s.replace(/[\s.?!,]/g, ""));
-  const correct = (q, given) => (q.type === "build" ? norm(given, q.joiner) === norm(q.answer, q.joiner) : given === q.answer);
+  /* Typed romanisation: tone marks, dashes and doubled letters do not count, and bp/dt may be typed as p/t. */
+  const skel = (s) => bare(s).replace(/ee/g, "i").replace(/bp/g, "p").replace(/dt/g, "t").replace(/[^a-z]/g, "").replace(/(.)\1+/g, "$1");
+  const eng = (s) => s.toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
+  function dist(a, b) {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  const thaiText = (s) => /[\u0E00-\u0E7F]/.test(s);
+  /** { ok, near }: near means accepted with a small slip (one letter off), worth pointing out. */
+  function grade(q, given) {
+    given = (given || "").trim();
+    if (!given) return { ok: false };
+    const loose = (a, b) => { if (a === b) return { ok: true }; return a.length >= 4 && dist(a, b) <= 1 ? { ok: true, near: true } : { ok: false }; };
+    if (q.type === "build") {
+      if (norm(given, q.joiner) === norm(q.answer, q.joiner)) return { ok: true };
+      if (q.joiner) return loose(eng(given), eng(q.answer));
+      return !thaiText(given) && q.rom ? loose(skel(given), skel(q.rom)) : { ok: false };
+    }
+    /* Thai course: romanisation typed; English course: the English word. */
+    if (q.type === "type") return q.id.startsWith("th.") ? loose(skel(given), skel(q.answer)) : loose(eng(given), eng(q.answer));
+    if (q.type === "speak") {
+      const heard = given.split("\n").map((x) => (thaiText(q.answer) ? x.replace(/\s/g, "") : eng(x)));
+      const want = thaiText(q.answer) ? q.answer : eng(q.answer);
+      return { ok: heard.some((x) => x === want || x.includes(want)) };
+    }
+    return { ok: given === q.answer };
+  }
+  const correct = (q, given) => grade(q, given).ok;
 
-  g.Quiz = { items: PATH.items, question, match, lesson, correct, shuffle, speakable };
+  g.Quiz = { items: PATH.items, question, match, lesson, correct, grade, shuffle, speakable, setMic };
 })(typeof window !== "undefined" ? window : globalThis);

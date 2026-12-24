@@ -115,3 +115,35 @@ html{background:var(--bg)}body{background:transparent}
 .say{display:block;font-size:1rem;font-weight:400;color:var(--ink2)}
 .toast{position:fixed;left:12px;right:12px;bottom:90px;z-index:20;max-width:480px;margin:auto;background:var(--bg);border:2px solid var(--main);border-radius:14px;padding:12px 16px;box-shadow:0 6px 24px #0005}
 .area>.pad{margin-bottom:12px}
+/* ── labelled badges ── */
+.chip{display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:3px 8px;min-width:58px}.chip b{font-weight:800}.chip small{font-size:.62rem;font-weight:700;color:var(--ink2);text-transform:lowercase}
+button.chip{cursor:pointer}.chip.warn{border-color:var(--gold)}
+/* ── today card and folding sections ── */
+.today{background:color-mix(in srgb,var(--bg) 94%,transparent);border:2px solid var(--line);border-radius:20px;padding:12px 14px;margin-top:14px}
+.today .btn.main{text-align:center;text-decoration:none;margin-top:8px;text-transform:none}
+.guide.mini .chang{width:54px;height:60px;flex:none;margin:0}.guide.mini .speech{font-size:.88rem;text-align:left}
+.due{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-weight:700}
+.sec:not(.open)>.stop{display:none}
+.banner{position:relative;cursor:pointer}.banner .chev{position:absolute;right:16px;top:10px;font-size:1.4rem;transition:transform .2s}.sec.open>.banner .chev{transform:rotate(180deg)}
+.sec:not(.open)>.banner{min-height:78px;margin:12px 0}
+/* the guide's tap bubble sits under it, clear of the path labels */
+.perch .speech{bottom:auto;top:100%;margin-top:4px}
+/* ── memory hooks ── */
+.pic{font-size:3.4rem;line-height:1.1}
+.tones{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.tn{display:flex;flex-direction:column;align-items:center;min-width:56px}.tn svg{width:48px;height:26px}.tn path{fill:none;stroke-width:4;stroke-linecap:round;stroke:currentColor}
+.tn b{font-size:.95rem}.tn small{font-size:.7rem;color:var(--ink2)}
+.t-mid{color:#2f9e44}.t-low{color:#1c7ed6}.t-falling{color:#e8590c}.t-high{color:#c2255c}.t-rising{color:#7048e8}
+.example{border-top:2px dashed var(--line);margin-top:10px;padding-top:8px}.example small{font-weight:800;color:var(--ink2);text-transform:uppercase;font-size:.7rem}
+.tag.can{color:var(--main);display:inline-block;margin-bottom:4px}
+/* ── recall questions ── */
+.lesson input.typein{font-size:1.4rem;text-align:center;padding:14px;margin-top:14px;background:color-mix(in srgb,var(--bg) 95%,transparent)}
+.btn.mic{font-size:1.2rem;padding:16px 24px;border-radius:24px;background:var(--sel);border-color:var(--sel-b)}
+.btn.link{border:0;background:none;color:var(--ink2);text-decoration:underline;font-weight:700}
+/* ── end-of-lesson recap ── */
+.recap{text-align:left;margin-top:14px;border:2px solid var(--line);border-radius:18px;padding:10px 14px;background:color-mix(in srgb,var(--bg) 93%,transparent)}
+.rrow{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}.rrow:last-child{border:0}
+.rrow b{display:block}.rrow small{color:var(--ink2)}.rrow.miss b{color:var(--bad)}.rrow .btn.round{width:40px;height:40px;flex:none}
+.row2{display:flex;gap:10px;align-items:stretch}.row2 .btn:not(.main){flex:1;margin:0}.row2 .btn.main{flex:1.3}
+a.btn.main{text-align:center;text-decoration:none}
+.foot .row2{background:color-mix(in srgb,var(--bg) 92%,transparent);border-radius:18px;padding:8px}

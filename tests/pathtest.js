@@ -38,6 +38,24 @@ for (const it of Quiz.items.values()) for (const audio of [true, false]) for (co
   if (!audio) ok(!q.hear, it.id + " listening without a voice");
 }
 for (const course of ["th", "en"]) for (const l of PATH[course].flatMap((s) => s.lessons)) if (l.kind !== "story") ok(Quiz.lesson(l, false).every(Boolean), l.id + " steps");
+/* Recall questions: the right answer, typed plainly or spoken, is always accepted; a wrong word is not. */
+Quiz.setMic(true);
+const strip = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/-/g, " ");
+for (const it of Quiz.items.values()) {
+  if (it.kind === "word" || it.kind === "enword") {
+    const q = Quiz.question(it, false, 3), sp = Quiz.question(it, false, 4);
+    ok(q.type === "type" && Quiz.correct(q, q.answer) && Quiz.correct(q, strip(q.answer)) && !Quiz.correct(q, "zzzz"), it.id + " typed recall");
+    ok(sp.type === "speak" && Quiz.correct(sp, "x\n" + sp.answer) && !Quiz.correct(sp, "zzzz"), it.id + " spoken recall");
+    const c = Quiz.question(it, false, 0, new Set());
+    ok(c.options.length === 4 && c.options.includes(c.answer) && new Set(c.options).size === 4, it.id + " close options");
+  }
+  if (it.kind === "sent" || it.kind === "ensent") {
+    const q = Quiz.question(it, false, 3);
+    ok(q.recall && Quiz.correct(q, q.words.join(q.joiner)) && (it.kind === "ensent" || Quiz.correct(q, strip(q.rom))), it.id + " build from memory");
+  }
+}
+for (const l of PATH.th.flatMap((s) => s.lessons).slice(0, 40)) if (l.kind !== "story") ok(Quiz.lesson(l, true, [], [...l.items]).every(Boolean), l.id + " steps with warm-up");
+Quiz.setMic(false);
 for (const course of ["th", "en"]) for (const s of PATH[course].filter((x) => !x.abc)) for (const l of s.lessons) {
   ok(l.kind !== "story", `${course} ${l.id}: reading belongs in the alphabet area`);
   ok(!l.items.some((x) => ["cons", "vowel", "mark", "read", "alpha", "enread"].includes(x.kind) || x.rules), `${course} ${l.id}: script lesson on the word path`);
