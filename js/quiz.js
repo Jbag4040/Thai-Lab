@@ -86,6 +86,14 @@
 
   /** The steps of a lesson: meet a few things, drill them, then mix in older ones. */
   function lesson(les, audio, older = []) {
+    if (les.kind === "practice") {
+      const pick = shuffle(les.items).slice(0, les.mode === "check" ? 15 : 10);
+      const variant = { recall: 1, listen: 2 }[les.mode];
+      const asked = pick.map((it) => question(it, audio, variant));
+      if (les.mode !== "match") return asked;
+      const rounds = [0, 1, 2].map(() => match(shuffle(les.items).slice(0, 15))).filter(Boolean);
+      return [...rounds, ...asked.slice(0, 5)];
+    }
     if (les.kind === "talk") return [{ type: "talk", talk: les.talk }, ...les.items.map((it) => question(it, audio))];
     const steps = [];
     const teachable = (it) => it.kind !== "tone";

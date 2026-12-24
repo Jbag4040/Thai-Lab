@@ -173,7 +173,7 @@
     chrome(); step();
   }
   function startLesson(l) {
-    const all = lessons(), older = all.slice(0, all.indexOf(l)).flatMap((x) => x.items).filter((it) => it.kind !== "sent" && it.kind !== "ensent" && !l.items.includes(it));
+    const all = lessons(), older = [...new Set(all.slice(0, all.indexOf(l)).flatMap((x) => x.items))].filter((it) => it.kind !== "sent" && it.kind !== "ensent" && !l.items.includes(it));
     if (l.kind === "story") return story(l);
     startRun(Quiz.lesson(l, !!voice(), older), l.id, l.tip);
   }

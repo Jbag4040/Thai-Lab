@@ -109,6 +109,27 @@
     return sections;
   }
 
+  const MIN = 8;
+  const NAMES = {
+    th: { recall: "Recall", match: "Matching pairs", listen: "Listen and pick", mix: "Mixed practice", check: "Section checkpoint" },
+    en: { recall: "ทบทวนคำ", match: "จับคู่", listen: "ฟังแล้วเลือก", mix: "ฝึกรวม", check: "ทดสอบท้ายหมวด" },
+  };
+  const ICONS = { recall: "🧠", match: "🔗", listen: "🎧", mix: "🎯", check: "🏆" };
+  /* Every section has at least MIN lessons: short ones end with practice on their own material. */
+  const fill = (course, sections) => sections.forEach((s, si) => {
+    const pool = [...new Set(s.lessons.flatMap((l) => l.items))];
+    const short = MIN - s.lessons.length;
+    if (short <= 0 || !pool.length) return;
+    const pairs = pool.some((it) => !["sent", "ensent", "tone", "mark", "vowel", "pair"].includes(it.kind));
+    const order = (pairs ? ["recall", "match", "listen", "mix", "recall", "match", "listen"] : ["mix", "recall", "listen", "mix", "recall", "listen", "mix"]).slice(0, short - 1);
+    const seen = {};
+    for (const mode of [...order, "check"]) {
+      seen[mode] = (seen[mode] || 0) + 1;
+      s.lessons.push({ id: `${s.lessons[0].id}-${mode}${seen[mode]}`, title: NAMES[course][mode] + (seen[mode] > 1 ? " " + seen[mode] : ""), icon: ICONS[mode], kind: "practice", mode, items: pool });
+    }
+  });
   const paint = (s) => s.map((x, i) => ({ ...x, color: colors[i % colors.length] }));
-  g.PATH = { th: paint(thPath()), en: paint(enPath()), items };
+  const th = thPath(), en = enPath();
+  fill("th", th); fill("en", en);
+  g.PATH = { th: paint(th), en: paint(en), items };
 })(typeof window !== "undefined" ? window : globalThis);

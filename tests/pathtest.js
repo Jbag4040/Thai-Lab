@@ -1,6 +1,6 @@
 /* Reading lessons only use letters already taught, every lesson can be played, every answer is accepted. */
 "use strict";
-for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/reading", "i18n", "path", "quiz"]) require(`../js/${f}.js`);
+for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/reading", "i18n", "path", "quiz"]) require(`../js/${f}.js`);
 const { Quiz, PATH, Thai, DICT, THEMES, READ_TH } = globalThis;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; if (fails < 30) console.log("FAIL " + m); } };

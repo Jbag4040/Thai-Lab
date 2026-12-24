@@ -12,7 +12,7 @@ Use port 8080: it is the only localhost origin the account server accepts.
 
 ## What is in it
 
-- **A lesson path** for each course (160 Thai lessons, 146 English): short lessons that show new things
+- **A lesson path** for each course (221 Thai lessons, 199 English, at least 8 in every section): short lessons that show new things
   one at a time and then drill them. Wrong answers come back before the lesson ends.
 - **Thai course**: themed words, sentences and conversations, decodable reading lessons that add a few
   letters at a time, the tone rules, grammar, intermediate and advanced reading.
