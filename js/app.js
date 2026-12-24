@@ -147,9 +147,24 @@
 
   /* ── backgrounds: one per lesson, one per page ── */
   const bg = document.getElementById("bg");
-  let shown = "";
+  let shown = "", still = false;
+  /* On a slow device the moving picture holds everything up, so time it once and switch to stills if it drags. */
+  function timeBg() {
+    if (still || timeBg.done || document.hidden) return;
+    timeBg.done = true;
+    let n = 0, from;
+    const tick = (now) => {
+      if (n === 0) from = now;
+      if (n++ < 40) return requestAnimationFrame(tick);
+      if ((now - from) / 40 > 30 && !document.hidden) { still = true; setBg(bgSlot); } /* under about 33 frames a second */
+    };
+    setTimeout(() => requestAnimationFrame(tick), 1500);
+  }
+  let bgSlot = 0;
   function setBg(n) {
-    const p = Scenes.get(n, course);
+    bgSlot = n;
+    const p = Scenes.get(n, course, still);
+    timeBg();
     if (p.url !== shown) {
       shown = p.url;
       const layer = h("div", { class: "layer" });
@@ -163,10 +178,11 @@
   const PAGE = { "": 0, practise: 1, ai: 2, letters: 3, me: 4, chooser: 5 };
   const pageSlot = (name) => 221 + (PAGE[name] ?? 0); /* 221 = lessons in the longer course */
 
+  /* Falling marigold and jasmine petals. */
   function confetti() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const box = h("div", { class: "confetti", "aria-hidden": "true" }, Array.from({ length: 60 }, (_, i) => h("i", { style: `left:${Math.random() * 100}%;background:hsl(${i * 47 % 360} 85% 58%);animation-delay:${Math.random() * 0.6}s` })));
-    document.body.append(box); setTimeout(() => box.remove(), 3200);
+    const box = h("div", { class: "confetti", "aria-hidden": "true" }, Array.from({ length: 60 }, (_, i) => h("i", { style: `left:${Math.random() * 100}%;background:${["#e0a03c", "#d97a35", "#f4ead4", "#c4708a"][i % 4]};animation-delay:${(Math.random() * 1.2).toFixed(2)}s` })));
+    document.body.append(box); setTimeout(() => box.remove(), 5000);
   }
 
   /* ── rewards ── */
@@ -260,7 +276,7 @@
       /* A heading where each level starts, with its progress and certificate. */
       if (s.level && s.level !== lastLevel) { lastLevel = s.level; root.append(levelHead(s.level)); }
       const n = s.lessons.filter((l) => done(l.id)).length;
-      const pic = Scenes.get(order.indexOf(s.lessons[0].id), course);
+      const pic = Scenes.get(order.indexOf(s.lessons[0].id), course, true); /* still: moving pictures in every banner would be slow */
       const sec = h("section", { class: "sec" + (s === openSec ? " open" : "") });
       const state_ = n === s.lessons.length ? " · " + t().sectionDone : si > past ? " · " + t().sectionLocked : "";
       const toggle = () => { sec.classList.toggle("open"); banner.setAttribute("aria-expanded", sec.classList.contains("open")); };

@@ -37,7 +37,9 @@ Use port 8080: it is the only localhost origin the account server accepts.
 
 ## Pictures
 
-`js/scenes.js` draws 128 cartoon scenes of Thailand, each in four times of day. They are shuffled
+`js/scenes.js` draws 128 illustrated scenes of Thailand, each in four lights, in a travel-poster style
+meant for children, teenagers and adults: people in natural proportions, animals from life, no faces on objects.
+On a slow device the app switches to still versions. They are shuffled
 across the lessons and pages each time the site is opened. To add one, add a line to the list of scenes there.
 
 ## Turning on the AI
