@@ -6,11 +6,13 @@
   g.GOALS = {
     th: {
       levels: [
-        { id: "A1", name: "Beginner", last: "Time and daily life" },
+        { id: "A1", name: "Beginner", last: "Countries and people" },
         { id: "A2", name: "Elementary", last: "Intermediate" },
         { id: "B1", name: "Intermediate", last: "Advanced" },
       ],
       can: {
+        "Building sentences": "I can say where things are, ask politely, and say what I can and cannot do.",
+        "Longer sentences": "I can join ideas with if, because, that, before and after.",
         "Say hello": "I can greet people, say thank you and sorry, and introduce myself.",
         "People": "I can talk about my family and the people around me.",
         "Numbers and shopping": "I can count, ask prices and buy things at a market.",
@@ -42,11 +44,13 @@
     },
     en: {
       levels: [
-        { id: "A1", name: "ระดับเริ่มต้น", last: "ชีวิตประจำวัน" },
+        { id: "A1", name: "ระดับเริ่มต้น", last: "ประเทศและผู้คน" },
         { id: "A2", name: "ระดับพื้นฐาน", last: "ขั้นกลาง" },
         { id: "B1", name: "ระดับกลาง", last: "ขั้นสูง" },
       ],
       can: {
+        "สร้างประโยค": "ฉันใช้ can, will, there is และเปรียบเทียบสิ่งต่าง ๆ ได้",
+        "ประโยคที่ยาวขึ้น": "ฉันใช้ if, should, passive และเล่าคำพูดของคนอื่นได้",
         "ทักทาย": "ฉันทักทาย ขอบคุณ ขอโทษ และแนะนำตัวเป็นภาษาอังกฤษได้",
         "ผู้คนและครอบครัว": "ฉันพูดถึงครอบครัวและคนรอบตัวได้",
         "ตัวเลขและราคา": "ฉันนับเลข ถามราคา และซื้อของได้",

@@ -295,7 +295,7 @@
 
   function home(abc = false) {
     const all = lessonsIn(abc);
-    const current = all.find((l) => !done(l.id));
+    const current = nextUp(abc);
     const root = h("div", { class: "col path" });
     const nodes = new Map();
     const order = lessons().map((l) => l.id); /* a lesson's picture slot is the same on the path and inside it */
@@ -320,13 +320,14 @@
       const pic = Scenes.get(order.indexOf(s.lessons[0].id), course, true); /* still: moving pictures in every banner would be slow */
       const sec = h("section", { class: "sec" + (s === openSec ? " open" : "") });
       const state_ = n === s.lessons.length ? " · " + t().sectionDone : si > past ? " · " + t().sectionLocked : "";
-      const toggle = () => { sec.classList.toggle("open"); banner.setAttribute("aria-expanded", sec.classList.contains("open")); };
+      const toggle = () => { draw(); sec.classList.toggle("open"); banner.setAttribute("aria-expanded", sec.classList.contains("open")); };
       const banner = h("div", { class: "banner photo", style: `--c:${s.color}`, role: "button", tabindex: "0", "aria-expanded": String(s === openSec), onclick: toggle, onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } } },
         h("small", {}, `${t().section} ${si + 1} · ${n}/${s.lessons.length}${state_}`), h("h2", {}, s.title), s.can ? h("p", { class: "can" }, "🎯 " + s.can) : pic.caption ? h("em", {}, pic.caption) : null, h("span", { class: "chev", "aria-hidden": "true" }, "⌄"));
       banner.style.backgroundImage = `linear-gradient(90deg, ${s.color}ee, ${s.color}66), url("${pic.url}")`;
       sec.append(banner);
       root.append(sec);
-      s.lessons.forEach((l, i) => {
+      /* A section's lessons are drawn when it is first opened: the path has hundreds. */
+      const draw = () => { if (!sec.querySelector(".stop")) s.lessons.forEach((l, i) => {
         const d = done(l.id), here = l === current, part = partPct(l), locked = isLocked(l);
         const stars = d ? (d.pct >= 90 ? 3 : d.pct >= 70 ? 2 : 1) : 0;
         const stop = h("div", { class: "stop", style: `--x:${Math.round(Math.sin(i * 0.9) * 90)}px;--c:${s.color}` },
@@ -337,7 +338,8 @@
           h("span", { class: "label" }, l.title));
         nodes.set(l.id, stop);
         sec.append(stop);
-      });
+      }); };
+      if (s === openSec) draw();
     });
     const at = current || all[all.length - 1];
     const stop = nodes.get(at.id);
@@ -445,7 +447,20 @@
   const leave = () => goTo(run ? run.back : "#/");
   /* The lessons before and after one, on the same path. */
   const beside = (id, by) => { const all = lessonsIn(trackOf(id)); return all[all.findIndex((l) => l.id === id) + by]; };
-  const isLocked = (l) => !ADMIN && !done(l.id) && !partOf(l.id) && l !== lessonsIn(trackOf(l.id)).find((x) => !done(x.id));
+  /* The lesson to do next. Practice in a section the learner has already moved past is optional: it never pulls them back. */
+  function nextUp(abc) {
+    const secs = PATH[course].filter((s) => s.abc === abc);
+    let last = -1;
+    secs.forEach((s, i) => { if (s.lessons.some((l) => done(l.id))) last = i; });
+    for (const [i, s] of secs.entries()) for (const l of s.lessons) if (!done(l.id) && !(l.kind === "practice" && i < last)) return l;
+    return lessonsIn(abc).find((l) => !done(l.id));
+  }
+  /* Open: finished, begun, next in line, or earlier than something already finished. */
+  const isLocked = (l) => {
+    if (ADMIN || done(l.id) || partOf(l.id)) return false;
+    const all = lessonsIn(trackOf(l.id));
+    return l !== nextUp(trackOf(l.id)) && !all.slice(all.indexOf(l)).some((x) => done(x.id));
+  };
   const openLesson = (l) => { if (!isLocked(l) || confirm(t().jump)) goTo("#/lesson/" + l.id); };
   const tabNow = () => (run.back === "#/letters" ? "letters" : run.back.startsWith("#/practice") ? "practice" : run.back.startsWith("#/ai") ? "ai" : "");
   function startRun(steps, lessonId, tip, back) {
@@ -558,7 +573,8 @@
         ok && g.near ? h("div", {}, `${t().spelling} ${q.type === "build" && hide ? romLine(q.words) : q.answer}`) : ok && q.type === "type" && course === "th" ? h("div", {}, `${t().withTones} ${q.answer}`) : null, note ? h("div", { class: "note" }, note) : null, q.say ? sound(q.say) : null, past ? null : ai.why(q, given), mainBtn(t().cont, next)));
       foot.querySelector(".main").focus();
     };
-    const head = [h("h2", {}, q.ask), q.big ? h("div", { class: "glyph" + (show(q.big).length > 3 ? " word" : "") }, show(q.big), under(q.big)) : null, q.big && q.say && q.type === "choice" ? h("div", { class: "hear" }, sound(q.say)) : null, q.show ? h("div", { class: "bubble th" }, show(q.show)) : null,
+    const head = [h("h2", {}, q.ask), q.big ? h("div", { class: "glyph" + (show(q.big).length > 3 ? " word" : "") }, show(q.big), under(q.big)) : null, q.big && q.say && q.type === "choice" ? h("div", { class: "hear" }, sound(q.say)) : null, q.show ? h("div", { class: "bubble" + (q.showIn === "en" ? "" : " th") }, q.gap ? q.show : show(q.show)) : null,
+      q.gap ? h("div", { class: "bubble gap" }, q.gap.map((w, i) => [i ? " " : "", w === null ? h("span", { class: "blank", "aria-label": "…" }) : show(w)])) : null,
       q.hear ? h("div", { class: "hear" }, btn("🔊", () => speak(q.hear, false, false, q.voice), "btn ear", { "aria-label": t().listen }), btn("🐢", () => speak(q.hear, true, false, q.voice), "btn round", { "aria-label": t().slow })) : null];
     if (q.type === "choice") {
       screen([...head, h("div", { class: "options" }, q.options.filter((o) => o === q.answer || show(o) !== show(q.answer)).map((o) => btn([show(o), under(o)], (e) => judge(o, e.currentTarget), "opt" + (past && o === q.answer ? " right" : ""), { "data-o": o })))], foot);
@@ -815,6 +831,13 @@
   }
   /* Reviews mix recognizing and recalling, so words are pulled from memory, not just recognized. */
   const reviewSteps = (due) => Quiz.shuffle(due).slice(0, 15).map((r, i) => Quiz.question(Quiz.items.get(r.sid), !!voice(), i % 3 === 2 ? 3 : undefined));
+  /* A session on one section of the path, reached or not. */
+  function topicSteps(s) {
+    const items = [...new Set(s.lessons.flatMap((l) => l.items))].filter((it) => ["word", "enword", "sent", "ensent"].includes(it.kind));
+    const m = Quiz.match(items), kinds = [0, 5, 1, 3, 2];
+    return [...(m ? [m] : []), ...Quiz.shuffle(items).slice(0, 12).map((it, i) => Quiz.question(it, !!voice(), kinds[i % 5]))];
+  }
+  const longMix = () => Quiz.shuffle(learned().filter((it) => ["word", "enword", "sent", "ensent"].includes(it.kind))).slice(0, 30).map((it, i) => Quiz.question(it, !!voice(), [0, 5, 1, 3, 2][i % 5]));
   function practiceView() {
     const due = dueRecs(), th = course === "th";
     const modes = [
@@ -825,6 +848,7 @@
       ["✍️", th ? "Type from memory" : "พิมพ์จากความจำ", () => session(th ? ["word"] : ["enword"], 3)],
       Rec ? ["🎙️", th ? "Speaking" : "ฝึกพูด", () => session(th ? ["word"] : ["enword"], 4)] : null,
     ].filter(Boolean);
+    modes.push(["✏️", th ? "Fill in the blank" : "เติมคำที่หายไป", () => session(["sent", "ensent"], 5, 10)], ["🔢", th ? "Numbers" : "ตัวเลข", () => Quiz.numbers(course, !!voice())], ["🏃", th ? "Long mix (30)" : "ฝึกรวม 30 ข้อ", longMix]);
     const matchRound = () => { const steps = []; for (let i = 0; i < 4; i++) { const m = Quiz.match(Quiz.shuffle(learned()).slice(0, 12)); if (m) steps.push(m); } return steps; };
     modes.push(["🧩", th ? "Matching pairs" : "จับคู่", matchRound]);
     const go = (make) => () => { const steps = make(); if (steps.length) startRun(steps); else alert(t().nothing); };
@@ -832,7 +856,9 @@
       h("div", { class: "options" }, btn((gymDone() ? "✅ " : "🎵 ") + t().gymName, startGym, "opt"), h("a", { class: "opt link", href: "#/read" }, "📖 " + t().room)),
       h("h2", {}, t().review),
       due.length ? [h("p", {}, `${due.length} ${t().due}`), mainBtn(t().review, go(() => reviewSteps(due)))] : h("p", { class: "muted" }, t().nothing),
-      h("h2", {}, th ? "Practice sessions" : "ฝึกตามหัวข้อ"), h("div", { class: "options" }, modes.map(([icon, label, make]) => btn(icon + " " + label, go(make), "opt"))));
+      h("h2", {}, th ? "Practice sessions" : "ฝึกตามหัวข้อ"), h("div", { class: "options" }, modes.map(([icon, label, make]) => btn(icon + " " + label, go(make), "opt"))),
+      h("details", { class: "topics" }, h("summary", {}, `🗂️ ${t().byTopic}`), h("p", { class: "muted small" }, t().allTopics),
+        h("div", { class: "options" }, PATH[course].filter((s) => !s.abc && !s.review).map((s) => btn(`${s.lessons[0].icon} ${s.title}`, go(() => topicSteps(s)), "opt")))));
   }
 
   function alphabetArea() {

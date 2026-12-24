@@ -70,7 +70,7 @@
 ที่|นี่;thîi-nîi;here;เฮียร์
 ที่|นั่น;thîi-nân;there;แธร์
 ตั๋ว;dtǔua;ticket;ทิก-เก็ต
-ถึง;thǔng;arrive;อะ-ไรฟ์
+ถึง;thǔeng;arrive;อะ-ไรฟ์
 กลับ;glàp;go back;โก แบ็ก`);
   D.add("shopping", `
 ราคา;raa-khaa;price;ไพรซ์

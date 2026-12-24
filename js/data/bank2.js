@@ -237,7 +237,7 @@ m;ใช้ เวลา นาน ไหม ครับ;Does it take long?
 f;ครึ่ง ชั่วโมง ค่ะ;Half an hour
 m;ไป เลย ครับ;Let's go`);
   D.add("extra3", `
-นิด|หน่อย;nít-nòi;a little;อะ ลิ-เดิล
+นิด|หน่อย;nít-nàwy;a little;อะ ลิ-เดิล
 แดง;daaeng;Daeng (a name);แดง
 ยิน|ดี;yin-dii;pleased;พลีสด์
 รู้|จัก;rúu-jàk;be acquainted;โน

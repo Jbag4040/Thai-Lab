@@ -1,6 +1,6 @@
 /* Reading lessons only use letters already taught, every lesson can be played, every answer is accepted. */
 "use strict";
-for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/reading", "data/goals", "i18n", "path", "quiz"]) require(`../js/${f}.js`);
+for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/bank4", "data/bank5", "data/bank6", "data/grammar2", "data/reading", "data/goals", "i18n", "path", "quiz"]) require(`../js/${f}.js`);
 const { Quiz, PATH, Thai, DICT, THEMES, READ_TH } = globalThis;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; if (fails < 30) console.log("FAIL " + m); } };
@@ -23,13 +23,14 @@ for (const course of ["th", "en"]) {
     ok(!l.items.some((x) => !x), l.id + " missing item");
   }
 }
-for (const it of Quiz.items.values()) for (const audio of [true, false]) for (const v of [0, 1, 2]) {
+for (const it of Quiz.items.values()) for (const audio of [true, false]) for (const v of [0, 1, 2, 5]) {
   const q = Quiz.question(it, audio, v);
   ok(q && q.ask && q.answer, it.id + " question");
   if (q.type === "choice") {
     ok(q.options.includes(q.answer), it.id + " answer offered");
     ok(q.options.length >= 2 && new Set(q.options).size === q.options.length, it.id + " options " + q.options);
-    ok(q.big || q.hear, it.id + " prompt");
+    ok(q.big || q.hear || q.gap, it.id + " prompt");
+    if (q.gap) ok(q.gap.filter((x) => x === null).length === 1 && q.show && !q.gap.includes(q.answer) && q.options.length === 4, it.id + " blank " + q.gap);
   } else {
     const left = q.tiles.slice();
     for (const w of q.words) { const i = left.indexOf(w); ok(i >= 0, it.id + " tile " + w); left.splice(i, 1); }
@@ -64,6 +65,24 @@ for (const course of ["th", "en"]) {
     ok(c && c.items.length >= 20 && Quiz.lesson(c, false).length === 20, `${course} ${L.id} checkpoint`);
   }
 }
+/* Practice: every section has some, reviews come round, and a section never uses a word that no earlier lesson taught
+ * (checked for the themes from bank4.js on, which were written in lesson order). */
+for (const course of ["th", "en"]) {
+  for (const s of PATH[course]) if (s.lessons.some((l) => l.items.length)) ok(s.lessons.filter((l) => l.kind === "practice").length >= 3, `${course} "${s.title}" has practice`);
+  ok(PATH[course].filter((s) => s.review).length >= 8, course + " reviews");
+  for (const s of PATH[course]) for (const l of s.lessons) if (l.kind === "practice") ok(l.items.length >= 5, l.id + " enough to practice");
+}
+const NEW = THEMES.slice(THEMES.findIndex((t) => t.id === "small")).map((t) => t.id), glue = new Set();
+for (const k of Object.keys(DICT.TOPICS)) if (!NEW.includes(k)) for (const w of DICT.TOPICS[k]) glue.add(w.th);
+for (const s of PATH.th.filter((x) => !x.abc)) for (const l of s.lessons) {
+  for (const it of l.items) if (it.kind === "word") glue.add(it.w.th);
+  if (NEW.some((id) => l.id.startsWith(id + "-")) || /^g-/.test(l.id)) for (const it of l.items) if (it.kind === "sent") for (const w of it.s.th) ok(glue.has(w), `${l.id}: ${w} used before it is taught`);
+}
+/* Numbers. */
+for (const [n, th, en] of [[11, "สิบเอ็ด", "eleven"], [21, "ยี่สิบเอ็ด", "twenty-one"], [100, "หนึ่งร้อย", "one hundred"], [101, "หนึ่งร้อยหนึ่ง", "one hundred one"], [350, "สามร้อยห้าสิบ", "three hundred fifty"], [12500, "หนึ่งหมื่นสองพันห้าร้อย", "twelve thousand five hundred"]]) ok(Quiz.sayNumber(n).th === th && Quiz.sayNumber(n, "en") === en, `number ${n}: ${Quiz.sayNumber(n).th} / ${Quiz.sayNumber(n, "en")}`);
+for (let i = 0; i < 40; i++) for (const course of ["th", "en"]) for (const audio of [true, false]) for (const q of Quiz.numbers(course, audio)) ok(q.options.length === 4 && new Set(q.options).size === 4 && q.options.includes(q.answer) && (q.big || q.hear) && !/undefined|NaN/.test(JSON.stringify(q)), "numbers " + JSON.stringify(q.options));
+/* Either meaning is accepted: "house" or "home". */
+{ const q = Quiz.question(Quiz.items.get("en.w.บ้าน"), false, 3); ok(["house", "home", "house / home"].every((x) => Quiz.correct(q, x)) && !Quiz.correct(q, "horse / zzz"), "either meaning"); }
 /* Tone gym: each word's marked tone matches what the Thai spelling rules give. */
 for (const set of globalThis.TONE_SETS) {
   ok(new Set(set.map((x) => Thai.romTone(x[1]))).size === set.length, "tone set has different tones: " + set.map((x) => x[0]));

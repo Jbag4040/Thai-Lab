@@ -5,6 +5,7 @@ require("../js/thai.js");
 require("../js/data/words.js");
 require("../js/data/course-th.js");
 require("../js/data/course-en.js");
+for (const f of ["bank", "bank2", "bank3", "bank4", "bank5", "bank6"]) require(`../js/data/${f}.js`);
 const { Thai, DICT, COURSE_TH, COURSE_EN } = globalThis;
 let fails = 0, checks = 0;
 const ok = (c, msg) => { checks++; if (!c) { fails++; console.log("FAIL " + msg); } };

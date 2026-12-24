@@ -2,12 +2,14 @@
  * { id, title, icon, items, tip?, kind? }. Items are teach-then-drill units. */
 (function (g) {
   "use strict";
-  const { Thai, DICT, STORIES, THEMES, READ_TH, READ_EN, COURSE_TH, COURSE_EN, ALPHABET_EN } = g;
+  const { Thai, DICT, STORIES, THEMES, READ_TH, READ_EN, COURSE_TH, COURSE_EN, ALPHABET_EN, GRAMMAR2 } = g;
   const items = new Map();
   const add = (it) => { if (!items.has(it.id)) items.set(it.id, it); return items.get(it.id); };
   const chunk = (a, n) => { const out = []; for (let i = 0; i < a.length; i += n) out.push(a.slice(i, i + n)); if (out.length > 1 && out[out.length - 1].length < 3) out[out.length - 2].push(...out.pop()); return out; };
   const VOWEL_OF = { "า": "อา", "ี": "อี", "ู": "อู", "ิ": "อิ", "ั": "อะ", "เ": "เอ", "แ": "แอ", "โ": "โอ", "ไ": "ไอ", "ใ": "ใอ", "ำ": "อำ", "ื": "อือ" };
   const MARK = { "่": "mai ek", "้": "mai tho", "๊": "mai tri", "๋": "mai chattawa" };
+  /* Thai words with no English equivalent (particles, counting words) are not taught as English words. */
+  const THAI_ONLY = /^classifier|particle|^polite word|^o'clock in the evening|have the strength/;
   const word = (w) => add({ id: "th.w." + w.th, kind: "word", w });
   const enword = (w) => add({ id: "en.w." + w.th, kind: "enword", w });
   const colors = ["#12a594", "#7c5cff", "#ff7a45", "#e5484d", "#0090ff", "#d6409f", "#46a758", "#f5a524"];
@@ -52,16 +54,22 @@
     sec("High and low letters", reads.slice(13, 17), true);
     sec("Food", themeLessons(theme("food")));
     sec("Tones on the page", [...reads.slice(17, 23), tone("tone-rules", "The tone rules", true)], true);
-    for (const id of ["home", "travel", "time", "describe", "feel", "weather"]) sec(theme(id).title.th, themeLessons(theme(id)));
+    const themes = (...ids) => { for (const id of ids) sec(theme(id).title.th, themeLessons(theme(id))); };
+    themes("home", "travel", "time", "small", "relatives", "numbers2", "fruitveg", "kitchen", "town", "routine", "dates", "countries");
+    themes("useful", "describe", "clothes2", "looks", "feel", "personality", "weather", "animals2");
     const rare = old("rare").letters.map((ch) => add({ id: "th.c." + ch, kind: "cons", c: Thai.BY.get(ch) }));
     sec("The rest of the alphabet", chunk(rare, 4).map((ls, i) => ({ id: "rare" + i, title: "Rare letters " + (i + 1), icon: ls[0].c.ch, tip: old("rare").notes.join("\n"), items: ls })), true);
     const sentLesson = (u, icon) => ({ id: u.id, title: u.title, icon, tip: u.notes.join("\n"), items: u.sentences.map((s, i) => add({ id: `th.s.${u.id}.${i}`, kind: "sent", s, pool: u.sentences })) });
     const readingLesson = (u) => ({ id: u.id, title: u.title, icon: "📖", tip: u.notes.join("\n"), kind: "story", read: u.read, items: [] });
     sec("How sentences work", ["s-order", "s-question", "s-negation", "s-time", "s-want", "s-class"].map((id) => sentLesson(old(id), "🧩")));
+    themes("housework", "transport", "thaifood", "jobs");
+    const more = (x) => ({ id: x.id, title: x.title, icon: x.icon, tip: x.notes.join("\n"), items: x.sentences.map((s, i) => add({ id: `th.s.${x.id}.${i}`, kind: "sent", s, pool: x.sentences })) });
+    sec("Building sentences", GRAMMAR2.th.A2.map(more));
     sec("Intermediate", ["s-compare", "s-link"].map((id) => sentLesson(old(id), "🔗")));
-    for (const id of ["school", "work", "restaurant", "health", "hotel", "hobbies", "phone", "festival"]) sec(theme(id).title.th, themeLessons(theme(id)));
+    themes("small2", "school", "work", "restaurant", "health", "hotel", "hobbies", "phone", "festival", "tech", "money", "beach", "renting", "fitness", "emergency", "nature2", "love", "opinions");
+    sec("Longer sentences", GRAMMAR2.th.B1.map(more));
     const tale = (x) => ({ id: x.id, title: x.title.th, icon: "📖", kind: "story", items: [], read: { th: x.th, en: x.en, q: x.qEn } });
-    sec("Advanced", [sentLesson(old("s-formal"), "📰")]);
+    sec("Advanced", [sentLesson(old("s-formal"), "📰"), ...GRAMMAR2.th.C1.map(more)]);
     sec("Reading and stories", [...STORIES.filter((x) => x.level < 4).map(tale), readingLesson(old("r-inter")), readingLesson(old("r-adv")), ...STORIES.filter((x) => x.level === 4).map(tale)], true);
     return sections;
   }
@@ -78,7 +86,7 @@
       items: [...p.adds.toUpperCase().split("").map(letter), ...p.words.map((w) => add({ id: "en.r." + w.en, kind: "enread", w }))],
     }));
     const themeLessons = (t) => {
-      const words = t.topics.flatMap((k) => DICT.TOPICS[k]);
+      const words = t.topics.flatMap((k) => DICT.TOPICS[k]).filter((w) => !THAI_ONLY.test(w.en));
       const out = chunk(words, 5).map((ws, i) => ({ id: `${t.id}-w${i}`, title: `${t.title.en}: คำศัพท์ ${i + 1}`, icon: t.icon, items: ws.map(enword) }));
       chunk(t.sentences.map((s, i) => add({ id: `en.s.${t.id}.${i}`, kind: "ensent", s: { en: s.en, th: s.th.join("") }, pool: t.sentences })), 3)
         .forEach((ss, i) => out.push({ id: `${t.id}-s${i}`, title: `${t.title.en}: ประโยค ${i + 1}`, icon: "💬", items: ss }));
@@ -100,21 +108,26 @@
     sec("ที่บ้าน", [...themeLessons(theme("home")), grammar(old("s-question"))]);
     sec("การเดินทาง", themeLessons(theme("travel")));
     sec("ชีวิตประจำวัน", [...themeLessons(theme("time")), grammar(old("s-past"))]);
-    for (const id of ["describe", "feel", "weather"]) sec(theme(id).title.en, themeLessons(theme(id)));
+    const themes = (...ids) => { for (const id of ids) sec(theme(id).title.en, themeLessons(theme(id))); };
+    const more = (x) => ({ id: x.id, title: x.title, icon: x.icon, tip: x.notes.join("\n"), items: x.sentences.map((s, i) => add({ id: `en.g.${x.id}.${i}`, kind: "ensent", s, pool: x.sentences })) });
+    themes("small", "relatives", "numbers2", "fruitveg", "kitchen", "town", "routine", "dates", "countries");
+    themes("useful", "describe", "clothes2", "looks", "feel", "personality", "weather", "animals2", "housework", "transport", "thaifood", "jobs");
+    sec("สร้างประโยค", GRAMMAR2.en.A2.map(more));
     sec("ขั้นกลาง", [grammar(old("s-perfect")), grammar(old("s-link"))]);
-    for (const id of ["school", "work", "restaurant", "health", "hotel", "hobbies", "phone", "festival"]) sec(theme(id).title.en, themeLessons(theme(id)));
+    themes("small2", "school", "work", "restaurant", "health", "hotel", "hobbies", "phone", "festival", "tech", "money", "beach", "renting", "fitness", "emergency", "nature2", "love", "opinions");
+    sec("ประโยคที่ยาวขึ้น", GRAMMAR2.en.B1.map(more));
     const tale = (x) => ({ id: x.id, title: x.title.en, icon: "📖", kind: "story", items: [], read: { th: x.th, en: x.en, q: x.qTh } });
-    sec("ขั้นสูง", [grammar(old("s-adv"))]);
+    sec("ขั้นสูง", [grammar(old("s-adv")), ...GRAMMAR2.en.C1.map(more)]);
     sec("การอ่านและเรื่องสั้น", [...STORIES.filter((x) => x.level < 4).map(tale), story(old("r-inter")), story(old("r-adv")), ...STORIES.filter((x) => x.level === 4).map(tale)], true);
     return sections;
   }
 
   const MIN = 8;
   const NAMES = {
-    th: { recall: "Recall", match: "Matching pairs", listen: "Listen and pick", mix: "Mixed practice", check: "Section checkpoint" },
-    en: { recall: "ทบทวนคำ", match: "จับคู่", listen: "ฟังแล้วเลือก", mix: "ฝึกรวม", check: "ทดสอบท้ายหมวด" },
+    th: { recall: "Recall", match: "Matching pairs", listen: "Listen and pick", type: "Type from memory", build: "Build sentences", fill: "Fill in the blank", mix: "Mixed practice", check: "Section checkpoint" },
+    en: { recall: "ทบทวนคำ", match: "จับคู่", listen: "ฟังแล้วเลือก", type: "พิมพ์จากความจำ", build: "แต่งประโยค", fill: "เติมคำที่หายไป", mix: "ฝึกรวม", check: "ทดสอบท้ายหมวด" },
   };
-  const ICONS = { recall: "🧠", match: "🔗", listen: "🎧", mix: "🎯", check: "🏆" };
+  const ICONS = { recall: "🧠", match: "🔗", listen: "🎧", type: "⌨️", build: "🧱", fill: "✏️", mix: "🎯", check: "🏆" };
   /* Every section has at least MIN lessons: short ones end with practice on their own material. */
   const fill = (course, sections) => sections.forEach((s, si) => {
     const pool = [...new Set(s.lessons.flatMap((l) => l.items))];
@@ -128,6 +141,52 @@
       s.lessons.push({ id: `${s.lessons[0].id}-${mode}${seen[mode]}`, title: NAMES[course][mode] + (seen[mode] > 1 ? " " + seen[mode] : ""), icon: ICONS[mode], kind: "practice", mode, items: pool });
     }
   });
+  /* Practice in every section, next to what it practices: words after the word lessons, sentences after the
+   * sentence lessons, and everything at the end. Lessons that fill() already added are kept as they are. */
+  const WORDS = ["word", "enword"], SENTS = ["sent", "ensent"], FLAT = ["tone", "mark", "vowel", "pair"];
+  const practice = (course, sections) => sections.forEach((s) => {
+    const pool = [...new Set(s.lessons.flatMap((l) => l.items))];
+    if (pool.length < 5) return;
+    const only = (kinds) => pool.filter((it) => kinds.includes(it.kind));
+    const words = only(WORDS), sents = only(SENTS), script = pool.filter((it) => ![...WORDS, ...SENTS, ...FLAT].includes(it.kind));
+    const first = s.lessons[0].id, has = (mode) => s.lessons.some((l) => l.mode === mode);
+    const make = (modes, items) => modes.filter((m) => !has(m)).map((mode) => ({ id: `${first}-${mode}1`, title: NAMES[course][mode], icon: ICONS[mode], kind: "practice", mode, items }));
+    /* Put lessons after the last one made only of these kinds of item. */
+    const after = (kinds, lessons) => {
+      let at = -1;
+      s.lessons.forEach((l, i) => { if (!l.kind && l.items.length && l.items.every((it) => kinds.includes(it.kind))) at = i; });
+      s.lessons.splice(at + 1 || s.lessons.length, 0, ...lessons);
+    };
+    if (words.length >= 5) after(WORDS, make(["match", "listen", "recall"], words));
+    if (sents.length >= 4) after(SENTS, make(["fill", "build"], sents));
+    const end = [...(script.length >= 5 ? make(["match", "listen", "recall"], script) : []), ...(words.length >= 5 ? make(["type"], words) : []), ...make(["mix"], pool)];
+    const check = s.lessons.findIndex((l) => l.mode === "check");
+    s.lessons.splice(check < 0 ? s.lessons.length : check, 0, ...end);
+    s.lessons.push(...make(["check"], pool));
+  });
+  /* After every three word sections, a section that brings them back together. */
+  const REVIEW = {
+    th: { title: (n) => "Review " + n, can: (names) => `I still remember: ${names.join(", ")}.` },
+    en: { title: (n) => "ทบทวนครั้งที่ " + n, can: (names) => `ฉันยังจำเรื่องเหล่านี้ได้: ${names.join(", ")}` },
+  };
+  function reviews(course, sections) {
+    const ends = ((g.GOALS || {})[course] || { levels: [] }).levels.map((l) => l.last), out = [];
+    let group = [], n = 0;
+    for (const s of sections) {
+      out.push(s);
+      if (s.abc) continue;
+      group.push(s);
+      if (ends.includes(s.title)) { group = []; continue; } /* the level's checkpoint covers these */
+      if (group.length < 3) continue;
+      const pool = [...new Set(group.flatMap((x) => x.lessons.flatMap((l) => l.items)))], words = pool.filter((it) => WORDS.includes(it.kind)), sents = pool.filter((it) => SENTS.includes(it.kind));
+      const id = "rev-" + group[0].lessons[0].id;
+      const lesson = (mode, items, k) => ({ id: `${id}-${mode}${k}`, title: NAMES[course][mode] + (k > 1 ? " " + k : ""), icon: ICONS[mode], kind: "practice", mode, items });
+      const lessons = [...(words.length >= 5 ? [lesson("match", words, 1), lesson("listen", words, 1)] : []), lesson("fill", sents, 1), ...(words.length >= 5 ? [lesson("recall", words, 1), lesson("type", words, 1)] : []), lesson("build", sents, 1), lesson("mix", pool, 1), lesson("mix", pool, 2), lesson("check", pool, 1)];
+      out.push({ title: REVIEW[course].title(++n), can: REVIEW[course].can(group.map((x) => x.title)), lessons, abc: false, review: true });
+      group = [];
+    }
+    return out;
+  }
   const paint = (s) => s.map((x, i) => ({ ...x, color: colors[i % colors.length] }));
   /* Each section's "can do" goal and level; a checkpoint test ends each level (js/data/goals.js). */
   const CHECK = { th: (id, name) => `${id} checkpoint: ${name}`, en: (id, name) => `ทดสอบระดับ ${id}: ${name}` };
@@ -136,7 +195,7 @@
     if (!G) return;
     let at = 0, mine = [];
     for (const s of sections) {
-      s.can = G.can[s.title] || null;
+      s.can = s.can || G.can[s.title] || ((g.CANS || {})[course] || {})[s.title] || null;
       if (s.abc) continue;
       const lvl = G.levels[at];
       if (!lvl) continue;
@@ -148,8 +207,10 @@
       at++; mine = [];
     }
   }
-  const th = thPath(), en = enPath();
+  let th = thPath(), en = enPath();
   fill("th", th); fill("en", en);
+  practice("th", th); practice("en", en);
+  th = reviews("th", th); en = reviews("en", en);
   levels("th", th); levels("en", en);
   g.PATH = { th: paint(th), en: paint(en), items, levels: { th: (g.GOALS || {}).th, en: (g.GOALS || {}).en } };
 })(typeof window !== "undefined" ? window : globalThis);

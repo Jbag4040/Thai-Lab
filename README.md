@@ -12,7 +12,7 @@ Use port 8080: it is the only localhost origin the account server accepts.
 
 ## What is in it
 
-- **A lesson path** for each course (221 Thai lessons, 199 English, at least 8 in every section): short lessons that show new things
+- **A lesson path** for each course (72 sections and 1,021 lessons for Thai, 69 and 993 for English; about 950 words): short lessons that show new things
   one at a time and then drill them. Wrong answers come back before the lesson ends.
 - **Thai course**: themed words, sentences and conversations, decodable reading lessons that add a few
   letters at a time, the tone rules, grammar, intermediate and advanced reading.
@@ -24,7 +24,10 @@ Use port 8080: it is the only localhost origin the account server accepts.
 - The tabs stay on screen in lessons. Back looks at earlier steps without scoring them again; the ☰ menu has the
   next and previous lessons and Start over.
 - An unfinished lesson is kept (`js/resume.js`) and synced: it reopens at the same step, on any device.
-- **Practice** tab: review, words, sentences, reading, letters, tones, listening and matching sessions.
+- Every section mixes in **practice lessons** (matching, listening, recall, typing, building sentences, filling a
+  blank, mixed, checkpoint), and a **review section** follows every three word sections. Both are added by `js/path.js`.
+- **Practice** tab: review, words, sentences, tones, listening, matching, fill in the blank, numbers, a 30-question
+  mix, and a session on any topic.
 - Each section has an "I can…" goal; sections are grouped into levels aimed at A1, A2 and B1
   (`js/data/goals.js`), and each level ends with a checkpoint test (80% to pass) and a printable certificate.
 - A daily **tone gym** (`TONE_SETS` in `js/data/goals.js`): words that differ only by tone, heard in every
@@ -36,7 +39,9 @@ Use port 8080: it is the only localhost origin the account server accepts.
 - **AI** tab (signed-in users): conversation practice, writing correction, fresh drills, and a "Why?"
   button on answers. See below.
 
-`js/path.js` decides the lesson order; content lives in `js/data/`.
+`js/path.js` decides the lesson order; content lives in `js/data/`. To add a section, add a theme to one of the
+`bank` files (the format is at the top of `bank4.js`) and its id to both lists in `js/path.js`. The tests check tones
+against the spelling, that every word is in the dictionary, and that no word is used before it is taught.
 
 ## Pictures
 

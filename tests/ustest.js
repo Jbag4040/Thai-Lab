@@ -12,7 +12,7 @@ const files = [];
 files.push("worker/src/worker.js", "index.html");
 const BRITISH = [
   /\u{1F1EC}\u{1F1E7}/u, /en-GB/, /\b(colour|favour|flavour|neighbour|behaviour|honour|humour)/i, /\b(centre|metre|litre|theatre|programme|cheque|grey|mould|pyjamas|jewellery|tyre)s?\b/i,
-  /\b(practise|practising|travell(ing|ed|er)|cancell(ing|ed)|learnt|spelt|whilst|maths|mum)\b/i, /(roman|recogn|organ|real|apolog|memor|special)is(e|ed|es|ing|ation)\b/i, /analys(e|ed|er|ing)\b/i,
+  /\b(practise|practising|travell(ing|ed|er)|cancell(ing|ed)|learnt|spelt|whilst|maths)\b/i, /(?<![;-])\bmum\b/i, /* not the romanized มุม */ /(roman|recogn|organ|real|apolog|memor|special)is(e|ed|es|ing|ation)\b/i, /analys(e|ed|er|ing)\b/i,
   /\b(trousers|pupils?|lorry|petrol|pavement|rubbish|autumn|fortnight|postcode|aeroplane|football|cinema|queueing)\b/i, /\bthe lift\b/i, /\bshall (we|I)\b/i, /แซด\|/,
 ];
 let checks = 0, fails = 0;

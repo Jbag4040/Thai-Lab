@@ -133,6 +133,8 @@ a.chip.labs{flex-direction:row;gap:5px;color:inherit;text-decoration:none;font-s
 .sheet.past{background:var(--soft);border-color:var(--line)}
 /* while typing on a phone the keyboard needs the room */
 @media (max-width:600px){body:has(.lesson input:focus) .tabs{display:none}body:has(.lesson input:focus) .lesson .foot{bottom:0}}
+.blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--main);height:1.1em;vertical-align:baseline}.gap{font-size:1.25rem;font-weight:700;line-height:1.7;margin-top:12px}
+.topics{margin:22px 0}.topics summary{cursor:pointer;font-weight:800;font-size:1.15rem;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}
 /* ── unfinished lessons ── */
 .partbar{display:block;width:76px;height:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:10px}.partbar i{display:block;height:100%;background:var(--c)}
 /* ── today card and folding sections ── */
