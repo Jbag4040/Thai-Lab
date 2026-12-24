@@ -21,7 +21,7 @@ Use port 8080: it is the only localhost origin the account server accepts.
 - Stars, XP, daily goal and streak; spaced review (the same ladder as Latin Lab); a letters chart,
   letter tracing, a tone checker, export and import.
 
-- **Practise** tab: review, words, sentences, reading, letters, tones, listening and matching sessions.
+- **Practice** tab: review, words, sentences, reading, letters, tones, listening and matching sessions.
 - Each section has an "I can…" goal; sections are grouped into levels aimed at A1, A2 and B1
   (`js/data/goals.js`), and each level ends with a checkpoint test (80% to pass) and a printable certificate.
 - A daily **tone gym** (`TONE_SETS` in `js/data/goals.js`): words that differ only by tone, heard in every
@@ -68,12 +68,12 @@ saves nothing. "Labs" in the top bar (on a phone: first screen and Me tab) goes 
 
 ## Limits worth knowing
 
-- **AI answers can be wrong**, especially Thai tones and romanisation.
+- **AI answers can be wrong**, especially Thai tones and romanization.
 
 - **Audio is the device's own speech voice.** Without a Thai voice installed, listening exercises are
   skipped. There is no pronunciation scoring or recording.
 - **The content has not been reviewed by a native Thai speaker.** `tests/tonetest.js` checks that the
-  romanised tones match the spelling rules; it cannot check meaning or naturalness.
+  romanized tones match the spelling rules; it cannot check meaning or naturalness.
 - **Advanced is a start, not a full level**: a few formal sentences and one reading per course.
 - **Much of the newer content was written for this app** and needs the same native-speaker check,
   especially the Thai spellings of English sounds.

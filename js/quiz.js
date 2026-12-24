@@ -69,7 +69,7 @@
       return { ...q, ask: t.whatMeans, big: front, say, answer: back, options: closeOptions(back, others.map((x) => (en ? x.th : x.en))), note };
     }
     if (it.kind === "tone") {
-      const w = it.w, a = Thai.analyse(w.syl);
+      const w = it.w, a = Thai.analyze(w.syl);
       return { ...q, ask: t.whichTone, big: it.rules ? w.th : audio ? undefined : w.rom, hear: !it.rules && audio ? w.th : undefined, say: w.th, answer: t.tones[a.tone], options: Object.values(t.tones),
         note: `${w.th} ${w.rom} (${w.en}): ${a.cls} class, ${a.live ? "live" : "dead"}${a.mark ? ", " + a.mark : ""} → ${a.tone}` };
     }
@@ -137,7 +137,7 @@
   }
 
   const norm = (s, joiner) => (joiner ? s.toLowerCase().replace(/[.?!,']/g, "").replace(/\s+/g, " ").trim() : s.replace(/[\s.?!,]/g, ""));
-  /* Typed romanisation: tone marks, dashes and doubled letters do not count, and bp/dt may be typed as p/t. */
+  /* Typed romanization: tone marks, dashes and doubled letters do not count, and bp/dt may be typed as p/t. */
   const skel = (s) => bare(s).replace(/ee/g, "i").replace(/bp/g, "p").replace(/dt/g, "t").replace(/[^a-z]/g, "").replace(/(.)\1+/g, "$1");
   const eng = (s) => s.toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
   function dist(a, b) {
@@ -157,7 +157,7 @@
       if (q.joiner) return loose(eng(given), eng(q.answer));
       return !thaiText(given) && q.rom ? loose(skel(given), skel(q.rom)) : { ok: false };
     }
-    /* Thai course: romanisation typed; English course: the English word. */
+    /* Thai course: romanization typed; English course: the English word. */
     if (q.type === "type") return q.id.startsWith("th.") ? loose(skel(given), skel(q.answer)) : loose(eng(given), eng(q.answer));
     if (q.type === "speak") {
       const heard = given.split("\n").map((x) => (thaiText(q.answer) ? x.replace(/\s/g, "") : eng(x)));

@@ -10,7 +10,7 @@ READ_TH.forEach((p, i) => {
   known += p.adds;
   for (const w of p.words) {
     for (const ch of w.th) ok(known.includes(ch), `reading ${i}: ${w.th} uses ${ch} before it is taught`);
-    const a = Thai.analyseWord(w.syl), r = w.rom.split("-");
+    const a = Thai.analyzeWord(w.syl), r = w.rom.split("-");
     ok(a.length === r.length && a.every((x, n) => x && x.tone === Thai.romTone(r[n])), "tone " + w.th + " " + w.rom);
   }
 });
@@ -67,12 +67,12 @@ for (const course of ["th", "en"]) {
 /* Tone gym: each word's marked tone matches what the Thai spelling rules give. */
 for (const set of globalThis.TONE_SETS) {
   ok(new Set(set.map((x) => Thai.romTone(x[1]))).size === set.length, "tone set has different tones: " + set.map((x) => x[0]));
-  for (const [th, rom] of set) { const a = Thai.analyse(th); ok(a && a.tone === Thai.romTone(rom), `tone gym ${th} ${rom} (${a && a.tone})`); }
+  for (const [th, rom] of set) { const a = Thai.analyze(th); ok(a && a.tone === Thai.romTone(rom), `tone gym ${th} ${rom} (${a && a.tone})`); }
 }
 for (const course of ["th", "en"]) for (const s of PATH[course].filter((x) => !x.abc)) for (const l of s.lessons) {
   ok(l.kind !== "story", `${course} ${l.id}: reading belongs in the alphabet area`);
   ok(!l.items.some((x) => ["cons", "vowel", "mark", "read", "alpha", "enread"].includes(x.kind) || x.rules), `${course} ${l.id}: script lesson on the word path`);
 }
-for (const it of Quiz.items.values()) if (it.kind === "word") ok(it.w.rom, it.w.th + " has no romanisation");
+for (const it of Quiz.items.values()) if (it.kind === "word") ok(it.w.rom, it.w.th + " has no romanization");
 console.log(`${checks} checks, ${fails} failures`);
 process.exit(fails ? 1 : 0);

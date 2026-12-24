@@ -1,4 +1,4 @@
-/* Every romanisation must carry the tones the spelling rules predict, and every word a
+/* Every romanization must carry the tones the spelling rules predict, and every word a
  * sentence uses must be in the dictionary. */
 "use strict";
 require("../js/thai.js");
@@ -10,7 +10,7 @@ let fails = 0, checks = 0;
 const ok = (c, msg) => { checks++; if (!c) { fails++; console.log("FAIL " + msg); } };
 
 for (const w of DICT.WORDS.values()) {
-  const got = Thai.analyseWord(w.syl);
+  const got = Thai.analyzeWord(w.syl);
   const rom = w.rom.split("-");
   ok(got.length === rom.length, `${w.th} ${w.syl} / ${w.rom}: syllable count`);
   got.forEach((a, i) => ok(a && rom[i] && a.tone === Thai.romTone(rom[i]), `${w.th} [${w.syl.split("|")[i]}] rule=${a && a.tone} written=${rom[i]}`));

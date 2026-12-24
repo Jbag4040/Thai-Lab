@@ -39,7 +39,7 @@
     const theme = (id) => THEMES.find((t) => t.id === id);
     const old = (id) => COURSE_TH.find((u) => u.id === id);
     const tone = (id, title, rules) => {
-      const pool = [...DICT.WORDS.values()].filter((w) => !w.syl.includes("|") && Thai.analyse(w.syl));
+      const pool = [...DICT.WORDS.values()].filter((w) => !w.syl.includes("|") && Thai.analyze(w.syl));
       const picks = pool.filter((_, i) => i % Math.max(1, Math.floor(pool.length / 12)) === 0).slice(0, 12);
       return { id, title, icon: "🎵", tip: old(rules ? "tone-rules" : "tones-ear").notes.join("\n"), items: picks.map((w) => add({ id: (rules ? "th.tr." : "th.t.") + w.th, kind: "tone", w, rules })) };
     };

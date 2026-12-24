@@ -1,5 +1,5 @@
 /* The shared dictionary. Both courses draw on it.
- * Each line: Thai split into syllables with "|" ; romanisation ; English ; English sound written in Thai
+ * Each line: Thai split into syllables with "|" ; romanization ; English ; English sound written in Thai
  * "^" after a syllable = it takes its tone class from the consonant before it (อักษรนำ). */
 (function (g) {
   "use strict";
@@ -63,7 +63,7 @@
 
   add("food", `
 ข้าว;khâao;rice;ไรซ์
-น้ำ;náam;water;วอ-เทอร์
+น้ำ;náam;water;วอ-เดอร์
 ปลา;bplaa;fish;ฟิช
 ไก่;gài;chicken;ชิค-เคิน
 หมู;mǔu;pork;พอร์ค
@@ -80,19 +80,19 @@
 
   add("places", `
 บ้าน;bâan;house / home;เฮาส์
-ร้าน;ráan;shop;ช็อป
+ร้าน;ráan;store;สโตร์
 ต|ลาด^;dtà-làat;market;มาร์-เก็ต
 โรง|เรียน;roong-riian;school;สคูล
 โรง|แรม;roong-raaem;hotel;โฮ-เทล
-โรง|พ|ยา|บาล;roong-phá-yaa-baan;hospital;ฮอส-พิ-ทอล
+โรง|พ|ยา|บาล;roong-phá-yaa-baan;hospital;ฮอส-พิ-เดิล
 วัด;wát;temple;เทม-เพิล
-ห้อง|น้ำ;hâawng-náam;bathroom;บาธ-รูม
+ห้อง|น้ำ;hâawng-náam;bathroom;แบธ-รูม
 รถ;rót;car;คาร์
 รถ|ไฟ;rót-fai;train;เทรน
 เรือ;ruuea;boat;โบท
 ส|นาม^|บิน;sà-nǎam-bin;airport;แอร์-พอร์ต
 ถ|นน^;thà-nǒn;road;โรด
-เมือง;muueang;city / town;ซิ-ที่`);
+เมือง;muueang;city / town;ซิ-ดี้`);
 
   add("time", `
 วัน;wan;day;เดย์
@@ -137,18 +137,18 @@
 หนาว;nǎao;cold (weather);โคลด์
 แพง;phaaeng;expensive;เอ็กซ์-เพน-ซีฟ
 ถูก;thùuk;cheap / correct;ชีพ
-สวย;sǔuai;beautiful;บิว-ทิ-ฟูล
+สวย;sǔuai;beautiful;บิว-ดิ-ฟูล
 เหนื่อย;nùueai;tired;ไท-เอิร์ด
-เร็ว;reo;fast;ฟาสต์
+เร็ว;reo;fast;แฟสต์
 ช้า;cháa;slow;สโลว์
 มาก;mâak;very / much;เว-รี่
-น้อย;náwy;little / few;ลิท-เทิล
-ใหม่;mài;new;นิว
+น้อย;náwy;little / few;ลิ-เดิล
+ใหม่;mài;new;นู
 เก่า;gào;old (thing);โอลด์
 ส|นุก^;sà-nùk;fun;ฟัน`);
 
   add("colors", `
-สี;sǐi;colour;คัล-เลอร์
+สี;sǐi;color;คัล-เลอร์
 แดง;daaeng;red;เรด
 เขียว;khǐiao;green;กรีน
 ขาว;khǎao;white;ไวท์
@@ -198,7 +198,7 @@
 กว่า;gwàa;more than;แดน
 ที่|สุด;thîi-sùt;the most;โมสท์
 ก่อน;gàawn;before;บิ-ฟอร์
-หลัง;lǎng;after / back;อาฟ-เทอร์
+หลัง;lǎng;after / back;แอฟ-เทอร์
 แม้|ว่า;máae-wâa;although;ออล-โธ
 ซึ่ง;sûeng;which (formal);วิช
 โดย;dooi;by;บาย
@@ -207,7 +207,7 @@
 ใบ;bai;classifier: cups, bags, tickets;แคลส-ซิ-ไฟ-เออร์
 คัน;khan;classifier: vehicles;แคลส-ซิ-ไฟ-เออร์
 เล่ม;lêm;classifier: books;แคลส-ซิ-ไฟ-เออร์
-แก้ว;gâaeo;glass (of);กลาส
+แก้ว;gâaeo;glass (of);แกลส
 จาน;jaan;plate (of);เพลท
 หนัง|สือ;nǎng-sǔue;book;บุ๊ค
 หมา;mǎa;dog;ด็อก

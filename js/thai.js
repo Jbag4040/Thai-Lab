@@ -1,10 +1,10 @@
 /* The Thai writing system: letters, vowels, and the rules that turn a written syllable
- * into a tone. The tone engine is used twice: by the syllable analyser in the app, and by
- * tests/tonetest.js, which checks every hand-written romanisation against it. */
+ * into a tone. The tone engine is used twice: by the syllable analyzer in the app, and by
+ * tests/tonetest.js, which checks every hand-written romanization against it. */
 (function (g) {
   "use strict";
 
-  /* letter | class | initial | final | name word | romanised word | meaning | Thai-lab group */
+  /* letter | class | initial | final | name word | romanized word | meaning | Thai-lab group */
   const C = `ก|mid|g|k|ไก่|gài|chicken
 ข|high|kh|k|ไข่|khài|egg
 ฃ|high|kh|k|ขวด|khùuat|bottle (obsolete letter)
@@ -60,7 +60,7 @@
   });
   const BY = new Map(CONSONANTS.map((c) => [c.ch, c]));
 
-  /* written around อ | romanised | length | English-speaker hint */
+  /* written around อ | romanized | length | English-speaker hint */
   const VOWELS = `อะ|a|short|u in "cut"
 อา|aa|long|a in "father"
 อิ|i|short|i in "sit"
@@ -75,10 +75,10 @@
 แอ|aae|long|a in "cat", held
 โอะ|o|short|o in "note", clipped
 โอ|oo|long|o in "go", without the glide
-เอาะ|aw|short|o in British "hot"
+เอาะ|aw|short|aw in "law", clipped
 ออ|aaw|long|aw in "law"
-เออะ|oe|short|like "er", clipped
-เออ|ooe|long|er in British "her"
+เออะ|oe|short|u in "burn" without the r, clipped
+เออ|ooe|long|the same, held
 เอียะ|ia|short|"ee-a", clipped
 เอีย|iia|long|ea in "ear"
 เอือะ|uea|short|"ue-a", clipped
@@ -96,12 +96,12 @@
   const isCons = (ch) => BY.has(ch);
 
   /**
-   * Analyse one written syllable. A trailing "^" means the syllable borrows its class
+   * Analyze one written syllable. A trailing "^" means the syllable borrows its class
    * from the leading consonant before it (อักษรนำ, as in ตลาด); pass that class in `lead`.
    * Returns { cls, length, ending: "open"|"sonorant"|"stop", live, mark, tone }.
    * It covers regular spellings; words like ก็ are deliberately not handled.
    */
-  function analyse(written, lead) {
+  function analyze(written, lead) {
     let s = written.replace(/\^$/, "");
     const borrowed = written !== s;
     s = s.replace(/[ก-ฮ][\u0E34\u0E38]?\u0E4C/g, "");      // silenced letters
@@ -155,16 +155,16 @@
   }
 
   /** Tones for a word written as syllables joined by "|". */
-  function analyseWord(parts) {
+  function analyzeWord(parts) {
     let lead = null;
     return parts.split("|").map((p) => {
-      const a = analyse(p, lead);
+      const a = analyze(p, lead);
       lead = a ? a.cls : null;
       return a;
     });
   }
 
-  /** The tone a romanised syllable is marked with. */
+  /** The tone a romanized syllable is marked with. */
   function romTone(syl) {
     const d = syl.normalize("NFD");
     if (d.includes("\u0300")) return "low";
@@ -174,5 +174,5 @@
     return "mid";
   }
 
-  g.Thai = { CONSONANTS, VOWELS, TONES, BY, analyse, analyseWord, toneFor, romTone };
+  g.Thai = { CONSONANTS, VOWELS, TONES, BY, analyze, analyzeWord, toneFor, romTone };
 })(typeof window !== "undefined" ? window : globalThis);

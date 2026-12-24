@@ -12,7 +12,7 @@ m;ครอบครัว ของ คุณ มี กี่ คน ครั
 f;มี ห้า คน ค่ะ;There are five
 m;คุณ มี พี่ ไหม ครับ;Do you have an older sibling?
 f;มี พี่ หนึ่ง คน ค่ะ;I have one older sibling
-m;พี่ ทำงาน อะไร ครับ;What work does your sibling do?
+m;พี่ ทำงาน อะไร ครับ;What does your sibling do for work?
 f;เป็น หมอ ค่ะ;A doctor`);
   talk("food", `
 f;คุณ หิว ไหม คะ;Are you hungry?
@@ -29,11 +29,11 @@ m;คุณ ง่วง ไหม ครับ;Are you sleepy?
 f;ง่วง นิดหน่อย ค่ะ;A little sleepy`);
   talk("weather", `
 m;วันนี้ ร้อน มาก นะ ครับ;It is very hot today
-f;ร้อน มาก ค่ะ อยาก ไป ทะเล;Very hot. I want to go to the sea
+f;ร้อน มาก ค่ะ อยาก ไป ทะเล;Very hot. I want to go to the beach
 m;พรุ่งนี้ ฝน จะ ตก ไหม ครับ;Will it rain tomorrow?
 f;ไม่ ตก ค่ะ อากาศ ดี;No. The weather will be good
-m;ไป ด้วย กัน ไหม ครับ;Shall we go together?
-f;ไป ค่ะ;Yes, let us go`);
+m;ไป ด้วย กัน ไหม ครับ;Do you want to go together?
+f;ไป ค่ะ;Yes, let's go`);
 
   sentences("home", `
 ผม นอน ใน ห้อง;I sleep in the room
@@ -47,7 +47,7 @@ m;ดู ทีวี ครับ;Watching television
 f;กิน ข้าว แล้ว หรือ ยัง คะ;Have you eaten yet?
 m;ยัง ครับ;Not yet`);
   sentences("school", `
-ครู ถาม และ นักเรียน ตอบ;The teacher asks and the pupil answers
+ครู ถาม และ นักเรียน ตอบ;The teacher asks and the student answers
 ผม เขียน ใน สมุด;I write in the notebook
 ข้อสอบ ง่าย มาก;The exam is very easy`);
   talk("school", `
@@ -78,25 +78,25 @@ f;ยัง ค่ะ;Not yet
 m;ผม จะ ไป ร้านยา ให้ ครับ;I will go to the pharmacy for you
 f;ขอบคุณ มาก ค่ะ;Thank you very much`);
   sentences("hotel", `
-ลิฟต์ อยู่ ที่นั่น;The lift is over there
+ลิฟต์ อยู่ ที่นั่น;The elevator is over there
 ห้อง นี้ สวย และ ใหญ่;This room is pretty and big
 ผม จะ พัก สาม คืน;I will stay three nights`);
   talk("hotel", `
-m;ห้อง มี น้ำ อุ่น ไหม ครับ;Does the room have warm water?
+m;ห้อง มี น้ำ อุ่น ไหม ครับ;Does the room have hot water?
 f;มี ค่ะ;Yes, it does
 m;อาหาร เช้า กี่ โมง ครับ;What time is breakfast?
 f;เจ็ด โมง ค่ะ;Seven o'clock
 m;ขอบคุณ ครับ;Thank you`);
   sentences("hobbies", `
 ผม ว่ายน้ำ ทุก เช้า;I swim every morning
-เรา ชอบ ดู หนัง;We like watching films
+เรา ชอบ ดู หนัง;We like watching movies
 เพลง นี้ เพราะ มาก;This song is very beautiful`);
   talk("hobbies", `
 m;คุณ ชอบ ฟัง เพลง ไหม ครับ;Do you like listening to music?
 f;ชอบ มาก ค่ะ;Very much
 m;คุณ ร้องเพลง ได้ ไหม ครับ;Can you sing?
 f;ได้ นิดหน่อย ค่ะ;A little
-m;เรา ไป ร้องเพลง กัน นะ ครับ;Let us go and sing`);
+m;เรา ไป ร้องเพลง กัน นะ ครับ;Let's go sing`);
   sentences("phone", `
 เบอร์ ของ ผม อยู่ ใน โทรศัพท์;My number is in the phone
 ส่ง ข้อความ มา นะ;Send me a message
@@ -113,8 +113,8 @@ f;ซื้อ ผลไม้ ด้วย นะ คะ;Buy some fruit too`);
 เรา ลอย กระทง ที่ แม่น้ำ;We float a krathong on the river`);
   talk("festival", `
 m;คุณ เคย ไป ลอยกระทง ไหม ครับ;Have you ever been to Loy Krathong?
-f;เคย ค่ะ สนุก มาก;Yes. It was great fun
-m;ปี นี้ ไป ด้วย กัน ไหม ครับ;Shall we go together this year?
+f;เคย ค่ะ สนุก มาก;Yes. It was a lot of fun
+m;ปี นี้ ไป ด้วย กัน ไหม ครับ;Do you want to go together this year?
 f;ไป ค่ะ ไป ที่ไหน คะ;Yes. Where?
 m;ที่ แม่น้ำ ใกล้ วัด ครับ;At the river near the temple`);
 
@@ -124,7 +124,7 @@ m;ที่ แม่น้ำ ใกล้ วัด ครับ;At the river 
 กา|แฟ;gaa-faae;coffee;คอฟ-ฟี
 หรือ;rǔue;or;ออร์
 ยัง;yang;yet / still;เย็ท
-ตอบ;dtàawp;answer;อาน-เซอร์
+ตอบ;dtàawp;answer;แอน-เซอร์
 เขียน;khǐian;write;ไรท์
 เที่ยง;thîiang;noon;นูน
 ให้;hâi;give / for;กิฟ
@@ -142,7 +142,7 @@ m;ที่ แม่น้ำ ใกล้ วัด ครับ;At the river 
   const S = (id, level, th, en, textTh, textEn, qEn, qTh) => g.STORIES.push({ id, level, title: { th, en }, th: textTh, en: textEn, qEn, qTh });
   S("st-morning", 2, "Story: my morning", "เรื่องสั้น: ตอนเช้าของฉัน",
     "ผมตื่นหกโมงเช้า ผมอาบน้ำแล้วกินข้าว ผมดื่มกาแฟหนึ่งแก้ว แล้วเดินไปทำงาน ที่ทำงานอยู่ใกล้บ้าน",
-    "I wake up at six in the morning. I bathe and then eat. I drink one cup of coffee and then walk to work. My workplace is near my house.",
+    "I wake up at six in the morning. I take a shower and then eat. I drink one cup of coffee and then walk to work. My workplace is near my house.",
     [["What time does he wake up?", ["Six", "Seven", "Eight"]], ["How does he get to work?", ["He walks", "By train", "By car"]]],
     [["เขาตื่นกี่โมง", ["หกโมง", "เจ็ดโมง", "แปดโมง"]], ["เขาไปทำงานอย่างไร", ["เดิน", "นั่งรถไฟ", "ขับรถ"]]]);
   S("st-cat", 2, "Story: where is the cat?", "เรื่องสั้น: แมวอยู่ที่ไหน",
@@ -157,8 +157,8 @@ m;ที่ แม่น้ำ ใกล้ วัด ครับ;At the river 
     [["ผู้เขียนรอที่ไหน", ["ร้านกาแฟ", "โรงเรียน", "วัด"]], ["ใครให้ยืมร่ม", ["เพื่อน", "แม่", "เจ้าของร้าน"]]]);
   S("st-phone", 3, "Story: the lost phone", "เรื่อง: โทรศัพท์หาย",
     "พี่ชายทำโทรศัพท์หายบนรถไฟ เขาโทรเข้าเบอร์ตัวเองจากโทรศัพท์ของเพื่อน มีผู้หญิงคนหนึ่งรับสาย เธอบอกว่าจะรอเขาที่สถานีถัดไป เขาขอบคุณเธอหลายครั้ง",
-    "My older brother lost his phone on the train. He rang his own number from a friend's phone. A woman answered. She said she would wait for him at the next station. He thanked her many times.",
-    [["Where did he lose it?", ["On a train", "In a shop", "At home"]], ["Who answered the call?", ["A woman", "His friend", "A police officer"]]],
+    "My older brother lost his phone on the train. He called his own number from a friend's phone. A woman answered. She said she would wait for him at the next station. He thanked her many times.",
+    [["Where did he lose it?", ["On a train", "In a store", "At home"]], ["Who answered the call?", ["A woman", "His friend", "A police officer"]]],
     [["เขาทำโทรศัพท์หายที่ไหน", ["บนรถไฟ", "ในร้าน", "ที่บ้าน"]], ["ใครรับสาย", ["ผู้หญิงคนหนึ่ง", "เพื่อน", "ตำรวจ"]]]);
   S("st-health", 4, "Reading: sleep", "บทอ่าน: การนอนหลับ",
     "การนอนหลับที่เพียงพอช่วยให้ร่างกายแข็งแรงและความจำดีขึ้น ผู้ใหญ่ส่วนมากควรนอนอย่างน้อยวันละเจ็ดชั่วโมง การใช้โทรศัพท์ก่อนนอนอาจทำให้หลับยาก จึงควรวางโทรศัพท์ก่อนเข้านอนสักครู่",
@@ -172,8 +172,8 @@ m;ที่ แม่น้ำ ใกล้ วัด ครับ;At the river 
     [["คำว่ากินข้าวมักหมายถึงอะไร", ["การกินอาหารทั่วไป", "กินแต่ข้าว", "การทำอาหาร"]], ["ถามว่ากินข้าวหรือยังเพื่ออะไร", ["แสดงความห่วงใย", "ขายอาหาร", "ถามเวลา"]]]);
   S("st-market-city", 4, "Reading: night markets", "บทอ่าน: ตลาดกลางคืน",
     "ตลาดกลางคืนเป็นที่นิยมในหลายจังหวัด เพราะอากาศตอนเย็นไม่ร้อนมาก และคนเลิกงานแล้ว พ่อค้าแม่ค้าขายทั้งอาหาร เสื้อผ้า และของใช้ นักท่องเที่ยวจำนวนมากมาเดินเล่นและชิมอาหารท้องถิ่น",
-    "Night markets are popular in many provinces, because evenings are not too hot and people have finished work. Traders sell food, clothes and household goods. Many tourists come to stroll and taste local food.",
-    [["Why are they popular in the evening?", ["It is cooler and work is over", "Food is free", "Shops are closed all day"]], ["What do tourists do there?", ["Stroll and taste food", "Sleep", "Work"]]],
+    "Night markets are popular in many provinces, because evenings are not too hot and people have finished work. Traders sell food, clothes, and household goods. Many tourists come to stroll and taste local food.",
+    [["Why are they popular in the evening?", ["It is cooler and work is over", "Food is free", "Stores are closed all day"]], ["What do tourists do there?", ["Stroll and taste food", "Sleep", "Work"]]],
     [["ทำไมตลาดกลางคืนเป็นที่นิยม", ["อากาศไม่ร้อนมากและเลิกงานแล้ว", "อาหารฟรี", "ร้านปิดทั้งวัน"]], ["นักท่องเที่ยวทำอะไร", ["เดินเล่นและชิมอาหาร", "นอน", "ทำงาน"]]]);
   S("st-manners", 4, "Reading: Thai manners", "บทอ่าน: มารยาทไทย",
     "การไหว้เป็นการทักทายที่สุภาพในสังคมไทย โดยปกติผู้ที่อายุน้อยกว่าจะไหว้ผู้ใหญ่ก่อน นอกจากนี้ คนไทยถือว่าศีรษะเป็นของสูง จึงไม่ควรจับศีรษะผู้อื่นโดยไม่ได้รับอนุญาต และควรถอดรองเท้าก่อนเข้าบ้าน",

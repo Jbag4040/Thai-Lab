@@ -28,7 +28,7 @@ V|วี|ฟ (ก้อง)|van|รถตู้
 W|ดับเบิลยู|ว|water|น้ำ
 X|เอกซ์|กซ์|box|กล่อง
 Y|วาย|ย|yellow|สีเหลือง
-Z|แซด|ซ (ก้อง)|zebra|ม้าลาย`.split("\n").map((l) => { const [ch, name, sound, word, mean] = l.split("|"); return { ch, name, sound, word, mean }; });
+Z|ซี (ก้อง)|ซ (ก้อง)|zebra|ม้าลาย`.split("\n").map((l) => { const [ch, name, sound, word, mean] = l.split("|"); return { ch, name, sound, word, mean }; });
 
   const P = (t) => t.trim().split("\n").map((l) => l.split("|"));
 
@@ -52,7 +52,7 @@ three|tree|TH กับ T
 ship|sheep|สระสั้นกับสระยาว
 live|leave|สระสั้นกับสระยาว
 chip|ship|CH กับ SH
-bad|bed|แอ กับ เอะ`), notes: ["ฟังคำแล้วเลือกให้ถูก เสียง th ให้แลบปลายลิ้นแตะฟันบนเบา ๆ"] },
+bad|bed|แอ กับ เอะ`), notes: ["ฟังคำแล้วเลือกให้ถูก เสียง th ให้แลบปลายลิ้นแตะฟันบนเบา ๆ", "คอร์สนี้สอนภาษาอังกฤษแบบอเมริกัน: ออกเสียง r ชัดทุกตำแหน่ง (car, water), t ระหว่างสระออกคล้าย ด เร็ว ๆ (water = วอ-เดอร์), และ a ใน ask, fast, bathroom ออกเสียง แอ"] },
     { id: "endings", level: 0, title: "เสียงท้ายคำและคำควบกล้ำ", pairs: P(`
 rice|rye|มีเสียง s ท้ายคำ
 nine|night|เสียงท้าย n กับ t

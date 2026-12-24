@@ -1,5 +1,5 @@
 /* More vocabulary, plus the sentence and conversation bank both courses share.
- * Words: Thai syllables ; romanisation ; English ; English sound in Thai letters.
+ * Words: Thai syllables ; romanization ; English ; English sound in Thai letters.
  * Sentences and lines: Thai words separated by spaces, each of them in the dictionary. */
 (function (g) {
   "use strict";
@@ -25,7 +25,7 @@
 เตียง;dtiiang;bed;เบด
 จาน;jaan;plate;เพลท
 ชาม;chaam;bowl;โบวล์
-แก้ว;gâaeo;glass;กลาส
+แก้ว;gâaeo;glass;แกลส
 ช้อน;cháawn;spoon;สปูน
 ไฟ;fai;light / fire;ไลท์
 กุญ|แจ;gun-jaae;key;คีย์
@@ -34,7 +34,7 @@
   D.WORDS.delete("โทรศัพท์");
   D.add("clothes", `
 เสื้อ;sûuea;shirt;เชิร์ต
-กาง|เกง;gaang-geeng;trousers;แพนท์ส
+กาง|เกง;gaang-geeng;pants;แพนท์ส
 รอง|เท้า;raawng-tháao;shoes;ชูส์
 หมวก;mùuak;hat;แฮท
 ถุง;thǔng;bag;แบ็ก
@@ -57,14 +57,14 @@
 โกรธ;gròot;angry;แอง-กรี้
 กลัว;gluua;afraid;อะ-เฟรด
 ง่วง;ngûuang;sleepy;สลี-พี
-ป่วย;bpùuai;ill;ซิก
+ป่วย;bpùuai;sick;ซิก
 เจ็บ;jèp;hurt;เฮิร์ท
 สบาย|ดี;sà-baai-dii;fine / well;ไฟน์`);
   const sd = D.TOPICS.feelings[7]; sd.syl = "ส|บาย|ดี";
   D.add("travel", `
 ซ้าย;sáai;left;เลฟท์
 ขวา;khwǎa;right;ไรท์
-ตรง|ไป;dtrong-bpai;straight on;สเตรท ออน
+ตรง|ไป;dtrong-bpai;straight ahead;สเตรท อะ-เฮด
 ใกล้;glâi;near;เนียร์
 ไกล;glai;far;ฟาร์
 ที่|นี่;thîi-nîi;here;เฮียร์
@@ -75,13 +75,13 @@
   D.add("shopping", `
 ราคา;raa-khaa;price;ไพรซ์
 บาท;bàat;baht;บาท
-ลด;lót;reduce;รี-ดิวซ์
+ลด;lót;reduce;ริ-ดูซ
 เอา;ao;take / want;เทค
 ขอ;khǎaw;ask for;พลีส
 จ่าย;jàai;pay;เพย์
 สด;sòt;fresh;เฟรช
 ผล|ไม้;phǒn-lá-máai;fruit;ฟรุต
-กล้วย;glûuai;banana;บะ-นา-นา
+กล้วย;glûuai;banana;บะ-แน-นา
 ส้ม;sôm;orange;ออ-เรนจ์
 มะ|ม่วง;má-mûuang;mango;แมง-โก`);
   const r = D.TOPICS.shopping[0]; r.syl = "รา|คา";
@@ -95,18 +95,18 @@
 นั่ง;nâng;sit;ซิท
 เดิน;dooen;walk;วอล์ค
 วิ่ง;wîng;run;รัน
-ถาม;thǎam;ask;อาสก์
+ถาม;thǎam;ask;แอสก์
 บอก;bàawk;tell;เทล
 เห็น;hěn;see;ซี
 หา;hǎa;look for;ลุค ฟอร์
 เปิด;bpòoet;open;โอ-เพิน
 ปิด;bpìt;close;โคลส
 รอ;raaw;wait;เวท
-อาบ|น้ำ;àap-náam;bathe;เทค อะ บาธ
+อาบ|น้ำ;àap-náam;take a shower;เทค อะ ชาว-เวอร์
 ตื่น;dtùuen;wake up;เวค อัพ
 โมง;moong;o'clock;โอ-คล็อก
 กี่;gìi;how many;ฮาว เมนี
-ครึ่ง;khrûeng;half;ฮาล์ฟ`);
+ครึ่ง;khrûeng;half;แฮฟ`);
 
   const T = (t) => t.trim().split("\n").map((l) => { const [th, en] = l.split(";"); return { th: th.split(" "), en }; });
   /* Conversations: speaker (m or f) ; Thai ; English */
@@ -120,11 +120,11 @@
 ขอบคุณ ค่ะ;Thank you
 ขอโทษ ครับ;I am sorry
 ไม่เป็นไร ค่ะ;Never mind
-สบายดี ไหม;Are you well?
+สบายดี ไหม;How are you?
 ผม สบายดี;I am fine`, `
 m;สวัสดี ครับ;Hello
 f;สวัสดี ค่ะ;Hello
-m;สบายดี ไหม ครับ;Are you well?
+m;สบายดี ไหม ครับ;How are you?
 f;สบายดี ค่ะ ขอบคุณ;I am fine, thank you
 m;ลาก่อน ครับ;Goodbye`),
     theme("people", "People and family", "ผู้คนและครอบครัว", "👨‍👩‍👧", ["people"], `
@@ -157,10 +157,10 @@ f;เอา ค่ะ;I will take them`),
 ขอ น้ำ หนึ่ง แก้ว;A glass of water, please
 ไก่ นี้ อร่อย มาก;This chicken is very tasty
 คุณ กิน เผ็ด ได้ ไหม;Can you eat spicy food?
-เรา ไป กิน ข้าว กัน;Let us go and eat`, `
-m;กิน อะไร ดี ครับ;What shall we eat?
+เรา ไป กิน ข้าว กัน;Let's go eat`, `
+m;กิน อะไร ดี ครับ;What should we eat?
 f;ฉัน อยาก กิน ปลา ค่ะ;I want to eat fish
-m;เผ็ด ได้ ไหม ครับ;Is spicy all right?
+m;เผ็ด ได้ ไหม ครับ;Is spicy okay?
 f;ได้ ค่ะ แต่ ไม่ เผ็ด มาก;Yes, but not very spicy
 m;อร่อย ไหม ครับ;Is it tasty?
 f;อร่อย มาก ค่ะ;Very tasty`),
@@ -190,14 +190,14 @@ m;ไม่ ไกล ครับ เดิน ไป ได้;Not far. You ca
 f;ขอบคุณ มาก ค่ะ;Thank you very much`),
     theme("time", "Time and daily life", "เวลาและกิจวัตร", "⏰", ["time", "verbs"], `
 ผม ตื่น หก โมง;I wake up at six o'clock
-ฉัน อาบน้ำ ตอน เช้า;I bathe in the morning
+ฉัน อาบน้ำ ตอน เช้า;I take a shower in the morning
 เขา ทำงาน ทุก วัน;He works every day
 ตอน เย็น เรา ดู ทีวี;In the evening we watch television
 คุณ นอน กี่ โมง;What time do you go to bed?
 วันนี้ ฉัน ไม่ ทำงาน;Today I am not working`, `
 m;พรุ่งนี้ ว่าง ไหม ครับ;Are you free tomorrow?
 f;ว่าง ค่ะ ทำไม คะ;Yes. Why?
-m;ไป ดู หนัง กัน ไหม ครับ;Shall we go to a film?
+m;ไป ดู หนัง กัน ไหม ครับ;Do you want to see a movie?
 f;ดี ค่ะ กี่ โมง;Good. What time?
 m;หก โมง เย็น ครับ;Six in the evening`),
     theme("describe", "Describing things", "การบรรยายสิ่งต่าง ๆ", "🎨", ["describing", "colors", "animals"], `
@@ -207,7 +207,7 @@ m;หก โมง เย็น ครับ;Six in the evening`),
 หมา วิ่ง เร็ว;The dog runs fast
 รองเท้า ใหม่ แพง;New shoes are expensive
 แมว สี ดำ ของ ใคร;Whose is the black cat?`, `
-f;คุณ ชอบ สี อะไร คะ;What colour do you like?
+f;คุณ ชอบ สี อะไร คะ;What color do you like?
 m;ผม ชอบ สี เขียว ครับ;I like green
 f;เสื้อ ตัว นี้ สวย ไหม คะ;Is this shirt pretty?
 m;สวย ครับ แต่ ใหญ่ มาก;Pretty, but very big
@@ -217,12 +217,12 @@ f;เอา ตัว เล็ก ดี กว่า;The small one is better`)
 ผม ปวด หัว;I have a headache
 น้อง กลัว หมา;My little sibling is afraid of dogs
 ดีใจ ที่ ได้ พบ คุณ;Glad to meet you
-เขา ป่วย ต้อง ไป หา หมอ;He is ill and must see a doctor
+เขา ป่วย ต้อง ไป หา หมอ;He is sick and has to see a doctor
 คุณ เจ็บ ที่ไหน;Where does it hurt?`, `
 m;คุณ เป็น อะไร ครับ;What is wrong?
-f;ฉัน ปวด ท้อง ค่ะ;I have a stomach ache
+f;ฉัน ปวด ท้อง ค่ะ;I have a stomachache
 m;ไป หา หมอ ไหม ครับ;Will you see a doctor?
-f;ไม่เป็นไร ค่ะ อยาก นอน;It is all right. I want to sleep
+f;ไม่เป็นไร ค่ะ อยาก นอน;It is okay. I want to sleep
 m;หาย เร็ว เร็ว นะ ครับ;Get well soon`),
     theme("weather", "Weather and nature", "อากาศและธรรมชาติ", "🌦️", ["weather", "clothes"], `
 วันนี้ อากาศ ดี;The weather is good today
@@ -234,7 +234,7 @@ m;หาย เร็ว เร็ว นะ ครับ;Get well soon`),
 f;ข้างนอก ฝน ตก ไหม คะ;Is it raining outside?
 m;ตก ครับ;Yes, it is
 f;คุณ มี ร่ม ไหม คะ;Do you have an umbrella?
-m;มี ครับ ไป ด้วย กัน;Yes. Let us go together
+m;มี ครับ ไป ด้วย กัน;Yes. Let's go together
 f;ขอบคุณ ค่ะ;Thank you`),
   ];
   D.add("extra2", `
@@ -243,7 +243,7 @@ f;ขอบคุณ ค่ะ;Thank you`),
 บน;bon;on;ออน
 ใน;nai;in;อิน
 ว่าง;wâang;free (not busy);ฟรี
-หนัง;nǎng;film;มูฟ-วี
+หนัง;nǎng;movie;มูฟ-วี
 ที|วี;thii-wii;television;ที-วี
 พบ;phóp;meet;มีท
 ปวด;bpùuat;ache;เอค

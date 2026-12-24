@@ -1,5 +1,5 @@
 /* Meanings for words in the stories that the course does not teach, so a reader can tap any word.
- * Thai, romanisation (same system as the course), English. Not added to lessons or reviews. */
+ * Thai, romanization (same system as the course), English. Not added to lessons or reviews. */
 (function (g) {
   "use strict";
   g.GLOSS = [
@@ -23,7 +23,7 @@
     ["ควร", "khuuan", "should"], ["สม่ำเสมอ", "sà-màm-sà-mǒoe", "regularly"], ["ผิด", "phìt", "wrong"], ["นาที", "naa-thii", "minute"], ["มัก", "mák", "often, tend to"],
     ["สัปดาห์", "sàp-daa", "week"], ["สิ่ง", "sìng", "thing"], ["อดทน", "òt-thon", "be patient"], ["ความอดทน", "khwaam-òt-thon", "patience"], ["พอ", "phaaw", "enough"],
     ["เพียงพอ", "phiiang-phaaw", "enough"], ["ร่างกาย", "râang-gaai", "body"], ["ผู้ใหญ่", "phûu-yài", "adult"], ["ผู้", "phûu", "person (who)"], ["อาจ", "àat", "might"],
-    ["วาง", "waang", "put down"], ["มือถือ", "muue-thǔue", "mobile phone"], ["หมายความ", "mǎai-khwaam", "mean"], ["ทั่วไป", "thûua-bpai", "general"], ["ทั่ว", "thûua", "all over"],
+    ["วาง", "waang", "put down"], ["มือถือ", "muue-thǔue", "cell phone"], ["หมายความ", "mǎai-khwaam", "mean"], ["ทั่วไป", "thûua-bpai", "general"], ["ทั่ว", "thûua", "all over"],
     ["ห่วงใย", "hùuang-yai", "care about"], ["ละเอียด", "lá-ìiat", "detailed, careful"], ["กลาง", "glaang", "middle"], ["นิยม", "ní-yom", "popular"], ["เลิก", "lôoek", "finish, stop"],
     ["พ่อค้า", "phâaw-kháa", "trader (man)"], ["แม่ค้า", "mâe-kháa", "trader (woman)"], ["ค้า", "kháa", "trade"], ["ทั้ง", "tháng", "both, all"], ["เสื้อผ้า", "sûuea-phâa", "clothes"],
     ["ผ้า", "phâa", "cloth"], ["นักท่องเที่ยว", "nák-thâawng-thîiao", "tourist"], ["จำนวนมาก", "jam-nuuan-mâak", "a large number"], ["จำนวน", "jam-nuuan", "number, amount"],

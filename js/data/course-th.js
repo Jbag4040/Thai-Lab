@@ -13,7 +13,7 @@
       "It is written left to right with no spaces between words. Spaces mark the end of a phrase or sentence.",
       "A vowel can sit before, after, above or below its consonant. In เก the vowel เ is written first but said second.",
       "Words do not change form: no plurals, no verb endings, no articles.",
-      "Romanisation here (like sà-wàt-dii) is a temporary support. Doubled vowels are long. You can switch it off in the top bar once you read Thai letters." ] },
+      "Romanization here (like sà-wàt-dii) is a temporary support. Doubled vowels are long. You can switch it off in the top bar once you read Thai letters." ] },
     { id: "tones-ear", level: 0, title: "The five tones: train your ear", tones: true, notes: [
       "The pitch of a syllable is part of the word. มา (maa) is \"come\", ม้า (máa) is \"horse\", หมา (mǎa) is \"dog\".",
       "Mid: flat, no mark (maa). Low: flat and low (màa). Falling: starts high and drops (mâa). High: high and slightly rising (máa). Rising: dips then climbs (mǎa).",
@@ -36,7 +36,7 @@
       "These low-class letters have no high partner. They are also the sounds that keep a syllable ringing when they close it.",
       "ง (ng) can begin a Thai word: งู (nguu, snake)." ] },
     { id: "rare", level: 0, title: "Consonants 5: the less common letters", letters: L("ฃฅฆฌญฎฏฐฑฒณธภศษฬ"), notes: [
-      "Mostly found in words borrowed from Sanskrit and Pali. Learn to recognise them; you will pick them up through reading.",
+      "Mostly found in words borrowed from Sanskrit and Pali. Learn to recognize them; you will pick them up through reading.",
       "ฃ and ฅ are obsolete. They are still recited with the alphabet." ] },
     { id: "vowel-short", level: 0, title: "Vowels 2: short vowels", vowels: ["อะ", "อิ", "อึ", "อุ", "เอะ", "แอะ", "โอะ", "เอาะ", "เออะ"], notes: [
       "Length changes meaning, just as tone does. Short vowels are quick and clipped.",
@@ -62,7 +62,7 @@
     { id: "w-verbs", level: 1, title: "Everyday verbs", topic: "verbs", notes: ["Verbs never change form. Time comes from context or small words placed around the verb."] },
     { id: "w-desc", level: 1, title: "Describing things", topic: "describing", notes: ["Adjectives follow the noun and need no \"to be\": บ้านใหญ่ is \"the house is big\" or \"big house\"."] },
     { id: "w-time", level: 1, title: "Time", topic: "time", notes: ["Time words usually go at the start or end of the sentence."] },
-    { id: "w-colors", level: 1, title: "Colours", topic: "colors", notes: ["Say สี before the colour: สีแดง (sǐi daaeng)."] },
+    { id: "w-colors", level: 1, title: "Colors", topic: "colors", notes: ["Say สี before the color: สีแดง (sǐi daaeng)."] },
     { id: "w-body", level: 1, title: "The body", topic: "body", notes: ["ปวด (bpùuat) before a body part means it aches: ปวดหัว, headache."] },
 
     /* ───── Elementary: sentences ───── */
@@ -119,7 +119,7 @@
 ฉัน คิด ว่า ข้อสอบ ง่าย;I think the exam is easy`) },
     { id: "r-inter", level: 3, title: "Reading: a day in town", read: {
       th: "วันนี้อากาศดี ผมกับเพื่อนไปตลาดตอนเช้า เราซื้อผลไม้และขนม หลังจากนั้นเราไปกินข้าวที่ร้านใกล้วัด อาหารอร่อยและไม่แพง ตอนเย็นฝนตก เราจึงกลับบ้านโดยรถไฟ",
-      en: "The weather was good today. My friend and I went to the market in the morning. We bought fruit and sweets. After that we went to eat at a shop near the temple. The food was delicious and not expensive. In the evening it rained, so we went home by train.",
+      en: "The weather was good today. My friend and I went to the market in the morning. We bought fruit and snacks. After that we went to eat at a restaurant near the temple. The food was delicious and not expensive. In the evening it rained, so we went home by train.",
       q: [["When did they go to the market?", ["In the morning", "In the evening", "At night"]], ["How did they get home?", ["By train", "By boat", "By car"]], ["What was the food like?", ["Tasty and cheap enough", "Spicy and expensive", "Cold"]]] },
       notes: ["Read it aloud once without help. Then tap for the translation and answer the questions."] },
 

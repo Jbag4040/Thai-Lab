@@ -115,7 +115,7 @@ html{background:var(--bg)}body{background:transparent}
 .say{display:block;font-size:1rem;font-weight:400;color:var(--ink2)}
 .toast{position:fixed;left:12px;right:12px;bottom:90px;z-index:20;max-width:480px;margin:auto;background:var(--bg);border:2px solid var(--main);border-radius:14px;padding:12px 16px;box-shadow:0 6px 24px #0005}
 .area>.pad{margin-bottom:12px}
-/* ── labelled badges ── */
+/* ── labeled badges ── */
 .chip{display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:3px 8px;min-width:58px}.chip b{font-weight:800}.chip small{font-size:.62rem;font-weight:700;color:var(--ink2);text-transform:lowercase}
 button.chip{cursor:pointer}.chip.warn{border-color:var(--gold)}
 /* ── way back to the other labs ── */

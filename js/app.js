@@ -65,7 +65,14 @@
 
   /* ── sound ── */
   const synth = window.speechSynthesis;
-  const voice = () => (synth ? synth.getVoices().find((v) => v.lang.toLowerCase().startsWith(course === "en" ? "en" : "th")) : null);
+  /* The voices for this course. English is taught as American English, so other accents are used only if
+   * the device has no American voice. */
+  function voices() {
+    const all = synth ? synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith(course === "en" ? "en" : "th")) : [];
+    const us = all.filter((v) => /^en[-_]us/i.test(v.lang));
+    return course === "en" && us.length ? us : all;
+  }
+  const voice = () => voices()[0] || null;
   const noVoice = () => (course === "en" ? "อุปกรณ์นี้ไม่มีเสียงภาษาอังกฤษ ลองเปิดด้วย Microsoft Edge" : "No Thai voice on this device. Open Thai Lab in Microsoft Edge, or on Windows go to Settings → Time & language → Speech → Add voices → Thai, then restart the browser.");
   function tell(text) {
     document.querySelector(".toast")?.remove();
@@ -74,7 +81,7 @@
   }
   /* auto: played without a tap, so stay silent about a missing voice. */
   function speak(text, slow, auto, which) {
-    const all = which != null && synth ? synth.getVoices().filter((x) => x.lang.toLowerCase().startsWith(course === "en" ? "en" : "th")) : [];
+    const all = which != null ? voices() : [];
     const v = all.length ? all[which % all.length] : voice();
     if (!v && !auto) tell(noVoice());
     /* Some phones list no voices yet still speak when given only the language. */
@@ -198,7 +205,7 @@
     return p;
   }
   /* Pages other than lessons take slots after the last lesson. */
-  const PAGE = { "": 0, practise: 1, ai: 2, letters: 3, me: 4, chooser: 5 };
+  const PAGE = { "": 0, practice: 1, ai: 2, letters: 3, me: 4, chooser: 5 };
   const pageSlot = (name) => 221 + (PAGE[name] ?? 0); /* 221 = lessons in the longer course */
 
   /* Falling marigold and jasmine petals. */
@@ -253,14 +260,14 @@
     const face = (top, label) => [h("b", {}, top), h("small", {}, label)];
     top_.replaceChildren(h("div", { class: "col bar-row" },
       labsLink("chip labs"), adminChip(),
-      btn(face((course === "th" ? "🇹🇭" : "🇬🇧") + " ⇄", t().chipCourse), () => { course = course === "th" ? "en" : "th"; write("thailab.course", course); location.hash = "#/"; route(); }, "chip", { title: t().switchTo, "aria-label": t().switchTo }),
+      btn(face((course === "th" ? "🇹🇭" : "🇺🇸") + " ⇄", t().chipCourse), () => { course = course === "th" ? "en" : "th"; write("thailab.course", course); location.hash = "#/"; route(); }, "chip", { title: t().switchTo, "aria-label": t().switchTo }),
       h("span", { class: "chip", title: `${t().streak} · ${t().freezes(state.freezes || 0)}` }, face("🔥 " + streakNow(), t().chipStreak + (state.freezes ? " ❄️" + state.freezes : ""))),
       h("span", { class: "chip", title: "XP" }, face("⭐ " + state.xp, t().chipXp)),
       h("span", { class: "chip goal", title: t().goal, style: `--p:${Math.min(100, Math.round(100 * todayXp() / goal()))}%` }, face(`🎯 ${Math.min(todayXp(), goal())}/${goal()}`, t().chipGoal)),
       voice() ? null : btn(face("🔇", t().chipSound), () => tell(noVoice()), "chip warn", { "aria-label": noVoice() })));
     const due = dueRecs().length;
-    tabs.replaceChildren(...[["", "🏠", t().learn], ["practise", "🔁", t().practise], ["ai", "✨", "AI"], ["letters", "🔤", t().letters], ["me", "🐘", t().me]].map(([k, icon, label]) =>
-      h("a", { href: "#/" + k, "aria-current": k === tab ? "page" : null }, h("span", { class: "ti" }, icon), label, k === "practise" && due ? h("b", { class: "badge" }, String(due)) : null)));
+    tabs.replaceChildren(...[["", "🏠", t().learn], ["practice", "🔁", t().practice], ["ai", "✨", "AI"], ["letters", "🔤", t().letters], ["me", "🐘", t().me]].map(([k, icon, label]) =>
+      h("a", { href: "#/" + k, "aria-current": k === tab ? "page" : null }, h("span", { class: "ti" }, icon), label, k === "practice" && due ? h("b", { class: "badge" }, String(due)) : null)));
   }
 
   /* ── views ── */
@@ -277,7 +284,7 @@
       h("h3", {}, "Choose your guide · เลือกผู้ช่วย"), guidePicker("th", route),
       h("h1", {}, "What would you like to learn?"), h("h2", {}, "คุณอยากเรียนอะไร"),
       btn([h("strong", {}, "🇹🇭 Learn Thai"), h("small", {}, "From zero, in English")], pick("th"), "big-choice"),
-      btn([h("strong", {}, "🇬🇧 เรียนภาษาอังกฤษ"), h("small", {}, "เริ่มจากศูนย์ สำหรับคนไทย")], pick("en"), "big-choice"));
+      btn([h("strong", {}, "🇺🇸 เรียนภาษาอังกฤษ"), h("small", {}, "แบบอเมริกัน เริ่มจากศูนย์ สำหรับคนไทย")], pick("en"), "big-choice"));
   }
 
   function home(abc = false) {
@@ -667,7 +674,7 @@
     return h("div", { class: "due" }, h("span", {}, `📖 ${t().storyToday}: ${x.l.title.replace(/^(Story|Reading): /, "")}`), h("a", { class: "btn", href: "#/lesson/" + x.l.id }, t().readNow));
   }
   function readingRoom() {
-    return h("div", { class: "col pad" }, h("p", {}, h("a", { href: "#/practise" }, "← " + t().practise)), h("h1", {}, "📖 " + t().room), h("p", {}, t().roomIntro),
+    return h("div", { class: "col pad" }, h("p", {}, h("a", { href: "#/practice" }, "← " + t().practice)), h("h1", {}, "📖 " + t().room), h("p", {}, t().roomIntro),
       h("div", { class: "rooms" }, ranked().map(({ l, p, read }) => {
         const [cls, label] = fitLabel(p);
         return h("a", { class: "room " + cls, href: "#/lesson/" + l.id }, h("b", {}, (read ? "✅ " : "") + l.title.replace(/^(Story|Reading): /, "")),
@@ -677,7 +684,6 @@
 
   /* ── tone gym (sound gym in the English course) ── */
   const gymDone = () => state.gym && state.gym.day === today() && state.gym.course === course;
-  const thaiVoices = () => (synth ? synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith(course === "en" ? "en" : "th")) : []);
   function startGym() {
     const audio = !!voice(), steps = [];
     if (course === "en") {
@@ -723,9 +729,9 @@
   function runDrill(questions) {
     startRun(questions.map((q, i) => ({ id: "ai:" + i, ai: true, type: "choice", ask: q.ask || t().whatMeans, show: q.prompt, answer: q.answer, options: Quiz.shuffle(q.options), note: q.note })));
   }
-  /* Reviews mix recognising and recalling, so words are pulled from memory, not just recognised. */
+  /* Reviews mix recognizing and recalling, so words are pulled from memory, not just recognized. */
   const reviewSteps = (due) => Quiz.shuffle(due).slice(0, 15).map((r, i) => Quiz.question(Quiz.items.get(r.sid), !!voice(), i % 3 === 2 ? 3 : undefined));
-  function practiseView() {
+  function practiceView() {
     const due = dueRecs(), th = course === "th";
     const modes = [
       ["📚", th ? "Words" : "คำศัพท์", () => session(["word", "enword"])],
@@ -738,7 +744,7 @@
     const matchRound = () => { const steps = []; for (let i = 0; i < 4; i++) { const m = Quiz.match(Quiz.shuffle(learned()).slice(0, 12)); if (m) steps.push(m); } return steps; };
     modes.push(["🧩", th ? "Matching pairs" : "จับคู่", matchRound]);
     const go = (make) => () => { const steps = make(); if (steps.length) startRun(steps); else alert(t().nothing); };
-    return h("div", { class: "col pad" }, h("h1", {}, t().practise),
+    return h("div", { class: "col pad" }, h("h1", {}, t().practice),
       h("div", { class: "options" }, btn((gymDone() ? "✅ " : "🎵 ") + t().gymName, startGym, "opt"), h("a", { class: "opt link", href: "#/read" }, "📖 " + t().room)),
       h("h2", {}, t().review),
       due.length ? [h("p", {}, `${due.length} ${t().due}`), mainBtn(t().review, go(() => reviewSteps(due)))] : h("p", { class: "muted" }, t().nothing),
@@ -751,7 +757,7 @@
     return h("div", { class: "area" }, h("div", { class: "col pad" }, h("h1", {}, t().letters),
       h("p", {}, th ? "Learn to read and write Thai here, at your own pace. Your word lessons use English letters, so you can do both side by side." : "เรียนอ่านและเขียนตัวอักษรภาษาอังกฤษที่นี่"),
       h("div", { class: "options" }, h("a", { class: "opt link", href: "#/chart" }, th ? "🔡 All the letters" : "🔡 ตัวอักษรทั้งหมด"), th ? h("a", { class: "opt link", href: "#/tones" }, "🎵 " + t().checker) : null,
-        btn(th ? "🔤 Practise letters" : "🔤 ฝึกตัวอักษร", go(th ? ["cons", "vowel", "mark"] : ["alpha"]), "opt"), btn(th ? "📖 Practise reading" : "📖 ฝึกอ่าน", go(th ? ["read"] : ["enread"]), "opt"))), home(true));
+        btn(th ? "🔤 Practice letters" : "🔤 ฝึกตัวอักษร", go(th ? ["cons", "vowel", "mark"] : ["alpha"]), "opt"), btn(th ? "📖 Practice reading" : "📖 ฝึกอ่าน", go(th ? ["read"] : ["enread"]), "opt"))), home(true));
   }
 
   function lettersView() {
@@ -761,11 +767,11 @@
       ["mid", "high", "low"].map((c) => [h("h2", { class: "cls-" + c }, t().classes[c] + " class"), h("div", { class: "lgrid" }, Thai.CONSONANTS.filter((x) => x.cls === c).map((x) => tile(x.ch, x.rom, x.say, "cls-" + c, x.ch)))]),
       h("h2", {}, "Vowels"), h("div", { class: "lgrid" }, Thai.VOWELS.map((v) => tile(v.form, `${v.rom} · ${v.length}`, v.form))));
   }
-  function analyserView() {
+  function analyzerView() {
     const out = h("div", {});
     const input = h("input", { class: "th", placeholder: "e.g. บ้าน", "aria-label": "Thai syllable" });
     const show = () => {
-      const a = input.value.trim() && Thai.analyse(input.value.trim());
+      const a = input.value.trim() && Thai.analyze(input.value.trim());
       out.replaceChildren(a ? h("div", {}, h("table", {}, [["Consonant class", t().classes[a.cls]], ["Vowel", a.length], ["Ending", a.ending], ["Syllable", a.live ? "live" : "dead"], ["Tone mark", a.mark || "none"], ["Tone", a.tone]].map(([k, v]) => h("tr", {}, h("th", {}, k), h("td", {}, v)))), sound(input.value.trim()))
         : h("p", { class: "muted" }, input.value ? "That is not a single regular syllable." : ""));
     };
@@ -784,7 +790,7 @@
     for (const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, () => { drawing = false; });
     guide();
     return h("div", { class: "col pad" }, h("p", {}, h("a", { href: "#/chart" }, "← " + t().letters)), h("h1", {}, t().trace + ": " + ch),
-      course === "th" ? h("p", {}, "Trace over the grey letter. Thai letters are usually drawn in one stroke, starting at the small loop when there is one.") : h("p", {}, "ลากเส้นตามตัวอักษรสีเทา"),
+      course === "th" ? h("p", {}, "Trace over the gray letter. Thai letters are usually drawn in one stroke, starting at the small loop when there is one.") : h("p", {}, "ลากเส้นตามตัวอักษรสีเทา"),
       cv, h("div", { class: "row" }, btn(t().clear, guide)));
   }
 
@@ -836,9 +842,9 @@
       const l = lessons().find((x) => x.id === arg);
       if (l) return startLesson(l);
     }
-    const view = name === "goal" ? goalView() : name === "cert" ? certView(arg) : name === "read" ? readingRoom() : name === "practise" || name === "review" ? practiseView() : name === "ai" ? (arg === "write" && LabAI.ready() ? ai.write() : arg && arg.startsWith("talk-") && ai.scenes.includes(arg.slice(5)) && LabAI.ready() ? ai.talk(arg.slice(5)) : ai.menu()) : name === "letters" ? alphabetArea() : name === "chart" ? lettersView() : name === "tones" && course === "th" ? analyserView()
+    const view = name === "goal" ? goalView() : name === "cert" ? certView(arg) : name === "read" ? readingRoom() : name === "practice" || name === "practise" || name === "review" ? practiceView() : name === "ai" ? (arg === "write" && LabAI.ready() ? ai.write() : arg && arg.startsWith("talk-") && ai.scenes.includes(arg.slice(5)) && LabAI.ready() ? ai.talk(arg.slice(5)) : ai.menu()) : name === "letters" ? alphabetArea() : name === "chart" ? lettersView() : name === "tones" && course === "th" ? analyzerView()
       : name === "write" && arg ? writeView(decodeURIComponent(arg).slice(0, 1)) : name === "me" ? accountView() : home();
-    const tab = name === "review" || name === "read" ? "practise" : ["practise", "ai", "letters", "me"].includes(name) ? name : name === "write" || name === "tones" || name === "chart" ? "letters" : "";
+    const tab = name === "review" || name === "practise" || name === "read" ? "practice" : ["practice", "ai", "letters", "me"].includes(name) ? name : name === "write" || name === "tones" || name === "chart" ? "letters" : "";
     setBg(pageSlot(tab));
     const hint = tab && !name.startsWith("write") && name !== "chart" && !arg ? Guide.says(lines()[tab], "idle", "col pagehint") : null;
     app.replaceChildren(...[hint, view].filter(Boolean));

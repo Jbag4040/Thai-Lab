@@ -6,14 +6,14 @@ export const SCENES = {
   meet: "meeting a new classmate and getting to know each other",
   food: "you are a server in a restaurant and the learner is ordering",
   market: "you sell fruit at a market and the learner is shopping and bargaining",
-  directions: "you are a passer-by and the learner is asking the way",
+  directions: "you are a passerby and the learner is asking for directions",
   doctor: "you are a doctor and the learner is a patient with a minor complaint",
   hotel: "you are a hotel receptionist and the learner is checking in",
   friend: "a friendly chat about daily life and hobbies",
 };
 
 const text = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-const langs = (course) => (course === "en" ? { target: "English", base: "Thai" } : { target: "Thai", base: "English" });
+const langs = (course) => (course === "en" ? { target: "American English", base: "Thai" } : { target: "Thai", base: "American English" });
 const history = (list) => (Array.isArray(list) ? list : []).slice(-12)
   .map((m) => ({ role: m && m.role === "assistant" ? "assistant" : "user", content: text(m && m.content, 500) }))
   .filter((m) => m.content);
@@ -21,9 +21,9 @@ const history = (list) => (Array.isArray(list) ? list : []).slice(-12)
 export function buildPrompt(body) {
   const { target, base } = langs(body.course);
   const level = ["beginner", "intermediate", "advanced"].includes(body.level) ? body.level : "beginner";
-  const who = `You are a patient ${target} teacher for a ${level} learner whose own language is ${base}. Only help with learning ${target}; politely decline anything else.`;
+  const who = `You are a patient ${target} teacher for a ${level} learner whose own language is ${base}. Only help with learning ${target}; politely decline anything else. All English must be American: American spelling, words and phrasing.`;
   const json = "Reply with one JSON object and nothing else.";
-  const romRule = target === "Thai" ? '"rom" is its romanisation with tone marks' : '"rom" is an empty string';
+  const romRule = target === "Thai" ? '"rom" is its romanization with tone marks' : '"rom" is an empty string';
   if (body.mode === "chat") {
     const scene = SCENES[body.scene];
     const messages = history(body.messages);
@@ -45,7 +45,7 @@ export function buildPrompt(body) {
   if (body.mode === "drill") {
     const items = (Array.isArray(body.items) ? body.items : []).slice(0, 12).map((x) => text(x, 80)).filter(Boolean);
     if (!items.length) return null;
-    return { max: 1200, json: true, messages: [{ role: "system", content: `${who} Write 5 new multiple choice exercises that practise the listed words in short ${target} sentences, mixing gap-fill and meaning questions. Instructions and notes are in ${base}. ${json} Format: {"questions":[{"ask":"instruction","prompt":"sentence","options":["four different choices"],"answer":"exactly one of the options","note":"one line explaining"}]}` }, { role: "user", content: items.join("\n") }] };
+    return { max: 1200, json: true, messages: [{ role: "system", content: `${who} Write 5 new multiple choice exercises that practice the listed words in short ${target} sentences, mixing gap-fill and meaning questions. Instructions and notes are in ${base}. ${json} Format: {"questions":[{"ask":"instruction","prompt":"sentence","options":["four different choices"],"answer":"exactly one of the options","note":"one line explaining"}]}` }, { role: "user", content: items.join("\n") }] };
   }
   return null;
 }

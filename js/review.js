@@ -23,7 +23,7 @@
  * in it, so the ladder below is honest about what the data supports.
  *
  * The unit is the chunk, but the queue is the sentence. Mistakes are recorded per chunk,
- * which is the right grain for knowing what you are weak at. But you cannot practise
+ * which is the right grain for knowing what you are weak at. But you cannot practice
  * half a sentence — the grader marks a whole answer — so a sentence is due when any of
  * its chunks is, and answering it can settle several at once. That is also why one
  * session of review moves more than it appears to.

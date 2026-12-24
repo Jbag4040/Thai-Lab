@@ -16,19 +16,19 @@
         "Numbers and shopping": "I can count, ask prices and buy things at a market.",
         "Food": "I can name common foods and say what I like to eat and drink.",
         "At home": "I can talk about my home and the things in it.",
-        "Getting around": "I can ask the way and get a taxi, bus or train.",
-        "Time and daily life": "I can tell the time and describe my day.",
-        "Describing things": "I can describe people and things: size, colour and more.",
+        "Getting around": "I can ask for directions and get a taxi, bus or train.",
+        "Time and daily life": "I can tell time and describe my day.",
+        "Describing things": "I can describe people and things: size, color, and more.",
         "Feelings and health": "I can say how I feel and what hurts.",
         "Weather and nature": "I can talk about the weather and the world outside.",
         "How sentences work": "I can make questions, say no, and talk about time.",
         "Intermediate": "I can understand and make longer everyday sentences.",
         "School and study": "I can talk about studying, classes and exams.",
         "At work": "I can talk about my job and arrange a meeting.",
-        "At a restaurant": "I can order a meal, ask about dishes and pay the bill.",
+        "At a restaurant": "I can order a meal, ask about dishes, and pay the check.",
         "At the doctor": "I can explain symptoms and follow simple advice.",
         "At a hotel": "I can book a room, check in and ask for help.",
-        "Free time": "I can talk about hobbies, sport and plans.",
+        "Free time": "I can talk about hobbies, sports, and plans.",
         "On the phone": "I can make and answer a simple phone call.",
         "Festivals and temples": "I can talk about Thai festivals and act politely at a temple.",
         "Advanced": "I can follow and use more complex Thai sentences.",
@@ -75,7 +75,7 @@
     },
   };
 
-  /* Tone gym: Thai words that differ only (or almost only) by tone. Thai, romanisation, meaning. */
+  /* Tone gym: Thai words that differ only (or almost only) by tone. Thai, romanization, meaning. */
   g.TONE_SETS = [
     [["มา", "maa", "come"], ["ม้า", "máa", "horse"], ["หมา", "mǎa", "dog"]],
     [["ใหม่", "mài", "new"], ["ไม่", "mâi", "not"], ["ไม้", "máai", "wood"], ["ไหม", "mǎi", "question word"]],
