@@ -62,6 +62,10 @@ Push to a repository named `Thai-Lab` and set Pages to deploy from GitHub Action
 origins listed in `linux-lab/worker/wrangler.toml`. Progress is saved under `labs.thai`; no server change
 is needed. `js/vendor/linuxlab/` is a verbatim copy from Latin Lab.
 
+It is listed on the labs hub (`Jbag4040.github.io`, served at jmayo-dev.com) as `/Thai-Lab/`, beside
+Linux Lab and Latin Lab. One sign-in covers all of them. The hub's admin mode opens every lesson here and
+saves nothing. "Labs" in the top bar (on a phone: first screen and Me tab) goes back to the hub.
+
 ## Limits worth knowing
 
 - **AI answers can be wrong**, especially Thai tones and romanisation.

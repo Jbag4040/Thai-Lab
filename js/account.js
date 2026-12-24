@@ -11,6 +11,8 @@
   const auth = () => authP || (authP = import(VENDOR).then((m) => m.createAuth()).catch((e) => { authP = null; throw e; }));
   global.LabAccount = {
     user,
+    /* Another lab or tab changed the sign-in: the loaded module still holds the old one. */
+    forget() { authP = null; },
     USER_RE: /^[a-z_][a-z0-9_-]{0,19}$/,
     MIN_PASSWORD: 8,
     register: (n, p) => auth().then((a) => a.register(n, p)),
@@ -26,6 +28,12 @@
     },
     push(state) {
       if (!user()) return;
+      /* The server keeps at most 128 KB per lab and quietly ignores more, so near that size leave out
+       * the review records of items already mastered. */
+      if (JSON.stringify(state).length > 120000) {
+        const weak = Object.fromEntries(Object.entries(state.weak || {}).filter(([, r]) => !(global.LR && global.LR.isGraduated(r))));
+        state = Object.assign({}, state, { weak });
+      }
       auth().then((a) => a.push({ labs: { thai: { updated: Date.now(), data: state } } })).catch(() => {});
     },
   };

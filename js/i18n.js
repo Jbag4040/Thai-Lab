@@ -23,7 +23,8 @@
       scriptMode: "Thai letters in word lessons", scriptModes: { learn: "as I learn them", on: "always", off: "never" },
       noVoice: "No Thai voice in this browser yet, so words can't be played. Open Thai Lab in Microsoft Edge, or on Windows: Settings → Time & language → Speech → Add voices → Thai.", talkIntro: "Listen to the conversation, then practise each line.",
       signIn: "Sign in", register: "Create account", recover: "Forgot password", signOut: "Sign out", username: "Username", password: "Password (8+ characters)", phrase: "Six recovery words", savePhrase: "Write these six words down now. They are shown only once and are the only way to reset your password.", saved: "I have written them down",
-      sharedNote: "Sign in to keep your progress safe and pick up on any device. Without an account, progress stays in this browser.", export: "Export progress", import: "Import progress", reset: "Erase progress on this device", confirmReset: "Erase progress for this profile?", mergeGuest: "Add the progress made before signing in to your account?", on: "on", off: "off",
+      labs: "Labs", labsTitle: "All labs", adminOn: "nothing saved", adminLeave: "Admin mode: every lesson is open and nothing is saved. Leave admin mode",
+      sharedNote: "Sign in to keep your progress safe and pick up on any device. The same account works in all the labs. Without an account, progress stays in this browser.", export: "Export progress", import: "Import progress", reset: "Erase progress on this device", confirmReset: "Erase progress for this profile?", mergeGuest: "Add the progress made before signing in to your account?", on: "on", off: "off",
       errors: { userBad: "Use lowercase letters, numbers, - or _ (max 20).", userTaken: "That username is taken.", signinBad: "Username and password do not match.", recoverBad: "Those recovery words do not match.", passShort: "Use at least 8 characters.", tooMany: "Too many attempts. Wait 15 minutes.", offline: "Cannot reach the account server.", other: "Something went wrong. Try again." },
     },
     en: {
@@ -47,7 +48,8 @@
       scriptMode: "", scriptModes: { learn: "", on: "", off: "" },
       noVoice: "อุปกรณ์นี้ไม่มีเสียงภาษาอังกฤษ จึงไม่มีเสียงอ่าน", talkIntro: "ฟังบทสนทนาก่อน แล้วฝึกทีละประโยค",
       signIn: "เข้าสู่ระบบ", register: "สร้างบัญชี", recover: "ลืมรหัสผ่าน", signOut: "ออกจากระบบ", username: "ชื่อผู้ใช้ (a-z)", password: "รหัสผ่าน (8 ตัวขึ้นไป)", phrase: "คำกู้คืนหกคำ", savePhrase: "จดคำทั้งหกนี้ไว้เดี๋ยวนี้ ระบบแสดงเพียงครั้งเดียว และใช้ตั้งรหัสผ่านใหม่ได้", saved: "จดเรียบร้อยแล้ว",
-      sharedNote: "เข้าสู่ระบบเพื่อเก็บความก้าวหน้าและเรียนต่อได้ทุกเครื่อง หากไม่เข้าสู่ระบบ ความก้าวหน้าจะอยู่ในเบราว์เซอร์นี้เท่านั้น", export: "ส่งออกความก้าวหน้า", import: "นำเข้าความก้าวหน้า", reset: "ลบความก้าวหน้าในเครื่องนี้", confirmReset: "ลบความก้าวหน้าของโปรไฟล์นี้หรือไม่", mergeGuest: "รวมความก้าวหน้าก่อนเข้าสู่ระบบเข้ากับบัญชีหรือไม่", on: "เปิด", off: "ปิด",
+      labs: "แล็บ", labsTitle: "แล็บทั้งหมด", adminOn: "ไม่บันทึก", adminLeave: "โหมดผู้ดูแล: เปิดทุกบทเรียนและไม่บันทึก แตะเพื่อออก",
+      sharedNote: "เข้าสู่ระบบเพื่อเก็บความก้าวหน้าและเรียนต่อได้ทุกเครื่อง ใช้บัญชีเดียวกันได้ทุกแล็บ หากไม่เข้าสู่ระบบ ความก้าวหน้าจะอยู่ในเบราว์เซอร์นี้เท่านั้น", export: "ส่งออกความก้าวหน้า", import: "นำเข้าความก้าวหน้า", reset: "ลบความก้าวหน้าในเครื่องนี้", confirmReset: "ลบความก้าวหน้าของโปรไฟล์นี้หรือไม่", mergeGuest: "รวมความก้าวหน้าก่อนเข้าสู่ระบบเข้ากับบัญชีหรือไม่", on: "เปิด", off: "ปิด",
       errors: { userBad: "ใช้ a-z ตัวเลข - หรือ _ (ไม่เกิน 20 ตัว)", userTaken: "ชื่อนี้มีคนใช้แล้ว", signinBad: "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง", recoverBad: "คำกู้คืนไม่ถูกต้อง", passShort: "รหัสผ่านต้องมีอย่างน้อย 8 ตัว", tooMany: "ลองหลายครั้งเกินไป รอ 15 นาที", offline: "ติดต่อเซิร์ฟเวอร์ไม่ได้", other: "เกิดข้อผิดพลาด ลองอีกครั้ง" },
     },
   };

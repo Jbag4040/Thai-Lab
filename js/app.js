@@ -9,12 +9,17 @@
 
   /* ── storage and account ── */
   const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } };
-  const key = () => "thailab.p." + (LabAccount.user() ? "acct:" + LabAccount.user() : "guest");
+  const write = (k, v) => { if (ADMIN) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } };
+  const key = () => "thailab.p." + (owner ? "acct:" + owner : "guest");
   const blank = () => ({ xp: 0, streak: 0, lastDay: null, daily: {}, best: {}, weak: {}, settings: { rom: true, fx: true } });
-  const load = () => Object.assign(blank(), read(key()));
+  /* Admin mode is switched on at the labs hub and shared through sessionStorage. Every lesson opens and
+   * nothing is saved or synced, so a real profile is never touched. It ends with the tab. */
+  const ADMIN = (() => { try { return sessionStorage.getItem("labs-admin") === "admin"; } catch (e) { return false; } })();
+  const LABS_HOME = "../"; /* the chooser at jmayo-dev.com, one level above this lab */
+  let owner; /* whose progress is loaded */
+  const load = () => { owner = LabAccount.user(); return Object.assign(blank(), ADMIN ? { settings: { rom: true, fx: true, goal: 40 } } : read(key())); };
   let course = read("thailab.course"), state = load(), run = null;
-  const save = () => { state.savedAt = Date.now(); write(key(), state); LabAccount.push(state); };
+  const save = () => { if (ADMIN) return; state.savedAt = Date.now(); write(key(), state); LabAccount.push(state); };
   const t = () => I18N[course || "th"];
   const lessons = () => PATH[course].flatMap((s) => s.lessons);
   const lessonsIn = (abc) => PATH[course].filter((s) => s.abc === abc).flatMap((s) => s.lessons);
@@ -22,23 +27,41 @@
 
   function pull() {
     const who = LabAccount.user();
-    if (!who) return Promise.resolve();
+    if (!who || ADMIN) return Promise.resolve();
     return LabAccount.pull().then((r) => {
-      if (!r || LabAccount.user() !== who) return;
+      if (LabAccount.user() !== owner) return accountChanged(); /* the sign-in ran out, or changed elsewhere */
+      if (!r || owner !== who) return;
       if (r.data) state = TSync.mergeState(state, r.data, r.updated > (state.savedAt || 0));
       save(); if (!run) route();
     });
   }
-  function afterSignIn() {
+  /* Offer to keep what was learned before signing in. Asked once per account. */
+  function adoptGuest() {
     const guest = read("thailab.p.guest");
-    state = load();
-    if (guest && guest.xp && confirm(t().mergeGuest)) {
+    if (ADMIN || !owner || !guest || !guest.xp || read("thailab.guestkept") === owner) return;
+    if (confirm(t().mergeGuest)) {
       state = TSync.mergeState(state, guest, false);
       try { localStorage.removeItem("thailab.p.guest"); } catch (e) { /* ignore */ }
-    }
+      write(key(), state);
+    } else write("thailab.guestkept", owner);
+  }
+  function afterSignIn() {
+    state = load();
+    adoptGuest();
     write(key(), state);
     return pull();
   }
+  /* The account is shared with the hub and the other labs, so it can change in another tab. */
+  function accountChanged() {
+    if (ADMIN || LabAccount.user() === owner) return;
+    LabAccount.forget();
+    state = load();
+    adoptGuest();
+    if (!run) route();
+    pull();
+  }
+  window.addEventListener("storage", (e) => { if (!e.key || e.key === "linuxlab-session") accountChanged(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) accountChanged(); });
 
   /* ── sound ── */
   const synth = window.speechSynthesis;
@@ -220,6 +243,8 @@
   const dueRecs = () => Object.values(state.weak).filter((r) => LR.valid(r) && r.sid.startsWith(course + ".") && Quiz.items.has(r.sid) && LR.isDue(r, Date.now()));
 
   /* ── chrome ── */
+  const labsLink = (cls) => h("a", { class: cls, href: LABS_HOME, title: t().labsTitle }, h("b", { "aria-hidden": "true" }, "‹"), " " + t().labs);
+  const adminChip = () => (ADMIN ? btn([h("b", {}, "🔓"), h("small", {}, t().adminOn)], () => { try { sessionStorage.removeItem("labs-admin"); } catch (e) { /* ignore */ } location.reload(); }, "chip warn", { title: t().adminLeave, "aria-label": t().adminLeave }) : null);
   function chrome(tab) {
     const show = !!course && !run;
     top_.hidden = tabs.hidden = !show;
@@ -227,6 +252,7 @@
     /* Each badge says what it counts. */
     const face = (top, label) => [h("b", {}, top), h("small", {}, label)];
     top_.replaceChildren(h("div", { class: "col bar-row" },
+      labsLink("chip labs"), adminChip(),
       btn(face((course === "th" ? "🇹🇭" : "🇬🇧") + " ⇄", t().chipCourse), () => { course = course === "th" ? "en" : "th"; write("thailab.course", course); location.hash = "#/"; route(); }, "chip", { title: t().switchTo, "aria-label": t().switchTo }),
       h("span", { class: "chip", title: `${t().streak} · ${t().freezes(state.freezes || 0)}` }, face("🔥 " + streakNow(), t().chipStreak + (state.freezes ? " ❄️" + state.freezes : ""))),
       h("span", { class: "chip", title: "XP" }, face("⭐ " + state.xp, t().chipXp)),
@@ -247,7 +273,7 @@
   }
   function chooser() {
     const pick = (c) => () => { course = c; write("thailab.course", c); location.hash = state.settings.goal ? "#/" : "#/goal"; route(); };
-    return h("div", { class: "col center pad" }, Guide.says(Guide.SAY.th.welcome, "wave", "stack"),
+    return h("div", { class: "col center pad" }, h("div", { class: "tolabs" }, labsLink("btn labslink"), adminChip()), Guide.says(Guide.SAY.th.welcome, "wave", "stack"),
       h("h3", {}, "Choose your guide · เลือกผู้ช่วย"), guidePicker("th", route),
       h("h1", {}, "What would you like to learn?"), h("h2", {}, "คุณอยากเรียนอะไร"),
       btn([h("strong", {}, "🇹🇭 Learn Thai"), h("small", {}, "From zero, in English")], pick("th"), "big-choice"),
@@ -286,7 +312,7 @@
       sec.append(banner);
       root.append(sec);
       s.lessons.forEach((l, i) => {
-        const d = done(l.id), here = l === current, locked = !d && !here;
+        const d = done(l.id), here = l === current, locked = !d && !here && !ADMIN;
         const stars = d ? (d.pct >= 90 ? 3 : d.pct >= 70 ? 2 : 1) : 0;
         const stop = h("div", { class: "stop", style: `--x:${Math.round(Math.sin(i * 0.9) * 90)}px;--c:${s.color}` },
           here ? h("span", { class: "flag" }, t().start) : null,
@@ -764,7 +790,7 @@
 
   function accountView() {
     const msg = h("p", { role: "alert" });
-    const root = h("div", { class: "col pad" }, mascot(), h("h1", {}, t().me),
+    const root = h("div", { class: "col pad" }, h("div", { class: "tolabs" }, labsLink("btn labslink")), mascot(), h("h1", {}, t().me),
       h("h2", {}, course === "en" ? "ผู้ช่วยของคุณ" : "Your guide"), guidePicker(course === "en" ? "en" : "th", route),
       h("h2", {}, t().goalTitle), goalPicker(route), h("p", { class: "muted small" }, t().freezes(state.freezes || 0)), h("h2", {}, t().remindTitle2), reminderBox(),
       h("h2", {}, t().levels), h("div", {}, PATH.levels[course].levels.map((L) => levelHead(L.id))), toggle("sounds", "fx"), course === "th" ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, h("p", {}, btn(t().switchTo, () => { course = course === "th" ? "en" : "th"; write("thailab.course", course); location.hash = "#/"; })), h("h2", {}, t().signIn), h("p", { class: "muted" }, t().sharedNote));
@@ -819,6 +845,7 @@
     chrome(tab);
   }
   window.addEventListener("hashchange", () => { window.scrollTo(0, 0); route(); });
+  adoptGuest();
   route();
   pull();
 })();
