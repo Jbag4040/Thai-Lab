@@ -115,14 +115,26 @@
   const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   Quiz.setMic(!!Rec && window.isSecureContext !== false);
   /* Hear the learner and give back what the browser understood: got([texts]). The browser does the listening. */
-  function hearMe({ start, got, end }) {
+  let boostFails = false; /* this browser does not take a boosted microphone after all */
+  async function hearMe({ start, got, end }) {
     const r = new Rec();
-    r.lang = course === "en" ? "en-US" : "th-TH"; r.maxAlternatives = 5; r.interimResults = false;
-    let heard = false;
-    r.onresult = (e) => { heard = true; got([...e.results[0]].map((a) => a.transcript)); };
-    r.onend = () => end(heard);
+    r.lang = course === "en" ? "en-US" : "th-TH"; r.maxAlternatives = 5;
+    /* A soft voice is often half understood and then dropped: keep the guesses, and use them if nothing better comes. */
+    r.interimResults = true;
+    let heard = false, guess = [], why = "";
+    Voice.stop();
+    const mic = boostFails ? null : await window.Sound.boosted();
+    const done = (list) => { if (!heard && list.length) { heard = true; got(list); } };
+    r.onresult = (e) => { const x = e.results[e.results.length - 1], list = [...x].map((a) => a.transcript).filter((s) => s.trim()); if (x.isFinal) done(list); else guess = [...new Set([...list, ...guess])].slice(0, 8); };
+    r.onerror = (e) => { why = e.error; };
+    r.onend = () => {
+      if (mic) mic.end();
+      if (mic && !heard && !guess.length && !["no-speech", "aborted", "not-allowed", "network"].includes(why)) { boostFails = true; return hearMe({ start, got, end }); }
+      done(guess);
+      end(heard, why === "not-allowed" || why === "service-not-allowed" ? t().micBlocked : why === "network" ? t().micNet : t().micFail);
+    };
     start();
-    try { r.start(); } catch (e) { end(false); }
+    try { if (mic) r.start(mic.track); else r.start(); } catch (e) { if (mic) { mic.end(); boostFails = true; return hearMe({ start, got, end }); } end(false, t().micFail); }
   }
   /* Chimes for right, wrong and finished (js/chimes.js); switched off on the Me tab. */
   const chime = (name) => { if (state.settings.fx !== false) window.Chimes.play(name); };
@@ -368,7 +380,7 @@
       h("span", { class: "chip" + (state.lastDay === today() ? " lit" : ""), title: `${t().streak}. ${t().freezes(state.freezes || 0)}` }, face("🔥 " + streakNow(), t().chipStreak + (state.freezes ? " ❄️" + state.freezes : ""))),
       h("a", { class: "chip", href: "#/progress", title: t().seeProgress }, face("⭐ " + state.xp, t().chipXp)),
       h("span", { class: "chip goal", title: t().goal, style: `--p:${Math.min(100, Math.round(100 * todayXp() / goal()))}%` }, face(`${Math.min(todayXp(), goal())}/${goal()}`, t().chipGoal)),
-      voice() ? null : btn(face("🔇", t().chipSound), () => tell(noVoice()), "chip warn", { "aria-label": `🔇 ${t().chipSound}: ${noVoice()}` })));
+      voice() ? h("a", { class: "chip", href: "#/sound", title: t().soundTitle }, face("🔊", t().chipSound)) : btn(face("🔇", t().chipSound), () => tell(noVoice()), "chip warn", { "aria-label": `🔇 ${t().chipSound}: ${noVoice()}` })));
     const due = dueIds().length;
     tabs.replaceChildren(h("a", { class: "brand", href: "#/", "aria-label": "Thai Lab", onclick: (e) => { if (run) { e.preventDefault(); goTo("#/"); } } }, h("span", { class: "mark", "aria-hidden": "true" }), h("b", {}, "Thai Lab")), ...[["", t().learn], ["practice", t().practice], ["words", t().words], ["letters", t().letters], ["ai", t().aiTab], ["progress", t().progress], ["me", t().me]].map(([k, label]) =>
       h("a", { href: "#/" + k, class: k === "ai" || k === "progress" ? "railonly" : null, onclick: (e) => { if (run) { e.preventDefault(); goTo("#/" + k); } }, "aria-current": k === tab ? "page" : null }, icon(k), h("span", {}, label), k === "practice" && due ? h("b", { class: "badge", "aria-label": t().reviewDueShort(due) }, due > 99 ? "99+" : String(due)) : null)));
@@ -677,6 +689,15 @@
     box.addEventListener("focusout", (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) open(false); });
     return box;
   }
+  /* The volume, one tap away in every lesson. */
+  function volumeMenu() {
+    const list = h("div", { class: "lmenu vols", hidden: true }, h("strong", {}, t().volume), studio.volumes());
+    const open = (on) => { list.hidden = !on; b.setAttribute("aria-expanded", String(on)); };
+    const b = btn("🔊", () => open(list.hidden), "lbtn", { "aria-label": "🔊 " + t().volume, title: t().volume, "aria-expanded": "false" });
+    const box = h("div", { class: "lmenubox" }, b, list);
+    box.addEventListener("keydown", (e) => { if (e.key === "Escape") { open(false); b.focus(); } });
+    return box;
+  }
   document.addEventListener("pointerdown", (e) => { const m = document.querySelector(".lmenu:not([hidden])"); if (m && !m.parentNode.contains(e.target)) { m.hidden = true; m.previousSibling.setAttribute("aria-expanded", "false"); } });
   function screen(body, footer) {
     Voice.stop(); sweep();
@@ -685,7 +706,7 @@
     app.replaceChildren(h("div", { class: "lesson col" },
       h("div", { class: "lbar" }, btn("✕", leave, "lbtn", { "aria-label": t().close, title: t().close }),
         run.story || run.over || run.waiting ? null : btn("‹ " + t().stepBack, goBack, "lbtn", { disabled: !canBack }),
-        h("div", { class: "prog" }, h("i", { style: `width:${pct}%` })), lessonMenu()),
+        h("div", { class: "prog" }, h("i", { style: `width:${pct}%` })), volumeMenu(), lessonMenu()),
       h("div", { class: "stage" }, body), h("div", { class: "foot" }, footer)));
     window.scrollTo(0, 0);
   }
@@ -783,7 +804,7 @@
       const mic = btn(t().micTap, () => hearMe({
         start: () => { mic.disabled = true; status.textContent = t().micNow; },
         got: (alts) => { status.textContent = `${t().micHeard} ${alts[0]}`; judge(alts.join("\n")); },
-        end: (heard) => { mic.disabled = false; if (!heard && !answered) status.textContent = t().micFail; },
+        end: (heard, why) => { mic.disabled = false; if (!heard && !answered) status.replaceChildren(why + " ", h("a", { href: "#/sound", onclick: (e) => { e.preventDefault(); goTo("#/sound"); } }, t().micTest)); },
       }), "btn mic");
       foot.append(btn(t().micSkip, () => { answered = true; next(); }, "btn link"));
       screen([...head, h("div", { class: "hear" }, mic, btn("💡", () => { helped = true; hint.hidden = false; }, "btn round", { "aria-label": "Hint" })), hint, status, h("p", { class: "muted small" }, t().micSends)], foot);
@@ -1124,7 +1145,7 @@
       h("a", { class: "tile2", href: "#/progress" }, h("span", { class: "ic" }, "📈"), h("span", {}, h("b", {}, t().progress), h("small", {}, t().stat.words + ", " + t().activity.toLowerCase()))),
       h("h2", {}, course === "en" ? "ผู้ช่วยของคุณ" : "Your guide"), guidePicker(course === "en" ? "en" : "th", route),
       h("h2", {}, t().goalTitle), goalPicker(route), h("p", { class: "muted small" }, t().freezes(state.freezes || 0)), h("h2", {}, t().remindTitle2), reminderBox(),
-      h("h2", {}, t().levels), h("div", {}, PATH.levels[course].levels.map((L) => h("details", {}, levelHead(L.id)))), h("h2", {}, t().settings), toggle("sounds", "fx"), offlineBox(), toggle("counts", "counts"), h("p", { class: "muted small" }, t().countsNote), h("p", {}, h("a", { class: "btn", href: "#/place" }, t().place)), h("p", { class: "muted small" }, t().voiceNote + " ", t().keys), course === "th" ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, h("p", {}, btn(t().switchTo, () => { course = course === "th" ? "en" : "th"; write("thailab.course", course); location.hash = "#/"; })), h("div", { class: "tiles" }, h("a", { class: "tile2", href: "#/check" }, h("span", { class: "ic", "aria-hidden": "true" }, "🔎"), h("span", {}, h("b", {}, t().checkVoices), h("small", {}, t().checkSub))), h("a", { class: "tile2", href: "#/record" }, h("span", { class: "ic", "aria-hidden": "true" }, "🎤"), h("span", {}, h("b", {}, t().recordVoices), h("small", {}, t().recordSub)))),
+      h("h2", {}, t().levels), h("div", {}, PATH.levels[course].levels.map((L) => h("details", {}, levelHead(L.id)))), h("h2", {}, t().settings), h("p", {}, h("a", { class: "btn", href: "#/sound" }, "🔊 " + t().soundTitle)), toggle("sounds", "fx"), offlineBox(), toggle("counts", "counts"), h("p", { class: "muted small" }, t().countsNote), h("p", {}, h("a", { class: "btn", href: "#/place" }, t().place)), h("p", { class: "muted small" }, t().voiceNote + " ", t().keys), course === "th" ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, h("p", {}, btn(t().switchTo, () => { course = course === "th" ? "en" : "th"; write("thailab.course", course); location.hash = "#/"; })), h("div", { class: "tiles" }, h("a", { class: "tile2", href: "#/check" }, h("span", { class: "ic", "aria-hidden": "true" }, "🔎"), h("span", {}, h("b", {}, t().checkVoices), h("small", {}, t().checkSub))), h("a", { class: "tile2", href: "#/record" }, h("span", { class: "ic", "aria-hidden": "true" }, "🎤"), h("span", {}, h("b", {}, t().recordVoices), h("small", {}, t().recordSub)))),
       h("h2", {}, t().signIn), h("p", { class: "muted" }, t().sharedNote));
     const who = LabAccount.user();
     const fail = (e) => { msg.textContent = t().errors[e && e.code] || t().errors.other; };
@@ -1160,7 +1181,7 @@
     const b = btn(t().offline, async () => {
       b.disabled = true;
       try {
-        const all = Voice.allClips(course), box = await caches.open((await caches.keys()).find((k) => k.startsWith("thailab-audio-")) || "thailab-audio-2"); /* the name is set in sw.js */
+        const all = Voice.allClips(course), box = await caches.open((await caches.keys()).find((k) => k.startsWith("thailab-audio-")) || "thailab-audio-3"); /* the name is set in sw.js */
         let n = 0;
         const have = new Set((await box.keys()).map((r) => r.url)), left = all.filter((u) => !have.has(u));
         for (let i = 0; i < left.length; i += 12) { await Promise.all(left.slice(i, i + 12).map(async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u); await box.put(u, r); })); n = Math.min(left.length, i + 12); note.textContent = t().offlineNow(Math.round(100 * n / left.length)); }
@@ -1188,10 +1209,10 @@
       const l = lessons().find((x) => x.id === arg);
       if (l) return startLesson(l);
     }
-    const pages = { words: () => studio.words(), word: () => studio.word(arg), speak: () => studio.studio(arg), talks: () => studio.talks(arg), hear: () => studio.hear(arg), check: () => workshop.check(), record: () => workshop.record(), listen: () => studio.listen(), phrases: () => studio.phrases(), progress: () => studio.progress(), place: () => studio.place() };
+    const pages = { words: () => studio.words(), word: () => studio.word(arg), speak: () => studio.studio(arg), talks: () => studio.talks(arg), hear: () => studio.hear(arg), sound: () => studio.soundPage(), check: () => workshop.check(), record: () => workshop.record(), listen: () => studio.listen(), phrases: () => studio.phrases(), progress: () => studio.progress(), place: () => studio.place() };
     const view = Object.hasOwn(pages, name) ? pages[name]() : name === "goal" ? goalView() : name === "cert" ? certView(arg) : name === "read" ? readingRoom() : name === "practice" || name === "practise" || name === "review" ? practiceView() : name === "ai" ? (arg === "write" && LabAI.ready() ? ai.write() : arg && arg.startsWith("talk-") && ai.scenes.includes(arg.slice(5)) && LabAI.ready() ? ai.talk(arg.slice(5)) : ai.menu()) : name === "letters" ? alphabetArea() : name === "chart" ? lettersView() : name === "tones" && course === "th" ? analyzerView()
       : name === "write" && arg ? writeView(arg.slice(0, 1)) : name === "me" ? accountView() : home();
-    const tab = ["review", "practise", "read", "speak", "talks", "hear", "listen", "phrases"].includes(name) ? "practice" : name === "word" || name === "words" ? "words" : name === "progress" ? name : ["practice", "ai", "letters", "me"].includes(name) ? name : name === "check" || name === "record" ? "me" : name === "write" || name === "tones" || name === "chart" ? "letters" : "";
+    const tab = ["review", "practise", "read", "speak", "talks", "hear", "listen", "phrases"].includes(name) ? "practice" : name === "word" || name === "words" ? "words" : name === "progress" ? name : ["practice", "ai", "letters", "me"].includes(name) ? name : name === "check" || name === "record" || name === "sound" ? "me" : name === "write" || name === "tones" || name === "chart" ? "letters" : "";
     setBg(pageSlot(tab));
     app.replaceChildren(view);
     chrome(tab);

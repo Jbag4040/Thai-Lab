@@ -3,6 +3,7 @@
     pip install pythaitts onnxruntime praat-parselmouth numpy     (and ffmpeg)
     python tools/voice/make_voice.py            # only clips that are missing
     python tools/voice/make_voice.py --all      # everything again
+    python tools/voice/make_voice.py --all --only f,f2
 
 The voice is MakHamTTS "Paradee" from PyThaiNLP (Apache-2.0), run on this computer. Each word is spoken from
 its sounds and tone, not guessed from a whole sentence, and every tone is compared with the romanization in
@@ -23,9 +24,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 OUT = os.path.join(ROOT, "audio", "th")
 RATE = 24000
+# The model's own voice speaks around 280 Hz, as high as a child, so no clip uses it as it is: "f" is brought down to
+# about 205 Hz, an adult woman, and "f2" to about 175, an older one.
 # [vocal tract length, pitch]: both as a share of the original speaker's. The pitch moves by a fixed ratio, so a low
 # tone stays low and a high tone high in every voice.
-VOICES = {"f": None, "m": (0.84, 0.45), "f2": (1.09, 0.86), "m2": (0.79, 0.38)}
+VOICES = {"f": (0.93, 0.72), "m": (0.84, 0.45), "f2": (0.88, 0.62), "m2": (0.79, 0.38)}
 MARK = {"mid": "→", "low": "↓", "falling": "↘", "high": "↑", "rising": "↗"}
 NAME = {v: k for k, v in MARK.items()}
 
@@ -163,8 +166,9 @@ def main():
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-c:a", "libmp3lame", "-b:a", "40k", "-map_metadata", "-1", path], input=x.astype("<f4").tobytes(), check=True)
 
     todo = []
+    only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else list(VOICES)
     for x, k, ph in jobs:
-        need = [v for v in x["v"] if f"{v}/{k}" not in human and ("--all" in sys.argv or not os.path.exists(os.path.join(OUT, v, k + ".mp3")))]
+        need = [v for v in x["v"] if v in only and f"{v}/{k}" not in human and ("--all" in sys.argv or not os.path.exists(os.path.join(OUT, v, k + ".mp3")))]
         if not need: continue
         ids = [0] + [tts._vocab[c] for c in ph if c in tts._vocab] + [0]
         speed = 0.92 if x["kind"] in ("word", "letter", "number") else 0.9

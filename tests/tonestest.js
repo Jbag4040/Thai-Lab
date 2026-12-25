@@ -16,7 +16,7 @@ for (const rate of [44100, 48000, 24000]) for (const hz of [85, 120, 210, 330, 4
   ok(Math.abs(Tones.semis(got, hz)) < 0.25, `${hz} Hz at ${rate}: heard ${got.toFixed(1)}`);
 }
 ok(Tones.classify(Tones.track(new Float32Array(8000), 16000)) === null, "silence is not a tone");
-const REF = { f: 280, m: 128, f2: 245, m2: 108 };
+const REF = { f: 205, m: 128, f2: 177, m2: 108 };
 if (!spawnSync("ffmpeg", ["-version"]).error) {
   const tally = {};
   for (const x of L) if (x.kind === "word" && x.rom && !/[-\s]/.test(x.rom)) for (const v of x.v) {

@@ -36,12 +36,20 @@
   }
 
   /* ── hearing a voice ── */
+  /** The loudness below which nothing is taken for a voice, from the loudness of each moment so far: a little above the
+   * room's own noise. Never more than 0.008, a voice close to the microphone; a normal one across a desk is a tenth of
+   * that. `sense` above 1 listens more keenly. */
+  function gate(levels, sense = 1) {
+    if (levels.length < 6) return 0.008 / Math.max(1, sense);
+    const s = levels.slice().sort((a, b) => a - b), room = s[Math.floor(s.length * 0.15)], top = s[Math.floor(s.length * 0.97)];
+    return Math.min(0.008, Math.max(0.0006, room * 2, top * 0.04)) / sense;
+  }
   /** Pitch of one short stretch of sound in Hz, or 0 for silence and noise (McLeod's method). */
-  function pitch(buf, rate, lo = 70, hi = 520) {
+  function pitch(buf, rate, lo = 70, hi = 520, quiet = 0.008) {
     const n = buf.length, half = n >> 1, from = Math.max(2, Math.floor(rate / hi)), to = Math.min(half, Math.ceil(rate / lo));
     let e = 0;
     for (let i = 0; i < n; i++) e += buf[i] * buf[i];
-    if (Math.sqrt(e / n) < 0.008) return 0;
+    if (Math.sqrt(e / n) < quiet) return 0;
     const nsdf = new Float32Array(to + 2);
     for (let lag = from - 1; lag <= to; lag++) {
       let ac = 0, m = 0;
@@ -57,12 +65,14 @@
     return rate / (lag + (Math.abs(shift) < 1 ? shift : 0));
   }
   /** A whole recording to a list of [seconds, Hz], without the odd jumps of an octave. */
-  function track(samples, rate, step = 0.01) {
+  function track(samples, rate, sense = 1, step = 0.01) {
     /* 11 kHz is plenty for a voice's pitch and much faster to search. */
     const k = Math.max(1, Math.round(rate / 11025)), x = new Float32Array(Math.floor(samples.length / k));
     for (let i = 0; i < x.length; i++) { let s = 0; for (let j = 0; j < k; j++) s += samples[i * k + j]; x[i] = s / k; }
-    const r = rate / k, size = Math.round(r * 0.046), out = [];
-    for (let i = 0; i + size < x.length; i += Math.round(r * step)) out.push([(i + size / 2) / r, pitch(x.subarray(i, i + size), r)]);
+    const r = rate / k, size = Math.round(r * 0.046), out = [], levels = [];
+    for (let i = 0; i + size < x.length; i += size) { let e = 0; for (let j = i; j < i + size; j++) e += x[j] * x[j]; levels.push(Math.sqrt(e / size)); }
+    const quiet = gate(levels.filter((v) => v > 0), sense);
+    for (let i = 0; i + size < x.length; i += Math.round(r * step)) out.push([(i + size / 2) / r, pitch(x.subarray(i, i + size), r, 70, 520, quiet)]);
     return tidy(out);
   }
   function tidy(list) {
@@ -70,7 +80,7 @@
     if (!on.length) return list;
     const mid = on[on.length >> 1];
     const fixed = list.map(([t, f]) => { if (!f) return [t, 0]; while (f > mid * 1.75) f /= 2; while (f < mid / 1.9) f *= 2; return [t, f]; });
-    return fixed.map(([t, f], i) => { if (!f) return [t, 0]; const near = [fixed[i - 1], fixed[i], fixed[i + 1]].filter((p) => p && p[1]).map((p) => p[1]).sort((a, b) => a - b); return [t, near[near.length >> 1]]; });
+    return fixed.map(([t, f], i) => { if (!f) return [t, 0]; const near = fixed.slice(Math.max(0, i - 4), i + 5).filter((p) => p[1]).map((p) => p[1]).sort((a, b) => a - b); return [t, near[near.length >> 1]]; });
   }
   /** The longest voiced stretch, bridging gaps of up to `bridge` seconds, as semitones above `ref` Hz. */
   function voiced(list, bridge = 0.06) {
@@ -135,5 +145,5 @@
     }
     return Math.max(0, Math.min(1, best));
   }
-  g.Tones = { ORDER, SHAPE, syllables, pattern, draw, pitch, track, voiced, ends, classify, alike, semis, median, sample };
+  g.Tones = { ORDER, SHAPE, syllables, pattern, draw, gate, pitch, track, voiced, ends, classify, alike, semis, median, sample };
 })(typeof window !== "undefined" ? window : globalThis);

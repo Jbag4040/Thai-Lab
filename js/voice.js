@@ -56,11 +56,11 @@
   }
   const url = ([v, k, lang]) => `${BASE}${lang}/${v}/${k}.mp3`;
   async function source(c) {
-    const u = url(c);
+    const at = url(c), u = at + "@" + g.Sound.get().voice;
     if (blobs.has(u)) return blobs.get(u);
-    const r = await fetch(u);
+    const r = await fetch(at);
     if (!r.ok) throw new Error("clip " + r.status);
-    const b = URL.createObjectURL(await r.blob());
+    const b = URL.createObjectURL(await g.Sound.louder(await r.blob()));
     blobs.set(u, b);
     if (blobs.size > 300) { const [first, old] = blobs.entries().next().value; URL.revokeObjectURL(old); blobs.delete(first); }
     return b;
@@ -80,7 +80,7 @@
       if (!synth || (!v && synth.getVoices().length)) return done(false);
       const u = new SpeechSynthesisUtterance(text);
       if (v) u.voice = v;
-      u.lang = v ? v.lang : lang === "en" ? "en-US" : "th-TH"; u.rate = slow ? 0.55 : 0.88;
+      u.lang = v ? v.lang : lang === "en" ? "en-US" : "th-TH"; u.rate = slow ? 0.55 : 0.88; u.volume = Math.min(1, g.Sound.get().voice / 100);
       u.onend = () => done(true); u.onerror = () => done(false);
       synth.cancel(); synth.speak(u);
       setTimeout(() => done(true), 1500 + text.length * (slow ? 260 : 160)); /* some browsers never report the end */

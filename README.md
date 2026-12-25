@@ -38,11 +38,21 @@ Use port 8080: it is the only localhost origin the account server accepts.
 
 The thinking and the research behind this version are in [docs/design-brief.md](docs/design-brief.md).
 
+## Volume and microphone
+
+`js/sound.js` raises every clip to one even level as it is played (about 5 dB louder than the files, and up to 10 at the loudest setting) with a limiter, and
+judges what is a voice against the room's own noise instead of a fixed loudness. `#/sound` (also "sound" in the top bar)
+has the volume of the voices and of the chimes, a microphone test and the pickup setting; 🔊 in a lesson has the volume.
+These settings stay on the device.
+
+The look is dark for everyone, whatever the device is set to.
+
 ## The voices
 
 The Thai clips are computer-made with MakHamTTS "Paradee" from PyThaiNLP (Apache 2.0), an open Thai voice. Every clip's
 tones are checked against the course's romanization before it is written, and one-syllable words are set to clear
-textbook tones. After adding Thai text, make the missing clips (needs Python and ffmpeg):
+textbook tones. The model itself speaks as high as a child (280 Hz), so its pitch is lowered and its throat lengthened to
+an adult woman's (200 Hz). After adding Thai text, make the missing clips (needs Python and ffmpeg):
 
     pip install pythaitts onnxruntime praat-parselmouth numpy
     python tools/voice/make_voice.py
@@ -117,7 +127,7 @@ saves nothing. "Labs" in the top bar (on a phone: first screen and Me tab) goes 
 - **Speech checks use the browser's own speech service**, which may send the recording to Google or Apple. The app says so.
 - **Listening questions and other new texts** (`js/data/listenq.js`, `js/data/bank7.js`) need the native-speaker review too.
 - **`index.html` has a content policy** that names every server the page may contact. A new one must be added there.
-- **The voice studio estimates.** It hears the right tone in 97% of the course's own clips when it knows the speaker's
+- **The voice studio estimates.** It hears the right tone in 94% of the course's own clips when it knows the speaker's
   usual pitch; real rooms and real learners will do less well. It judges tone, not consonants or vowels.
 - **The content has not been reviewed by a native Thai speaker.** `tests/tonetest.js` checks that the
   romanized tones match the spelling rules; it cannot check meaning or naturalness.

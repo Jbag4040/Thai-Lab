@@ -16,14 +16,7 @@
   };
   const RATE = 24000;
 
-  /* ── file helpers: a WAV, and a ZIP with nothing compressed ── */
-  function wav(samples, rate) {
-    const b = new DataView(new ArrayBuffer(44 + samples.length * 2)), put = (at, s) => [...s].forEach((c, i) => b.setUint8(at + i, c.charCodeAt(0)));
-    put(0, "RIFF"); b.setUint32(4, 36 + samples.length * 2, true); put(8, "WAVEfmt "); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
-    b.setUint32(24, rate, true); b.setUint32(28, rate * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); put(36, "data"); b.setUint32(40, samples.length * 2, true);
-    samples.forEach((x, i) => b.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
-    return new Uint8Array(b.buffer);
-  }
+  /* ── a ZIP with nothing compressed ── */
   let table = null;
   function crc(bytes) {
     table = table || Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? (n >>> 1) ^ 0xedb88320 : n >>> 1; return n >>> 0; });
@@ -151,10 +144,10 @@
           busy = false; b.textContent = "🎤 " + T().redo;
           if (!x || !live) return;
           const top = x.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
-          if (top < 0.02) { note.textContent = T().quiet; return; }
+          if (top < 0.006) { note.textContent = T().quiet; return; }
           if (top > 0.995) note.textContent = T().loud;
-          clip = wav(x, RATE);
-          const src = URL.createObjectURL(new Blob([clip], { type: "audio/wav" }));
+          clip = g.Sound.wav(x, RATE);
+          const src = URL.createObjectURL(new Blob([g.Sound.wav(g.Sound.level(x, RATE, 100), RATE)], { type: "audio/wav" }));
           new Audio(src).play().catch(() => {});
           acts.replaceChildren(btn("▶ " + T().hear, () => new Audio(src).play(), "btn"), main(T().keep, async () => { await store("readwrite", (s) => s.put(clip, name(it))); have.add(name(it)); go(); }));
         }, "btn mic");
@@ -177,5 +170,5 @@
     }
     return { check, record, leave };
   };
-  g.Workshop = { zip, wav, csv };
+  g.Workshop = { zip, csv };
 })(window);

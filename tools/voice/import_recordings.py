@@ -19,10 +19,10 @@ def tidy(x):
     x = x - x.mean()
     env = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same"))
     floor = np.percentile(env, 10)
-    on = np.where(env > max(0.008, floor * 4, env.max() * 0.06))[0]
+    on = np.where(env > max(floor * 3, env.max() * 0.06))[0]
     if len(on) < RATE // 12: return None
     x = x[max(0, on[0] - int(.05 * RATE)):min(len(x), on[-1] + int(.12 * RATE))]
-    loud = x[np.abs(x) > 0.02]
+    loud = x[np.abs(x) > np.abs(x).max() * 0.05]
     if not len(loud): return None
     x = x * min(0.16 / np.sqrt(np.mean(loud ** 2)), 0.95 / np.abs(x).max())
     n = int(.012 * RATE); x[:n] *= np.linspace(0, 1, n); x[-3 * n:] *= np.linspace(1, 0, 3 * n)

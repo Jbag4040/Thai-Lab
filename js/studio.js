@@ -91,7 +91,7 @@
           const mic = x.hearMe && btn("🎙️ " + t().talkSay, () => x.hearMe({
             start: () => { mic.disabled = true; note.textContent = t().micNow; },
             got: (list) => { if (good(list, 0.6)) { x.chime("right"); done(false); } else { x.chime("wrong"); note.textContent = `${t().micHeard} ${list[0]}. ${t().talkNear}`; } },
-            end: (heard) => { mic.disabled = false; if (!heard) note.textContent = t().micFail; },
+            end: (heard, why) => { mic.disabled = false; if (!heard) put(note, why + " ", testLink()); },
           }), "btn mic");
           put(box, field, note, h("div", { class: "row" }, main(t().check, check), mic, btn(t().talkShow, () => done(true), "btn link")), mic ? h("p", { class: "muted small" }, t().micSends) : null);
           if (matchMedia("(hover: hover)").matches) field.focus({ preventScroll: true });
@@ -208,42 +208,7 @@
     const noteCard = (text) => h("aside", { class: "goodnote" }, h("b", {}, t().goodToKnow), text.split("\n").map((p) => h("p", {}, p)));
 
     /* ── the voice studio ── */
-    let ctx = null, stream = null;
     const LIVE = 3.2; /* seconds across the drawing while recording */
-    async function mic() {
-      if (!navigator.mediaDevices || !g.MediaRecorder) throw new Error("none");
-      ctx = ctx || new (g.AudioContext || g.webkitAudioContext)();
-      if (ctx.state !== "running") await ctx.resume();
-      if (!stream || !stream.active) stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
-      return stream;
-    }
-    const micOff = () => { if (stream) { stream.getTracks().forEach((k) => k.stop()); stream = null; } };
-    /* Record until the voice stops (or `max` seconds). live(list) gets the pitch so far. */
-    async function record(max, live) {
-      const s = await mic(), node = ctx.createMediaStreamSource(s), an = ctx.createAnalyser();
-      an.fftSize = 2048; node.connect(an);
-      const rec = new MediaRecorder(s), bits = [], buf = new Float32Array(2048), seen = [];
-      rec.ondataavailable = (e) => bits.push(e.data);
-      const over = new Promise((r) => { rec.onstop = r; });
-      rec.start();
-      const from = performance.now();
-      let last = 0, voicedFor = 0;
-      await new Promise((done) => {
-        const tick = setInterval(() => {
-          const now = (performance.now() - from) / 1000;
-          an.getFloatTimeDomainData(buf);
-          /* Every fourth sample is enough to draw with, and four times less work. */
-          const f = Tones.pitch(buf.filter((_, i) => i % 3 === 0), ctx.sampleRate / 3);
-          seen.push([now, f]);
-          if (f) { last = now; voicedFor++; }
-          live && live(seen, now);
-          if (now > max || (voicedFor > 6 && now - last > 0.55)) { clearInterval(tick); done(); }
-        }, 25);
-      });
-      rec.stop(); await over; node.disconnect();
-      const blob = new Blob(bits, { type: rec.mimeType || "audio/webm" }), a = await ctx.decodeAudioData(await blob.arrayBuffer());
-      return { url: URL.createObjectURL(blob), list: Tones.track(a.getChannelData(0), a.sampleRate) };
-    }
     /* The learner's line over the target. Both run from the start of the voice to its end. */
     function lineOver(box, points, cls) {
       const svg = box.querySelector("svg.melody");
@@ -256,21 +221,22 @@
       p.setAttribute("points", points.map(([u, st]) => `${(6 + u * (W - 12)).toFixed(1)},${(6 + (5 - Math.max(-6.5, Math.min(5.5, st))) / 11 * (H - 12)).toFixed(1)}`).join(" "));
       svg.append(p);
     }
+    const testLink = () => h("a", { href: "#/sound" }, t().micTest);
     const problem = (e) => (e && e.message === "none" ? t().micNone : t().micBlocked);
     function studio(arg) {
       const list = arg ? [Quiz.items.get(course() + ".w." + arg)].filter(Boolean) : x.speakItems(8);
       const stage = h("div", { class: "studio" });
       let live = true, said = 0, noMic = false; /* words recorded; no microphone to record with */
-      gone = () => { live = false; micOff(); };
+      gone = () => { live = false; g.Sound.close(); };
       const ref = () => x.pitch.get();
       function calibrate() {
         const status = h("p", { class: "verdict", role: "status" }, " "), level = h("div", { class: "vu" }, h("i", {}));
         const b = btn(["🎙️ ", t().rec], async () => {
-          b.disabled = true; status.textContent = t().recNow;
+          b.disabled = true;
           try {
-            const r = await record(3, (seen) => { level.firstChild.style.width = Math.min(100, seen.filter((p) => p[1]).length * 1.4) + "%"; });
+            const r = await g.Sound.record(3, { ready: () => { status.textContent = t().recNow; }, live: (seen, n) => { level.firstChild.style.width = n + "%"; } });
             const v = Tones.voiced(r.list).map((p) => p[1]);
-            if (v.length < 25) { status.textContent = t().toneQuiet; b.disabled = false; return; }
+            if (v.length < 25) { put(status, t().toneQuiet + " ", testLink()); b.disabled = false; return; }
             x.pitch.set(Math.round(Tones.median(v)));
             status.textContent = t().calDone;
             await Voice.wait(700); if (live) card(0);
@@ -293,21 +259,21 @@
         }
         const w = it.w, say = th() ? w.th : Quiz.speakable(w.en).split(" / ")[0], one = th() && !/-/.test(w.rom);
         const box = th() ? melody(w.rom, { height: 120, unit: one ? 170 : 78, labels: !one }, say) : h("div", {});
-        const status = h("div", { class: "verdict", role: "status" }, one ? t().toneTip[Thai.romTone(w.rom)] : " "), after = h("div", { class: "row" });
+        const vu = h("div", { class: "vu", "aria-hidden": "true" }, h("i", {})), status = h("div", { class: "verdict", role: "status" }, one ? t().toneTip[Thai.romTone(w.rom)] : " "), after = h("div", { class: "row" });
         const b = btn(["🎙️ ", t().rec], async () => {
-          Voice.stop(); b.disabled = true; after.replaceChildren(); status.className = "verdict"; status.textContent = t().recNow;
+          Voice.stop(); b.disabled = true; after.replaceChildren(); status.className = "verdict"; status.textContent = " ";
           let mine;
           try {
-            await mic();
             const middle = ref() || 170;
-            mine = await record(one ? 2.6 : 4.5, th() ? (seen) => { const v = seen.filter((p) => p[1]); if (v.length > 2) lineOver(box, v.map((p) => [Math.min(1, (p[0] - v[0][0]) / (one ? 0.9 : LIVE)), Tones.semis(p[1], middle)]), "live"); } : null);
+            mine = await g.Sound.record(one ? 2.6 : 4.5, { ready: () => { status.textContent = t().recNow; }, live: (seen, n) => { vu.firstChild.style.width = n + "%"; if (!th()) return; const v = seen.filter((p) => p[1]); if (v.length > 2) lineOver(box, v.map((p) => [Math.min(1, (p[0] - v[0][0]) / (one ? 0.9 : LIVE)), Tones.semis(p[1], middle)]), "live"); } });
           } catch (e) { noMic = true; status.textContent = problem(e); b.disabled = false; return; }
           if (!live) return;
-          if (Tones.voiced(mine.list).length > 7) said++;
+          vu.firstChild.style.width = "0";
+          if (Tones.voiced(mine.list).length > 7) said++; else return put(status, t().toneQuiet + " ", testLink());
           b.disabled = false; b.replaceChildren("🎙️ ", t().tryAgainWord);
           after.replaceChildren(btn("▶ " + t().recMine, () => { Voice.stop(); new Audio(mine.url).play(); }, "btn"), btn("▶ " + t().recModel, () => speak(say), "btn"));
           if (!th()) { status.textContent = " "; return; }
-          const show = (cls, text) => { status.className = "verdict " + cls; status.textContent = text; };
+          const show = (cls, text) => { status.className = "verdict " + cls; put(status, text, cls ? null : [" ", testLink()]); };
           if (one) {
             const r = Tones.classify(mine.list, ref()), want = Thai.romTone(w.rom);
             if (!r) return show("", t().toneQuiet);
@@ -326,13 +292,39 @@
             if (score > 0.7) x.chime("right");
           }
         }, "btn mic");
-        put(stage, h("div", { class: "count" }, `${i + 1} / ${list.length}`), h("div", { class: "glyph word" }, th() ? (canRead(w.th) || !plain() ? h("span", { class: "th" }, w.th) : rom(w.rom)) : w.en), th() ? null : x.beatOf(w), h("p", { class: "mean" }, th() ? w.en : w.th), box, status,
+        put(stage, h("div", { class: "count" }, `${i + 1} / ${list.length}`), h("div", { class: "glyph word" }, th() ? (canRead(w.th) || !plain() ? h("span", { class: "th" }, w.th) : rom(w.rom)) : w.en), th() ? null : x.beatOf(w), h("p", { class: "mean" }, th() ? w.en : w.th), box, vu, status,
           h("div", { class: "row center" }, sound(say), b), after, main(i + 1 < list.length ? t().nextWord : t().cont, () => card(i + 1)), h("p", { class: "muted small" }, th() ? [t().estimate + " ", btn(t().calAgain, calibrate, "btn link"), " "] : null, t().studioMic));
         speak(say, { quiet: true });
       }
       if (!list.length) return page("", h("p", {}, t().noWords));
       if (th() && !ref()) calibrate(); else setTimeout(() => card(0), 0);
       return page("", arg ? back("#/word/" + encodeURIComponent(arg), t().words) : back("#/practice", t().practice), h("h1", {}, t().studio), h("p", { class: "lead" }, t().studioIntro), stage);
+    }
+
+    /* ── volume and microphone ── */
+    /* One slider; plays a sample when it is let go. */
+    function slider(k, label, sample) {
+      const show = h("output", {}, g.Sound.get()[k] + "%");
+      return h("label", { class: "slide" }, h("span", {}, label, " ", show), h("input", { type: "range", min: "0", max: "150", step: "10", value: String(g.Sound.get()[k]), oninput: (e) => { g.Sound.set(k, Number(e.target.value)); show.textContent = e.target.value + "%"; }, onchange: sample }));
+    }
+    const volumes = () => [slider("voice", t().volVoice, () => speak(th() ? "สวัสดีครับ" : "Hello", {})), slider("chime", t().sounds, () => x.chime("right"))];
+    function soundPage() {
+      let live = true;
+      gone = () => { live = false; g.Sound.close(); };
+      const vu = h("div", { class: "vu big" }, h("i", {})), status = h("p", { class: "verdict", role: "status" }, " "), after = h("div", { class: "row" });
+      const test = btn("🎙️ " + t().micTest, async () => {
+        test.disabled = true; after.replaceChildren(); Voice.stop(); status.textContent = " ";
+        try {
+          const r = await g.Sound.record(5, { patience: 6, ready: () => { status.textContent = t().micSay; }, live: (seen, n) => { vu.firstChild.style.width = n + "%"; } });
+          if (!live) return;
+          const heard = Tones.voiced(r.list, 0.3).length;
+          status.textContent = heard > 25 ? (r.level < 35 ? t().micSoft : t().micGood) : r.level < 12 ? t().micDead : t().micMiss;
+          after.replaceChildren(btn("▶ " + t().recMine, () => new Audio(r.url).play(), "btn"));
+        } catch (e) { status.textContent = problem(e); }
+        vu.firstChild.style.width = "0"; test.disabled = false;
+      }, "btn main");
+      return page("", back("#/me", t().me), h("h1", {}, t().soundTitle), h("h2", {}, t().volume), volumes(), h("p", { class: "muted small" }, t().volumeSub),
+        h("h2", {}, t().micTitle), h("p", {}, t().micHow), vu, status, test, after, x.seg(t().micSense, [["low", t().micSenses[0]], ["normal", t().micSenses[1]], ["high", t().micSenses[2]]], g.Sound.get().mic, (v) => g.Sound.set("mic", v)), h("p", { class: "muted small" }, t().micSenseSub + " " + t().studioMic));
     }
 
     /* ── hands-free listening: hear the meaning, answer aloud, hear the answer twice ── */
@@ -500,6 +492,6 @@
       box.append(h("p", {}, t().placeIntro), main(t().placeStart, round));
       return page("placing", back("#/", t().learn), h("h1", {}, t().place), h("div", { class: "prog" }, bar), box);
     }
-    return { talkPlayer, talks, hear, hearNext, studio, listen, words, word, phrases, progress, place, memoryBar, comingBack, noteCard, leaveScreen, topicOf };
+    return { soundPage, volumes, talkPlayer, talks, hear, hearNext, studio, listen, words, word, phrases, progress, place, memoryBar, comingBack, noteCard, leaveScreen, topicOf };
   };
 })(window);

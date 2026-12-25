@@ -3,7 +3,7 @@
  * under the same name, so they are kept after the first use. When a clip is replaced by a recording, the number in
  * AUDIO goes up (tools/voice/import_recordings.py does it) and every copy is fetched again. */
 "use strict";
-const SHELL = "thailab-shell-3", AUDIO = "thailab-audio-2";
+const SHELL = "thailab-shell-4", AUDIO = "thailab-audio-3";
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     const html = await (await fetch("./", { cache: "no-store" })).text(), box = await caches.open(SHELL);
