@@ -85,3 +85,7 @@ saves nothing. "Labs" in the top bar (on a phone: first screen and Me tab) goes 
 - **Advanced is a start, not a full level**: a few formal sentences and one reading per course.
 - **Much of the newer content was written for this app** and needs the same native-speaker check,
   especially the Thai spellings of English sounds.
+
+## Security audit
+
+An independent penetration test of the whole jmayo-dev.com labs suite on **24 December 2026** found **no exploitable vulnerabilities** across the four apps or either Cloudflare Worker: 103 checks against the real server code passed, and the client code is free of DOM-based XSS. The full write-up — methodology, results per component, and the low-severity hardening items — is in [SECURITY-AUDIT-2026-12-24.md](SECURITY-AUDIT-2026-12-24.md).
