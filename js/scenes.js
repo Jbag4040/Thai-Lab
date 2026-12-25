@@ -212,9 +212,8 @@
   const limes = (x, y) => C(x, y, 19, "#7d9a3e") + E(x + 34, y + 6, 20, 16, "#7d9a3e") + E(x + 34, y + 4, 16, 12, "#cfdc94") + many(6, (i) => L(`M${x + 34} ${y + 4}l${(14 * Math.cos(i * 1.047)).toFixed(1)} ${(10 * Math.sin(i * 1.047)).toFixed(1)}`, "#eef0cf", 1.6));
 
   /* ── the pictures: [English name, Thai name, drawing] ── */
-  const RED = "#a93a35", BLU = "#3d6a80", CRM = "#e6dcc8", OCH = "#c9973f", TEA = "#3f7d74", PLM = "#7a4a6a", RST = "#b9604a", OLV = "#7a8f5c", IND = "#3f4a78", PNK = "#c4708a", GRY = "#cfcac4";
+  const RED = "#a93a35", BLU = "#3d6a80", CRM = "#e6dcc8", OCH = "#c9973f", TEA = "#3f7d74", PLM = "#7a4a6a", RST = "#b9604a", IND = "#3f4a78", PNK = "#c4708a";
   const p = person;
-  const helmet = (c) => () => P("M-12 -99Q-14 -120 0 -121Q14 -120 12 -99L7 -101Q0 -108 -8 -101z", c);
   const S = [
     ["Wat Arun", "วัดอรุณ", () => hills(620, "#5f9a78") + ground(690, "#7f9a62") + skyline(700, 4, 620) + tree(-210, 720, 1.1) + tree(-70, 720, 0.9) + prang(300, 716, 1.35) + prang(140, 716, 0.62) + prang(460, 716, 0.62) + tree(40, 724, 0.7) + tree(560, 724, 0.8) + water(730, "#3c7a94") + longtail(320, 830, 0.85)],
     ["A temple hall", "โบสถ์วัด", () => grass(700) + tree(-180, 740, 1.4) + tree(60, 730, 1) + tree(560, 730, 1.1) + tree(760, 750, 1.5) + P("M270 760L200 900H400L330 760z", "#d3c2a4") + hall(300, 760, 1.6) + topiary(80, 830, 1.1) + topiary(520, 830, 1.1) + p(262, 850, 0.8, CRM, { pose: "wai" }) + p(340, 856, 0.8, RST, { pose: "walk" })],

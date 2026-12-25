@@ -62,6 +62,29 @@ price|pry|เสียง s ท้ายคำ
 cold|coal|เสียง d ท้ายคำ
 play|pay|ควบ pl
 street|seat|ควบ str`), notes: ["ภาษาอังกฤษออกเสียงตัวสะกดท้ายคำชัดเจน ถ้าตกเสียงท้าย ความหมายอาจเปลี่ยน"] },
+    { id: "finals", level: 0, title: "ตัวสะกดที่ต้องได้ยิน: p t k และ b d g", pairs: P(`
+cat|cap|เสียงท้าย t กับ p
+back|bat|เสียงท้าย k กับ t
+map|mat|เสียงท้าย p กับ t
+seat|seed|ท้าย d สระยาวกว่าท้าย t
+hat|had|ท้าย d สระยาวกว่าท้าย t
+rope|robe|ท้าย b สระยาวกว่าท้าย p
+cap|cab|ท้าย b สระยาวกว่าท้าย p
+wash|watch|เสียงท้าย sh กับ ch
+cash|catch|เสียงท้าย sh กับ ch
+ball|bought|เสียงท้าย l กับ t`), notes: ["ภาษาไทยมีเสียงสะกดแค่ 8 เสียง ภาษาอังกฤษมีมากกว่านั้น cat, cap และ cab จึงเป็นคนละคำกัน", "เคล็ดลับ: ก่อน b d g สระจะยาวกว่า seed ยาวกว่า seat ฟังความยาวของสระจะแยกได้ง่ายขึ้น", "อย่าใช้ น แทน l ท้ายคำ: ball ปลายลิ้นค้างแตะปุ่มเหงือก ไม่ใช่ บอน"] },
+    { id: "finals2", level: 0, title: "ตัวสะกดที่ต้องได้ยิน: s z f v th และ -s -ed", pairs: P(`
+ice|eyes|เสียงท้าย s กับ z
+bus|buzz|เสียงท้าย s กับ z
+mouth|mouse|เสียงท้าย th กับ s
+leaf|leave|เสียงท้าย f กับ v
+safe|save|เสียงท้าย f กับ v
+rice|right|เสียงท้าย s กับ t
+book|books|มี -s เมื่อมีมากกว่าหนึ่ง
+cup|cups|มี -s เมื่อมีมากกว่าหนึ่ง
+walk|walked|มี -ed เมื่อเป็นอดีต
+work|worked|มี -ed เมื่อเป็นอดีต
+call|called|มี -ed เมื่อเป็นอดีต`), notes: ["เสียง s, z, f, v, th ท้ายคำต้องปล่อยลมออกมาให้ได้ยิน อย่าหยุดเสียงเหมือนตัวสะกดไทย", "-s และ -ed เปลี่ยนความหมาย: two book หรือ I walk yesterday ฟังแล้วรู้ทันทีว่าเสียงหายไป"] },
 
     { id: "w-hello", level: 1, title: "คำทักทาย", topic: "greetings", notes: ["Hello ใช้ได้ทุกเวลา ภาษาอังกฤษไม่มีคำลงท้าย ครับ/ค่ะ แต่ใช้ please และ thank you เพื่อความสุภาพ"] },
     { id: "w-people", level: 1, title: "ผู้คนและครอบครัว", topic: "people", notes: ["I ใช้ได้ทั้งชายและหญิง ต้องเขียนตัวใหญ่เสมอ"] },

@@ -6,6 +6,8 @@
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const uniq = (a) => [...new Set(a)];
   const options = (answer, pool, n = 4) => shuffle([answer, ...shuffle(uniq(pool).filter((x) => x && x !== answer)).slice(0, n - 1)]);
+  /* Two words that sound the same cannot be told apart by ear, nor in English letters: rót is a car and a flavor. */
+  const sameSound = (a, b, en) => (en ? a.enth === b.enth : a.rom === b.rom);
   const allWords = () => [...DICT.WORDS.values()];
   const readWords = READ_TH.flatMap((p) => p.words);
   const enWords = READ_EN.flatMap((p) => p.words);
@@ -53,7 +55,7 @@
     }
     if (it.kind === "mark") return { ...q, ask: t.whichMark, big: "อ" + it.ch, answer: it.name, options: ["mai ek", "mai tho", "mai tri", "mai chattawa"] };
     if (it.kind === "read") {
-      const w = it.w, others = readWords.filter((x) => x.th !== w.th), note = `${w.th} ${w.rom} = ${w.en}`;
+      const w = it.w, others = readWords.filter((x) => x.th !== w.th && x.rom !== w.rom), note = `${w.th} ${w.rom} = ${w.en}`;
       if (variant === 1) return { ...q, ask: t.whatMeans, big: w.th, say: w.th, answer: w.en, options: options(w.en, others.map((x) => x.en)), note };
       if (variant === 2 && audio) return { ...q, ask: t.listenPick, hear: w.th, answer: w.th, options: options(w.th, others.filter((x) => x.rom !== w.rom).map((x) => x.th)), note };
       return { ...q, ask: t.howRead, big: w.th, say: w.th, answer: w.rom, options: options(w.rom, others.map((x) => x.rom)), note };
@@ -67,7 +69,7 @@
     if (it.kind === "word" || it.kind === "enword") {
       const w = it.w, en = it.kind === "enword";
       const front = en ? w.en : w.th, back = en ? w.th : w.en;
-      const others = closeWords(w, allWords().filter((x) => x.th !== w.th && x.en !== w.en && (!en || (x.enth && !THAI_ONLY.test(x.en)))), near);
+      const others = closeWords(w, allWords().filter((x) => x.th !== w.th && x.en !== w.en && !sameSound(x, w, en) && (!en || (x.enth && !THAI_ONLY.test(x.en)))), near);
       const note = en ? `${w.en} = ${w.th} (อ่านว่า ${w.enth})` : `${w.th} ${w.rom} = ${w.en}`;
       const say = en ? oneOf(w.en) : w.th;
       /* Recall: type the word from its meaning (English letters for Thai words). */
@@ -78,6 +80,12 @@
         const tones = w.rom.split("-").map(Thai.romTone), right = tones.join(" "), wrong = new Set();
         for (const at of shuffle(tones.map((_, i) => i))) for (const x of shuffle(["mid", "low", "falling", "high", "rising"])) if (x !== tones[at]) wrong.add(tones.map((y, i) => (i === at ? x : y)).join(" "));
         return { ...q, ask: t.whichMelody, hear: say, say, melody: true, answer: right, options: shuffle([right, ...[...wrong].slice(0, 3)]), note };
+      }
+      /* English: hear the word, pick which syllable is strong. */
+      const beat = en && (g.STRESS || {})[oneOf(w.en).toLowerCase()];
+      if (variant === 6 && beat && audio) {
+        const n = beat.length, all = Array.from({ length: n }, (_, i) => "0".repeat(i) + "1" + "0".repeat(n - i - 1));
+        return { ...q, ask: t.whichBeat, hear: say, say, beat: true, big: oneOf(w.en), answer: beat, options: all.slice(0, 4).includes(beat) ? all.slice(0, 4) : all.slice(-4), note };
       }
       if ((variant === 2 || variant === 6) && audio) return { ...q, ask: t.listenPick, hear: say, answer: back, options: closeOptions(back, others.map((x) => (en ? x.th : x.en))), note };
       if (variant === 1) return { ...q, ask: t.howSay, big: back, answer: front, options: closeOptions(front, others.map((x) => (en ? x.en : x.th))), note };
@@ -95,7 +103,7 @@
     }
     if (it.kind === "pair") {
       const target = Math.random() < 0.5 ? it.a : it.b;
-      return { ...q, ask: audio ? t.listenPick : t.pickShown, hear: audio ? target : undefined, big: audio ? undefined : target, answer: target, options: [it.a, it.b], note: it.why };
+      return { ...q, ask: audio ? t.listenPick : t.pickShown, hear: audio ? target : undefined, voice: Math.floor(Math.random() * 4), big: audio ? undefined : target, answer: target, pair: it, options: [it.a, it.b], note: it.why };
     }
     /* sentences */
     const en = it.kind === "ensent";
@@ -122,9 +130,10 @@
     for (const it of shuffle(list)) {
       const w = it.w;
       const p = it.kind === "cons" ? [it.c.ch, it.c.init] : it.kind === "word" ? [w.th, w.en] : it.kind === "enword" ? [w.en, w.th] : it.kind === "read" ? [w.th, w.rom] : it.kind === "enread" ? [w.en, w.say] : it.kind === "alpha" ? [it.a.ch, it.a.name] : null;
-      if (p && !pairs.some((x) => x.left === p[0] || x.right === p[1])) pairs.push({ left: p[0], right: p[1], id: it.id });
+      if (p && !pairs.some((x) => x.left === p[0] || x.right === p[1] || (w && x.w && (it.kind === "word" || it.kind === "enword") && sameSound(x.w, w, it.kind === "enword")))) pairs.push({ left: p[0], right: p[1], id: it.id, w });
       if (pairs.length === 5) break;
     }
+    for (const p of pairs) delete p.w;
     return pairs.length >= 3 ? { type: "match", ask: I18N[list[0].id.slice(0, 2)].match, pairs } : null;
   }
 
@@ -171,6 +180,13 @@
     for (let j = 1; j <= b.length; j++) d[0][j] = j;
     for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
     return d[a.length][b.length];
+  }
+  /** How close a typed or spoken line is to the one wanted, 0 to 1. Thai may be given in either alphabet.
+   * For whole lines, where one letter or one misheard word should not count as a failure. */
+  function close(given, line, en) {
+    const [a, b] = en ? [eng(given), eng(line.en)] : thaiText(given) ? [given.replace(/[^\u0E00-\u0E7F]/g, ""), line.th.join("")] : [skel(given), skel(line.th.map((w) => DICT.WORDS.get(w).rom).join(" "))];
+    const n = Math.max(a.length, b.length);
+    return a && n ? 1 - dist(a, b) / n : 0;
   }
   const thaiText = (s) => /[\u0E00-\u0E7F]/.test(s);
   /** { ok, near }: near means accepted with a small slip (one letter off), worth pointing out. */
@@ -240,5 +256,5 @@
     });
   }
 
-  g.Quiz = { numbers, sayNumber, items: PATH.items, question, match, lesson, correct, grade, shuffle, speakable, setMic };
+  g.Quiz = { numbers, sayNumber, items: PATH.items, question, match, lesson, close, enTiles, oneOf, correct, grade, shuffle, speakable, setMic };
 })(typeof window !== "undefined" ? window : globalThis);

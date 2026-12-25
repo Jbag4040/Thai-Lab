@@ -1,8 +1,9 @@
 /* Keeps Thai Lab working without a connection. The program itself comes from the network when there is one, so a
  * new version shows at once, and from the last copy when there is not. Voice clips and typefaces never change
- * under the same name, so they are kept after the first use. */
+ * under the same name, so they are kept after the first use. When a clip is replaced by a recording, the number in
+ * AUDIO goes up (tools/voice/import_recordings.py does it) and every copy is fetched again. */
 "use strict";
-const SHELL = "thailab-shell-2", AUDIO = "thailab-audio-1";
+const SHELL = "thailab-shell-3", AUDIO = "thailab-audio-2";
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     const html = await (await fetch("./", { cache: "no-store" })).text(), box = await caches.open(SHELL);

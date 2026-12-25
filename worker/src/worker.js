@@ -1,6 +1,7 @@
 // Thai Lab AI: conversation partner, mistake tutor, fresh drills and writing correction, on
 // Cloudflare Workers AI. The browser sends what it wants done, never a system prompt, so this
 // cannot be used as a general-purpose chatbot. Nothing typed by a learner is stored.
+// It also adds up where lessons are left (/api/count): totals per lesson and month, and nothing about who.
 
 export const SCENES = {
   meet: "meeting a new classmate and getting to know each other",
@@ -76,10 +77,21 @@ export function shape(mode, raw) {
   return questions.length ? { questions } : null;
 }
 
+/* A lesson count as the browser sends it, or null. */
+export function readCount(raw) {
+  let b = null;
+  try { b = JSON.parse(raw); } catch { return null; }
+  if (!b || !["start", "done", "left"].includes(b.what) || !["th", "en"].includes(b.course) || typeof b.lesson !== "string" || !/^[\w-]{1,48}$/.test(b.lesson)) return null;
+  return { what: b.what, id: b.course + "." + b.lesson, step: Math.min(60, Math.max(0, Math.floor(Number(b.step)) || 0)) };
+}
+
 /* One object counts everyone's requests for the day, so the free allowance cannot be drained by one person. */
 export class Counter {
   constructor(state) { this.storage = state.storage; }
   async fetch(request) {
+    const path = new URL(request.url).pathname;
+    if (path === "/tally") return this.tally(await request.json());
+    if (path === "/stats") return this.stats(await request.json());
     const { user, perUser, total } = await request.json();
     const day = new Date().toISOString().slice(0, 10);
     let c = await this.storage.get("count");
@@ -90,17 +102,55 @@ export class Counter {
     await this.storage.put("count", c);
     return Response.json({ ok: true, left: Math.min(perUser - mine - 1, total - c.all) });
   }
+  /* "2026-12|th.hello-w0" -> { start, done, left: { step: times } }. Capped per day, and in how many lessons it will name. */
+  async tally({ what, id, step, limit }) {
+    const now = new Date().toISOString(), day = now.slice(0, 10), key = now.slice(0, 7) + "|" + id;
+    let m = await this.storage.get("meta");
+    if (!m || m.day !== day) m = { day, n: 0, month: now.slice(0, 7), names: m && m.month === now.slice(0, 7) ? m.names : 0 };
+    if (m.n >= limit) return Response.json({ ok: false });
+    let c = await this.storage.get(key);
+    if (!c) { if (m.names >= 2500) return Response.json({ ok: false }); c = { start: 0, done: 0, left: {} }; m.names += 1; }
+    if (what === "left") c.left[step] = (c.left[step] || 0) + 1; else c[what] += 1;
+    m.n += 1;
+    await this.storage.put({ [key]: c, meta: m });
+    return Response.json({ ok: true });
+  }
+  async stats({ month }) {
+    const out = {};
+    for (const [k, v] of await this.storage.list({ prefix: month + "|" })) out[k.slice(8)] = v;
+    return Response.json(out);
+  }
+}
+
+/* Same length of work whether the key is nearly right or not. */
+function sameKey(a, b) {
+  let d = a.length ^ b.length;
+  for (let i = 0; i < b.length; i++) d |= a.charCodeAt(i % (a.length || 1)) ^ b.charCodeAt(i);
+  return d === 0;
 }
 
 export default {
   async fetch(request, env) {
+    const { pathname, searchParams } = new URL(request.url), stats = () => env.LIMIT.get(env.LIMIT.idFromName("lessons"));
+    /* For the owner, from the command line (tools/stats.js). */
+    if (pathname === "/api/stats" && request.method === "GET" && env.STATS_KEY) {
+      const month = searchParams.get("month") || new Date().toISOString().slice(0, 7);
+      if (!sameKey(request.headers.get("Authorization") || "", "Bearer " + env.STATS_KEY)) return new Response("no", { status: 401 });
+      return /^\d{4}-\d\d$/.test(month) ? stats().fetch("https://count/stats", { method: "POST", body: JSON.stringify({ month }) }) : new Response("month", { status: 400 });
+    }
     const origin = request.headers.get("Origin") || "";
     const allowed = String(env.ALLOWED_ORIGINS || "").split(",").includes(origin);
     const headers = { "access-control-allow-origin": allowed ? origin : "null", "access-control-allow-headers": "content-type, authorization", "access-control-allow-methods": "POST, OPTIONS", vary: "Origin", "cache-control": "no-store" };
     const send = (data, status = 200) => Response.json(data, { status, headers });
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (!allowed) return send({ error: "origin" }, 403);
-    if (request.method !== "POST" || new URL(request.url).pathname !== "/api/ai") return send({ error: "notFound" }, 404);
+    if (request.method === "POST" && pathname === "/api/count") {
+      const raw = await request.text(), c = raw.length < 300 && readCount(raw);
+      if (!c) return send({ error: "bad" }, 400);
+      await stats().fetch("https://count/tally", { method: "POST", body: JSON.stringify({ ...c, limit: Number(env.DAILY_COUNTS) || 20000 }) });
+      return new Response(null, { status: 204, headers });
+    }
+    if (request.method !== "POST" || pathname !== "/api/ai") return send({ error: "notFound" }, 404);
 
     const auth = request.headers.get("Authorization") || "";
     if (!/^Bearer [0-9a-f]{64}$/.test(auth)) return send({ error: "session" }, 401);

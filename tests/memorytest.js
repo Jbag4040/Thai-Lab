@@ -35,5 +35,17 @@ const spread = new Set(Array.from({ length: 200 }, (_, i) => M.seed("th.w." + i,
 /* Two devices. */
 const merged = TSync.mergeState({ mem: { a: [1, 5, 10, 11, 1, 0], b: [4, 5, 20, 24, 2, 0] }, log: { d1: [10, 5, 4] } }, { mem: { a: [3, 5, 11, 14, 2, 0], c: [1, 5, 1, 2, 1, 0] }, log: { d1: [30, 9, 9], d2: [5, 1, 1] }, saved: ["ข้าว"] }, true);
 ok(merged.mem.a[0] === 3 && merged.mem.b && merged.mem.c && merged.log.d1[0] === 30 && merged.log.d2, "merge");
+/* Pacing: a steady learner is never buried, whatever the goal, and still finishes the course. */
+for (const [goal, perDay, limit] of [[20, 5, 60], [40, 10, 90], [40, 15, 100], [80, 20, 130]]) {
+  const mem = {}; let n = 0, most = 0, last = 0;
+  let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  for (let d = 0; d < 400; d++) {
+    const due = Memory.due(Object.fromEntries(Object.entries(mem)), "x", () => true, d), p = Memory.pace(due.length, goal);
+    most = Math.max(most, due.length);
+    for (const id of due.slice(0, p.hold ? p.size * 2 : p.size)) mem[id] = Memory.answer(id, mem[id], rnd() < Memory.recall(mem[id], d) ? 3 : 1, d);
+    if (!p.hold) for (let i = 0; i < perDay && n < 1150; i++) { mem["x.w" + n++] = Memory.answer("", null, 3, d); last = d; }
+  }
+  ok(most <= limit && (goal === 20 || n === 1150), `goal ${goal}: at most ${most} waiting, ${n} words by day ${last}`);
+}
 console.log(`${checks} checks, ${fails} failures`);
 process.exit(fails ? 1 : 0);

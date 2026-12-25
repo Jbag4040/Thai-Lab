@@ -2,7 +2,7 @@
  * Used by make_voice.py, and by tests/voicetest.js to check that nothing is left without a voice. */
 "use strict";
 const path = require("path"), js = path.join(__dirname, "../../js/");
-for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/bank4", "data/bank5", "data/bank6", "data/grammar2", "data/reading", "data/goals", "data/gloss", "i18n", "path", "quiz", "reader", "voicekey"]) require(js + f + ".js");
+for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/bank4", "data/bank5", "data/bank6", "data/bank7", "data/grammar2", "data/reading", "data/goals", "data/gloss", "i18n", "path", "quiz", "reader", "voicekey"]) require(js + f + ".js");
 const { PATH, DICT, GLOSS, TONE_SETS, Thai, VoiceKey, Quiz, Reader } = globalThis;
 const out = new Map();
 const add = (t, rom, kind, v, words) => {

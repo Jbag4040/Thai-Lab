@@ -1,0 +1,228 @@
+/* One question about each conversation, for listening without the text: "id | English question | right | wrong | wrong"
+ * and the same in Thai. Conversations are numbered as in js/studio.js: theme.0 is the first, theme.1 the second.
+ * The Thai course asks in English, the English course in Thai. */
+(function (g) {
+  "use strict";
+  const T = (t) => new Map(t.trim().split("\n").map((l) => { const [id, q, ...a] = l.split("|").map((x) => x.trim()); return [id, { q, a }]; }));
+  g.LISTENQ = { th: T(`
+hello.0|What are the two people doing?|Greeting each other|Buying something|Making an appointment
+hello.1|What do we learn about the man?|He is from Chiang Mai|He is a doctor|He is late
+people.0|Who is with Ton?|His younger sibling|His father|His teacher
+people.1|What does the older sibling do?|Works as a doctor|Works as a teacher|Drives a taxi
+numbers.0|What price do they agree on?|90 baht|100 baht|80 baht
+numbers.1|What does the man buy?|Two white shirts|One black shirt|A pair of pants
+food.0|What does the woman want to eat?|Fish|Chicken|Fruit
+food.1|What does the man order?|Coffee with ice|Hot tea|A glass of water
+home.0|Where was the key?|In the bag|On the table|In the car
+home.1|What is the man doing?|Watching television|Cooking|Sleeping
+travel.0|How should the woman get to the market?|Walk there|Take a taxi|Take the train
+travel.1|How long is the ride to the airport?|Half an hour|One hour|Ten minutes
+time.0|What are they planning?|Going to a movie|Going to work|Eating at home
+describe.0|Why does she not want that shirt?|It is too big|It is too expensive|It is the wrong color
+feel.0|What is wrong with the woman?|Her stomach hurts|She has a fever|She is angry
+feel.1|Why is the man happy?|He has tomorrow off|He got a present|He won a game
+weather.0|How will they stay dry?|By sharing an umbrella|By taking a taxi|By waiting inside
+weather.1|What will tomorrow be like?|Good weather|Rainy|Cold
+school.0|Where does the woman study Thai?|At home|At a school|At work
+school.1|What does the word they read mean?|Cat|Dog|Fish
+work.0|When does the man start work?|At eight|At nine|At seven
+work.1|What does the man need help with?|Sending work to the boss|Finding his phone|Cleaning the office
+restaurant.0|How many people are eating?|Two|Three|Four
+restaurant.1|What does the man ask for?|The check|Dessert|More rice
+health.0|What does the doctor say to do?|Take medicine and rest|Go to the hospital|Drink coffee
+health.1|What will the man do?|Go to the pharmacy|Call a doctor|Cook soup
+hotel.0|How many nights will Ton stay?|Two|One|Three
+hotel.1|When is breakfast?|At seven|At six|At eight
+hobbies.0|What does the man do every evening?|Plays sports|Draws|Watches movies
+hobbies.1|What will they do together?|Go sing|Go dancing|Buy music
+phone.0|What does the man ask the woman to do?|Say it again|Call back later|Send a message
+phone.1|What should the man bring home?|Fruit|Rice|Medicine
+festival.0|Who will the man go to the temple with?|His mother|His friend|His boss
+festival.1|Where will they go this year?|To the river by the temple|To the beach|To Chiang Mai
+small.0|How does the man practice Thai?|By talking with friends|By reading books|By watching TV
+small.1|What does the man drink in the end?|Tea|Coffee with milk|Water
+relatives.0|Who are they talking about?|The man's uncle|The man's father|The woman's boss
+relatives.1|Where is the woman going?|To her grandma's house|To the market|To school
+numbers2.0|What does the woman pay for all the mangoes?|300 baht|350 baht|250 baht
+numbers2.1|When was her first trip to Thailand?|Two years ago|Last year|Five years ago
+fruitveg.0|What does the woman buy?|A watermelon|Grapes|Mangoes
+fruitveg.1|Why has she not eaten durian yet?|It is expensive|It smells|She does not like fruit
+kitchen.0|What is the man cooking?|Fried vegetables|Fish|Eggs
+kitchen.1|What do they need to buy?|Fish sauce and sugar|Rice and eggs|A new pan
+town.0|Where is the bank?|Next to the mall|Across from the temple|Near the station
+town.1|What will they do after the museum?|Go to a coffee shop|Go home|Go shopping
+routine.0|When does the man get up?|At six|At seven|At five
+routine.1|How long did the woman wait?|Five minutes|Half an hour|One hour
+dates.0|What is happening on Sunday?|The man's birthday|A meeting|A wedding
+dates.1|When will they go to the movies?|On Saturday|On Friday|On Sunday
+countries.0|Where is the man from?|America|Thailand|Japan
+countries.1|What did she like in Japan?|The food|The weather|The trains
+useful.0|What does the man want more of?|Water|Rice|Fish
+useful.1|Where was the key?|Between the books|Under the bed|In a bag
+clothes2.0|Which shirt does she want to try?|The white one|The black one|The red one
+clothes2.1|Why does she try another one?|The first is too loose|The first is too expensive|The first is dirty
+looks.0|What does the brother look like?|Tall, with glasses|Short, with long hair|Old, with a hat
+looks.1|Who is the man looking for?|His daughter|His wife|His cat
+personality.0|What is the new boss like?|Kind and quiet|Loud and funny|Lazy
+personality.1|What is the friend really like?|Talkative and funny|Always quiet|Bad-tempered
+animals2.0|How many turtles does he have?|Three|One|Five
+animals2.1|What do they see first?|A crocodile|Butterflies|An elephant
+housework.0|What will the woman do?|Mop the floor|Wash the dishes|Take out the trash
+housework.1|What will they do about the washing machine?|Call a repairman|Buy a new one|Fix it themselves
+transport.0|How long will the ride take?|Fifty minutes|Thirty minutes|Fifteen minutes
+transport.1|Why not take the bus?|There is a traffic jam|It is too expensive|It does not run today
+thaifood.0|How many chilies do they want?|Two|None|Five
+thaifood.1|What does the woman not want in her food?|Fish sauce|Sugar|Peanuts
+jobs.0|What is the woman's job?|Reporter|Engineer|Teacher
+jobs.1|When will the man start work?|On Monday|Today|Next month
+small2.0|What happened to the man?|He got wet in the rain|He lost his shirt|He fell down
+small2.1|What did the family do in the dark?|Listened to stories|Went to sleep|Played music
+tech.0|What might be wrong with the computer?|The battery is empty|The screen is broken|There is no internet
+tech.1|Where is the password?|On the menu|On the wall|On her phone
+money.0|What does the woman want to do?|Exchange money|Open an account|Buy a ticket
+money.1|How will the man pay?|By bank transfer|By credit card|In cash
+beach.0|What does the tour price include?|Lunch and diving|A hotel room|Dinner
+beach.1|Why should they not swim?|The waves are strong|The water is cold|It is getting dark
+renting.0|What does the room cost a month?|8,000 baht|5,000 baht|10,000 baht
+renting.1|What is broken?|The air conditioner|The door|The bed
+fitness.0|What does the man do twice a week?|Muay Thai|Swimming|Running
+fitness.1|Who won the game?|The Thai team|The other team|Nobody
+emergency.0|What happened to the friend?|She fell and is bleeding|She lost her bag|She is lost
+emergency.1|What did the man lose?|His bag|His car key|His dog
+nature2.0|What does he like about the cool season?|The fog and nice weather|The rain|The long days
+nature2.1|What do they decide to do?|Wait in the cave|Go home|Swim in the waterfall
+love.0|When is the wedding?|In November|In June|Next week
+love.1|What does the man suggest at the end?|Sending a message|Finding new friends|Calling her mother
+opinions.0|What does the man say about the movie?|Fun but long|Boring|Too short
+opinions.1|What is the problem?|The customer dislikes the style|The customer has not paid|The work is late
+now2.0|What will they do?|Watch the next showing|Go home|Watch at home
+now2.1|When is the meeting now?|On Friday|Today|Next month
+doing.0|Why is the child crying?|The cat ran away|The child fell|The food is gone
+doing.1|What are they getting ready for?|A party with cake|A trip|An exam
+describe3.0|Which bed do they choose?|A small one|The hard one|The expensive one
+describe3.1|What do they find out about the bag?|It is fake|It is broken|It is new
+feel2.0|Why is the woman stressed?|She has an exam|She is ill|She lost her job
+feel2.1|What will the man do for her?|Take care of her cat|Drive her to the beach|Lend her money
+help2.0|What time will they eat?|At seven|At six|At five
+help2.1|What is not allowed there?|Taking pictures|Wearing hats|Talking
+society.0|Why does the man live here and not at home?|His job is here|He does not like home|He is studying
+society.1|What are they talking about?|Religion|Food|Sports
+learn2.0|What does the man study?|Science|Art|History
+learn2.1|What job is the woman applying for?|Teaching|Cooking|Driving
+work2.0|When will the documents be sent?|Before noon|Tomorrow|On Friday
+work2.1|What do they want this year?|More customers|Fewer workers|A new office
+link2.0|Which one is for children?|The smaller one|The bigger one|Neither one
+link2.1|What made her want to learn Thai?|Thai songs|A Thai friend|Her job
+world2.0|What is in the news?|A flood in the north|A big storm at sea|An election
+world2.1|Where is the job?|In Europe|In Bangkok|In Japan`), en: T(`
+hello.0|สองคนนี้กำลังทำอะไร|ทักทายกัน|ซื้อของ|นัดหมาย
+hello.1|เรารู้อะไรเกี่ยวกับผู้ชาย|มาจากเชียงใหม่|เป็นหมอ|มาสาย
+people.0|ใครอยู่กับต้น|น้อง|พ่อ|ครู
+people.1|พี่ทำงานอะไร|เป็นหมอ|เป็นครู|ขับแท็กซี่
+numbers.0|ตกลงราคากันที่เท่าไหร่|90 บาท|100 บาท|80 บาท
+numbers.1|ผู้ชายซื้ออะไร|เสื้อสีขาวสองตัว|เสื้อสีดำหนึ่งตัว|กางเกงหนึ่งตัว
+food.0|ผู้หญิงอยากกินอะไร|ปลา|ไก่|ผลไม้
+food.1|ผู้ชายสั่งอะไร|กาแฟใส่น้ำแข็ง|ชาร้อน|น้ำเปล่า
+home.0|กุญแจอยู่ที่ไหน|ในกระเป๋า|บนโต๊ะ|ในรถ
+home.1|ผู้ชายกำลังทำอะไร|ดูทีวี|ทำอาหาร|นอน
+travel.0|ผู้หญิงควรไปตลาดอย่างไร|เดินไป|นั่งแท็กซี่|นั่งรถไฟ
+travel.1|ไปสนามบินใช้เวลานานแค่ไหน|ครึ่งชั่วโมง|หนึ่งชั่วโมง|สิบนาที
+time.0|พวกเขาวางแผนทำอะไร|ไปดูหนัง|ไปทำงาน|กินข้าวที่บ้าน
+describe.0|ทำไมไม่เอาเสื้อตัวนั้น|ใหญ่เกินไป|แพงเกินไป|สีไม่ถูกใจ
+feel.0|ผู้หญิงเป็นอะไร|ปวดท้อง|มีไข้|โกรธ
+feel.1|ทำไมผู้ชายดีใจ|พรุ่งนี้ไม่ต้องทำงาน|ได้ของขวัญ|ชนะการแข่งขัน
+weather.0|พวกเขากันฝนอย่างไร|ใช้ร่มด้วยกัน|นั่งแท็กซี่|รออยู่ข้างใน
+weather.1|พรุ่งนี้อากาศเป็นอย่างไร|อากาศดี|ฝนตก|หนาว
+school.0|ผู้หญิงเรียนภาษาไทยที่ไหน|ที่บ้าน|ที่โรงเรียน|ที่ทำงาน
+school.1|คำที่อ่านแปลว่าอะไร|แมว|หมา|ปลา
+work.0|ผู้ชายเริ่มงานกี่โมง|แปดโมงเช้า|เก้าโมงเช้า|เจ็ดโมงเช้า
+work.1|ผู้ชายขอให้ช่วยอะไร|ส่งงานให้เจ้านาย|หาโทรศัพท์|ทำความสะอาดห้อง
+restaurant.0|มากินกันกี่คน|สองคน|สามคน|สี่คน
+restaurant.1|ผู้ชายขออะไร|บิล|ของหวาน|ข้าวเพิ่ม
+health.0|หมอบอกให้ทำอะไร|กินยาและพักผ่อน|ไปโรงพยาบาล|ดื่มกาแฟ
+health.1|ผู้ชายจะทำอะไร|ไปร้านยา|โทรหาหมอ|ทำซุป
+hotel.0|ต้นจะพักกี่คืน|สองคืน|หนึ่งคืน|สามคืน
+hotel.1|อาหารเช้ากี่โมง|เจ็ดโมง|หกโมง|แปดโมง
+hobbies.0|ผู้ชายทำอะไรทุกเย็น|เล่นกีฬา|วาดรูป|ดูหนัง
+hobbies.1|พวกเขาจะไปทำอะไรกัน|ไปร้องเพลง|ไปเต้น|ไปซื้อเพลง
+phone.0|ผู้ชายขอให้ทำอะไร|พูดอีกครั้ง|โทรกลับทีหลัง|ส่งข้อความ
+phone.1|ผู้ชายต้องซื้ออะไรกลับบ้าน|ผลไม้|ข้าว|ยา
+festival.0|ผู้ชายจะไปวัดกับใคร|แม่|เพื่อน|เจ้านาย
+festival.1|ปีนี้พวกเขาจะไปที่ไหน|ที่แม่น้ำใกล้วัด|ทะเล|เชียงใหม่
+small.0|ผู้ชายฝึกภาษาไทยอย่างไร|คุยกับเพื่อน|อ่านหนังสือ|ดูทีวี
+small.1|สุดท้ายผู้ชายดื่มอะไร|ชา|กาแฟใส่นม|น้ำเปล่า
+relatives.0|พวกเขาพูดถึงใคร|ลุงของผู้ชาย|พ่อของผู้ชาย|เจ้านายของผู้หญิง
+relatives.1|ผู้หญิงจะไปไหน|บ้านยาย|ตลาด|โรงเรียน
+numbers2.0|ผู้หญิงจ่ายค่ามะม่วงทั้งหมดเท่าไหร่|300 บาท|350 บาท|250 บาท
+numbers2.1|มาเมืองไทยครั้งแรกเมื่อไหร่|สองปีที่แล้ว|ปีที่แล้ว|ห้าปีที่แล้ว
+fruitveg.0|ผู้หญิงซื้ออะไร|แตงโม|องุ่น|มะม่วง
+fruitveg.1|ทำไมเธอยังไม่เคยกินทุเรียน|แพง|เหม็น|ไม่ชอบผลไม้
+kitchen.0|ผู้ชายกำลังทำอะไรกิน|ผัดผัก|ปลา|ไข่
+kitchen.1|ต้องซื้ออะไร|น้ำปลาและน้ำตาล|ข้าวและไข่|กระทะใหม่
+town.0|ธนาคารอยู่ที่ไหน|ข้างห้าง|ตรงข้ามวัด|ใกล้สถานี
+town.1|หลังจากพิพิธภัณฑ์จะไปไหน|ร้านกาแฟ|กลับบ้าน|ไปซื้อของ
+routine.0|ผู้ชายตื่นกี่โมง|หกโมง|เจ็ดโมง|ตีห้า
+routine.1|ผู้หญิงรอนานแค่ไหน|ห้านาที|ครึ่งชั่วโมง|หนึ่งชั่วโมง
+dates.0|วันอาทิตย์มีอะไร|วันเกิดของผู้ชาย|ประชุม|งานแต่งงาน
+dates.1|จะไปดูหนังวันไหน|วันเสาร์|วันศุกร์|วันอาทิตย์
+countries.0|ผู้ชายมาจากไหน|อเมริกา|ไทย|ญี่ปุ่น
+countries.1|เธอชอบอะไรที่ญี่ปุ่น|อาหาร|อากาศ|รถไฟ
+useful.0|ผู้ชายขออะไรเพิ่ม|น้ำ|ข้าว|ปลา
+useful.1|กุญแจอยู่ที่ไหน|ระหว่างหนังสือ|ใต้เตียง|ในกระเป๋า
+clothes2.0|เธออยากลองเสื้อตัวไหน|สีขาว|สีดำ|สีแดง
+clothes2.1|ทำไมเธอลองอีกตัว|ตัวแรกหลวม|ตัวแรกแพง|ตัวแรกสกปรก
+looks.0|น้องชายเป็นอย่างไร|สูง ใส่แว่น|เตี้ย ผมยาว|แก่ ใส่หมวก
+looks.1|ผู้ชายตามหาใคร|ลูกสาว|ภรรยา|แมว
+personality.0|เจ้านายใหม่เป็นอย่างไร|ใจดีและพูดน้อย|เสียงดังและตลก|ขี้เกียจ
+personality.1|จริง ๆ แล้วเพื่อนเป็นอย่างไร|พูดเก่งและตลก|เงียบตลอด|ใจร้อน
+animals2.0|เขาเลี้ยงเต่ากี่ตัว|สามตัว|หนึ่งตัว|ห้าตัว
+animals2.1|พวกเขาเห็นอะไรก่อน|จระเข้|ผีเสื้อ|ช้าง
+housework.0|ผู้หญิงจะทำอะไร|ถูพื้น|ล้างจาน|ทิ้งขยะ
+housework.1|จะทำอย่างไรกับเครื่องซักผ้า|เรียกช่าง|ซื้อใหม่|ซ่อมเอง
+transport.0|ใช้เวลาเดินทางเท่าไหร่|50 นาที|30 นาที|15 นาที
+transport.1|ทำไมไม่ไปรถเมล์|รถติด|แพง|วันนี้ไม่วิ่ง
+thaifood.0|ใส่พริกกี่เม็ด|สองเม็ด|ไม่ใส่|ห้าเม็ด
+thaifood.1|ผู้หญิงไม่ต้องการอะไรในอาหาร|น้ำปลา|น้ำตาล|ถั่ว
+jobs.0|ผู้หญิงทำงานอะไร|นักข่าว|วิศวกร|ครู
+jobs.1|ผู้ชายเริ่มงานวันไหน|วันจันทร์|วันนี้|เดือนหน้า
+small2.0|เกิดอะไรขึ้นกับผู้ชาย|เปียกฝน|เสื้อหาย|หกล้ม
+small2.1|ตอนไฟดับครอบครัวทำอะไร|ฟังเรื่องเล่า|นอน|เล่นดนตรี
+tech.0|คอมพิวเตอร์อาจเป็นอะไร|แบตหมด|หน้าจอแตก|ไม่มีอินเทอร์เน็ต
+tech.1|รหัสผ่านอยู่ที่ไหน|ในเมนู|บนกำแพง|ในโทรศัพท์ของเธอ
+money.0|ผู้หญิงต้องการทำอะไร|แลกเงิน|เปิดบัญชี|ซื้อตั๋ว
+money.1|ผู้ชายจะจ่ายอย่างไร|โอนเงิน|บัตรเครดิต|เงินสด
+beach.0|ราคาทัวร์รวมอะไร|อาหารกลางวันและดำน้ำ|ห้องพัก|อาหารเย็น
+beach.1|ทำไมไม่ควรว่ายน้ำ|คลื่นแรง|น้ำเย็น|เริ่มมืด
+renting.0|ค่าห้องเดือนละเท่าไหร่|8,000 บาท|5,000 บาท|10,000 บาท
+renting.1|อะไรเสีย|แอร์|ประตู|เตียง
+fitness.0|ผู้ชายทำอะไรสัปดาห์ละสองครั้ง|มวยไทย|ว่ายน้ำ|วิ่ง
+fitness.1|ใครชนะ|ทีมไทย|อีกทีม|เสมอกัน
+emergency.0|เกิดอะไรขึ้นกับเพื่อน|หกล้มและเลือดออก|กระเป๋าหาย|หลงทาง
+emergency.1|ผู้ชายทำอะไรหาย|กระเป๋า|กุญแจรถ|หมา
+nature2.0|เขาชอบอะไรในหน้าหนาว|หมอกและอากาศดี|ฝน|กลางวันยาว
+nature2.1|พวกเขาตัดสินใจทำอะไร|หลบในถ้ำ|กลับบ้าน|เล่นน้ำตก
+love.0|งานแต่งงานเดือนอะไร|พฤศจิกายน|มิถุนายน|สัปดาห์หน้า
+love.1|ผู้ชายแนะนำอะไรในตอนท้าย|ส่งข้อความ|หาเพื่อนใหม่|โทรหาแม่ของเธอ
+opinions.0|ผู้ชายคิดอย่างไรกับหนัง|สนุกแต่ยาว|น่าเบื่อ|สั้นเกินไป
+opinions.1|ปัญหาคืออะไร|ลูกค้าไม่ชอบแบบ|ลูกค้ายังไม่จ่าย|งานเสร็จช้า
+now2.0|พวกเขาจะทำอย่างไร|ดูรอบต่อไป|กลับบ้าน|ดูที่บ้าน
+now2.1|ประชุมวันไหน|วันศุกร์|วันนี้|เดือนหน้า
+doing.0|ทำไมน้องร้องไห้|แมวหนีไป|หกล้ม|ขนมหมด
+doing.1|พวกเขาเตรียมอะไร|งานเลี้ยงที่มีเค้ก|ไปเที่ยว|สอบ
+describe3.0|เลือกเตียงไหน|เตียงเล็ก|เตียงแข็ง|เตียงแพง
+describe3.1|รู้อะไรเกี่ยวกับกระเป๋า|เป็นของปลอม|ขาดแล้ว|เป็นของใหม่
+feel2.0|ทำไมผู้หญิงเครียด|มีสอบ|ป่วย|ตกงาน
+feel2.1|ผู้ชายจะช่วยอะไร|ดูแลแมว|ขับรถไปส่งที่ทะเล|ให้ยืมเงิน
+help2.0|จะกินข้าวกันกี่โมง|หนึ่งทุ่ม|หกโมงเย็น|ห้าโมงเย็น
+help2.1|ที่นั่นห้ามทำอะไร|ถ่ายรูป|ใส่หมวก|คุยกัน
+society.0|ทำไมผู้ชายอยู่ที่นี่|งานอยู่ที่นี่|ไม่ชอบบ้านเกิด|มาเรียน
+society.1|พวกเขาคุยเรื่องอะไร|ศาสนา|อาหาร|กีฬา
+learn2.0|ผู้ชายเรียนอะไร|วิทยาศาสตร์|ศิลปะ|ประวัติศาสตร์
+learn2.1|ผู้หญิงสมัครงานอะไร|สอน|ทำอาหาร|ขับรถ
+work2.0|จะส่งเอกสารเมื่อไหร่|ก่อนเที่ยง|พรุ่งนี้|วันศุกร์
+work2.1|ปีนี้ต้องการอะไร|ลูกค้าเพิ่ม|ลดคนงาน|สำนักงานใหม่
+link2.0|อันไหนสำหรับเด็ก|อันเล็กกว่า|อันใหญ่กว่า|ไม่มี
+link2.1|อะไรทำให้เธออยากเรียนภาษาไทย|เพลงไทย|เพื่อนคนไทย|งาน
+world2.0|มีข่าวอะไร|น้ำท่วมภาคเหนือ|พายุในทะเล|การเลือกตั้ง
+world2.1|งานอยู่ที่ไหน|ยุโรป|กรุงเทพ|ญี่ปุ่น`) };
+})(typeof window !== "undefined" ? window : globalThis);

@@ -8,7 +8,8 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-01-01",
   "workers_dev": true,
-  "observability": { "enabled": true },
+  // Errors are logged, visits are not: the lesson counts promise that no address is kept.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
   "ai": { "binding": "AI" },
   // Sign-ins are checked by asking the existing Lab account server, which is not changed.
   "services": [{ "binding": "LAB", "service": "linux-lab-api" }],
@@ -18,6 +19,9 @@
     "ALLOWED_ORIGINS": "https://jbag4040.github.io,https://jmayo-dev.com,https://www.jmayo-dev.com,http://localhost:8080",
     "MODEL": "@cf/google/gemma-4-26b-a4b-it",
     "DAILY_PER_USER": "60",
-    "DAILY_TOTAL": "400"
+    "DAILY_TOTAL": "400",
+    // Lesson counts taken a day (/api/count). To read them, set a password once with  npx wrangler secret put STATS_KEY
+    // and run  node tools/stats.js  from the project folder.
+    "DAILY_COUNTS": "20000"
   }
 }

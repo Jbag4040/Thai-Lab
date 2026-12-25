@@ -23,7 +23,7 @@
       if (!user()) return Promise.resolve(null);
       return auth().then((a) => a.pull()).then((p) => {
         const e = p && p.labs && p.labs.thai;
-        return e ? { data: e.data || null, updated: Number(e.updated) || 0 } : { data: null, updated: 0 };
+        return e ? { data: global.Pack.open(e.data) || null, updated: Number(e.updated) || 0 } : { data: null, updated: 0 };
       }).catch(() => null);
     },
     push(state) {
@@ -31,12 +31,12 @@
       /* The server keeps at most 128 KB per lab and quietly ignores more. Near that size, leave out the review
        * records that are due furthest away. They stay in this browser. */
       const size = (x) => new Blob([JSON.stringify(x)]).size;
-      if (size(state) > 120000) {
+      let data = global.Pack.close(state);
+      if (size(data) > 120000) {
         const mem = Object.assign({}, state.mem), later = Object.keys(mem).sort((a, b) => mem[b][3] - mem[a][3]);
-        state = Object.assign({}, state, { mem });
-        while (later.length && size(state) > 120000) for (const k of later.splice(0, 50)) delete mem[k];
+        while (later.length && size(data) > 120000) { for (const k of later.splice(0, 100)) delete mem[k]; data = global.Pack.close(Object.assign({}, state, { mem })); }
       }
-      auth().then((a) => a.push({ labs: { thai: { updated: Date.now(), data: state } } })).catch(() => {});
+      auth().then((a) => a.push({ labs: { thai: { updated: Date.now(), data } } })).catch(() => {});
     },
   };
 })(window);

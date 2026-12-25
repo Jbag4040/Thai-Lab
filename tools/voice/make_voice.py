@@ -9,14 +9,14 @@ its sounds and tone, not guessed from a whole sentence, and every tone is compar
 the course before a clip is written: the run stops if they disagree. The other voices are the same speaker
 with a lower or higher pitch and a different vocal-tract length, so learners do not tune in to one voice only.
 
-A recording by a person replaces a clip: save it under the file name given in script.csv.
-Files listed in human.txt (one key per line) are never overwritten.
+A recording by a person replaces a clip: see import_recordings.py. Files listed in human.txt are never overwritten.
 """
 import csv, json, os, re, subprocess, sys, unicodedata, warnings
 from concurrent.futures import ThreadPoolExecutor
 warnings.filterwarnings("ignore")
 import numpy as np, parselmouth
 from parselmouth.praat import call
+import index_js
 from pythaitts.pretrained.makham.paradee_tts import MakHamTTSParadee
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,7 +30,7 @@ MARK = {"mid": "→", "low": "↓", "falling": "↘", "high": "↑", "rising": "
 NAME = {v: k for k, v in MARK.items()}
 
 # Words the pronunciation dictionary gets wrong or splits badly: spoken from the course's romanization instead.
-FROM_ROM = set("นม ไทย กบ แคร์รอต สุก วันพฤหัส ออสเตรเลีย ผิว สมัครงาน จบ อพาร์ตเมนต์ ฟิตเนส บาสเกตบอล อย่างไรก็ตาม ปกติ ภรรยา".split())
+FROM_ROM = set("นม ไทย กบ แคร์รอต สุก วันพฤหัส ออสเตรเลีย ผิว สมัครงาน จบ อพาร์ตเมนต์ ฟิตเนส บาสเกตบอล อย่างไรก็ตาม ปกติ ภรรยา ชวน".split())
 INIT = [("kh", "kʰ"), ("th", "tʰ"), ("ph", "pʰ"), ("ch", "ʨʰ"), ("dt", "t"), ("bp", "p"), ("ng", "ŋ"), ("j", "ʨ"), ("g", "k"), ("y", "j")]
 VOWEL = [("uuea", "ɯa"), ("iia", "ia"), ("uua", "ua"), ("uue", "ɯː"), ("aae", "ɛː"), ("aaw", "ɔː"), ("ooe", "ɤː"), ("aa", "aː"), ("ii", "iː"), ("uu", "uː"), ("ee", "eː"), ("oo", "oː"),
          ("ue", "ɯ"), ("ae", "ɛ"), ("aw", "ɔ"), ("oe", "ɤ"), ("a", "a"), ("i", "i"), ("u", "u"), ("e", "e"), ("o", "o")]
@@ -136,7 +136,7 @@ def main():
     assert len(set(keys)) == len(keys), "two texts share a file name"
     roms = {x["t"]: x["rom"] for x in items if x["rom"] and x["kind"] != "sent"}
     tts = MakHamTTSParadee()
-    human = set(open(os.path.join(HERE, "human.txt")).read().split()) if os.path.exists(os.path.join(HERE, "human.txt")) else set()
+    human = index_js.human()
 
     def sounds(w):
         if w in FROM_ROM and w in roms:
@@ -164,7 +164,7 @@ def main():
 
     todo = []
     for x, k, ph in jobs:
-        need = [v for v in x["v"] if k not in human and ("--all" in sys.argv or not os.path.exists(os.path.join(OUT, v, k + ".mp3")))]
+        need = [v for v in x["v"] if f"{v}/{k}" not in human and ("--all" in sys.argv or not os.path.exists(os.path.join(OUT, v, k + ".mp3")))]
         if not need: continue
         ids = [0] + [tts._vocab[c] for c in ph if c in tts._vocab] + [0]
         speed = 0.92 if x["kind"] in ("word", "letter", "number") else 0.9
@@ -182,12 +182,7 @@ def main():
         w = csv.writer(f); w.writerow(["file", "thai", "romanization", "kind"])
         for x, k, _ in jobs:
             for v in x["v"]: w.writerow([f"audio/th/{v}/{k}.mp3", x["t"], x["rom"] or "", x["kind"]])
-    have = {v: sorted(k for x, k, _ in jobs if v in x["v"] and os.path.exists(os.path.join(OUT, v, k + ".mp3"))) for v in VOICES}
-    with open(os.path.join(ROOT, "js", "data", "voices.js"), "w", encoding="utf8", newline="\n") as f:
-        f.write("/* Which voice clips exist in audio/th/ (written by tools/voice/make_voice.py). Ten characters a clip. */\n(function (g) {\n  \"use strict\";\n  g.VOICES = {\n")
-        for v in VOICES: f.write(f'    {v}: "{"".join(have[v])}",\n')
-        f.write('  };\n})(typeof window !== "undefined" ? window : globalThis);\n')
-    print(made, "clips made;", {v: len(have[v]) for v in VOICES})
+    print(made, "clips made;", index_js.write())
 
 
 if __name__ == "__main__":

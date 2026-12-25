@@ -15,5 +15,5 @@
     if (!res.ok) throw new Error(out.error || "server");
     return out.data;
   }
-  g.LabAI = { ready: () => !!token(), ask };
+  g.LabAI = { base: BASE, ready: () => !!token(), ask };
 })(window);

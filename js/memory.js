@@ -15,7 +15,7 @@
   "use strict";
   const W = [0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315, 2.9898];
   const AGAIN = 1, HARD = 2, GOOD = 3, EASY = 4;
-  const TARGET = 0.9, MAX = 365, S = 0, D = 1, LAST = 2, DUE = 3, REPS = 4, LAPSES = 5;
+  const TARGET = 0.9, MAX = 365, S = 0, LAST = 2, DUE = 3, REPS = 4, LAPSES = 5;
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const round = (x) => Math.round(x * 100) / 100;
   const day = (ms = Date.now()) => { const d = new Date(ms); return Math.floor((ms - d.getTimezoneOffset() * 60000) / 864e5); };
@@ -37,7 +37,7 @@
       /* First day: whatever the score, it is seen again tomorrow. One night is the first real test. */
       return [round(W[grade - 1]), round(startD(grade)), today, today + 1, grade > AGAIN ? 1 : 0, grade > AGAIN ? 0 : 1];
     }
-    const [s, d, last, due, reps, lapses] = old;
+    const [s, d, last, , reps, lapses] = old;
     if (today <= last) {
       /* Same day: the answer is still in short-term memory, so getting it right proves nothing. A miss still counts. */
       if (grade > AGAIN) return old;
@@ -66,9 +66,18 @@
   }
   /* A lesson finished before this schedule existed, or skipped by the placement check: assume it is known, and
    * spread the first look over two weeks so nobody opens the site to hundreds of reviews. */
-  function seed(id, stability, today = day()) {
+  function seed(id, stability, today = day(), learned = today) {
     let h = 3; for (const c of id) h = (h * 33 + c.charCodeAt(0)) % 1009;
-    return [stability, 5, today, today + 1 + (h % 14), 1, 0];
+    /* Dated to when the lesson was done, so that a real answer from another device always wins over it. */
+    return [stability, 5, Math.min(today, Math.max(0, learned)), today + 1 + (h % 14), 1, 0];
+  }
+  /* How much to take on today. Every new word is a promise of about eight reviews, and they come due in a wave some
+   * weeks later. When more is waiting than two sittings can clear, new words wait instead: `hold`.
+   * `size` is one sitting; it stretches a little when there is a backlog. */
+  const CAP = { 20: 12, 40: 20, 80: 35 };
+  function pace(waiting, goal = 40) {
+    const cap = CAP[goal] || 20;
+    return { size: waiting > cap * 1.5 ? Math.round(cap * 1.5) : cap, hold: waiting > cap * 1.5 };
   }
   /** Take over the old list of missed answers (state.weak, js/review.js). */
   function adopt(mem, weak, today = day()) {
@@ -82,5 +91,5 @@
   /** Two devices: the record answered last wins. */
   const pick = (a, b) => (!valid(b) ? a : !valid(a) ? b : b[LAST] > a[LAST] || (b[LAST] === a[LAST] && b[REPS] + b[LAPSES] > a[REPS] + a[LAPSES]) ? b : a);
 
-  g.Memory = { AGAIN, HARD, GOOD, EASY, TARGET, day, answer, recall, isDue, due, strength, forecast, seed, adopt, pick, valid };
+  g.Memory = { AGAIN, HARD, GOOD, EASY, TARGET, day, answer, recall, isDue, due, strength, forecast, pace, seed, adopt, pick, valid };
 })(typeof window !== "undefined" ? window : globalThis);

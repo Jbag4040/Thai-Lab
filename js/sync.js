@@ -29,6 +29,7 @@
       settings: (theirsNewer ? theirs.settings : mine.settings) || mine.settings,
       part: mergeMap(mine.part, theirs.part, (x, y) => (num(y && y.at) > num(x && x.at) ? y : x)), /* unfinished lessons: the latest wins */
       certs: mergeMap(mine.certs, theirs.certs, (x, y) => (num(y && y.pct) > num(x && x.pct) ? y : x)),
+      talks: mergeMap(mine.talks, theirs.talks, (x, y) => [Math.max(num(x && x[0]), num(y && y[0])), Math.max(num(x && x[1]), num(y && y[1]))]), /* conversations: hardest role done, best listening score */
       gym: String(((mine.gym || {}).day) || "") >= String(((theirs.gym || {}).day) || "") ? mine.gym : theirs.gym,
       freezes: day.freezes, freezeWeek: String(mine.freezeWeek || "") >= String(theirs.freezeWeek || "") ? mine.freezeWeek : theirs.freezeWeek,
     });

@@ -5,7 +5,7 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log("FAIL " + m); } 
 (async () => {
   const W = await import("../worker/src/worker.js");
   const store = new Map();
-  const counter = new W.Counter({ storage: { get: async (k) => store.get(k), put: async (k, v) => store.set(k, v) } });
+  const counter = new W.Counter({ storage: { get: async (k) => store.get(k), put: async (k, v) => (typeof k === "object" ? Object.entries(k).forEach(([a, b]) => store.set(a, structuredClone(b))) : store.set(k, v)), list: async ({ prefix }) => new Map([...store].filter(([k]) => k.startsWith(prefix))) } });
   let reply = '```json\n{"reply":"สวัสดีครับ","rom":"sà-wàt-dii khráp","meaning":"Hello","correction":""}\n```', calls = 0, sent;
   const env = {
     ALLOWED_ORIGINS: "http://localhost:8080", MODEL: "m", DAILY_PER_USER: "3", DAILY_TOTAL: "10",
@@ -33,6 +33,25 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log("FAIL " + m); } 
   reply = "not json";
   ok((await call({ mode: "correct", course: "th", text: "ผม กิน" })).status === 502, "unusable reply reported");
   ok((await call(chat)).status === 429, "daily limit");
+  /* Lesson counts: totals only, limited, and readable only with the owner's key. */
+  const count = async (body, origin = "http://localhost:8080") => (await W.default.fetch(new Request("https://x/api/count", { method: "POST", headers: { origin }, body: JSON.stringify(body) }), env)).status;
+  env.DAILY_COUNTS = "5";
+  ok((await count({ what: "start", course: "th", lesson: "food-w0", step: 0 })) === 204, "count taken");
+  await count({ what: "left", course: "th", lesson: "food-w0", step: 7, user: "sam" }); await count({ what: "left", course: "th", lesson: "food-w0", step: 7 }); await count({ what: "done", course: "th", lesson: "food-w0" });
+  ok((await count({ what: "start", course: "th", lesson: "x|y" })) === 400 && (await count({ what: "spy", course: "th", lesson: "a" })) === 400 && (await count({ what: "start", course: "th", lesson: "a".repeat(400) })) === 400, "nonsense refused");
+  ok((await count({ what: "start", course: "th", lesson: "a" }, "https://evil.example")) === 403, "counts from other sites refused");
+  const stats = (key) => W.default.fetch(new Request("https://x/api/stats", { headers: key ? { authorization: "Bearer " + key } : {} }), env);
+  ok((await stats("k")).status === 403, "no key set: nothing to read");
+  env.STATS_KEY = "secret";
+  ok((await stats("secrex")).status === 401 && (await stats("")).status === 401 && (await stats("secretsecret")).status === 401, "wrong key refused");
+  const seen = await (await stats("secret")).json();
+  ok(JSON.stringify(seen) === JSON.stringify({ "th.food-w0": { start: 1, done: 1, left: { 7: 2 } } }), "totals: " + JSON.stringify(seen));
+  ok(!JSON.stringify([...store].filter(([k]) => k !== "count")).includes("sam"), "nothing about who");
+  for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/bank4", "data/bank5", "data/bank6", "data/bank7", "data/grammar2", "data/reading", "data/goals", "path"]) require(`../js/${f}.js`);
+  const all = ["th", "en"].flatMap((course) => globalThis.PATH[course].flatMap((s) => s.lessons.map((l) => ({ course, lesson: l.id }))));
+  ok(all.length < 2500 && all.every((x) => W.readCount(JSON.stringify({ what: "left", step: 3, ...x }))), "every lesson can be counted");
+  await count({ what: "start", course: "en", lesson: "b" }); await count({ what: "start", course: "en", lesson: "c" });
+  ok(Object.keys(await (await stats("secret")).json()).length === 2, "stops at the daily limit");
   console.log(`${checks} checks, ${fails} failures`);
   process.exit(fails ? 1 : 0);
 })();

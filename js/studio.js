@@ -2,7 +2,7 @@
  * the phrasebook, progress, and the placement check. app.js passes in what they share with the lessons. */
 (function (g) {
   "use strict";
-  const { DICT, THEMES, PATH, Quiz, Thai, Tones, Voice, Memory, Reader } = g;
+  const { DICT, THEMES, PATH, Quiz, Thai, Tones, Voice, Memory } = g;
 
   g.studioViews = function (x) {
     const { h, btn, main, speak, melody, rom, course, t, state, save, plain, canRead, sound } = x;
@@ -20,28 +20,35 @@
 
     /* ── conversations: listen, then take a role ── */
     const FACE = { f: "👩", m: "👨" };
+    /* state.talks["th.food.0"] = [hardest way the role was done (1 to 3), best listening score in %] */
+    const record_ = (id) => (state().talks || {})[course() + "." + id] || [0, 0];
+    const mark = (id, at, n) => { const v = record_(id).slice(); if (n > v[at]) { v[at] = n; state().talks = Object.assign({}, state().talks, { [course() + "." + id]: v }); save(); } };
+    const bubble = (l, extra) => h("div", { class: "line " + l.who }, h("span", { class: "face", "aria-hidden": "true" }, FACE[l.who]), h("div", { class: "said" }, extra));
+    /* onDone(how) goes on; how says whether the conversation was "heard" to the end or "acted" out. */
     function talkPlayer(talk, onDone, doneLabel) {
-      const root = h("div", { class: "talkbox" });
-      let live = true;
+      const root = h("div", { class: "talkbox" }), id = (talkList().find((k) => k.talk === talk) || {}).id;
+      let live = true, how = null, level = Math.min(2, record_(id)[0]);
       gone = () => { live = false; };
-      const bubble = (l, extra) => h("div", { class: "line " + l.who }, h("span", { class: "face", "aria-hidden": "true" }, FACE[l.who]), h("div", { class: "said" }, extra));
+      const on = () => live && root.isConnected; /* off the screen in any way: no more lines */
+      const leave = onDone && (() => { live = false; Voice.stop(); onDone(how); });
       function listen() {
         let playing = false, mean = true;
         const rows = talk.map((l) => {
           const meaning = h("div", { class: "mean" }, lineMean(l));
-          const el = bubble(l, [btn([lineText(l)], () => { playing = false; label(); speak(lineSay(l), { who: l.who }); }, "plain sayline", { "aria-label": t().listen + ": " + lineMean(l) }), th() ? null : null, meaning]);
+          const el = bubble(l, [btn([lineText(l)], () => { playing = false; label(); speak(lineSay(l), { who: l.who }); }, "plain sayline"), meaning]);
           return { el, meaning, l };
         });
         const play = btn("", async () => {
           if (playing) { playing = false; Voice.stop(); return label(); }
           playing = true; label();
           for (const r of rows) {
-            if (!playing || !live) break;
+            if (!playing || !on()) break;
             rows.forEach((o) => o.el.classList.toggle("now", o === r));
             r.el.scrollIntoView({ block: "nearest", behavior: "smooth" });
             await speak(lineSay(r.l), { who: r.l.who });
             await Voice.wait(350);
           }
+          if (playing && on()) how = how || "heard";
           rows.forEach((o) => o.el.classList.remove("now"));
           playing = false; label();
         }, "btn");
@@ -49,56 +56,154 @@
         label();
         const toggle = btn(t().hideMeaning, () => { mean = !mean; rows.forEach((r) => { r.meaning.hidden = !mean; }); toggle.textContent = mean ? t().hideMeaning : t().showMeaning; }, "btn link");
         put(root, h("div", { class: "row spread" }, play, toggle), h("div", { class: "talk" }, rows.map((r) => r.el)),
-          h("div", { class: "rolepick" }, h("h3", {}, t().talkRole), h("p", { class: "muted" }, t().talkRoleSub), h("div", { class: "row" }, ["f", "m"].filter((w) => talk.some((l) => l.who === w)).map((w) => btn([FACE[w] + " " + t().beWho[w]], () => { playing = false; Voice.stop(); role(w); }, "btn")))),
-          onDone ? btn(t().talkSkip, onDone, "btn link") : null);
+          h("div", { class: "rolepick" }, h("h3", {}, t().talkRole), h("p", { class: "muted" }, t().talkRoleSub), x.seg(t().talkHowName, t().talkHow.map((name, i) => [i, name]), level, (v) => { level = v; }),
+            h("div", { class: "row" }, ["f", "m"].filter((w) => talk.some((l) => l.who === w)).map((w) => btn([FACE[w] + " " + t().beWho[w]], () => { playing = false; Voice.stop(); role(w); }, "btn")))),
+          leave ? btn(t().talkSkip, leave, "btn link") : null);
       }
+      /* The learner's turn, three ways: pick the line, build it from words, or produce it alone. Each ends with done(helped). */
+      const others = Quiz.shuffle([...talk, ...x.allTalks().flat()]).filter((l) => l.th.length > 1);
+      const TURN = [
+        (l, box, done) => {
+          const say = lineSay(l), wrong = [];
+          for (const o of others) if (lineSay(o) !== say && lineMean(o) !== lineMean(l) && !wrong.some((w) => lineSay(w) === lineSay(o)) && Math.abs(o.th.length - l.th.length) < 4) { wrong.push(o); if (wrong.length === 2) break; }
+          put(box, h("div", { class: "options one" }, Quiz.shuffle([l, ...wrong]).map((o) => btn([lineText(o)], async (e) => {
+            const b = e.currentTarget;
+            if (o !== l) { b.classList.add("wrong"); b.disabled = true; x.chime("wrong"); return; }
+            for (const z of box.querySelectorAll("button")) z.disabled = true;
+            b.classList.add("right"); x.chime("right");
+            await Voice.wait(250); done(false);
+          }, "opt"))));
+        },
+        (l, box, done) => {
+          const words = th() ? l.th : Quiz.enTiles(l.en), extra = Quiz.shuffle([...new Set(talk.flatMap((o) => (th() ? o.th : Quiz.enTiles(o.en))))].filter((w) => !words.includes(w))).slice(0, 2);
+          const tiles = Quiz.shuffle([...words, ...extra]), picked = [], tray = h("div", { class: "tray" }), bank = h("div", { class: "bank" }), note = h("p", { class: "verdict", role: "status" }, " ");
+          const face = (w) => (th() && plain() && !canRead(w) ? rom(x.latin(w)) : w);
+          const draw = () => { put(tray, picked.map((i, at) => btn([face(tiles[i])], () => { picked.splice(at, 1); draw(); }, "tile"))); put(bank, tiles.map((w, i) => btn([face(w)], () => { if (!picked.includes(i)) { picked.push(i); draw(); } }, "tile" + (picked.includes(i) ? " used" : "")))); };
+          const check = () => { if (picked.map((i) => tiles[i]).join(" ").toLowerCase() === words.join(" ").toLowerCase()) { x.chime("right"); return done(false); } x.chime("wrong"); note.textContent = t().talkNear; see.hidden = false; };
+          const see = btn(t().talkShow, () => done(true), "btn link", { hidden: true });
+          draw(); put(box, tray, bank, note, h("div", { class: "row" }, main(t().check, check), see));
+        },
+        (l, box, done) => {
+          const note = h("p", { class: "verdict", role: "status" }, " ");
+          const good = (list, need) => list.some((g_) => Quiz.close(g_, l, !th()) >= need);
+          const check = () => { if (!field.value.trim()) return; if (good([field.value], 0.8)) { x.chime("right"); done(false); } else { x.chime("wrong"); note.textContent = t().talkNear; } };
+          const field = h("input", { class: "typein", placeholder: t().typeHere, "aria-label": t().typeHere, autocomplete: "off", autocapitalize: "off", spellcheck: "false", onkeydown: (e) => { if (e.key === "Enter") check(); } });
+          const mic = x.hearMe && btn("🎙️ " + t().talkSay, () => x.hearMe({
+            start: () => { mic.disabled = true; note.textContent = t().micNow; },
+            got: (list) => { if (good(list, 0.6)) { x.chime("right"); done(false); } else { x.chime("wrong"); note.textContent = `${t().micHeard} ${list[0]}. ${t().talkNear}`; } },
+            end: (heard) => { mic.disabled = false; if (!heard) note.textContent = t().micFail; },
+          }), "btn mic");
+          put(box, field, note, h("div", { class: "row" }, main(t().check, check), mic, btn(t().talkShow, () => done(true), "btn link")), mic ? h("p", { class: "muted small" }, t().micSends) : null);
+          if (matchMedia("(hover: hover)").matches) field.focus({ preventScroll: true });
+        },
+      ];
       async function role(me) {
-        const log = h("div", { class: "talk" }), turn = h("div", { class: "turn" });
+        const log = h("div", { class: "talk" }), turn = h("div", { class: "turn" }), way = level;
+        let shown = 0, mine = 0;
         put(root, log, turn);
-        const others = Quiz.shuffle([...talk, ...x.allTalks().flat()]).filter((l) => l.th.length > 1);
+        const put_ = (l) => { log.append(bubble(l, [h("div", { class: "sayline" }, lineText(l)), h("div", { class: "mean" }, lineMean(l))])); log.lastChild.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
         for (const l of talk) {
-          if (!live) return;
-          if (l.who !== me) {
-            log.append(bubble(l, [h("div", { class: "sayline" }, lineText(l)), h("div", { class: "mean" }, lineMean(l))]));
-            log.lastChild.scrollIntoView({ block: "nearest", behavior: "smooth" });
-            await speak(lineSay(l), { who: l.who, quiet: true });
-            continue;
-          }
+          if (!on()) return;
+          if (l.who !== me) { put_(l); await speak(lineSay(l), { who: l.who, quiet: true }); continue; }
+          mine++;
           await new Promise((next) => {
-            const say = lineSay(l), wrong = [];
-            for (const o of others) if (lineSay(o) !== say && lineMean(o) !== lineMean(l) && !wrong.some((w) => lineSay(w) === lineSay(o)) && Math.abs(o.th.length - l.th.length) < 4) { wrong.push(o); if (wrong.length === 2) break; }
-            put(turn, h("p", { class: "ask" }, t().yourTurn), h("p", { class: "want" }, lineMean(l)), h("div", { class: "options one" }, Quiz.shuffle([l, ...wrong]).map((o) => btn([lineText(o)], async (e) => {
-              const b = e.currentTarget;
-              if (o !== l) { b.classList.add("wrong"); b.disabled = true; x.chime("wrong"); return; }
-              for (const z of turn.querySelectorAll("button")) z.disabled = true;
-              b.classList.add("right"); x.chime("right");
-              await Voice.wait(250);
-              put(turn, );
-              log.append(bubble(l, [h("div", { class: "sayline" }, lineText(l)), h("div", { class: "mean" }, lineMean(l))]));
-              await speak(say, { who: l.who, quiet: true });
-              next();
-            }, "opt"))));
+            const box = h("div", { class: "col" });
+            put(turn, h("p", { class: "ask" }, t().yourTurn), h("p", { class: "want" }, lineMean(l)), box);
+            TURN[way](l, box, async (helped) => { if (!on()) return; if (helped) shown++; put(turn); put_(l); await speak(lineSay(l), { who: l.who, quiet: true }); next(); });
             turn.scrollIntoView({ block: "nearest", behavior: "smooth" });
           });
         }
-        if (!live) return;
-        x.did(th() ? "speak" : "talk");
-        put(turn, h("p", { class: "want" }, t().talkDone), h("div", { class: "row" }, btn(t().talkAgain, () => role(me === "f" ? "m" : "f"), "btn"), onDone ? main(doneLabel || t().cont, onDone) : null));
+        if (!on()) return;
+        how = "acted";
+        const alone = shown * 2 <= mine; /* most lines without looking */
+        if (id && alone) mark(id, 0, way + 1);
+        level = Math.min(2, alone ? way + 1 : way);
+        x.did("talk");
+        put(turn, h("p", { class: "want" }, t().talkDone), alone && t().talkUp[way + 1] ? h("p", { class: "muted" }, t().talkUp[way + 1]) : null, h("div", { class: "row" }, btn(t().talkAgain, () => role(me === "f" ? "m" : "f"), "btn"), leave ? main(doneLabel || t().cont, leave) : null));
         turn.scrollIntoView({ block: "nearest", behavior: "smooth" });
       }
       listen();
       return root;
     }
-    const talkList = () => THEMES.flatMap((k) => [k.talk, ...(k.more || [])].map((talk, i) => ({ id: k.id + "." + i, theme: k, n: i + 1, talk })));
+    let list_ = null;
+    const talkList = () => (list_ = list_ || THEMES.flatMap((k) => [k.talk, ...(k.more || [])].map((talk, i) => ({ id: k.id + "." + i, theme: k, n: i + 1, talk }))));
+    const talkName = (k) => k.theme.title[course()] + (k.n > 1 ? " " + k.n : "");
+    /* Points are for listening to the end or taking a role, not for passing by. */
+    const pay = (how) => { const xp = { heard: 4, acted: 8 }[how]; if (xp) x.reward(xp); };
     function talks(arg) {
-      const one = arg && talkList().find((k) => k.id === decodeURIComponent(arg));
+      const one = arg && talkList().find((k) => k.id === arg);
       if (one) {
         const all = talkList(), next = all[all.indexOf(one) + 1];
-        return page("wide", back("#/talks", t().talks), h("h1", {}, `${one.theme.icon} ${one.theme.title[course()]} ${one.n > 1 ? one.n : ""}`), g.CULTURE[course()][one.theme.id] && one.n === 1 ? noteCard(g.CULTURE[course()][one.theme.id]) : null,
-          talkPlayer(one.talk, next ? () => { x.reward(8); location.hash = "#/talks/" + next.id; } : () => { location.hash = "#/talks"; }, next ? t().nextUp(next.theme.title[course()]) : t().cont));
+        return page("wide", back("#/talks", t().talks), h("h1", {}, `${one.theme.icon} ${talkName(one)}`), g.CULTURE[course()][one.theme.id] && one.n === 1 ? noteCard(g.CULTURE[course()][one.theme.id]) : null,
+          talkPlayer(one.talk, (how) => { pay(how); location.hash = "#/talks" + (next ? "/" + next.id : ""); }, next ? t().nextUp(next.theme.title[course()]) : t().cont));
       }
       return page("wide", back("#/practice", t().practice), h("h1", {}, t().talks), h("p", { class: "lead" }, t().talksSub),
-        h("div", { class: "tiles" }, talkList().map((k) => h("a", { class: "tile2", href: "#/talks/" + k.id }, h("span", { class: "ic", "aria-hidden": "true" }, k.theme.icon), h("span", {}, h("b", {}, k.theme.title[course()] + (k.n > 1 ? " " + k.n : "")), h("small", {}, th() ? k.talk[0].en : k.talk[0].en))))));
+        h("div", { class: "tiles" }, talkList().map((k) => { const n = record_(k.id)[0]; return h("a", { class: "tile2", href: "#/talks/" + k.id }, h("span", { class: "ic", "aria-hidden": "true" }, k.theme.icon), h("span", {}, h("b", {}, talkName(k)), h("small", {}, (n ? "✓ " + t().talkHow[n - 1] + ". " : "") + k.talk[0].en))); })));
+    }
+
+    /* ── listening: a whole conversation with no text, then questions, then the text ── */
+    /* The conversation to listen to today: from a section already begun, the least well understood first. */
+    function hearNext() {
+      const ready = talkList().filter((k) => x.wasIn(k.theme.id));
+      return ready.length ? ready.reduce((a, b) => (record_(b.id)[1] < record_(a.id)[1] ? b : a)).id : null;
+    }
+    function hearQuestions(one) {
+      const talk = one.talk, mean = lineMean, pick = Quiz.shuffle, uniq = (l) => talk.filter((o) => mean(o) === mean(l)).length === 1, said = new Set(talk.map(mean));
+      const gist = g.LISTENQ[course()].get(one.id), out = [];
+      if (gist) out.push({ ask: gist.q, options: pick(gist.a), answer: gist.a[0] });
+      const who = pick(talk.filter((l) => uniq(l) && l.th.length > 1))[0];
+      if (who && new Set(talk.map((l) => l.who)).size > 1) out.push({ ask: t().hearWho(mean(who)), options: ["f", "m"].map((w) => FACE[w] + " " + t().hearWhich[w]), answer: FACE[who.who] + " " + t().hearWhich[who.who], line: who });
+      const heard = pick(talk.filter((l) => l.th.length > 2 && l !== who))[0], far = pick(talkList().filter((k) => k.theme !== one.theme).flatMap((k) => k.talk)).filter((l) => l.th.length > 2 && !said.has(mean(l)));
+      if (heard) out.push({ ask: t().hearSaid, options: pick([mean(heard), mean(far[0]), mean(far.find((l) => mean(l) !== mean(far[0])))]), answer: mean(heard), line: heard });
+      const at = pick(talk.map((_, i) => i).slice(0, -1)).find((i) => uniq(talk[i]) && uniq(talk[i + 1])), rest = at === undefined ? [] : pick(talk.filter((l, i) => i !== at && i !== at + 1 && uniq(l)));
+      if (rest.length > 1) out.push({ ask: t().hearAfter(mean(talk[at])), options: pick([talk[at + 1], ...rest.slice(0, 2)].map(mean)), answer: mean(talk[at + 1]), line: talk[at + 1] });
+      return out;
+    }
+    function hear(arg) {
+      const one = talkList().find((k) => k.id === arg);
+      if (!one) return page("wide", back("#/practice", t().practice), h("h1", {}, "👂 " + t().hear), h("p", { class: "lead" }, t().hearIntro),
+        h("div", { class: "tiles" }, talkList().map((k) => { const n = record_(k.id)[1]; return h("a", { class: "tile2", href: "#/hear/" + k.id }, h("span", { class: "ic", "aria-hidden": "true" }, k.theme.icon), h("span", {}, h("b", {}, talkName(k)), n ? h("small", {}, `✓ ${n}%`) : null)); })));
+      const root = h("div", { class: "hearbox" }), qs = hearQuestions(one);
+      let live = true, left = 3, busy = false, right = 0;
+      gone = () => { live = false; };
+      const faces = h("div", { class: "duo", "aria-hidden": "true" }, ["f", "m"].map((w) => h("span", { class: "face " + w }, FACE[w])));
+      const count = h("p", { class: "muted", role: "status" }, " "), ready = main(t().hearReady, () => ask(0));
+      ready.hidden = true;
+      const play = btn("▶ " + t().hearPlay, async () => {
+        if (busy || !left) return;
+        busy = true; left--; play.disabled = true;
+        for (const l of one.talk) {
+          if (!live || !root.isConnected || !busy) return;
+          for (const f of faces.children) f.classList.toggle("now", f.classList.contains(l.who));
+          await speak(lineSay(l), { who: l.who }); await Voice.wait(420);
+        }
+        for (const f of faces.children) f.classList.remove("now");
+        if (!live) return;
+        busy = false; play.disabled = !left; play.textContent = "↻ " + t().hearAgain; play.className = "btn"; count.textContent = t().hearLeft(left); ready.hidden = false;
+      }, "btn main");
+      put(root, h("p", { class: "lead" }, t().hearIntro), faces, play, count, ready);
+      function ask(i) {
+        busy = false; Voice.stop();
+        const q = qs[i];
+        if (!q) return result();
+        const foot = h("div", {});
+        put(root, h("div", { class: "count" }, `${i + 1} / ${qs.length}`), h("h2", {}, q.ask), h("div", { class: "options one" }, q.options.map((o) => btn(o, (e) => {
+          for (const b of root.querySelectorAll(".opt")) { b.disabled = true; if (b.textContent === q.answer) b.classList.add("right"); }
+          const ok = o === q.answer;
+          if (ok) right++; else e.currentTarget.classList.add("wrong");
+          x.chime(ok ? "right" : "wrong");
+          if (q.line) speak(lineSay(q.line), { who: q.line.who, quiet: true });
+          put(foot, q.line ? h("div", { class: "cmp" }, btn("🔊", () => speak(lineSay(q.line), { who: q.line.who }), "btn round", { "aria-label": t().listen }), h("div", {}, h("b", {}, lineText(q.line)), h("div", {}, lineMean(q.line)))) : null, main(t().cont, () => ask(i + 1)));
+          foot.querySelector(".main").focus({ preventScroll: true });
+        }, "opt"))), foot);
+      }
+      function result() {
+        const pct = Math.round(100 * right / qs.length);
+        mark(one.id, 1, Math.max(1, pct)); x.did("ear"); x.reward(4 + 2 * right);
+        put(root, h("p", { class: "want" }, t().hearScore(right, qs.length)), x.after("ear"), h("h2", {}, t().hearText), h("div", { class: "talk" }, one.talk.map((l) => bubble(l, [btn([lineText(l)], () => speak(lineSay(l), { who: l.who }), "plain sayline"), h("div", { class: "mean" }, lineMean(l))]))),
+          h("p", {}, h("a", { class: "btn", href: "#/hear" }, t().hearOther)));
+      }
+      return page("wide", back("#/hear", t().hear), h("h1", {}, `${one.theme.icon} ${talkName(one)}`), root);
     }
     const noteCard = (text) => h("aside", { class: "goodnote" }, h("b", {}, t().goodToKnow), text.split("\n").map((p) => h("p", {}, p)));
 
@@ -153,11 +258,11 @@
     }
     const problem = (e) => (e && e.message === "none" ? t().micNone : t().micBlocked);
     function studio(arg) {
-      const list = arg ? [Quiz.items.get("th.w." + decodeURIComponent(arg))].filter(Boolean) : x.speakItems(8);
+      const list = arg ? [Quiz.items.get(course() + ".w." + arg)].filter(Boolean) : x.speakItems(8);
       const stage = h("div", { class: "studio" });
-      let live = true;
+      let live = true, said = 0, noMic = false; /* words recorded; no microphone to record with */
       gone = () => { live = false; micOff(); };
-      const ref = () => (state().voiceHz > 60 ? state().voiceHz : 0);
+      const ref = () => x.pitch.get();
       function calibrate() {
         const status = h("p", { class: "verdict", role: "status" }, " "), level = h("div", { class: "vu" }, h("i", {}));
         const b = btn(["🎙️ ", t().rec], async () => {
@@ -166,16 +271,26 @@
             const r = await record(3, (seen) => { level.firstChild.style.width = Math.min(100, seen.filter((p) => p[1]).length * 1.4) + "%"; });
             const v = Tones.voiced(r.list).map((p) => p[1]);
             if (v.length < 25) { status.textContent = t().toneQuiet; b.disabled = false; return; }
-            state().voiceHz = Math.round(Tones.median(v)); save();
+            x.pitch.set(Math.round(Tones.median(v)));
             status.textContent = t().calDone;
             await Voice.wait(700); if (live) card(0);
-          } catch (e) { status.textContent = problem(e); b.disabled = false; }
+          } catch (e) { noMic = true; status.textContent = problem(e); b.disabled = false; skip.hidden = false; }
         }, "btn main");
-        put(stage, h("h2", {}, t().calTitle), h("p", {}, t().calHow), level, status, b, h("p", { class: "muted small" }, t().studioMic));
+        const skip = btn(t().skipForNow, () => card(0), "btn link", { hidden: true });
+        put(stage, h("h2", {}, t().calTitle), h("p", {}, t().calHow), level, status, b, skip, h("p", { class: "muted small" }, t().studioMic));
       }
       function card(i) {
         const it = list[i];
-        if (!it) { x.did("speak"); x.reward(10); put(stage, h("h2", {}, "✓"), h("p", { class: "want" }, t().studioDone), x.after("speak")); return; }
+        if (!it) {
+          /* The step counts when the learner has spoken; without a microphone, saying it along with the voice has to do. */
+          const ok = said >= 3 || noMic, xp = said ? Math.min(10, 2 * said) : noMic ? 4 : 0;
+          if (ok) x.did("speak");
+          if (xp) x.reward(xp);
+          if (ok) put(stage, h("h2", {}, "✓"), h("p", { class: "want" }, t().studioDone), x.after("speak"));
+          else if (arg) put(stage, h("p", { class: "want" }, "✓"), h("a", { class: "btn", href: "#/speak" }, t().studio));
+          else put(stage, h("p", { class: "want" }, t().studioFew(said)), main(t().studioMore, () => { said = 0; card(0); }), h("p", {}, h("a", { href: "#/" }, t().skipForNow)));
+          return;
+        }
         const w = it.w, say = th() ? w.th : Quiz.speakable(w.en).split(" / ")[0], one = th() && !/-/.test(w.rom);
         const box = th() ? melody(w.rom, { height: 120, unit: one ? 170 : 78, labels: !one }, say) : h("div", {});
         const status = h("div", { class: "verdict", role: "status" }, one ? t().toneTip[Thai.romTone(w.rom)] : " "), after = h("div", { class: "row" });
@@ -186,8 +301,9 @@
             await mic();
             const middle = ref() || 170;
             mine = await record(one ? 2.6 : 4.5, th() ? (seen) => { const v = seen.filter((p) => p[1]); if (v.length > 2) lineOver(box, v.map((p) => [Math.min(1, (p[0] - v[0][0]) / (one ? 0.9 : LIVE)), Tones.semis(p[1], middle)]), "live"); } : null);
-          } catch (e) { status.textContent = problem(e); b.disabled = false; return; }
+          } catch (e) { noMic = true; status.textContent = problem(e); b.disabled = false; return; }
           if (!live) return;
+          if (Tones.voiced(mine.list).length > 7) said++;
           b.disabled = false; b.replaceChildren("🎙️ ", t().tryAgainWord);
           after.replaceChildren(btn("▶ " + t().recMine, () => { Voice.stop(); new Audio(mine.url).play(); }, "btn"), btn("▶ " + t().recModel, () => speak(say), "btn"));
           if (!th()) { status.textContent = " "; return; }
@@ -210,13 +326,13 @@
             if (score > 0.7) x.chime("right");
           }
         }, "btn mic");
-        put(stage, h("div", { class: "count" }, `${i + 1} / ${list.length}`), h("div", { class: "glyph word" }, th() ? (canRead(w.th) || !plain() ? h("span", { class: "th" }, w.th) : rom(w.rom)) : w.en), h("p", { class: "mean" }, th() ? w.en : w.th), box, status,
-          h("div", { class: "row center" }, sound(say), b), after, main(i + 1 < list.length ? t().nextWord : t().cont, () => card(i + 1)), th() ? h("p", { class: "muted small" }, t().estimate + " ", btn(t().calAgain, calibrate, "btn link")) : null);
+        put(stage, h("div", { class: "count" }, `${i + 1} / ${list.length}`), h("div", { class: "glyph word" }, th() ? (canRead(w.th) || !plain() ? h("span", { class: "th" }, w.th) : rom(w.rom)) : w.en), th() ? null : x.beatOf(w), h("p", { class: "mean" }, th() ? w.en : w.th), box, status,
+          h("div", { class: "row center" }, sound(say), b), after, main(i + 1 < list.length ? t().nextWord : t().cont, () => card(i + 1)), h("p", { class: "muted small" }, th() ? [t().estimate + " ", btn(t().calAgain, calibrate, "btn link"), " "] : null, t().studioMic));
         speak(say, { quiet: true });
       }
       if (!list.length) return page("", h("p", {}, t().noWords));
       if (th() && !ref()) calibrate(); else setTimeout(() => card(0), 0);
-      return page("", arg ? back("#/word/" + arg, t().words) : back("#/practice", t().practice), h("h1", {}, t().studio), h("p", { class: "lead" }, t().studioIntro), stage);
+      return page("", arg ? back("#/word/" + encodeURIComponent(arg), t().words) : back("#/practice", t().practice), h("h1", {}, t().studio), h("p", { class: "lead" }, t().studioIntro), stage);
     }
 
     /* ── hands-free listening: hear the meaning, answer aloud, hear the answer twice ── */
@@ -252,7 +368,7 @@
       const play = btn("", () => { if (on) { stop(); label(); } else run(); }, "btn main");
       const label = () => { play.textContent = on ? "■ " + t().stop : "▶ " + t().play; };
       label();
-      const pick = (name, key, list) => h("div", { class: "seg", role: "group", "aria-label": name }, h("span", {}, name), list.map(([v, text]) => btn(text, (e) => { opts[key] = v; state().settings.listen = opts; save(); for (const b of e.currentTarget.parentNode.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === e.currentTarget)); }, "", { "aria-pressed": String(opts[key] === v) })));
+      const pick = (name, key, list) => x.seg(name, list, opts[key], (v) => { opts[key] = v; state().settings.listen = opts; save(); });
       if (items.length) big.append(front(items[0]));
       return page("", back("#/practice", t().practice), h("h1", {}, t().listenMode), h("p", { class: "lead" }, t().listenIntro), h("div", { class: "listener" }, big, sub, bar, play),
         pick(t().listenPause, "pause", [2, 3, 5].map((n) => [n, t().secs(n)])), pick(t().listenDir, "dir", [["mean", t().dirMean], ["target", t().dirTarget]]));
@@ -291,7 +407,7 @@
       return page("wide", h("h1", {}, t().words), input, levels, h("div", { class: "row spread" }, topic, count), list, foot);
     }
     function word(arg) {
-      const w = DICT.WORDS.get(decodeURIComponent(arg || ""));
+      const w = DICT.WORDS.get(arg || "");
       if (!w) return words();
       const m = state().mem[idOf(w)], met = Quiz.items.has(idOf(w)), k = topicOf(w), en = Quiz.speakable(w.en).toLowerCase();
       const has = (it) => (th() ? it.kind === "sent" && it.s.th.includes(w.th) && it.s.th.length > 1 : it.kind === "ensent" && new RegExp(`(^|[^a-z])${en.split(" / ")[0].replace(/[^a-z ]/g, "")}([^a-z]|$)`, "i").test(it.s.en));
@@ -300,8 +416,8 @@
       const like = th() ? wordsAll().concat((g.TONE_SETS || []).flat().map(([a, b, c]) => ({ th: a, rom: b, en: c }))).filter((y, i, a) => y.th !== w.th && bare(y.rom) === bare(w.rom) && a.findIndex((z) => z.th === y.th) === i).slice(0, 5) : [];
       const extra = th() ? Voice.voicesOf(w.th).filter((v) => v !== "f") : [];
       return page("wide word", back("#/words", t().words),
-        h("div", { class: "whead" }, x.pic(w.en), h("div", {}, th() ? h("div", { class: "glyph word" }, rom(w.rom)) : h("div", { class: "glyph word" }, w.en), th() ? h("div", { class: "thai big" }, w.th) : h("p", {}, "อ่านว่า " + w.enth), h("p", { class: "mean" }, th() ? w.en : w.th)), star(w)),
-        th() ? melody(w.rom, { height: 74, unit: 56, labels: true }, w.th) : null, h("div", { class: "row" }, sound(th() ? w.th : Quiz.speakable(w.en)), th() ? h("a", { class: "btn", href: "#/speak/" + encodeURIComponent(w.th) }, "🎙️ " + t().sayAlong) : null),
+        h("div", { class: "whead" }, x.pic(w.en), h("div", {}, th() ? h("div", { class: "glyph word" }, rom(w.rom)) : h("div", { class: "glyph word" }, w.en), th() ? null : x.beatOf(w), th() ? h("div", { class: "thai big" }, w.th) : h("p", {}, "อ่านว่า " + w.enth), h("p", { class: "mean" }, th() ? w.en : w.th)), star(w)),
+        th() ? melody(w.rom, { height: 74, unit: 56, labels: true }, w.th) : null, h("div", { class: "row" }, sound(th() ? w.th : Quiz.oneOf(w.en)), met ? h("a", { class: "btn", href: "#/speak/" + encodeURIComponent(w.th) }, "🎙️ " + t().sayAlong) : null),
         extra.length ? h("p", { class: "row" }, h("span", { class: "muted" }, t().otherVoices), extra.map((v, i) => btn(String(i + 1), () => speak(w.th, { who: v }), "btn round"))) : null,
         h("p", { class: "row muted" }, meter(m), m ? `${t().strengthNames[Memory.strength(m)]}. ${t().nextSeen(m[3] - Memory.day())}` : met ? t().meet : "", k ? h("a", { href: "#/words", onclick: () => { find = { q: "", level: "all", topic: k.id }; } }, `${k.icon} ${k.title[course()]}`) : null),
         th() && g.WORDNOTES[w.th] ? h("aside", { class: "goodnote" }, h("b", {}, t().inSpeech), h("p", {}, g.WORDNOTES[w.th])) : null,
@@ -384,6 +500,6 @@
       box.append(h("p", {}, t().placeIntro), main(t().placeStart, round));
       return page("placing", back("#/", t().learn), h("h1", {}, t().place), h("div", { class: "prog" }, bar), box);
     }
-    return { talkPlayer, talks, studio, listen, words, word, phrases, progress, place, memoryBar, comingBack, noteCard, leaveScreen, topicOf };
+    return { talkPlayer, talks, hear, hearNext, studio, listen, words, word, phrases, progress, place, memoryBar, comingBack, noteCard, leaveScreen, topicOf };
   };
 })(window);

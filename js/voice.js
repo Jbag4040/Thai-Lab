@@ -1,12 +1,13 @@
-/* Everything that is spoken. Thai uses the clips in audio/th/ (js/data/voices.js lists them), so it sounds the
- * same on every device; English uses the device's own American voice. Thai that has no clip of its own, such as a
- * number or an AI answer, is put together from clips, and only then left to the device. */
+/* Everything that is spoken. Both languages come from clips (audio/th/ and audio/en/, listed in js/data/voices.js and
+ * voices-en.js), so they sound the same on every device. A text with no clip of its own, such as a number or an AI
+ * answer, is put together from clips where that sounds right, and only then left to the device's own voice. */
 (function (g) {
   "use strict";
-  const { VoiceKey, VOICES } = g;
-  const HERE = (document.currentScript && document.currentScript.src) || location.href, BASE = new URL("../audio/th/", HERE).href;
-  const have = {};
-  for (const [v, all] of Object.entries(VOICES || {})) { have[v] = new Set(); for (let i = 0; i < all.length; i += 10) have[v].add(all.slice(i, i + 10)); }
+  const { VoiceKey } = g;
+  const HERE = (document.currentScript && document.currentScript.src) || location.href, BASE = new URL("../audio/", HERE).href;
+  const read = (list) => Object.fromEntries(Object.entries(list || {}).map(([v, all]) => { const s = new Set(); for (let i = 0; i < all.length; i += 10) s.add(all.slice(i, i + 10)); return [v, s]; }));
+  const clips = { th: read(g.VOICES), en: read(g.VOICES_EN) };
+  const people = read(g.HUMAN); /* Thai clips recorded by a person: used before the computer's (tools/voice/import_recordings.py) */
   const thai = (t) => /[\u0E00-\u0E7F]/.test(t);
   const synth = g.speechSynthesis;
   /* One player for everything: phones allow sound only from a player the learner's own tap has started. */
@@ -16,17 +17,31 @@
   const blobs = new Map(), listeners = new Set();
   let job = 0;
 
-  /** The clip for a text: [voice, key], the voice asked for if it exists. */
+  const langOf = (text) => (thai(text) ? "th" : "en");
+  /** The clip for a text: [voice, key, language], the voice asked for if it exists. */
   function clip(text, who) {
-    const k = VoiceKey.key(text);
-    for (const v of [who, VoiceKey.voiceOf(text), "f", "m"]) if (v && have[v] && have[v].has(k)) return [v, k];
+    const k = VoiceKey.key(text), lang = langOf(text), have = clips[lang];
+    const person = lang === "th" ? Object.keys(people).find((v) => people[v].has(k)) : null;
+    for (const v of [who, person, VoiceKey.voiceOf(text), "f", "m"]) if (v && have[v] && have[v].has(k)) return [v, k, lang];
     return null;
   }
-  const voicesOf = (text) => { const k = VoiceKey.key(text); return Object.keys(have).filter((v) => have[v].has(k)); };
+  const voicesOf = (text) => { const k = VoiceKey.key(text), have = clips[langOf(text)]; return Object.keys(have).filter((v) => have[v].has(k)); };
+  /* English numbers are said in the pieces a person would pause at: "forty-two thousand", "three hundred", "ten". */
+  const NUMBER = /^(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)$/;
+  function piecesEn(text, who) {
+    const parts = VoiceKey.parts(text);
+    if (parts.length > 1) { const all = parts.map((p) => clip(p, who)); return all.every(Boolean) ? all : null; }
+    const w = VoiceKey.clean(text).split(" ");
+    if (!w.every((x) => NUMBER.test(x))) return null;
+    const out = [];
+    for (let i = 0; i < w.length;) { let j = Math.min(w.length, i + 3), c = null; while (j > i && !(c = clip(w.slice(i, j).join(" "), who))) j--; if (!c) return null; out.push(c); i = j; }
+    return out;
+  }
   /** Clips that together say the text, fewest pieces first; null if part of it has none. */
   function pieces(text, who) {
     const whole = clip(text, who);
     if (whole) return [whole];
+    if (!thai(text)) return piecesEn(text, who);
     const out = [];
     for (const run of VoiceKey.clean(text).split(" ").filter(Boolean)) {
       const n = run.length, cost = new Array(n + 1).fill(Infinity), back = new Array(n + 1);
@@ -39,7 +54,7 @@
     }
     return out.length ? out : null;
   }
-  const url = ([v, k]) => BASE + v + "/" + k + ".mp3";
+  const url = ([v, k, lang]) => `${BASE}${lang}/${v}/${k}.mp3`;
   async function source(c) {
     const u = url(c);
     if (blobs.has(u)) return blobs.get(u);
@@ -85,12 +100,11 @@
   /** Say something. Options: slow, who ("f", "m", "f2", "m2"), which (a number: picks one of the voices).
    * Resolves to true when it has been said, false if it could not be, null if something newer took its place. */
   async function speak(text, { slow, who, which } = {}) {
-    const mine = ++job;
+    const mine = ++job, lang = langOf(text);
     player.pause(); if (synth) synth.cancel();
-    if (!thai(text)) return deviceSay(text, "en", slow, which).then((ok) => (mine === job ? ok : null));
     const own = which != null ? voicesOf(text) : [];
     const list = pieces(text, own.length ? own[which % own.length] : who);
-    if (!list) return deviceSay(text, "th", slow, which);
+    if (!list) return deviceSay(text, lang, slow, which).then((ok) => (mine === job ? ok : null));
     try {
       const src = await Promise.all(list.map(source));
       if (mine !== job) return null;
@@ -104,12 +118,12 @@
       if (mine !== job) return null;
       say("end", text);
       if (e && e.name === "NotAllowedError") return null; /* the page has not been tapped yet */
-      return deviceSay(text, "th", slow, which);
+      return deviceSay(text, lang, slow, which);
     }
   }
   function stop() { job++; player.pause(); if (synth) synth.cancel(); say("end", ""); }
   /** Fetch clips ahead of time, quietly. */
-  const ready = (texts) => { for (const t of texts) if (thai(t)) { const p = pieces(t); if (p) p.forEach((c) => source(c).catch(() => {})); } };
+  const ready = (texts) => { for (const t of texts) { const p = pieces(t); if (p) p.forEach((c) => source(c).catch(() => {})); } };
   /** The sound itself, for comparing with the learner's voice: { samples, rate }. */
   async function samples(text, who) {
     const c = clip(text, who);
@@ -118,9 +132,11 @@
     const a = await ctx.decodeAudioData(buf);
     return { samples: a.getChannelData(0), rate: a.sampleRate };
   }
-  const canSay = (lang) => (lang === "th" ? !!(have.f && have.f.size) || device("th").length > 0 : device("en").length > 0);
+  const canSay = (lang) => !!(clips[lang].f && clips[lang].f.size) || device(lang).length > 0;
+  /** Every clip of a language, for keeping them offline. */
+  const allClips = (lang) => Object.entries(clips[lang]).flatMap(([v, keys]) => [...keys].map((k) => url([v, k, lang])));
   /* The first tap anywhere unlocks sound on phones. */
   const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
   addEventListener("pointerdown", () => { if (!player.src) { player.src = SILENCE; player.play().catch(() => {}); } }, { once: true, capture: true });
-  g.Voice = { speak, stop, ready, samples, canSay, voicesOf, clip, url, wait, on: (f) => { listeners.add(f); return () => listeners.delete(f); }, onVoices: (f) => { if (synth && synth.addEventListener) synth.addEventListener("voiceschanged", f); } };
+  g.Voice = { speak, stop, ready, samples, canSay, voicesOf, allClips, wait, on: (f) => { listeners.add(f); return () => listeners.delete(f); } };
 })(window);
