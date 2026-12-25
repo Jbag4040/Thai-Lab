@@ -1,6 +1,6 @@
 /* The story word splitter: every story splits into known words, and coverage counts right. */
 "use strict";
-for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/bank4", "data/bank5", "data/bank6", "data/grammar2", "data/reading", "data/gloss", "data/goals", "i18n", "path", "reader"]) require(`../js/${f}.js`);
+for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/bank4", "data/bank5", "data/bank6", "data/grammar2", "data/reading", "data/gloss", "data/goals", "data/culture", "i18n", "i18n2", "path", "reader"]) require(`../js/${f}.js`);
 const { PATH, Reader, GLOSS, Thai } = globalThis;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; if (fails < 30) console.log("FAIL " + m); } };

@@ -1,6 +1,6 @@
 /* Reading lessons only use letters already taught, every lesson can be played, every answer is accepted. */
 "use strict";
-for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/bank4", "data/bank5", "data/bank6", "data/grammar2", "data/reading", "data/goals", "i18n", "path", "quiz"]) require(`../js/${f}.js`);
+for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/bank4", "data/bank5", "data/bank6", "data/grammar2", "data/reading", "data/goals", "data/culture", "i18n", "i18n2", "path", "quiz"]) require(`../js/${f}.js`);
 const { Quiz, PATH, Thai, DICT, THEMES, READ_TH } = globalThis;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; if (fails < 30) console.log("FAIL " + m); } };
@@ -23,7 +23,7 @@ for (const course of ["th", "en"]) {
     ok(!l.items.some((x) => !x), l.id + " missing item");
   }
 }
-for (const it of Quiz.items.values()) for (const audio of [true, false]) for (const v of [0, 1, 2, 5]) {
+for (const it of Quiz.items.values()) for (const audio of [true, false]) for (const v of [0, 1, 2, 5, 6]) {
   const q = Quiz.question(it, audio, v);
   ok(q && q.ask && q.answer, it.id + " question");
   if (q.type === "choice") {

@@ -8,7 +8,7 @@
 หลัง|จาก;lǎng-jàak;after (doing something);แอฟ-เทอร์;⏭️
 จน|ถึง;jon-thǔeng;until;อัน-ทิล;🔚
 จบ;jòp;end / finish;เอนด์;🏁
-ค่อย;khâawy;only then;โอน-ลี เธน
+ค่อย;khâwy;only then;โอน-ลี เธน
 จึง;jueng;so / therefore;แธร์-ฟอร์;➡️
 ต่อ;dtàaw;per / toward;เพอร์
 เรียก;rîiak;call (by voice or phone);คอลล์;📣
@@ -21,7 +21,7 @@
 รู้|สึก;rúu-sùek;feel;ฟีล;💗
 พอ|ดี;phaaw-dii;just right;จัสท์ ไรท์;👌
 อา|ยุ;aa-yú;age;เอจ;🎂
-ดอลลาร์;daawn-lâa;dollar;ดอล-เลอร์;💵;ดอน|ล่า
+ดอลลาร์;dawn-lâa;dollar;ดอล-เลอร์;💵;ดอน|ล่า
 ทั้ง;tháng;the whole;เดอะ โฮล
 เรื่อง;rûueang;story / topic;สตอ-รี;📖`, `
 กาแฟ นี้ หวาน เกินไป;This coffee is too sweet
@@ -47,7 +47,7 @@ m;พ่อ เล่า เรื่อง ให้ เรา ฟัง คร
 f;สนุก ดี นะ คะ;That sounds fun`);
 
   theme("tech", ["Phones and computers", "โทรศัพท์และคอมพิวเตอร์"], "💻", ["I can talk about phones, the internet and passwords, and say what is not working.", "ฉันพูดเรื่องมือถือ อินเทอร์เน็ต และบอกปัญหาเครื่องได้"], `
-คอมพิวเตอร์;khaawm-phiu-dtôoe;computer;คอม-พิว-เดอร์;💻;คอม|พิว|เต้อ
+คอมพิวเตอร์;khawm-phiu-dtôoe;computer;คอม-พิว-เดอร์;💻;คอม|พิว|เต้อ
 มือ|ถือ;muue-thǔue;cell phone;เซล โฟน;📱
 อินเทอร์เน็ต;in-thooe-nèt;internet;อิน-เทอร์-เน็ท;🌐;อิน|เทอ|เหน็ด
 ไว|ไฟ;wai-fai;Wi-Fi;ไว-ไฟ;📶
@@ -56,7 +56,7 @@ f;สนุก ดี นะ คะ;That sounds fun`);
 เว็บไซต์;wép-sái;website;เว็บ-ไซท์;🌐;เว็บ|ไซ้
 อีเมล;ii-meeo;email;อี-เมล;📧;อี|เมว
 ชาร์จ;cháat;charge (a battery);ชาร์จ;🔌;ช้าด
-แบตเตอรี่;bàaet-dtooe-rîi;battery;แบท-เทอ-รี;🔋;แบด|เตอ|รี่
+แบตเตอรี่;bàet-dtooe-rîi;battery;แบท-เทอ-รี;🔋;แบด|เตอ|รี่
 หน้า|จอ;nâa-jaaw;screen;สกรีน;🖥️
 กล้อง;glâwng;camera;แค-เมอ-รา;📷
 ดาวน์|โหลด;daao-lòot;download;ดาวน์-โหลด;⬇️
@@ -91,17 +91,17 @@ f;ขอ ดู หน่อย ค่ะ;Let me take a look`);
 
   theme("money", ["Money and banking", "เงินและธนาคาร"], "🏦", ["I can open an account, exchange money, and talk about saving and paying.", "ฉันเปิดบัญชี แลกเงิน และพูดเรื่องเก็บเงินได้"], `
 บัญ|ชี;ban-chii;bank account;แบงค์ แอค-เคาท์;🏦
-เงิน|สด;ngooen-sòt;cash;แคช;💵
+เงิน|สด;ngoen-sòt;cash;แคช;💵
 บัตร;bàt;card;คาร์ด;💳;บัด
 บัตรเครดิต;bàt-khree-dìt;credit card;เคร-ดิท คาร์ด;💳;บัด|เคร|ดิด
 เหรียญ;rǐian;coin;คอยน์;🪙
-เงิน|ทอน;ngooen-thaawn;change (money back);เชนจ์;🪙
+เงิน|ทอน;ngoen-thaawn;change (money back);เชนจ์;🪙
 ใบ|เสร็จ;bai-sèt;receipt;รี-ซีท;🧾
 ฝาก|เงิน;fàak-ngooen;deposit money;ดี-พอ-สิท มัน-นี;📥
 ถอน|เงิน;thǎawn-ngooen;withdraw money;วิธ-ดรอว์ มัน-นี;🏧
-โอน|เงิน;oon-ngooen;transfer money;แทรนส์-เฟอร์ มัน-นี;💸
+โอน|เงิน;oon-ngoen;transfer money;แทรนส์-เฟอร์ มัน-นี;💸
 แลก|เงิน;lâaek-ngooen;exchange money;เอ็กซ์-เชนจ์ มัน-นี;💱
-เก็บ|เงิน;gèp-ngooen;save money;เซฟ มัน-นี;🐷
+เก็บ|เงิน;gèp-ngoen;save money;เซฟ มัน-นี;🐷
 ยืม;yuuem;borrow;บอร์-โรว์;🤲
 คืน|เงิน;khuuen-ngooen;pay back;เพย์ แบ็ก;↩️
 หนี้;nîi;debt;เดท;📉
@@ -182,8 +182,8 @@ f;ดี ค่ะ;Sounds good`);
 เจ้า|ของ;jâo-khǎawng;owner;โอน-เนอร์;🧑‍💼
 มัด|จำ;mát-jam;deposit (paid in advance);ดี-พอ-สิท;💰
 เซ็น;sen;sign (a paper);ไซน์;✍️
-ห้อง|นอน;hâawng-naawn;bedroom;เบด-รูม;🛏️
-ห้องนั่งเล่น;hâawng-nâng-lên;living room;ลิฟ-วิง รูม;🛋️;ห้อง|นั่ง|เล่น
+ห้อง|นอน;hâwng-naawn;bedroom;เบด-รูม;🛏️
+ห้องนั่งเล่น;hâwng-nâng-lên;living room;ลิฟ-วิง รูม;🛋️;ห้อง|นั่ง|เล่น
 แอร์;aae;air conditioner;แอร์ คอน-ดิ-ชัน-เนอร์;❄️
 พัด|ลม;phát-lom;fan;แฟน;🌀
 โซ|ฟา;soo-faa;sofa;โซ-ฟา;🛋️
@@ -358,7 +358,7 @@ f;ปลอดภัย ค่ะ ระวัง หิน นะ คะ;Yes. B
 หัว|ใจ;hǔua-jai;heart;ฮาร์ท;❤️
 ความ|รัก;khwaam-rák;love (the feeling);ลัฟ;❤️
 ความสุข;khwaam-sùk;happiness;แฮพ-พิ-เนส;😊;ความ|สุก
-แต่ง|งาน;dtàaeng-ngaan;get married;เก็ท แม-รีด;💍
+แต่ง|งาน;dtàeng-ngaan;get married;เก็ท แม-รีด;💍
 งานแต่งงาน;ngaan-dtàaeng-ngaan;wedding;เวด-ดิง;💒;งาน|แต่ง|งาน
 ของ|ขวัญ;khǎawng-khwǎn;gift;กิฟท์;🎁
 สัญ|ญา;sǎn-yaa;promise / contract;พรอ-มิส;🤞

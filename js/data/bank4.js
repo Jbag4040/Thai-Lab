@@ -241,7 +241,7 @@ f;ซื้อ น้ำตาล ด้วย นะ คะ;Buy some sugar too`
 ส|ถา|นี;sà-thǎa-nii;station;สเต-ชัน;🚉
 สถานีตำรวจ;sà-thǎa-nii-dtam-rùuat;police station;โพ-ลีซ สเต-ชัน;🚓;สะ|ถา|นี|ตำ|หรวด
 สวนสาธารณะ;sǔuan-sǎa-thaa-rá-ná;park (public garden);พาร์ค;🏞️;สวน|สา|ทา|ระ|นะ
-ห้อง|ส|มุด^;hâawng-sà-mùt;library;ไล-แบร-รี;📚
+ห้อง|ส|มุด^;hâwng-sà-mùt;library;ไล-แบร-รี;📚
 ร้าน|กา|แฟ;ráan-gaa-faae;coffee shop;คอฟ-ฟี่ ช็อป;☕
 ร้าน|อา|หาร;ráan-aa-hǎan;restaurant;เรส-เทอ-รอนท์;🍽️
 ห้าง;hâang;shopping mall;ช็อป-ปิง มอลล์;🏬
@@ -281,9 +281,9 @@ f;ได้ ค่ะ;Okay`);
   theme("routine", ["My day", "กิจวัตรประจำวัน"], "🪥", ["I can describe my day from waking up to going to bed.", "ฉันเล่ากิจวัตรตั้งแต่ตื่นนอนจนเข้านอนได้"], `
 แปรง|ฟัน;bpraaeng-fan;brush your teeth;บรัช ยัวร์ ทีธ;🪥
 ล้าง|หน้า;láang-nâa;wash your face;วอช ยัวร์ เฟซ;🧼
-แต่ง|ตัว;dtàaeng-dtuua;get dressed;เก็ท เดรสท์;👔
+แต่ง|ตัว;dtàeng-dtuua;get dressed;เก็ท เดรสท์;👔
 หวี|ผม;wǐi-phǒm;comb your hair;โคม ยัวร์ แฮร์;💇
-อา|หาร|เช้า;aa-hǎan-cháo;breakfast;เบรค-เฟิสท์;🍳
+อา|หาร|เช้า;aa-hǎan-cháao;breakfast;เบรค-เฟิสท์;🍳
 อาหารกลางวัน;aa-hǎan-glaang-wan;lunch;ลันช์;🍱;อา|หาร|กลาง|วัน
 อาหารเย็น;aa-hǎan-yen;dinner;ดิน-เนอร์;🍲;อา|หาร|เย็น
 ออก;àawk;go out / leave;โก เอาท์;🚪

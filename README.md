@@ -12,32 +12,40 @@ Use port 8080: it is the only localhost origin the account server accepts.
 
 ## What is in it
 
-- **A lesson path** for each course (72 sections and 1,021 lessons for Thai, 69 and 993 for English; about 950 words): short lessons that show new things
-  one at a time and then drill them. Wrong answers come back before the lesson ends.
-- **Thai course**: themed words, sentences and conversations, decodable reading lessons that add a few
-  letters at a time, the tone rules, grammar, intermediate and advanced reading.
-- **English course** (Thai interface): the same themes, alphabet and phonics lessons, sound pairs,
-  grammar from *am/is/are* onwards, reading.
-- Stars, XP, daily goal and streak; spaced review (the same ladder as Latin Lab); a letters chart,
-  letter tracing, a tone checker, export and import.
+- **Today's session.** One button on the first page runs the day in order: refresh the words about to be forgotten,
+  one new lesson, two minutes of ear training, then speaking. One session keeps the streak.
+- **A lesson path** for each course (72 sections and 1,021 lessons for Thai, 69 and 993 for English; about 950
+  words), in levels aimed at A1, A2 and B1, each ending with a checkpoint and a printable certificate.
+- **A memory schedule for everything taught** (`js/memory.js`). Each word comes back when the chance of recalling it
+  falls to about 90%, using the open FSRS model. New words are asked for by recognition, better-known ones from memory.
+- **A Thai voice on every device** (`audio/th/`, 2,481 clips, 23 MB), with several voices for ear training.
+- **The melody line** (`js/tones.js`). Every Thai word is drawn as its tune, one shape and color for each tone.
+- **Voice studio.** Say a word and see your own pitch drawn over the target. Nothing leaves the device.
+- **Conversations** to listen to and then act out; **hands-free listening**; a **phrasebook** with a full-screen view
+  to show someone; a **word list** with search, strength, example sentences and the reason for each tone.
+- **Answers that teach.** A wrong choice shows what that word means, beside the right one, with both to hear.
+- **Reading room** with tap-a-word meanings and read-along sound. **Alphabet area** with letters, tracing and tone rules.
+- **Find my level**, a three-minute check that lets people skip ahead. **Progress** page. Works offline once opened,
+  and can be installed like an app (`sw.js`, `manifest.webmanifest`).
+- **AI tab** (signed-in users): conversation practice, writing correction, fresh drills, and "Why?" on answers.
+- Unfinished lessons are kept and synced (`js/resume.js`); streak freezes; a daily reminder as a calendar file.
 
-- The tabs stay on screen in lessons. Back looks at earlier steps without scoring them again; the ☰ menu has the
-  next and previous lessons and Start over.
-- An unfinished lesson is kept (`js/resume.js`) and synced: it reopens at the same step, on any device.
-- Every section mixes in **practice lessons** (matching, listening, recall, typing, building sentences, filling a
-  blank, mixed, checkpoint), and a **review section** follows every three word sections. Both are added by `js/path.js`.
-- **Practice** tab: review, words, sentences, tones, listening, matching, fill in the blank, numbers, a 30-question
-  mix, and a session on any topic.
-- Each section has an "I can…" goal; sections are grouped into levels aimed at A1, A2 and B1
-  (`js/data/goals.js`), and each level ends with a checkpoint test (80% to pass) and a printable certificate.
-- A daily **tone gym** (`TONE_SETS` in `js/data/goals.js`): words that differ only by tone, heard in every
-  Thai voice the device has; without a Thai voice it trains spotting tone marks instead.
-- A **reading room**: stories sorted by the share of their words the learner knows (`js/reader.js` splits
-  Thai into words), with a story of the day and tap-a-word meanings (`js/data/gloss.js` for untaught words).
-- A daily goal of 5, 10 or 20 minutes, one free streak freeze a week, and a daily reminder added to the
-  learner's own calendar (a downloaded .ics file).
-- **AI** tab (signed-in users): conversation practice, writing correction, fresh drills, and a "Why?"
-  button on answers. See below.
+The thinking and the research behind this version are in [docs/design-brief.md](docs/design-brief.md).
+
+## The voices
+
+The clips are computer-made with MakHamTTS "Paradee" from PyThaiNLP (Apache 2.0), an open Thai voice. Every clip's
+tones are checked against the course's romanization before it is written, and one-syllable words are set to clear
+textbook tones. After adding Thai text, make the missing clips (needs Python and ffmpeg):
+
+    pip install pythaitts onnxruntime praat-parselmouth numpy
+    python tools/voice/make_voice.py
+
+**For a voice actor:** `tools/voice/script.csv` lists every text beside its file name. Save each recording under that
+name in `audio/th/`, and add the ten-character names to `tools/voice/human.txt` so they are never overwritten. Then
+raise the number in `thailab-audio-1` in `sw.js` and `js/app.js`, so browsers fetch the new recordings.
+
+## How content is organized
 
 `js/path.js` decides the lesson order; content lives in `js/data/`. To add a section, add a theme to one of the
 `bank` files (the format is at the top of `bank4.js`) and its id to both lists in `js/path.js`. The tests check tones
@@ -78,8 +86,9 @@ saves nothing. "Labs" in the top bar (on a phone: first screen and Me tab) goes 
 
 - **AI answers can be wrong**, especially Thai tones and romanization.
 
-- **Audio is the device's own speech voice.** Without a Thai voice installed, listening exercises are
-  skipped. There is no pronunciation scoring or recording.
+- **The Thai voices are synthetic** and no native speaker has reviewed them. English still uses the device's own voice.
+- **The voice studio estimates.** It hears the right tone in 97% of the course's own clips when it knows the speaker's
+  usual pitch; real rooms and real learners will do less well. It judges tone, not consonants or vowels.
 - **The content has not been reviewed by a native Thai speaker.** `tests/tonetest.js` checks that the
   romanized tones match the spelling rules; it cannot check meaning or naturalness.
 - **Advanced is a start, not a full level**: a few formal sentences and one reading per course.

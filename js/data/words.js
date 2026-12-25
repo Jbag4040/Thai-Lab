@@ -56,9 +56,9 @@
 หก;hòk;six;ซิกซ์
 เจ็ด;jèt;seven;เซเว่น
 แปด;bpàaet;eight;เอท
-เก้า;gâo;nine;ไนน์
+เก้า;gâao;nine;ไนน์
 สิบ;sìp;ten;เท็น
-ร้อย;ráwy;hundred;ฮัน-เดรด
+ร้อย;ráawy;hundred;ฮัน-เดรด
 พัน;phan;thousand;เธา-ซันด์`);
 
   add("food", `
@@ -86,7 +86,7 @@
 โรง|แรม;roong-raaem;hotel;โฮ-เทล
 โรง|พ|ยา|บาล;roong-phá-yaa-baan;hospital;ฮอส-พิ-เดิล
 วัด;wát;temple;เทม-เพิล
-ห้อง|น้ำ;hâawng-náam;bathroom;แบธ-รูม
+ห้อง|น้ำ;hâwng-náam;bathroom;แบธ-รูม
 รถ;rót;car;คาร์
 รถ|ไฟ;rót-fai;train;เทรน
 เรือ;ruuea;boat;โบท
@@ -100,7 +100,7 @@
 วัน|นี้;wan-níi;today;ทู-เดย์
 พรุ่ง|นี้;phrûng-níi;tomorrow;ทู-มอ-โรว์
 เมื่อ|วาน;mûuea-waan;yesterday;เยส-เทอร์-เดย์
-เช้า;cháo;morning;มอร์-นิง
+เช้า;cháao;morning;มอร์-นิง
 เย็น;yen;evening / cool;อีฟ-นิง
 คืน;khuuen;night;ไนท์
 เดือน;duuean;month;มันธ์
@@ -142,7 +142,7 @@
 เร็ว;reo;fast;แฟสต์
 ช้า;cháa;slow;สโลว์
 มาก;mâak;very / much;เว-รี่
-น้อย;náwy;little / few;ลิ-เดิล
+น้อย;náawy;little / few;ลิ-เดิล
 ใหม่;mài;new;นู
 เก่า;gào;old (thing);โอลด์
 ส|นุก^;sà-nùk;fun;ฟัน`);
@@ -163,7 +163,7 @@
 ปาก;bpàak;mouth;เมาธ์
 จ|มูก^;jà-mùuk;nose;โนส
 มือ;muue;hand;แฮนด์
-เท้า;tháo;foot;ฟุต
+เท้า;tháao;foot;ฟุต
 ฟัน;fan;tooth;ทูธ`);
 
   add("grammar", `
@@ -172,7 +172,7 @@
 กำ|ลัง;gam-lang;in the middle of (-ing);ไอ-เอ็น-จี
 เคย;khooei;have ever;เอฟ-เวอร์
 ได้;dâai;can / got to;แคน
-ต้อง;dtâawng;must;มัสต์
+ต้อง;dtâwng;must;มัสต์
 อยาก;yàak;want to;วอนท์
 มี;mii;have / there is;แฮฟ
 เป็น;bpen;be (+ noun);บี
@@ -219,7 +219,7 @@
 ขอ;khǎaw;ask for;พลีส
 ไทย;thai;Thai;ไท
 อัง|กฤษ;ang-grìt;English;อิง-ลิช
-เงิน;ngooen;money;มัน-นี่
+เงิน;ngoen;money;มัน-นี่
 งาน;ngaan;work / job;จ็อบ
 ยัง;yang;still / yet;สติล
 เลย;looei;at all / so;แอท ออล

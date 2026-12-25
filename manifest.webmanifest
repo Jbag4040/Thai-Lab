@@ -1,0 +1,17 @@
+{
+  "name": "Thai Lab",
+  "short_name": "Thai Lab",
+  "description": "Learn Thai from English, or English from Thai: hear it, see its melody, say it, keep it.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf3f1",
+  "theme_color": "#0b6e5b",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

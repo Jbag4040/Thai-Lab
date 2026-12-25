@@ -28,14 +28,13 @@
     },
     push(state) {
       if (!user()) return;
-      /* The server keeps at most 128 KB per lab and quietly ignores more, so near that size leave out
-       * the review records of items already mastered. */
-      if (JSON.stringify(state).length > 120000) {
-        const weak = Object.fromEntries(Object.entries(state.weak || {}).filter(([, r]) => !(global.LR && global.LR.isGraduated(r))));
-        state = Object.assign({}, state, { weak });
-        /* Still too big: leave out the reviews that are furthest away. They stay in this browser. */
-        const later = Object.keys(weak).sort((a, b) => (weak[b].due || 0) - (weak[a].due || 0));
-        while (later.length && JSON.stringify(state).length > 120000) for (const k of later.splice(0, 50)) delete weak[k];
+      /* The server keeps at most 128 KB per lab and quietly ignores more. Near that size, leave out the review
+       * records that are due furthest away. They stay in this browser. */
+      const size = (x) => new Blob([JSON.stringify(x)]).size;
+      if (size(state) > 120000) {
+        const mem = Object.assign({}, state.mem), later = Object.keys(mem).sort((a, b) => mem[b][3] - mem[a][3]);
+        state = Object.assign({}, state, { mem });
+        while (later.length && size(state) > 120000) for (const k of later.splice(0, 50)) delete mem[k];
       }
       auth().then((a) => a.push({ labs: { thai: { updated: Date.now(), data: state } } })).catch(() => {});
     },

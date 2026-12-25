@@ -1,0 +1,62 @@
+/* Interface text for the newer screens, added to js/i18n.js. "th" is shown in English, "en" in Thai. */
+(function (g) {
+  "use strict";
+  Object.assign(g.I18N.th, {
+    words: "Words", aiTab: "AI tutor", more: "More", tones1: "Tone",
+    hi: (h) => (h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"),
+    todayPlan: "Today's session", planMin: (n) => `about ${n} minutes`, planStart: "Start today's session", planGo: "Continue today's session", planDone: "That's today done", planDoneSub: "Anything more is a bonus. Sleep does the rest of the work.",
+    steps: { refresh: "Refresh", learn: "Learn", ear: "Train your ear", speak: "Say it", talk: "Join a conversation" },
+    stepSub: { refresh: (n) => (n ? `${n} word${n === 1 ? " is" : "s are"} starting to fade` : "Nothing is fading today"), learn: (t) => t, ear: "Tell the five tones apart", speak: "Match your voice to the melody", talk: "Listen, then take a role" },
+    nextUp: (t) => `Next: ${t}`, extra: "Read today's story", sections: "Your path", week: "This week", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    memory: "Your memory", memEmpty: "Words you learn will show up here, with the day each one is due back.", strengthNames: ["not met yet", "new", "learning", "familiar", "strong"], coming: "Coming back", dueToday: "today", tomorrow: "tomorrow", wordDay: "Word of the day",
+    pickedIs: "You picked", correctIs: "The answer", ownWord: (n) => `You'll see it again ${n <= 1 ? "tomorrow" : `in ${n} days`}`,
+    finishReview: (n) => `${n} word${n === 1 ? "" : "s"} refreshed`, finishNew: (n) => `${n} new thing${n === 1 ? "" : "s"} added to your memory. The first check is tomorrow.`,
+    whichMelody: "Which melody does it have?", goodToKnow: "Good to know", inSpeech: "How it's used",
+    talkListen: "Play the conversation", talkRole: "Now take a role", talkRoleSub: "The other person speaks. You answer.", beWho: { f: "Be the woman", m: "Be the man" }, yourTurn: "Your turn. How do you say:", talkAgain: "Play the other role", talkDone: "You held up your side of the conversation.", talkSkip: "Skip the role", showMeaning: "Show meanings", hideMeaning: "Hide meanings", stop: "Stop", play: "Play",
+    pr: { remember: "Remember", ears: "Listen", voice: "Speak", eyes: "Read", quick: "Quick practice" },
+    studio: "Voice studio", studioSub: "See your voice as a melody and match it", studioIntro: "Every Thai word has a melody. Listen, say it, and see your line drawn over the target.", studioMic: "Your voice stays on this device. Nothing is sent or saved.",
+    calTitle: "First, your normal pitch", calHow: "Tap the microphone and say a long, relaxed \"aah\", the way you'd speak, not sing.", calDone: "Got it.", calAgain: "Set my pitch again", rec: "Tap and say it", recNow: "Listening…", recMine: "Hear me", recModel: "Hear the model",
+    toneYes: (t) => `That was a clear ${t} tone.`, toneClose: (t) => `Close to the ${t} tone. Make the shape a little bigger.`, toneNo: (got, want) => `That came out closer to a ${got} tone. The target is ${want}.`, toneQuiet: "I couldn't hear a clear voice. Move closer and say it again.",
+    toneTip: { mid: "Stay level, at your normal pitch.", low: "Start a bit low and let it sink.", falling: "Start high, then drop, like a firm \"No!\"", high: "Start in the middle and push up at the end.", rising: "Dip down first, then climb, like asking \"Huh?\"" },
+    melYes: "Your melody follows the model closely.", melClose: "The shape is mostly there. Listen for where the model moves up or down.", melNo: "Your melody took a different path. Try it slowly, one syllable at a time.", micBlocked: "The microphone is blocked. Allow it in your browser's address bar, then try again.", micNone: "This browser can't record. Say it out loud along with the voice instead.",
+    estimate: "This is an estimate from your pitch, not a teacher's ear.", sayAlong: "Say it along", nextWord: "Next word", studioDone: "Good session. Your ear and your voice train each other.",
+    listenMode: "Hands-free listening", listenSub: "For walks and chores: you hear the meaning, answer out loud, then hear the Thai", listenIntro: "You'll hear or see the meaning. Say the Thai before the voice does. Then it repeats, so you can say it again.", listenPause: "Time to answer", listenDir: "Order", dirMean: "Meaning first", dirTarget: "Thai first", secs: (n) => `${n} seconds`, think: "Say it now…", listenDone: "Listening session done",
+    talks: "Conversations", talksSub: "Every conversation in the course, to hear and act out", phrases: "Phrasebook", phrasesSub: "Find a sentence, play it, or show it to someone", showBig: "Show it full screen", tapClose: "Tap anywhere to close",
+    findWord: "Search Thai, romanization or English", allWords: "All", saved: "Starred", star: "Star this word", unstar: "Remove the star", noWords: "Nothing matches. Try fewer letters, without tone marks.", wordCount: (n) => `${n} words`, meet: "You'll meet this in the lessons", inSentences: "In sentences", whyTone: "Why it has this tone", soundsLike: "Same sound, different tone", otherVoices: "Hear other voices", practiceThese: (n) => `Practice these ${n}`, topic: "Topic", level: "Strength", nextSeen: (n) => (n <= 0 ? "Due today" : n === 1 ? "Back tomorrow" : `Back in ${n} days`),
+    progress: "Your progress", stat: { words: "words in memory", strong: "familiar or strong", days: "days practiced", answers: "answers given" }, activity: "Last 16 weeks", firstTry: "answered right", cans: "What you can do", cansNone: "Finish a section and what you can now do appears here.", seeProgress: "See your progress",
+    place: "Find my level", placeSub: "Know some Thai already? Skip ahead in about 3 minutes", placeIntro: "A few questions, getting harder or easier with your answers. Guessing doesn't help you, so tap \"I don't know\" when you don't.", dontKnow: "I don't know", placeStart: "Start", placeResult: (s) => `Start at "${s}"`, placeZero: "Start from the beginning", placeZeroSub: "The first lessons are made for you.", placeApply: "Start there", placeKeep: "No, start from the beginning", placeNote: "Everything before it opens up, and its words come back for a quick check over the next two weeks.",
+    offline: "Save for offline", offlineSub: "Downloads every voice clip, about 23 MB, so lessons work without a connection.", offlineNow: (n) => `Saving… ${n}%`, offlineDone: "Saved. Lessons now work offline.", offlineFail: "The download stopped. Try again when you have a connection.", settings: "Settings", account: "Account and backup", keys: "Keys: 1–4 to answer, Enter to continue, Space to hear it again",
+    voiceNote: "The Thai voices are computer-made from an open Thai voice (PyThaiNLP, Apache 2.0). Their tones are checked against the spelling, but no native speaker has reviewed them yet.",
+    reviewDueShort: (n) => `${n} due`, refreshed: "Refreshed today", capNote: (n) => `The ${n} weakest first. The rest will wait.`, tryAgainWord: "Try again",
+  });
+  Object.assign(g.I18N.en, {
+    words: "คำศัพท์", aiTab: "ครู AI", more: "เพิ่มเติม", tones1: "",
+    hi: (h) => (h < 12 ? "สวัสดีตอนเช้า" : h < 18 ? "สวัสดีตอนบ่าย" : "สวัสดีตอนเย็น"),
+    todayPlan: "แผนของวันนี้", planMin: (n) => `ประมาณ ${n} นาที`, planStart: "เริ่มเรียนวันนี้", planGo: "เรียนต่อ", planDone: "วันนี้เรียนครบแล้ว", planDoneSub: "จะเรียนต่อก็ได้ หรือพักก่อน การนอนหลับช่วยให้จำได้ดีขึ้น",
+    steps: { refresh: "ทบทวน", learn: "เรียนใหม่", ear: "ฝึกหู", speak: "ฝึกพูด", talk: "ร่วมสนทนา" },
+    stepSub: { refresh: (n) => (n ? `${n} คำที่กำลังจะลืม` : "วันนี้ยังไม่มีคำที่ต้องทบทวน"), learn: (t) => t, ear: "แยกเสียงที่คล้ายกัน", speak: "พูดตามเสียงต้นแบบ", talk: "ฟังก่อน แล้วลองสวมบทบาท" },
+    nextUp: (t) => `ต่อไป: ${t}`, extra: "อ่านเรื่องของวันนี้", sections: "เส้นทางการเรียน", week: "สัปดาห์นี้", days: ["จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.", "อา."],
+    memory: "ความจำของคุณ", memEmpty: "คำที่เรียนแล้วจะแสดงที่นี่ พร้อมวันที่จะกลับมาทบทวน", strengthNames: ["ยังไม่ได้เรียน", "ใหม่", "กำลังจำ", "คุ้นเคย", "จำแม่น"], coming: "จะกลับมาทบทวน", dueToday: "วันนี้", tomorrow: "พรุ่งนี้", wordDay: "คำประจำวัน",
+    pickedIs: "คุณเลือก", correctIs: "คำตอบคือ", ownWord: (n) => (n <= 1 ? "จะเจอคำนี้อีกพรุ่งนี้" : `จะเจอคำนี้อีกใน ${n} วัน`),
+    finishReview: (n) => `ทบทวนแล้ว ${n} คำ`, finishNew: (n) => `เพิ่มสิ่งใหม่ ${n} อย่างในความจำ จะทบทวนครั้งแรกพรุ่งนี้`,
+    whichMelody: "", goodToKnow: "น่ารู้", inSpeech: "วิธีใช้",
+    talkListen: "ฟังบทสนทนา", talkRole: "ลองสวมบทบาท", talkRoleSub: "อีกฝ่ายพูดก่อน แล้วคุณตอบ", beWho: { f: "เป็นผู้หญิง", m: "เป็นผู้ชาย" }, yourTurn: "ตาคุณแล้ว พูดว่าอย่างไร:", talkAgain: "ลองอีกบทบาท", talkDone: "คุณสนทนาได้จนจบแล้ว", talkSkip: "ข้ามบทบาท", showMeaning: "แสดงคำแปล", hideMeaning: "ซ่อนคำแปล", stop: "หยุด", play: "เล่น",
+    pr: { remember: "จำ", ears: "ฟัง", voice: "พูด", eyes: "อ่าน", quick: "ฝึกสั้น ๆ" },
+    studio: "ห้องฝึกเสียง", studioSub: "ฟัง อัดเสียงตัวเอง แล้วเทียบกัน", studioIntro: "ฟังเสียงต้นแบบ พูดตาม แล้วฟังเสียงตัวเองเทียบกัน", studioMic: "เสียงของคุณอยู่ในเครื่องนี้เท่านั้น ไม่มีการส่งหรือบันทึก",
+    calTitle: "", calHow: "", calDone: "", calAgain: "", rec: "แตะแล้วพูด", recNow: "กำลังฟัง…", recMine: "ฟังเสียงฉัน", recModel: "ฟังเสียงต้นแบบ",
+    toneYes: () => "", toneClose: () => "", toneNo: () => "", toneQuiet: "ไม่ได้ยินเสียงชัดเจน ขยับเข้าใกล้แล้วลองอีกครั้ง", toneTip: {},
+    melYes: "", melClose: "", melNo: "", micBlocked: "ไมโครโฟนถูกปิดกั้น อนุญาตในแถบที่อยู่ของเบราว์เซอร์แล้วลองใหม่", micNone: "เบราว์เซอร์นี้อัดเสียงไม่ได้ ลองพูดตามเสียงต้นแบบแทน",
+    estimate: "", sayAlong: "พูดตาม", nextWord: "คำต่อไป", studioDone: "ฝึกได้ดีมาก การฟังและการพูดช่วยกันพัฒนา",
+    listenMode: "ฟังแบบไม่ต้องใช้มือ", listenSub: "ฟังระหว่างเดินหรือทำงานบ้าน เห็นคำแปล พูดออกเสียง แล้วฟังเฉลย", listenIntro: "คุณจะเห็นคำแปลก่อน ลองพูดภาษาอังกฤษให้ทันก่อนเสียงเฉลย แล้วพูดตามอีกครั้ง", listenPause: "เวลาคิด", listenDir: "ลำดับ", dirMean: "คำแปลก่อน", dirTarget: "ภาษาอังกฤษก่อน", secs: (n) => `${n} วินาที`, think: "พูดเลย…", listenDone: "ฟังครบแล้ว",
+    talks: "บทสนทนา", talksSub: "บทสนทนาทั้งหมดในคอร์ส ฟังและลองสวมบทบาท", phrases: "สมุดประโยค", phrasesSub: "ค้นหาประโยค ฟังเสียง หรือเปิดให้คนอื่นดู", showBig: "แสดงเต็มจอ", tapClose: "แตะเพื่อปิด",
+    findWord: "ค้นหาภาษาอังกฤษหรือไทย", allWords: "ทั้งหมด", saved: "ติดดาว", star: "ติดดาวคำนี้", unstar: "เอาดาวออก", noWords: "ไม่พบคำที่ตรงกัน ลองพิมพ์ให้สั้นลง", wordCount: (n) => `${n} คำ`, meet: "จะได้เรียนคำนี้ในบทเรียน", inSentences: "ในประโยค", whyTone: "", soundsLike: "", otherVoices: "", practiceThese: (n) => `ฝึก ${n} คำนี้`, topic: "หมวด", level: "ความจำ", nextSeen: (n) => (n <= 0 ? "ทบทวนวันนี้" : n === 1 ? "กลับมาพรุ่งนี้" : `กลับมาใน ${n} วัน`),
+    progress: "ความก้าวหน้า", stat: { words: "คำในความจำ", strong: "คุ้นเคยหรือจำแม่น", days: "วันที่ฝึก", answers: "ข้อที่ตอบ" }, activity: "16 สัปดาห์ที่ผ่านมา", firstTry: "ตอบถูก", cans: "สิ่งที่คุณทำได้", cansNone: "เรียนจบหมวดแล้ว สิ่งที่คุณทำได้จะแสดงที่นี่", seeProgress: "ดูความก้าวหน้า",
+    place: "หาระดับของฉัน", placeSub: "รู้ภาษาอังกฤษอยู่บ้างแล้ว ข้ามไปได้ใน 3 นาที", placeIntro: "คำถามจะยากขึ้นหรือง่ายลงตามคำตอบ ถ้าไม่รู้ให้แตะ \"ไม่รู้\" ไม่ต้องเดา", dontKnow: "ไม่รู้", placeStart: "เริ่ม", placeResult: (s) => `เริ่มที่ "${s}"`, placeZero: "เริ่มจากบทแรก", placeZeroSub: "บทเรียนแรก ๆ เหมาะกับคุณ", placeApply: "เริ่มจากตรงนั้น", placeKeep: "ไม่ เริ่มจากบทแรก", placeNote: "บทก่อนหน้าจะเปิดทั้งหมด และคำในบทเหล่านั้นจะกลับมาให้ทบทวนภายในสองสัปดาห์",
+    offline: "บันทึกไว้ใช้ออฟไลน์", offlineSub: "บันทึกโปรแกรมไว้ในเครื่อง เพื่อเรียนได้แม้ไม่มีอินเทอร์เน็ต", offlineNow: (n) => `กำลังบันทึก… ${n}%`, offlineDone: "บันทึกแล้ว เรียนแบบออฟไลน์ได้", offlineFail: "บันทึกไม่สำเร็จ ลองใหม่เมื่อมีอินเทอร์เน็ต", settings: "การตั้งค่า", account: "บัญชีและการสำรองข้อมูล", keys: "แป้นพิมพ์: 1–4 เลือกคำตอบ, Enter ไปต่อ, Space ฟังซ้ำ",
+    voiceNote: "เสียงภาษาอังกฤษเป็นเสียงของอุปกรณ์นี้",
+    reviewDueShort: (n) => `${n} คำ`, refreshed: "ทบทวนแล้ววันนี้", capNote: (n) => `เริ่มจาก ${n} คำที่ใกล้ลืมที่สุด ที่เหลือรอได้`, tryAgainWord: "ลองอีกครั้ง",
+  });
+  g.I18N.th.nothing = "Nothing is due. Words come back here just before you would forget them.";
+  g.I18N.en.nothing = "ยังไม่มีคำที่ต้องทบทวน คำที่เรียนแล้วจะกลับมาที่นี่ก่อนที่คุณจะลืม";
+  g.I18N.th.gymNoVoice = "Sound isn't available right now, so this round trains your eyes instead: spot the tone marks that change a word's meaning.";
+})(typeof window !== "undefined" ? window : globalThis);

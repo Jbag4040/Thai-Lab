@@ -12,7 +12,9 @@
   const THAI_ONLY = /^classifier|particle|^polite word|^o'clock in the evening|have the strength/;
   const word = (w) => add({ id: "th.w." + w.th, kind: "word", w });
   const enword = (w) => add({ id: "en.w." + w.th, kind: "enword", w });
-  const colors = ["#12a594", "#7c5cff", "#ff7a45", "#e5484d", "#0090ff", "#d6409f", "#46a758", "#f5a524"];
+  const note = (course, id) => ((g.CULTURE || {})[course] || {})[id] || null; /* js/data/culture.js */
+  /* Section colors, all dark enough for white text on them. */
+  const colors = ["#0b6e5b", "#5b3fb0", "#b4460f", "#b3246b", "#1c63a8", "#8a3a86", "#2f7038", "#8a5a00"];
 
   function thPath() {
     const sections = [];
@@ -33,7 +35,7 @@
       const out = chunk(words, 5).map((ws, i) => ({ id: `${t.id}-w${i}`, title: `${t.title.th}: words ${i + 1}`, icon: t.icon, items: ws.map(word) }));
       chunk(t.sentences.map((s, i) => add({ id: `th.s.${t.id}.${i}`, kind: "sent", s, pool: t.sentences })), 3)
         .forEach((ss, i) => out.push({ id: `${t.id}-s${i}`, title: `${t.title.th}: sentences ${i + 1}`, icon: "💬", items: ss }));
-      out.push({ id: t.id + "-talk", title: t.title.th + ": conversation", icon: "🗣️", kind: "talk", talk: t.talk, items: t.talk.map((l, i) => add({ id: `th.d.${t.id}.${i}`, kind: "sent", s: l, pool: t.talk })) });
+      out.push({ id: t.id + "-talk", title: t.title.th + ": conversation", icon: "🗣️", kind: "talk", talk: t.talk, tip: note("th", t.id), culture: true, items: t.talk.map((l, i) => add({ id: `th.d.${t.id}.${i}`, kind: "sent", s: l, pool: t.talk })) });
       (t.more || []).forEach((talk, n) => out.push({ id: `${t.id}-talk${n + 2}`, title: `${t.title.th}: conversation ${n + 2}`, icon: "🗣️", kind: "talk", talk, items: talk.map((l, i) => add({ id: `th.d.${t.id}${n + 2}.${i}`, kind: "sent", s: l, pool: talk })) }));
       return out;
     };
@@ -90,7 +92,7 @@
       const out = chunk(words, 5).map((ws, i) => ({ id: `${t.id}-w${i}`, title: `${t.title.en}: คำศัพท์ ${i + 1}`, icon: t.icon, items: ws.map(enword) }));
       chunk(t.sentences.map((s, i) => add({ id: `en.s.${t.id}.${i}`, kind: "ensent", s: { en: s.en, th: s.th.join("") }, pool: t.sentences })), 3)
         .forEach((ss, i) => out.push({ id: `${t.id}-s${i}`, title: `${t.title.en}: ประโยค ${i + 1}`, icon: "💬", items: ss }));
-      out.push({ id: t.id + "-talk", title: t.title.en + ": บทสนทนา", icon: "🗣️", kind: "talk", talk: t.talk, items: t.talk.map((l, i) => add({ id: `en.d.${t.id}.${i}`, kind: "ensent", s: { en: l.en, th: l.th.join("") }, pool: t.talk })) });
+      out.push({ id: t.id + "-talk", title: t.title.en + ": บทสนทนา", icon: "🗣️", kind: "talk", talk: t.talk, tip: note("en", t.id), culture: true, items: t.talk.map((l, i) => add({ id: `en.d.${t.id}.${i}`, kind: "ensent", s: { en: l.en, th: l.th.join("") }, pool: t.talk })) });
       (t.more || []).forEach((talk, n) => out.push({ id: `${t.id}-talk${n + 2}`, title: `${t.title.en}: บทสนทนา ${n + 2}`, icon: "🗣️", kind: "talk", talk, items: talk.map((l, i) => add({ id: `en.d.${t.id}${n + 2}.${i}`, kind: "ensent", s: { en: l.en, th: l.th.join("") }, pool: talk })) }));
       return out;
     };

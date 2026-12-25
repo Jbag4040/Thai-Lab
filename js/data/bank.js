@@ -18,7 +18,7 @@
 งู;nguu;snake;สเนค
 หนู;nǔu;mouse;เมาส์`);
   D.add("home", `
-ห้อง;hâawng;room;รูม
+ห้อง;hâwng;room;รูม
 ประ|ตู;bprà-dtuu;door;ดอร์
 โต๊ะ;dtó;table;เท-เบิล
 เก้า|อี้;gâo-îi;chair;แชร์

@@ -20,6 +20,10 @@
         const newer = num(y && y.last) > num(x && x.last) ? y : x;
         return Object.assign({}, newer, { misses: Math.max(num(x && x.misses), num(y && y.misses)) });
       }),
+      mem: mergeMap(mine.mem, theirs.mem, (x, y) => (g.Memory ? g.Memory.pick(x, y) : y)), /* the review schedule: the latest answer wins */
+      log: mergeMap(mine.log, theirs.log, (x, y) => (num(y && y[0]) > num(x && x[0]) ? y : x)), /* what was done each day */
+      saved: mergeMap(mine.saved, theirs.saved, (x, y) => (Math.abs(num(y)) > Math.abs(num(x)) ? y : x)), /* starred words: time saved, negative when removed */
+      plan: String((mine.plan || {}).day || "") > String((theirs.plan || {}).day || "") ? mine.plan : (mine.plan || {}).day === (theirs.plan || {}).day ? Object.assign({}, theirs.plan, mine.plan) : theirs.plan,
       daily: String((mine.daily || {}).day || "") > String((theirs.daily || {}).day || "") ? mine.daily
         : (mine.daily || {}).day === (theirs.daily || {}).day ? { day: (mine.daily || {}).day, xp: Math.max(num((mine.daily || {}).xp), num((theirs.daily || {}).xp)) } : theirs.daily,
       settings: (theirsNewer ? theirs.settings : mine.settings) || mine.settings,

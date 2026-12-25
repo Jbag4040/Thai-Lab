@@ -1,0 +1,27 @@
+/* Keeps Thai Lab working without a connection. The program itself comes from the network when there is one, so a
+ * new version shows at once, and from the last copy when there is not. Voice clips and typefaces never change
+ * under the same name, so they are kept after the first use. */
+"use strict";
+const SHELL = "thailab-shell-2", AUDIO = "thailab-audio-1";
+self.addEventListener("install", (e) => {
+  e.waitUntil((async () => {
+    const html = await (await fetch("./", { cache: "no-store" })).text(), box = await caches.open(SHELL);
+    const files = [...html.matchAll(/(?:src|href)="((?:js|css|fonts|icons)\/[^"]+)"/g)].map((m) => m[1]);
+    const css = await (await fetch("css/styles.css", { cache: "no-store" })).text();
+    const fonts = [...css.matchAll(/url\("?\.\.\/(fonts\/[^")]+)/g)].map((m) => m[1]);
+    await Promise.all(["./", "manifest.webmanifest", ...new Set([...files, ...fonts])].map((f) => box.add(f)));
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener("activate", (e) => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith("thailab-") && k !== SHELL && k !== AUDIO) await caches.delete(k);
+  await self.clients.claim();
+})()));
+self.addEventListener("fetch", (e) => {
+  const url = new URL(e.request.url), scope = new URL(self.registration.scope);
+  if (e.request.method !== "GET" || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname) || e.request.headers.has("range")) return;
+  const path = url.pathname.slice(scope.pathname.length);
+  const keep = async (box, r) => { if (r.ok && r.status === 200) (await caches.open(box)).put(e.request, r.clone()).catch(() => {}); return r; };
+  if (/^(audio|fonts)\//.test(path)) e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => keep(path.startsWith("audio") ? AUDIO : SHELL, r))));
+  else e.respondWith(fetch(e.request).then((r) => keep(SHELL, r)).catch(async () => (await caches.match(e.request, { ignoreSearch: true })) || (e.request.mode === "navigate" ? caches.match("./") : Response.error())));
+});

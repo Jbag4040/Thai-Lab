@@ -73,7 +73,13 @@
       /* Recall: type the word from its meaning (English letters for Thai words). */
       if (variant === 3) return { ...q, type: "type", ask: t.typeIt, big: back, answer: en ? speakable(w.en) : w.rom, say, note };
       if (variant === 4 && mic) return { ...q, type: "speak", ask: t.sayIt, big: back, answer: en ? speakable(w.en) : w.th, hint: en ? w.enth : w.rom, say, lang: en ? "en-US" : "th-TH", note };
-      if (variant === 2 && audio) return { ...q, ask: t.listenPick, hear: say, answer: back, options: closeOptions(back, others.map((x) => (en ? x.th : x.en))), note };
+      /* Hear the word, pick its melody. Wrong melodies differ from the right one in one syllable. */
+      if (variant === 6 && !en && audio) {
+        const tones = w.rom.split("-").map(Thai.romTone), right = tones.join(" "), wrong = new Set();
+        for (const at of shuffle(tones.map((_, i) => i))) for (const x of shuffle(["mid", "low", "falling", "high", "rising"])) if (x !== tones[at]) wrong.add(tones.map((y, i) => (i === at ? x : y)).join(" "));
+        return { ...q, ask: t.whichMelody, hear: say, say, melody: true, answer: right, options: shuffle([right, ...[...wrong].slice(0, 3)]), note };
+      }
+      if ((variant === 2 || variant === 6) && audio) return { ...q, ask: t.listenPick, hear: say, answer: back, options: closeOptions(back, others.map((x) => (en ? x.th : x.en))), note };
       if (variant === 1) return { ...q, ask: t.howSay, big: back, answer: front, options: closeOptions(front, others.map((x) => (en ? x.en : x.th))), note };
       return { ...q, ask: t.whatMeans, big: front, say, answer: back, options: closeOptions(back, others.map((x) => (en ? x.th : x.en))), note };
     }
@@ -150,7 +156,7 @@
     const m = match(les.items);
     if (m) steps.push(m);
     /* The last round asks for more: at least two answers typed from memory, one spoken if possible. */
-    const kinds = shuffle([3, 3, 1, 2, mic ? 4 : 1]);
+    const kinds = shuffle([3, 3, 1, audio ? 6 : 1, mic ? 4 : audio ? 2 : 1]);
     shuffle(les.items).slice(0, 5).forEach((it, i) => steps.push(ask(it, SENT.has(it.kind) && kinds[i] !== 3 ? 5 : kinds[i])));
     for (const it of shuffle(older).slice(0, 2)) steps.push(ask(it));
     return steps;

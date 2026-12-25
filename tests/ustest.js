@@ -18,6 +18,7 @@ const BRITISH = [
 let checks = 0, fails = 0;
 for (const f of files) fs.readFileSync(path.join(root, f), "utf8").split("\n").forEach((line, i) => {
   if (/"practise"/.test(line) && f === "js/app.js") line = line.replace(/"practise"/g, ""); /* the old address of the Practice tab still works */
+  line = line.replace(/createAnalyser/g, ""); /* the browser's own name for it */
   for (const re of BRITISH) { checks++; const m = line.match(re); if (m) { fails++; console.log(`FAIL ${f}:${i + 1} "${m[0]}"`); } }
 });
 console.log(`${checks} checks, ${fails} failures`);

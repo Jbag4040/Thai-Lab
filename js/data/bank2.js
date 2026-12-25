@@ -8,7 +8,7 @@
 ปาก|กา;bpàak-gaa;pen;เพน
 ส|มุด^;sà-mùt;notebook;โน้ต-บุ๊ก
 นัก|เรียน;nák-riian;student;สทู-เดินท์
-ห้อง|เรียน;hâawng-riian;classroom;แคลส-รูม
+ห้อง|เรียน;hâwng-riian;classroom;แคลส-รูม
 ข้อ|สอบ;khâaw-sàawp;exam;เอ็ก-แซม
 คำ;kham;word;เวิร์ด
 ภา|ษา;phaa-sǎa;language;แลง-เกวจ
@@ -20,7 +20,7 @@
 งาน;ngaan;work / a job;จ็อบ
 เจ้า|นาย;jâo-naai;boss;บอส
 ประ|ชุม;bprà-chum;meet (at work);มี-ดิง
-เงิน;ngooen;money;มัน-นี
+เงิน;ngoen;money;มัน-นี
 เดือน;duuean;month;มันธ์
 ปี;bpii;year;เยียร์
 เริ่ม;rôoem;start;สตาร์ท
@@ -41,7 +41,7 @@
 หวาน;wǎan;sweet;สวีท
 เปรี้ยว;bprîiao;sour;ซาวร์
 เค็ม;khem;salty;ซอลที
-น้ำ|แข็ง;nám-khǎaeng;ice;ไอซ์
+น้ำ|แข็ง;nám-khǎeng;ice;ไอซ์
 อิ่ม;ìm;full (from eating);ฟูล`);
   D.add("health", `
 ยา;yaa;medicine;เมด-ดิ-ซิน
@@ -49,11 +49,11 @@
 ไอ;ai;cough;คอฟ
 โรง|พยา|บาล;roong-phá-yaa-baan;hospital;ฮอส-พิ-เดิล
 ร้าน|ยา;ráan-yaa;pharmacy;ฟาร์-มา-ซี
-พัก|ผ่อน;phák-phàawn;rest;เรสท์
+พัก|ผ่อน;phák-phàwn;rest;เรสท์
 แพ้;pháae;allergic / lose;อะ-เลอร์-จิก
 ดื่ม;dùuem;drink;ดริงก์
 อุ่น;ùn;warm;วอร์ม
-แข็ง|แรง;khǎaeng-raaeng;strong and healthy;เฮล-ธี
+แข็ง|แรง;khǎeng-raaeng;strong and healthy;เฮล-ธี
 อาการ;aa-gaan;symptom;ซิม-ทัม`);
   const hp = D.WORDS.get("โรงพยาบาล"); hp.syl = "โรง|พะ|ยา|บาล";
   const ak = D.WORDS.get("อาการ"); ak.syl = "อา|การ";
@@ -77,13 +77,13 @@
 เพลง;phleeng;song;ซอง
 เล่น;lên;play;เพลย์
 กี|ฬา;gii-laa;sport;สปอร์ต
-ฟุต|บอล;fút-baawn;soccer;ซ็อก-เกอร์
+ฟุต|บอล;fút-bawn;soccer;ซ็อก-เกอร์
 ถ่าย|รูป;thàai-rûup;take photos;เทค โฟ-โตส์
 วาด;wâat;draw;ดรอว์
 เที่ยว;thîiao;travel for fun;แทรฟ-เวิล
 สนุก;sà-nùk;fun;ฟัน
 เบื่อ;bùuea;bored;บอร์ด
-บ่อย;bàawy;often;ออฟ-เฟิน`);
+บ่อย;bàwy;often;ออฟ-เฟิน`);
   D.add("phone", `
 โทร;thoo;call someone;คอล
 เบอร์;booe;phone number;นัม-เบอร์
@@ -99,7 +99,7 @@
 วัด;wát;temple;เทม-เพิล
 พระ;phrá;monk;มังค์
 ทำ|บุญ;tham-bun;make merit;เมค เมอ-ริท
-ไหว้;wâi;greet with palms together;ไหว้
+ไหว้;wâai;greet with palms together;ไหว้
 ประ|เพณี;bprà-phee-nii;tradition;ทรา-ดิช-ชัน
 สาด|น้ำ;sàat-náam;splash water;สแปลช วอ-เดอร์
 แม่|น้ำ;mâae-náam;river;ริฟ-เวอร์
@@ -248,7 +248,7 @@ m;ไป เลย ครับ;Let's go`);
 ชั่ว|โมง;chûua-moong;hour;อาวร์
 ของ|หวาน;khǎawng-wǎan;dessert;ดิ-เซิร์ท
 รูป;rûup;picture;พิก-เชอร์
-บ้าง;bâang;some;ซัม
+บ้าง;bâng;some;ซัม
 ละ;lá;each / per;เพอร์
 แปล;bplaae;mean / translate;มีน
 ว่า;wâa;that / say;แดท

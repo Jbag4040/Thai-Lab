@@ -23,7 +23,7 @@
 เหมือน;mǔuean;the same as / like;เดอะ เซม แอซ;👯
 เปลี่ยน;bplìian;change;เชนจ์;🔄
 จำ;jam;remember;รี-เมม-เบอร์;🧠
-ใต้;dtâi;under;อัน-เดอร์;⬇️
+ใต้;dtâai;under;อัน-เดอร์;⬇️
 ระ|หว่าง;rá-wàang;between;บี-ทวีน;↔️
 เพื่อ;phûuea;in order to / for;ฟอร์
 ไหว;wǎi;able to (have the strength);เอ-เบิล ทู;💪
@@ -65,7 +65,7 @@ f;ต้อง วาง ที่ เดียว กัน ทุก ครั
 เสื้อกันหนาว;sûuea-gan-nǎao;sweater / jacket;สเวท-เทอร์;🧥;เสื้อ|กัน|หนาว
 ผ้าพันคอ;phâa-phan-khaaw;scarf;สคาร์ฟ;🧣;ผ้า|พัน|คอ
 รองเท้าแตะ;raawng-tháao-dtàe;flip-flops;ฟลิป-ฟลอปส์;🩴;รอง|เท้า|แตะ
-แว่น|ตา;wâaen-dtaa;glasses (for the eyes);แกลส-เซส;👓
+แว่น|ตา;wâen-dtaa;glasses (for the eyes);แกลส-เซส;👓
 แหวน;wǎaen;ring;ริง;💍
 สร้อย|คอ;sâawy-khaaw;necklace;เนค-เลส;📿
 เข็ม|ขัด;khěm-khàt;belt;เบลท์
@@ -375,7 +375,7 @@ m;ได้ ครับ รอ สักครู่;Okay. One moment`);
 บริษัท;baaw-rí-sàt;company;คัม-พะ-นี;🏢;บอ|ริ|สัด
 ธุรกิจ;thú-rá-gìt;business;บิซ-เนส;📈;ทุ|ระ|กิด
 ลูก|ค้า;lûuk-kháa;customer;คัส-เทอะ-เมอร์;🛍️
-เงิน|เดือน;ngooen-duuean;salary;แซ-ละ-รี;💵
+เงิน|เดือน;ngoen-duuean;salary;แซ-ละ-รี;💵
 สมัครงาน;sà-màk-ngaan;apply for a job;อะ-พลาย ฟอร์ อะ จ็อบ;📄;สะ|หมัก|งาน`, `
 คุณ ทำ อาชีพ อะไร;What do you do for a living?
 พี่สาว ของ ผม เป็น พยาบาล;My older sister is a nurse

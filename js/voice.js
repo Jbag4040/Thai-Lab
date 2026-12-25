@@ -1,0 +1,126 @@
+/* Everything that is spoken. Thai uses the clips in audio/th/ (js/data/voices.js lists them), so it sounds the
+ * same on every device; English uses the device's own American voice. Thai that has no clip of its own, such as a
+ * number or an AI answer, is put together from clips, and only then left to the device. */
+(function (g) {
+  "use strict";
+  const { VoiceKey, VOICES } = g;
+  const HERE = (document.currentScript && document.currentScript.src) || location.href, BASE = new URL("../audio/th/", HERE).href;
+  const have = {};
+  for (const [v, all] of Object.entries(VOICES || {})) { have[v] = new Set(); for (let i = 0; i < all.length; i += 10) have[v].add(all.slice(i, i + 10)); }
+  const thai = (t) => /[\u0E00-\u0E7F]/.test(t);
+  const synth = g.speechSynthesis;
+  /* One player for everything: phones allow sound only from a player the learner's own tap has started. */
+  const player = new Audio();
+  player.preload = "auto";
+  if ("preservesPitch" in player) player.preservesPitch = true; /* slower, never lower: pitch is meaning in Thai */
+  const blobs = new Map(), listeners = new Set();
+  let job = 0;
+
+  /** The clip for a text: [voice, key], the voice asked for if it exists. */
+  function clip(text, who) {
+    const k = VoiceKey.key(text);
+    for (const v of [who, VoiceKey.voiceOf(text), "f", "m"]) if (v && have[v] && have[v].has(k)) return [v, k];
+    return null;
+  }
+  const voicesOf = (text) => { const k = VoiceKey.key(text); return Object.keys(have).filter((v) => have[v].has(k)); };
+  /** Clips that together say the text, fewest pieces first; null if part of it has none. */
+  function pieces(text, who) {
+    const whole = clip(text, who);
+    if (whole) return [whole];
+    const out = [];
+    for (const run of VoiceKey.clean(text).split(" ").filter(Boolean)) {
+      const n = run.length, cost = new Array(n + 1).fill(Infinity), back = new Array(n + 1);
+      cost[0] = 0;
+      for (let i = 0; i < n; i++) if (cost[i] < Infinity) for (let j = i + 1; j <= Math.min(n, i + 40); j++) if (cost[i] + 1 < cost[j]) { const c = clip(run.slice(i, j), who); if (c) { cost[j] = cost[i] + 1; back[j] = [i, c]; } }
+      if (cost[n] === Infinity) return null;
+      const part = [];
+      for (let j = n; j > 0; j = back[j][0]) part.unshift(back[j][1]);
+      out.push(...part);
+    }
+    return out.length ? out : null;
+  }
+  const url = ([v, k]) => BASE + v + "/" + k + ".mp3";
+  async function source(c) {
+    const u = url(c);
+    if (blobs.has(u)) return blobs.get(u);
+    const r = await fetch(u);
+    if (!r.ok) throw new Error("clip " + r.status);
+    const b = URL.createObjectURL(await r.blob());
+    blobs.set(u, b);
+    if (blobs.size > 300) { const [first, old] = blobs.entries().next().value; URL.revokeObjectURL(old); blobs.delete(first); }
+    return b;
+  }
+  const say = (type, text) => { for (const f of listeners) f(type, text, player); };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  /* The device's voices for a language, American English first. */
+  function device(lang) {
+    const all = synth ? synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang)) : [], us = all.filter((v) => /^en[-_]us/i.test(v.lang));
+    return lang === "en" && us.length ? us : all;
+  }
+  function deviceSay(text, lang, slow, which) {
+    return new Promise((done) => {
+      const all = device(lang), v = all.length ? all[(which || 0) % all.length] : null;
+      /* Some phones list no voices yet still speak when given only the language. */
+      if (!synth || (!v && synth.getVoices().length)) return done(false);
+      const u = new SpeechSynthesisUtterance(text);
+      if (v) u.voice = v;
+      u.lang = v ? v.lang : lang === "en" ? "en-US" : "th-TH"; u.rate = slow ? 0.55 : 0.88;
+      u.onend = () => done(true); u.onerror = () => done(false);
+      synth.cancel(); synth.speak(u);
+      setTimeout(() => done(true), 1500 + text.length * (slow ? 260 : 160)); /* some browsers never report the end */
+    });
+  }
+  function playOne(src, slow, mine) {
+    return new Promise((done, fail) => {
+      if (mine !== job) return done(false);
+      player.src = src; player.playbackRate = slow ? 0.62 : 1;
+      if ("preservesPitch" in player) player.preservesPitch = true;
+      const end = (ok) => () => { player.onended = player.onerror = null; clearInterval(watch); done(ok); };
+      const watch = setInterval(() => { if (mine !== job) end(false)(); }, 80);
+      player.onended = end(true); player.onerror = end(false);
+      player.play().catch((e) => { clearInterval(watch); fail(e); });
+    });
+  }
+  /** Say something. Options: slow, who ("f", "m", "f2", "m2"), which (a number: picks one of the voices).
+   * Resolves to true when it has been said, false if it could not be, null if something newer took its place. */
+  async function speak(text, { slow, who, which } = {}) {
+    const mine = ++job;
+    player.pause(); if (synth) synth.cancel();
+    if (!thai(text)) return deviceSay(text, "en", slow, which).then((ok) => (mine === job ? ok : null));
+    const own = which != null ? voicesOf(text) : [];
+    const list = pieces(text, own.length ? own[which % own.length] : who);
+    if (!list) return deviceSay(text, "th", slow, which);
+    try {
+      const src = await Promise.all(list.map(source));
+      if (mine !== job) return null;
+      say("start", text);
+      let ok = true;
+      for (const s of src) ok = (await playOne(s, slow, mine)) && ok;
+      if (mine !== job) return null;
+      say("end", text);
+      return ok;
+    } catch (e) {
+      if (mine !== job) return null;
+      say("end", text);
+      if (e && e.name === "NotAllowedError") return null; /* the page has not been tapped yet */
+      return deviceSay(text, "th", slow, which);
+    }
+  }
+  function stop() { job++; player.pause(); if (synth) synth.cancel(); say("end", ""); }
+  /** Fetch clips ahead of time, quietly. */
+  const ready = (texts) => { for (const t of texts) if (thai(t)) { const p = pieces(t); if (p) p.forEach((c) => source(c).catch(() => {})); } };
+  /** The sound itself, for comparing with the learner's voice: { samples, rate }. */
+  async function samples(text, who) {
+    const c = clip(text, who);
+    if (!c) return null;
+    const buf = await (await fetch(await source(c))).arrayBuffer(), ctx = new (g.OfflineAudioContext || g.webkitOfflineAudioContext)(1, 1, 24000);
+    const a = await ctx.decodeAudioData(buf);
+    return { samples: a.getChannelData(0), rate: a.sampleRate };
+  }
+  const canSay = (lang) => (lang === "th" ? !!(have.f && have.f.size) || device("th").length > 0 : device("en").length > 0);
+  /* The first tap anywhere unlocks sound on phones. */
+  const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+  addEventListener("pointerdown", () => { if (!player.src) { player.src = SILENCE; player.play().catch(() => {}); } }, { once: true, capture: true });
+  g.Voice = { speak, stop, ready, samples, canSay, voicesOf, clip, url, wait, on: (f) => { listeners.add(f); return () => listeners.delete(f); }, onVoices: (f) => { if (synth && synth.addEventListener) synth.addEventListener("voiceschanged", f); } };
+})(window);
