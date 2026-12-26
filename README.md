@@ -42,6 +42,10 @@ Use port 8080: it is the only localhost origin the account server accepts.
 - **Reading room** with tap-a-word meanings and read-along sound. **Alphabet area** with letters, tracing and tone rules.
 - **Find my level**, a three-minute check that lets people skip ahead. **Progress** page. Works offline once opened,
   and can be installed like an app (`sw.js`, `manifest.webmanifest`).
+- **An app on an iPhone** without the App Store: open the site in Safari, Share, Add to Home Screen, Open as Web App on.
+  `js/device.js` holds what is different there. The app keeps its own progress, apart from Safari's: sign in inside it,
+  then "Save for offline". It updates itself; "Get the latest version" on the Me tab does so at once. Known iPhone bugs it
+  works around: no sound after reopening (WebKit 291892, 295518) and a microphone that reports nothing (321436).
 - **AI tab** (signed-in users): spoken missions, free chat, writing correction, fresh drills, and "Why?" on answers.
 - Unfinished lessons are kept and synced (`js/resume.js`); streak freezes; a daily reminder as a calendar file.
 

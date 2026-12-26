@@ -79,6 +79,7 @@
     if (!stream || !stream.active) stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: safari(), noiseSuppression: false, autoGainControl: true } });
     return stream;
   }
+  if (g.Device) g.Device.onReturn(() => { if (ctx && !stream && ctx.state !== "running") { ctx.close().catch(() => {}); ctx = null; } });
   const close = () => { if (stream) { stream.getTracks().forEach((k) => k.stop()); stream = null; } };
   const loudness = (buf) => { let e = 0; for (let i = 0; i < buf.length; i++) e += buf[i] * buf[i]; return Math.sqrt(e / buf.length); };
   /** 0 to 100 for a level meter: 100 is a strong voice, 0 a silent room. */

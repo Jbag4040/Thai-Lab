@@ -67,14 +67,14 @@
   /* Anonymous counts of where lessons are left (js/count.js). */
   const tally = (what) => { if (run && run.lessonId && !ADMIN) Count.send(what, course, run.lessonId, run.story ? 0 : Math.min(run.far, run.steps.length - 1), state.settings.counts !== false); };
 
-  function pull() {
+  function pull(quiet) {
     const who = LabAccount.user();
     if (!who || ADMIN) return Promise.resolve();
     return LabAccount.pull().then((r) => {
       if (LabAccount.user() !== owner) return accountChanged(); /* the sign-in ran out, or changed elsewhere */
       if (!r || owner !== who) return;
       if (r.data) state = remember(TSync.mergeState(state, r.data, r.updated > (state.savedAt || 0)));
-      save(); if (!run) route();
+      save(); if (!run && !quiet) route();
     });
   }
   /* Offer to keep what was learned before signing in. Asked once per account. */
@@ -130,16 +130,25 @@
     Voice.stop();
     const mic = boostFails ? null : await window.Sound.boosted();
     const done = (list) => { if (!heard && list.length) { heard = true; got(list); } };
-    r.onresult = (e) => { const x = e.results[e.results.length - 1], list = [...x].map((a) => a.transcript).filter((s) => s.trim()); if (x.isFinal) done(list); else guess = [...new Set([...list, ...guess])].slice(0, 8); };
-    r.onerror = (e) => { why = e.error; };
-    r.onend = () => {
+    /* iPhones sometimes open the microphone and then report nothing at all, not even the end (WebKit bug 321436).
+     * After 14 seconds without a sign of life the question goes on without it. */
+    let over = false, limit = 0;
+    const alive = () => { clearTimeout(limit); limit = setTimeout(() => { why = "deaf"; try { r.abort(); } catch (e) { /* never began */ } finish(); }, 14000); };
+    const finish = () => {
+      if (over) return;
+      over = true; clearTimeout(limit);
       if (mic) mic.end();
-      if (mic && !heard && !guess.length && !["no-speech", "aborted", "not-allowed", "network"].includes(why)) { boostFails = true; return hearMe({ start, got, end }); }
+      if (mic && !heard && !guess.length && !["no-speech", "aborted", "not-allowed", "network", "deaf"].includes(why)) { boostFails = true; return hearMe({ start, got, end }); }
       done(guess);
-      end(heard, why === "not-allowed" || why === "service-not-allowed" ? t().micBlocked : why === "network" ? t().micNet : t().micFail);
+      const blocked = why === "not-allowed" || why === "service-not-allowed";
+      end(heard, blocked ? (window.Device.ios ? t().micPhone : t().micBlocked) : why === "network" ? t().micNet : why === "deaf" && window.Device.ios ? t().micDeaf : t().micFail);
     };
+    r.onresult = (e) => { alive(); const x = e.results[e.results.length - 1], list = [...x].map((a) => a.transcript).filter((s) => s.trim()); if (x.isFinal) done(list); else guess = [...new Set([...list, ...guess])].slice(0, 8); };
+    r.onerror = (e) => { why = e.error; };
+    r.onspeechstart = alive;
+    r.onend = finish;
     start();
-    try { if (mic) r.start(mic.track); else r.start(); } catch (e) { if (mic) { mic.end(); boostFails = true; return hearMe({ start, got, end }); } end(false, t().micFail); }
+    try { if (mic) r.start(mic.track); else r.start(); alive(); } catch (e) { if (mic) { mic.end(); boostFails = true; return hearMe({ start, got, end }); } end(false, t().micFail); }
   }
   /* Chimes for right, wrong and finished (js/chimes.js); switched off on the Me tab. */
   const chime = (name) => { if (state.settings.fx !== false) window.Chimes.play(name); };
@@ -371,7 +380,8 @@
     if (course) write("thailab.course", course); else { try { localStorage.removeItem("thailab.course"); } catch (e) { /* private mode */ } }
     if (location.hash === "#/") route(); else location.hash = "#/";
   }
-  const labsLink = (cls) => h("a", { class: cls, href: LABS_HOME, title: t().labsTitle }, h("b", { "aria-hidden": "true" }, "‹"), " " + t().labs);
+  /* Not in the app on the Home Screen: the other labs would open outside it. */
+  const labsLink = (cls) => window.Device.installed ? null : h("a", { class: cls, href: LABS_HOME, title: t().labsTitle }, h("b", { "aria-hidden": "true" }, "‹"), " " + t().labs);
   const adminChip = () => (ADMIN ? btn([h("b", {}, "🔓"), h("small", {}, t().adminOn)], () => { try { sessionStorage.removeItem("labs-admin"); } catch (e) { /* ignore */ } location.reload(); }, "chip warn", { title: t().adminLeave, "aria-label": `🔓 ${t().adminOn}. ${t().adminLeave}` }) : null);
   /* Drawn icons for the main sections: one line weight, no emoji. */
   const ICON = {
@@ -451,7 +461,9 @@
     return h("div", { class: "col center pad" }, h("div", { class: "tolabs" }, labsLink("btn labslink"), adminChip()), Guide.says(Guide.SAY.en.welcome, "wave", "stack"),
       h("h3", {}, [...new Set(Langs.all().map((p) => Guide.SAY[p.page].choose))].join(" · ")), guidePicker("en", route),
       h("h1", {}, "What would you like to learn?"), h("h2", {}, "คุณอยากเรียนอะไร"),
-      Langs.all().map((p) => btn([h("strong", {}, `${p.flag} ${p.pick[0]}`), h("small", {}, p.pick[1])], pick(p.id), "big-choice")));
+      Langs.all().map((p) => btn([h("strong", {}, `${p.flag} ${p.pick[0]}`), h("small", {}, p.pick[1])], pick(p.id), "big-choice")),
+      /* A phone app starts empty, whatever was done in the browser: progress comes with the account. */
+      LabAccount.user() ? null : h("p", {}, h("a", { href: "#/me" }, "Started already? Sign in"), h("br"), h("a", { href: "#/me" }, "เคยเรียนแล้ว? เข้าสู่ระบบ")));
   }
 
   /* The top of the first page: a picture of Thailand, today's session, and one button. */
@@ -467,7 +479,7 @@
       next ? mainBtn(some ? t().planGo : t().planStart, next.go) : null,
       pace().hold && nextUp(false) ? h("a", { class: "resume", href: "#/lesson/" + nextUp(false).id }, t().learnAnyway) : null,
       open ? h("a", { class: "resume", href: "#/lesson/" + open.id }, `${t().unfinished}: ${open.title}, ${partPct(open)}%`) : null, storyOfDay(),
-      checkup.link(), !Object.keys(state.best).length ? h("a", { class: "resume", href: "#/place" }, h("b", {}, t().place), " ", t().placeSub) : null));
+      checkup.link(), window.Device.installed && !read(offlineKey()) ? offlineBox() : null, !Object.keys(state.best).length ? h("a", { class: "resume", href: "#/place" }, h("b", {}, t().place), " ", t().placeSub) : null));
   }
   const all_ = () => lessonsIn(false);
   /* The side column on a computer: the week, the memory, a word. */
@@ -599,8 +611,7 @@
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Thai Lab//Reminder//EN", "BEGIN:VEVENT", `UID:thailab-${Date.now()}@thailab`, `DTSTAMP:${stamp}`,
       `DTSTART:${d}T${hh}${mm}00`, "DURATION:PT10M", "RRULE:FREQ=DAILY", `SUMMARY:${t().remindTitle}`, `DESCRIPTION:${url}`, `URL:${url}`,
       "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", `DESCRIPTION:${t().remindTitle}`, "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-    const a = h("a", { href: URL.createObjectURL(new Blob([ics], { type: "text/calendar" })), download: "thai-lab-reminder.ics" });
-    document.body.append(a); a.click(); a.remove();
+    window.Device.save("thai-lab-reminder.ics", new Blob([ics], { type: "text/calendar" }));
   }
   function reminderBox() {
     const time = h("input", { type: "time", value: state.settings.remindAt || "19:00", "aria-label": t().remindAt });
@@ -1132,28 +1143,37 @@
       cv, h("div", { class: "row" }, btn(t().clear, guide)));
   }
 
-  function accountView() {
-    const msg = h("p", { role: "alert" });
-    const root = h("div", { class: "col pad" }, h("div", { class: "tolabs" }, labsLink("btn labslink")), mascot(), h("h1", {}, t().me),
-      h("a", { class: "tile2", href: "#/progress" }, h("span", { class: "ic" }, "📈"), h("span", {}, h("b", {}, t().progress), h("small", {}, t().stat.words + ", " + t().activity.toLowerCase()))),
-      h("h2", {}, lines().yours), guidePicker(L().page, route),
-      h("h2", {}, t().goalTitle), goalPicker(route), h("p", { class: "muted small" }, t().freezes(state.freezes || 0)), h("h2", {}, t().remindTitle2), reminderBox(),
-      h("h2", {}, t().levels), h("div", {}, PATH.levels[course].levels.map((L) => h("details", {}, levelHead(L.id)))), h("h2", {}, t().settings), h("p", {}, h("a", { class: "btn", href: "#/sound" }, "🔊 " + t().soundTitle)), toggle("sounds", "fx"), offlineBox(), toggle("counts", "counts"), h("p", { class: "muted small" }, t().countsNote), h("p", {}, h("a", { class: "btn", href: "#/place" }, t().place)), h("p", { class: "muted small" }, t().voiceNote + " ", t().keys), L().ownScript ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, h("p", {}, btn(t().switchTo, switchCourse)), h("div", { class: "tiles" }, h("a", { class: "tile2", href: "#/check" }, h("span", { class: "ic", "aria-hidden": "true" }, "🔎"), h("span", {}, h("b", {}, t().checkVoices), h("small", {}, t().checkSub))), h("a", { class: "tile2", href: "#/record" }, h("span", { class: "ic", "aria-hidden": "true" }, "🎤"), h("span", {}, h("b", {}, t().recordVoices), h("small", {}, t().recordSub)))),
-      h("h2", {}, t().signIn), h("p", { class: "muted" }, t().sharedNote));
+  /* Sign in, register, or recover an account; or who is signed in. */
+  function signInBox() {
+    const box = h("div", { class: "col signin" }), msg = h("p", { role: "alert" });
     const who = LabAccount.user();
     const fail = (e) => { msg.textContent = t().errors[e && e.code] || t().errors.other; };
-    if (who) root.append(h("p", {}, h("strong", {}, who)), btn(t().signOut, () => LabAccount.signOut().then(() => { state = load(); route(); })));
+    if (who) box.append(h("p", {}, h("strong", {}, who)), btn(t().signOut, () => LabAccount.signOut().then(() => { state = load(); route(); })));
     else {
       const name = h("input", { placeholder: t().username, "aria-label": t().username, autocomplete: "username", autocapitalize: "off" });
       const pass = h("input", { type: "password", placeholder: t().password, "aria-label": t().password, autocomplete: "current-password" });
       const phrase = h("input", { class: "wide", placeholder: t().phrase, "aria-label": t().phrase });
-      root.append(h("div", { class: "row" }, name, pass), h("div", { class: "row" },
-        btn(t().signIn, () => LabAccount.signIn(name.value, pass.value).then(afterSignIn).then(route, fail), "btn-main"),
+      box.append(h("div", { class: "row" }, name, pass), h("div", { class: "row" },
+        btn(t().signIn, () => LabAccount.signIn(name.value, pass.value).then(afterSignIn).then(() => { if (!course) location.hash = "#/"; route(); }, fail), "btn-main"),
         btn(t().register, () => LabAccount.register(name.value, pass.value).then((out) => {
           app.replaceChildren(h("div", { class: "q" }, h("p", {}, t().savePhrase), h("p", { class: "big" }, out.phrase), btn(t().saved, () => afterSignIn().then(route), "btn-main")));
         }, fail))),
         h("details", {}, h("summary", {}, t().recover), phrase, btn(t().recover, () => LabAccount.recover(name.value, phrase.value, pass.value).then(afterSignIn).then(route, fail))), msg);
     }
+    return box;
+  }
+  /* The same before a language is chosen, for someone who has learned here before. */
+  const signInFirst = () => h("div", { class: "col pad" }, h("p", { class: "back" }, h("a", { href: "#/" }, "‹ " + t().stepBack)), h("h1", {}, "Sign in"), h("h2", {}, "เข้าสู่ระบบ"), h("p", { class: "muted" }, t().sharedNote), signInBox());
+
+  function accountView() {
+    const root = h("div", { class: "col pad" }, h("div", { class: "tolabs" }, labsLink("btn labslink")), mascot(), h("h1", {}, t().me),
+      h("a", { class: "tile2", href: "#/progress" }, h("span", { class: "ic" }, "📈"), h("span", {}, h("b", {}, t().progress), h("small", {}, t().stat.words + ", " + t().activity.toLowerCase()))),
+      h("h2", {}, lines().yours), guidePicker(L().page, route),
+      h("h2", {}, t().goalTitle), goalPicker(route), h("p", { class: "muted small" }, t().freezes(state.freezes || 0)), h("h2", {}, t().remindTitle2), reminderBox(),
+      h("h2", {}, t().levels), h("div", {}, PATH.levels[course].levels.map((L) => h("details", {}, levelHead(L.id)))), h("h2", {}, t().settings), h("p", {}, h("a", { class: "btn", href: "#/sound" }, "🔊 " + t().soundTitle)), toggle("sounds", "fx"), offlineBox(), window.Device.installed ? h("p", {}, btn("↻ " + t().renew, () => window.Device.renew())) : null, toggle("counts", "counts"), h("p", { class: "muted small" }, t().countsNote), h("p", {}, h("a", { class: "btn", href: "#/place" }, t().place)), h("p", { class: "muted small" }, t().voiceNote + " ", t().keys), L().ownScript ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, h("p", {}, btn(t().switchTo, switchCourse)), h("div", { class: "tiles" }, h("a", { class: "tile2", href: "#/check" }, h("span", { class: "ic", "aria-hidden": "true" }, "🔎"), h("span", {}, h("b", {}, t().checkVoices), h("small", {}, t().checkSub))), h("a", { class: "tile2", href: "#/record" }, h("span", { class: "ic", "aria-hidden": "true" }, "🎤"), h("span", {}, h("b", {}, t().recordVoices), h("small", {}, t().recordSub)))),
+      h("h2", {}, t().signIn), h("p", { class: "muted" }, t().sharedNote));
+    root.append(signInBox());
+    const fail = () => tell(t().errors.other);
     const file = h("input", { type: "file", accept: "application/json", "aria-label": t().import });
     file.addEventListener("change", () => file.files[0] && file.files[0].text().then((x) => {
       const d = JSON.parse(x);
@@ -1161,13 +1181,13 @@
       state = remember(TSync.mergeState(state, d, false)); save(); route();
     }).catch(fail));
     root.append(h("h2", {}, t().export), btn(t().export, () => {
-      const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify(state)], { type: "application/json" })), download: "thai-lab-progress.json" });
-      a.click(); URL.revokeObjectURL(a.href);
+      window.Device.save("thai-lab-progress.json", new Blob([JSON.stringify(state)], { type: "application/json" }));
     }), h("h2", {}, t().import), file, h("div", { class: "row" }, btn(t().reset, () => { if (confirm(t().confirmReset)) { state = blank(); write(key(), state); route(); } })));
     return root;
   }
 
   /* Save the program and every clip in this browser (sw.js keeps them). */
+  const offlineKey = () => "thailab.offline." + course;
   function offlineBox() {
     if (!("serviceWorker" in navigator) || !window.caches) return null;
     const note = h("p", { class: "muted small", role: "status" }, t().offlineSub);
@@ -1178,7 +1198,7 @@
         let n = 0;
         const have = new Set((await box.keys()).map((r) => r.url)), left = all.filter((u) => !have.has(u));
         for (let i = 0; i < left.length; i += 12) { await Promise.all(left.slice(i, i + 12).map(async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u); await box.put(u, r); })); n = Math.min(left.length, i + 12); note.textContent = t().offlineNow(Math.round(100 * n / left.length)); }
-        note.textContent = t().offlineDone;
+        note.textContent = t().offlineDone; write(offlineKey(), all.length);
       } catch (e) { note.textContent = t().offlineFail; b.disabled = false; }
     }, "btn");
     return h("div", { class: "offline" }, b, note);
@@ -1198,6 +1218,7 @@
     if (course) weeklyFreeze();
     Langs.use(course);
     document.documentElement.lang = L().page;
+    if (!course && name === "me" && !LabAccount.user()) { chrome(); setBg(pageSlot("chooser")); app.replaceChildren(signInFirst()); return; }
     if (!course) { chrome(); setBg(pageSlot("chooser")); app.replaceChildren(chooser()); return; }
     if (name === "lesson") {
       const l = lessons().find((x) => x.id === arg);
@@ -1216,6 +1237,14 @@
     if (!run || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if (/^[1-5]$/.test(e.key)) { const b = app.querySelector(`.stage .opt[data-n="${e.key}"]:not(:disabled)`); if (b) { e.preventDefault(); b.click(); } }
     if (e.key === " " && !e.target.closest("button")) { const b = app.querySelector(".ear, .snd .btn"); if (b) { e.preventDefault(); b.click(); } }
+  });
+  /* Back after a while: fetch what was learned on another device, and after some hours start afresh, so that a phone app
+   * nobody ever closes still gets new versions. Only on the first page:
+   * a lesson, an episode or a check-up in progress is left alone. */
+  window.Device.onReturn((away) => {
+    if (away < 60) return;
+    if (run || !["", "#/"].includes(location.hash)) return pull(true); /* merged, but nothing on the screen moves */
+    if (window.Device.installed && away > 4 * 3600) location.reload(); else pull();
   });
   if ("serviceWorker" in navigator && window.isSecureContext && !ADMIN) navigator.serviceWorker.register("sw.js").catch(() => {});
   window.addEventListener("hashchange", () => { window.scrollTo(0, 0); route(); });

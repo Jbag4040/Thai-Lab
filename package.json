@@ -3,7 +3,7 @@
   "private": true,
   "description": "Learn Thai from English, or English from Thai. A static site with no build step.",
   "scripts": {
-    "test": "node tests/tonetest.js && node tests/tonestest.js && node tests/voicetest.js && node tests/soundtest.js && node tests/memorytest.js && node tests/pathtest.js && node tests/langtest.js && node tests/seriestest.js && node tests/synctest.js && node tests/packtest.js && node tests/resumetest.js && node tests/workertest.js && node tests/scenetest.js && node tests/readertest.js && node tests/ustest.js",
+    "test": "node tests/tonetest.js && node tests/tonestest.js && node tests/voicetest.js && node tests/soundtest.js && node tests/memorytest.js && node tests/pathtest.js && node tests/langtest.js && node tests/apptest.js && node tests/seriestest.js && node tests/synctest.js && node tests/packtest.js && node tests/resumetest.js && node tests/workertest.js && node tests/scenetest.js && node tests/readertest.js && node tests/ustest.js",
     "start": "node tools/serve.js"
   },
   "author": "Jonathan Philip Mayo",

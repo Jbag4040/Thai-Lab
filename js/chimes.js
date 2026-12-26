@@ -45,5 +45,7 @@
       if (ctx.state === "running") go(); else ctx.resume().then(go, () => {});
     } catch (e) { /* no audio on this device */ }
   }
+  /* After a call or a long sleep an iPhone may never wake the old player: start with a new one. */
+  if (g.Device) g.Device.onReturn(() => { if (ctx && ctx.state !== "running") { ctx.close().catch(() => {}); ctx = null; } });
   g.Chimes = { play, schedule, TUNES };
 })(typeof window !== "undefined" ? window : globalThis);

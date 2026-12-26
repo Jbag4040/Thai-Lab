@@ -88,17 +88,45 @@
       setTimeout(() => done(true), 1500 + text.length * (slow ? 260 : 160)); /* some browsers never report the end */
     });
   }
-  function playOne(src, slow, mine) {
+  function playOne(src, slow, mine, patience = 1800) {
     return new Promise((done, fail) => {
       if (mine !== job) return done(false);
       player.src = src; player.playbackRate = slow ? 0.62 : 1;
       if ("preservesPitch" in player) player.preservesPitch = true;
       const end = (ok) => () => { player.onended = player.onerror = null; clearInterval(watch); done(ok); };
-      const watch = setInterval(() => { if (mine !== job) end(false)(); }, 80);
+      let from = Date.now(), at = -1;
+      const watch = setInterval(() => {
+        if (mine !== job) return end(false)();
+        /* It stands still: a call came in, or an iPhone has gone silent. Never leave a lesson waiting for the end. */
+        if (player.currentTime !== at || document.hidden) { at = player.currentTime; from = Date.now(); }
+        else if (Date.now() - from > patience) { player.onended = player.onerror = null; clearInterval(watch); player.pause(); fail(new Error("stuck")); }
+      }, 80);
       player.onended = end(true); player.onerror = end(false);
       player.play().catch((e) => { clearInterval(watch); fail(e); });
     });
   }
+  /* Reopened from the Home Screen, an iPhone sometimes plays nothing until the app is closed for good (WebKit bugs 291892
+   * and 295518). Then: the same clip once more, afresh, and after that by the other way a browser can make sound. */
+  let silent = false, spare = null;
+  async function playSpare(src, slow, mine) {
+    if (!spare || spare.state === "closed") spare = new (g.AudioContext || g.webkitAudioContext)();
+    if (spare.state !== "running") await Promise.race([spare.resume(), wait(800)]);
+    if (spare.state !== "running") { spare.close(); spare = null; throw new Error("silent"); }
+    const node = spare.createBufferSource();
+    node.buffer = await spare.decodeAudioData(await (await fetch(src)).arrayBuffer());
+    node.playbackRate.value = slow ? 0.75 : 1; node.connect(spare.destination);
+    return new Promise((done) => {
+      const watch = setInterval(() => { if (mine !== job) { try { node.stop(); } catch (e) { /* over already */ } } }, 80);
+      node.onended = () => { clearInterval(watch); done(mine === job); };
+      node.start();
+    });
+  }
+  async function playSure(src, slow, mine) {
+    if (!silent) for (let i = 0; i < 2; i++) try { return await playOne(src, slow, mine, i ? 900 : 1800); } catch (e) { if (e.message !== "stuck") throw e; if (mine !== job) return false; }
+    silent = true;
+    return playSpare(src, slow, mine);
+  }
+  g.Device.onReturn(() => { silent = false; if (spare) { spare.close(); spare = null; } });
   /** Say something. Options: slow, who ("f", "m", "f2", "m2"), which (a number: picks one of the voices).
    * Resolves to true when it has been said, false if it could not be, null if something newer took its place. */
   async function speak(text, { slow, who, which, lang: want } = {}) {
@@ -114,7 +142,7 @@
       if (mine !== job) return null;
       say("start", text);
       let ok = true;
-      for (const s of src) ok = (await playOne(s, slow, mine)) && ok;
+      for (const s of src) ok = (await playSure(s, slow, mine)) && ok;
       if (mine !== job) return null;
       say("end", text);
       return ok;

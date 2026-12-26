@@ -52,7 +52,7 @@
     const T = () => TEXT[L().page];
     const R = () => Langs.get(L().records || L().id); /* the language the learner speaks natively is the one to record */
     const back = () => h("p", { class: "back" }, h("a", { href: "#/me" }, "‹ " + T().me));
-    const save = (name, blob) => { const a = h("a", { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
+    const save = g.Device.save;
     let quit = () => {};
     const leave = () => { quit(); quit = () => {}; };
 

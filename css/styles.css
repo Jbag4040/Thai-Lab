@@ -21,7 +21,7 @@
 --main:#35b697;--main-d:#1a7a62;--on-main:#04221b;--gold:#f7c04a;--gold-soft:#3b3018;--gold-ink:#f7d88f;--good:#69cf90;
 --good-bg:#173526;--bad:#ff9a80;--bad-bg:#43211a;--sel:#1b3b3a;--sel-b:#35b697;--t-mid:#74d19a;--t-low:#79b8f2;
 --t-falling:#ff9d66;--t-high:#ff8cbd;--t-rising:#b9a2ff;--mid:var(--t-mid);--high:var(--t-falling);--low:var(--t-low);--bg:var(--sheet);
---font:Plex,Anuphan,system-ui,"Segoe UI",Roboto,"Leelawadee UI","Noto Sans Thai",Thonburi,sans-serif;--study:Plex,Looped,"Leelawadee UI","Noto Sans Thai Looped",Thonburi,sans-serif;--tabs:calc(62px + env(safe-area-inset-bottom));--r:14px;color-scheme:dark}
+--font:Plex,Anuphan,system-ui,"Segoe UI",Roboto,"Leelawadee UI","Noto Sans Thai",Thonburi,sans-serif;--study:Plex,Looped,"Leelawadee UI","Noto Sans Thai Looped",Thonburi,sans-serif;--tabs:calc(62px + env(safe-area-inset-bottom));--notch:env(safe-area-inset-top,0px);--r:14px;color-scheme:dark}
 
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{background:var(--ground);-webkit-text-size-adjust:100%}
@@ -48,7 +48,7 @@ a{color:var(--main)}button,input,select,textarea{font:inherit;color:inherit}butt
 .melody .mine{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.melody .mine.model{stroke:var(--gold);stroke-width:7}.compared .ml,.compared .melody .ml{opacity:.18}.melody .mine.live{stroke:var(--gold);stroke-width:5}
 
 /* ── frame: a bar on top and tabs below on a phone; a rail at the side on a computer ── */
-.top{position:sticky;top:0;z-index:5;background:var(--sheet);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:var(--sheet);border-bottom:1px solid var(--line);padding-top:var(--notch)}
 .bar-row{display:flex;justify-content:space-between;gap:6px;max-width:680px;margin:0 auto;padding:7px 12px}
 .chip{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:3px 9px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);line-height:1.2;white-space:nowrap;text-decoration:none;color:inherit}
 .chip b{font-weight:600;font-size:.95rem}.chip small{font-size:.68rem;color:var(--ink2)}
@@ -323,3 +323,15 @@ canvas{border:1px solid var(--line2);border-radius:14px;background:var(--sheet);
 .speed, .checkup { text-align: center; }
 .checkup table { text-align: left; }
 .speed .glyph { margin: 10px 0 18px; }
+
+/* On the Home Screen of an iPhone the page runs under the clock and around the rounded corners: keep clear of both. */
+.lesson{padding-top:var(--notch)}
+.start #app{padding-top:var(--notch)}
+@media (max-width:640px){.start #app{background:var(--sheet)}}
+@media (max-width:999px){#app,.tabs{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}.bar-row{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}}
+/* An app answers a tap at once, without a gray flash, and a long press on a button does not select its words. */
+a,button,summary,input,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,.tabs,.chip,.tile2{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.installed,.installed body{overscroll-behavior-y:none}
+.opt:active,.btn:active,.tile:active,.tile2:active,.planstep:active{filter:brightness(1.18)}
+.pad>.signin{padding:0;margin:16px 0 0;max-width:none;display:grid;gap:12px}.signin>*{margin:0}

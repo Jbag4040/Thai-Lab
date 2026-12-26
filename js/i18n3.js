@@ -17,6 +17,14 @@
     /* check-ups */
     test: "Check-up", testSub: "How much of the language you can use now. About five minutes.", testIntro: "Three short parts: words, listening, and writing from memory. It is not a lesson, so it does not say what was right. Don't guess: \"I don't know\" makes the result more useful.", testWhy: "Take it at the start, after 30 days and after 90. Comparing them shows whether the lessons work for you.", testGo: "Start the check-up", testZero: "I'm a complete beginner: start from zero", testDone: "Here is where you are", testWords: "Words you know, estimated", testHear: "Sentences understood by ear", testSay: "Words written from memory", testDue: (d) => `Your ${d}-day check-up is ready`, testDueSub: "Five minutes, to see what has stuck", testNext: (d) => `Next check-up in ${d} day${d === 1 ? "" : "s"}`, testPast: "Your check-ups", testFirst: "Start", testDay: (d) => `Day ${d}`, testUp: (n) => `${n} more words than at your first check-up`, testPart: ["Words", "Listening", "Writing"], testMean: "What does it mean?", testHearQ: "What did they say?", testSayQ: "How do you say this? Type it", testSkip: "I don't know",
   });
+  Object.assign(g.I18N.th, {
+    renew: "Get the latest version", micDeaf: "Your iPhone stopped listening. Close Thai Lab completely, open it again, and the microphone works. Until then you can type or skip.",
+    micPhone: "The iPhone did not allow it. Turn on Settings > General > Keyboard > Enable Dictation, and allow the microphone when Thai Lab asks.",
+  });
+  Object.assign(g.I18N.en, {
+    renew: "รับเวอร์ชันล่าสุด", micDeaf: "iPhone หยุดฟังแล้ว ปิด Thai Lab ให้สนิทแล้วเปิดใหม่ ไมโครโฟนจะใช้ได้อีก ระหว่างนี้พิมพ์หรือข้ามไปก่อนได้",
+    micPhone: "iPhone ไม่อนุญาต เปิดที่ การตั้งค่า > ทั่วไป > แป้นพิมพ์ > เปิดใช้การป้อนตามคำบอก แล้วอนุญาตไมโครโฟนเมื่อ Thai Lab ถาม",
+  });
   Object.assign(g.I18N.th.steps, { tale: "Hear the story" });
   Object.assign(g.I18N.th.stepSub, { tale: (t) => t });
   g.I18N.th.countsNote = "Sends which lesson was started, finished or left halfway, and at what step, and the score of a check-up as a bare number. No name, account, answers or address is kept with it, so it cannot be traced to you.";
