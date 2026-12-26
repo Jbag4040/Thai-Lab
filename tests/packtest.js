@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The shorter form of the progress sent to the account server: nothing is lost, both finished courses fit, and
  * progress from any version is put on the review schedule. */
 "use strict";

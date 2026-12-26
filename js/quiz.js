@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Turns items into questions. Pure functions, so tests/pathtest.js can run every one.
  * Question types: "choice", "build" (with recall: typed from memory), "type", "speak", "match". */
 (function (g) {

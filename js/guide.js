@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The guide who goes through the site with the learner. Five to choose from, all drawn here and
  * animated with CSS: Nong Chang the elephant, Nong Maew the Siamese cat, Nong Ling the monkey,
  * Nong Nok the hornbill and Nong Tao the turtle. The choice is kept in this browser. */

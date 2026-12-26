@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Thai Lab interface: a lesson path, short lessons, and rewards. No framework, no build step. */
 (function () {
   "use strict";

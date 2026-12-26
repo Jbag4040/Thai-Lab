@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The course for English speakers learning Thai, in study order.
  * Unit: { id, level, title, notes[], letters?, vowels?, topic?, tones?, sentences?, read? }
  * Sentences are "Thai words separated by spaces ; English"; every Thai word must be in the dictionary. */

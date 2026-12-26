@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* More grammar lessons for both courses, and more stories.
  * Loaded after the word banks: every Thai word in a sentence must be in the dictionary. */
 (function (g) {

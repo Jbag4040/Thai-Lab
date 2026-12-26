@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The tone engine against the voice clips: each one-syllable clip must be heard as the tone it is marked with,
  * and every word must have a drawing. Clips are read with ffmpeg; without it only the drawing is checked. */
 "use strict";

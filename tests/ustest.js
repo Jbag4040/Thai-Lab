@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The English here is American: spelling, vocabulary, flag and letter names. Fails if a British form slips in. */
 "use strict";
 const fs = require("fs"), path = require("path");

@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* A shorter form of the progress for the account server, which keeps at most 128 KB a lab. Written out in full, one
  * finished course is about 112 KB and both are over 200; packed, both fit with room to spare.
  * Lessons done, the review schedule and the day log become text under `p`: records of a fixed width, each beginning

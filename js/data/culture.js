@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* "Good to know" cards. CULTURE: one for each theme, shown before its first conversation and in the section list.
  * WORDNOTES: what a learner will really hear, or where the English meaning misleads; shown with the word.
  * NEEDS A NATIVE SPEAKER'S CHECK, like the rest of the Thai here. */

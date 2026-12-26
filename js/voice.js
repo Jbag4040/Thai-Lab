@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Everything that is spoken. Both languages come from clips (audio/th/ and audio/en/, listed in js/data/voices.js and
  * voices-en.js), so they sound the same on every device. A text with no clip of its own, such as a number or an AI
  * answer, is put together from clips where that sounds right, and only then left to the device's own voice. */

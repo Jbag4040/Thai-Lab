@@ -1,3 +1,4 @@
+# Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved.
 """Makes the American English clips in audio/en/ from the texts listed by list-en.js.
 
     pip install sherpa-onnx numpy cmudict      (and ffmpeg)
@@ -30,7 +31,7 @@ def items():
 def index(L):
     have = {v: sorted(x["k"] for x in L if v in x["v"] and os.path.exists(os.path.join(OUT, v, x["k"] + ".mp3"))) for v in VOICES}
     with open(os.path.join(ROOT, "js", "data", "voices-en.js"), "w", encoding="utf8", newline="\n") as f:
-        f.write("/* Which English clips exist in audio/en/ (written by tools/voice/make_voice_en.py). Ten characters a clip. */\n(function (g) {\n  \"use strict\";\n  g.VOICES_EN = {\n")
+        f.write("/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */\n/* Which English clips exist in audio/en/ (written by tools/voice/make_voice_en.py). Ten characters a clip. */\n(function (g) {\n  \"use strict\";\n  g.VOICES_EN = {\n")
         for v in VOICES: f.write(f'    {v}: "{"".join(have[v])}",\n')
         f.write('  };\n})(typeof window !== "undefined" ? window : globalThis);\n')
     print({v: len(k) for v, k in have.items()})

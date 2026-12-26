@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The AI screens. app.js passes in the few helpers they need. */
 (function (g) {
   "use strict";

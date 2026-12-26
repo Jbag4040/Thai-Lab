@@ -1,3 +1,4 @@
+# Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved.
 """Puts recordings made on the site's "Record your voice" page into the course, in place of the computer's clips.
 
     python tools/voice/import_recordings.py thai-lab-recordings.zip      (needs numpy and ffmpeg)

@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* A third round: more sentences and conversations for the shorter themes, and more stories. */
 (function (g) {
   "use strict";

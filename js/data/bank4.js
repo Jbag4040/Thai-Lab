@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* A fourth round: nine more beginner (A1) themes. bank5.js holds A2 and bank6.js B1.
  * Words: Thai syllables split with "|" ; romanization ; English ; English sound in Thai letters ; picture ; respelling
  * The respelling is given only where the spelling does not show the sound (วันพฤหัส); the tone test uses it.

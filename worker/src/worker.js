@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Thai Lab AI: conversation partner, mistake tutor, fresh drills and writing correction, on
 // Cloudflare Workers AI. The browser sends what it wants done, never a system prompt, so this
 // cannot be used as a general-purpose chatbot. Nothing typed by a learner is stored.

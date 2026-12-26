@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Talks to the AI worker in worker/. Needs a signed-in Lab account. */
 (function (g) {
   "use strict";

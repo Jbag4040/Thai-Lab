@@ -1,3 +1,4 @@
+# Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved.
 """Makes the Thai voice clips in audio/th/ from the texts listed by list.js.
 
     pip install pythaitts onnxruntime praat-parselmouth numpy     (and ffmpeg)

@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Reading lessons only use letters already taught, every lesson can be played, every answer is accepted. */
 "use strict";
 for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/bank4", "data/bank5", "data/bank6", "data/bank7", "data/grammar2", "data/reading", "data/goals", "data/culture", "i18n", "i18n2", "data/listenq", "data/stress", "path", "quiz"]) require(`../js/${f}.js`);

@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Meanings for words in the stories that the course does not teach, so a reader can tap any word.
  * Thai, romanization (same system as the course), English. Not added to lessons or reviews. */
 (function (g) {

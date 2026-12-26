@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The AI worker with a pretend model and a pretend account server. */
 "use strict";
 let fails = 0, checks = 0;

@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Every lesson has its own drawn scene. */
 "use strict";
 require("../js/scenes.js");

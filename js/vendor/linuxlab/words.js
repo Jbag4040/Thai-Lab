@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // The 256 words a recovery phrase is drawn from, for the browser-only account mode in auth.js.
 // The Cloudflare Worker keeps its own copy in worker/src/crypto.js so that worker/ stays a
 // self-contained thing you can deploy on its own; tests/auth.test.mjs checks the two never drift.

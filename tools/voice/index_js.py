@@ -1,3 +1,4 @@
+# Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved.
 """Writes js/data/voices.js: which Thai clips exist, and which of them are recordings of a person."""
 import os
 
@@ -18,7 +19,7 @@ def write():
     people = {v: sorted(k.split("/")[1] for k in human() if k.startswith(v + "/") and k.split("/")[1] in have[v]) for v in have}
     rows = lambda d: "".join(f'    {v}: "{"".join(keys)}",\n' for v, keys in d.items() if keys)
     with open(os.path.join(ROOT, "js", "data", "voices.js"), "w", encoding="utf8", newline="\n") as f:
-        f.write("/* Which voice clips exist in audio/th/ (written by tools/voice/index_js.py). Ten characters a clip.\n * HUMAN: the ones recorded by a person, which are used first. */\n(function (g) {\n  \"use strict\";\n  g.VOICES = {\n"
+        f.write("/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */\n/* Which voice clips exist in audio/th/ (written by tools/voice/index_js.py). Ten characters a clip.\n * HUMAN: the ones recorded by a person, which are used first. */\n(function (g) {\n  \"use strict\";\n  g.VOICES = {\n"
                 + rows(have) + "  };\n  g.HUMAN = {\n" + rows(people) + "  };\n})(typeof window !== \"undefined\" ? window : globalThis);\n")
     return {v: len(k) for v, k in have.items()}
 

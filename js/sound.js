@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* How loud things are, and how well the microphone hears.
  *
  * Playing: a voice clip sits about 18 dB under full scale, which is quiet on a phone or laptop. Before a clip is

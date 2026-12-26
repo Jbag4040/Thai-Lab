@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Shows where learners leave: node tools/stats.js [2026-12]   (needs the worker's STATS_KEY in the environment)
  *   Windows PowerShell:  $env:STATS_KEY = "..."; node tools/stats.js */
 "use strict";

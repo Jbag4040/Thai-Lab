@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* What the learner remembers, item by item, and when each one should come back.
  *
  * Every word and letter that has been taught is on the schedule, not only the missed ones: a word answered

@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Lists every Thai text the app speaks, as JSON lines: { t: text, words, v: voices, rom, kind }.
  * Used by make_voice.py, and by tests/voicetest.js to check that nothing is left without a voice. */
 "use strict";

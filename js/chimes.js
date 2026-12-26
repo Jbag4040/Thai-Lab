@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The short sounds for right and wrong answers and for finishing a lesson, made in the browser (no files).
  * They are struck-bar sounds, like the Thai xylophone (ranat). Right goes up and rings; wrong steps down and
  * is short and soft, so the two are easy to tell apart without the wrong one feeling like a telling-off.

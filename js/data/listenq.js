@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* One question about each conversation, for listening without the text: "id | English question | right | wrong | wrong"
  * and the same in Thai. Conversations are numbered as in js/studio.js: theme.0 is the first, theme.1 the second.
  * The Thai course asks in English, the English course in Thai. */

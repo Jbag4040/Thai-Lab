@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Every text the app can speak has a voice clip, the clips and the lists in js/data/voices*.js agree, and the
  * spreadsheet for a voice actor (tools/voice/script.csv) names every file. */
 "use strict";

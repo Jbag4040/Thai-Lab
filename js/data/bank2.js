@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* A second round of themes, more conversations for the first ten, and longer stories.
  * Same formats as bank.js. */
 (function (g) {

@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* More vocabulary, plus the sentence and conversation bank both courses share.
  * Words: Thai syllables ; romanization ; English ; English sound in Thai letters.
  * Sentences and lines: Thai words separated by spaces, each of them in the dictionary. */

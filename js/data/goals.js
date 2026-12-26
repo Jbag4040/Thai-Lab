@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* What each section lets the learner do ("can do" goals), and which level it belongs to.
  * Levels are aimed at the European framework's A1, A2 and B1; they are a guide, not an exam result.
  * Keyed by section title as built in js/path.js. A level ends with the section named in `last`. */

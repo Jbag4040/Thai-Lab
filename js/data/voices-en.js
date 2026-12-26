@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Which English clips exist in audio/en/ (written by tools/voice/make_voice_en.py). Ten characters a clip. */
 (function (g) {
   "use strict";

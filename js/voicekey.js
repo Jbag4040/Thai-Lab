@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Names for the voice clips, shared by the app, tools/voice/ and tests. A clip is audio/<th or en>/<voice>/<key>.mp3,
  * where the key is a short hash of the text, so a clip can be replaced by a recording of a person
  * under the same name (tools/voice/script.csv lists every Thai text beside its file). */

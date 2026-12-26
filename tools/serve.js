@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Local preview server, using only Node. Listens on this computer only. */
 "use strict";
 const http = require("http"), fs = require("fs"), path = require("path");

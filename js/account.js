@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The shared jmayo-dev labs account, as used by Latin Lab and Linux Lab.
  * js/vendor/linuxlab/ is a verbatim copy of Linux Lab's auth module; keep it in step.
  * This lab's progress is stored by the account server as an opaque blob under `labs.thai`. */

@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Splits story text into words, so the reading room can tell how much of a story a learner knows
  * and let them tap any word. Thai has no spaces between words: the text is split into dictionary
  * words with the fewest pieces, letters that match nothing are kept together as one unknown word.

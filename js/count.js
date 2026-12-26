@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Anonymous counts: which lesson was started, finished, or left halfway and at which step, so the ones that lose
  * people can be mended. Nothing about the learner goes with it: no name, account, answer, time or device id, no
  * cookie, and the worker keeps only totals per lesson and month. Off when the learner says so on the Me page, when

@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The story word splitter: every story splits into known words, and coverage counts right. */
 "use strict";
 for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/bank4", "data/bank5", "data/bank6", "data/bank7", "data/grammar2", "data/reading", "data/gloss", "data/goals", "data/culture", "i18n", "i18n2", "path", "reader"]) require(`../js/${f}.js`);

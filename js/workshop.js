@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Two pages for people who help make the course: checking the clips by ear, and recording a voice for it.
  * Both keep everything in this browser until the helper saves a file to send in. The course's own maker turns
  * those files into better clips with tools/voice/import_recordings.py. */

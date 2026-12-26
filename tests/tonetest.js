@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Every romanization must carry the tones the spelling rules predict, and every word a
  * sentence uses must be in the dictionary. */
 "use strict";

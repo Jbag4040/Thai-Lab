@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* A fifth round, chosen by frequency: everyday words from the thousand most common in Thai (Thai National Corpus and
  * Thai Textbook Corpus counts, by way of PyThaiNLP) that the course did not teach yet. Five themes for A2, five for
  * B1. Formats are described in bank4.js. NEEDS A NATIVE SPEAKER'S CHECK, like the rest of the Thai here. */

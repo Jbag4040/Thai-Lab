@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The review schedule: every item comes back, gaps grow when it is remembered and shrink when it is not. */
 "use strict";
 require("../js/memory.js");

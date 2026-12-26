@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Which voice clips exist in audio/th/ (written by tools/voice/index_js.py). Ten characters a clip.
  * HUMAN: the ones recorded by a person, which are used first. */
 (function (g) {

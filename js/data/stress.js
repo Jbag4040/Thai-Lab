@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Where the stress falls in English words of two syllables or more: 1 strong, 0 weak (written by
  * tools/voice/make_stress.py from the CMU Pronouncing Dictionary, BSD license). */
 (function (g) {

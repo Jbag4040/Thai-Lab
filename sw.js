@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Keeps Thai Lab working without a connection. The program itself comes from the network when there is one, so a
  * new version shows at once, and from the last copy when there is not. Voice clips and typefaces never change
  * under the same name, so they are kept after the first use. When a clip is replaced by a recording, the number in

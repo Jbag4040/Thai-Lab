@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Keeping an unfinished lesson, so it can be picked up later or on another device.
  * A lesson is stored as short codes rather than whole questions: small enough to sync, and rebuilt from the
  * current lesson data, so a later correction to a word or a different device's voices do no harm.

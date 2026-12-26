@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The melody line: every Thai word drawn as the tune it is said to. One shape and one color for each tone, used
  * everywhere in the site. Also the listening half of the voice studio: finding the pitch of a voice and telling
  * which tone it was closest to. Drawing returns SVG text; the rest is arithmetic. tests/tonestest.js runs it. */

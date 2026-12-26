@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* A small picture for a word, by its English meaning, to give new words a memory hook.
  * Words without a clear picture simply have none. */
 (function (g) {

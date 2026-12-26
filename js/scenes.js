@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Illustrated scenes of Thailand, drawn in code: 128 pictures, each in four times of day, so every
  * lesson has its own. They are shuffled afresh each time the site is opened.
  *

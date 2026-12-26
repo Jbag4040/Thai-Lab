@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Interface text for the newer screens, added to js/i18n.js. "th" is shown in English, "en" in Thai. */
 (function (g) {
   "use strict";

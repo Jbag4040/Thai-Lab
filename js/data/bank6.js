@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Ten more intermediate (B1) themes. Formats are described in bank4.js. */
 (function (g) {
   "use strict";

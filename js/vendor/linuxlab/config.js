@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Where the account API lives.
 //
 // Leave this empty and Linux Lab still works exactly as before: accounts are created in the

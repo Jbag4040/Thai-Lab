@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Lists every English text the app speaks, as JSON lines: { t: what to say, v: voices, kind }.
  * Used by make_voice_en.py and tests/voicetest.js. */
 "use strict";

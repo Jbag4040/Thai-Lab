@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Learn-to-read lessons. Each adds a few letters and then reads words made only of
  * letters met so far (tests/pathtest.js enforces that).
  * th: new characters | words as syllables;romanization;meaning, separated by commas */

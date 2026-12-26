@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The Thai writing system: letters, vowels, and the rules that turn a written syllable
  * into a tone. The tone engine is used twice: by the syllable analyzer in the app, and by
  * tests/tonetest.js, which checks every hand-written romanization against it. */

@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 "use strict";
 require("../js/sync.js");
 const assert = require("assert");

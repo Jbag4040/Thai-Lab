@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The screens beside the lessons: conversations to act out, the voice studio, hands-free listening, the word list,
  * the phrasebook, progress, and the placement check. app.js passes in what they share with the lessons. */
 (function (g) {

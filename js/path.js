@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Builds each course's lesson path. A section is { title, color, lessons }; a lesson is
  * { id, title, icon, items, tip?, kind? }. Items are teach-then-drill units. */
 (function (g) {

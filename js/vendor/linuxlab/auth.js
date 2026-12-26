@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Accounts and cross-device progress for Linux Lab.
 //
 // Two interchangeable back ends sit behind one interface:

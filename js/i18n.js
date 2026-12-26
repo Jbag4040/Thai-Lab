@@ -1,3 +1,4 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Interface text. Course "th" (learning Thai) is shown in English; course "en" (learning English) in Thai. */
 (function (g) {
   "use strict";
