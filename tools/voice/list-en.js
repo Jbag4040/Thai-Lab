@@ -24,6 +24,7 @@ for (const l of PATH.en.flatMap((s) => s.lessons)) if (l.kind === "story") for (
 for (const [who, text] of globalThis.Exams.spoken("en")) add(text, "sent", who); /* the practice exams */
 for (const w of DICT.WORDS.values()) if (!/^classifier|question word|particle/.test(w.en)) add(w.en, "word");
 for (const a of ALPHABET_EN) { add(a.ch, "letter"); add(`${a.ch}. ${a.word}`, "letter"); }
+for (const x of globalThis.DRILLS.en.spoken()) for (const v of x.v) add(x.say, x.words ? "sent" : "word", v); /* the sound drills */
 /* Numbers are put together from pieces: "forty five" "thousand" "three hundred". */
 for (let n = 0; n < 100; n++) add(Langs.get("en").number(n).say, "number");
 for (let d = 1; d < 10; d++) add(Langs.get("en").number(d * 100).say, "number");

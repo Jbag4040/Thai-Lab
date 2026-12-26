@@ -9,10 +9,12 @@ Spanish course from nothing but a pack to prove it. Everything about a language 
 | Part | Thai's | What it holds |
 |---|---|---|
 | Pack | `js/lang/th.js` | Letters, how answers are compared, titles, and the order of the lessons |
-| Interface texts | `js/i18n.js`, `i18n2.js`, `i18n3.js`, `i18n4.js` | Every button and message, in the learner's language |
+| Interface texts | `js/i18n.js`, `i18n2.js`, `i18n3.js`, `i18n4.js`, `i18n5.js` | Every button and message, in the learner's language |
 | Words and themes | `js/data/bank*.js` | Words with meaning, reading and picture; sentences; two conversations per theme |
 | Goals | `js/data/goals.js` | What each section enables, and the levels |
 | Optional | `culture`, `listenq`, `series`, `extra` in `js/data/` | Notes, listening questions, the story series, more sentences |
+| Writing sheets | `js/data/sheets.js`, `strokes.js` | Optional. Sets of letters, words to copy; the path of the pen for each letter. English's letters serve any language that uses them |
+| Sound drills | `js/data/drills.js` | Optional. What is said in each drill. A drill that is left out is not shown |
 | Voices | `audio/<id>/` | One clip per word and sentence; without clips the device's own voice speaks |
 
 `js/lang.js` lists every field of a pack with one line on each.

@@ -6,7 +6,7 @@
  * this: `npm start` serves the files as they are. .github/workflows/pages.yml runs it after every push. */
 "use strict";
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), ROOT = path.join(__dirname, "..");
-const WHOLE = ["css", "fonts", "splash", "audio", "js/vendor"], ONE = ["manifest.webmanifest", "sw.js", "LICENSE"];
+const WHOLE = ["css", "fonts", "splash", "audio", "workbooks", "js/vendor"], ONE = ["manifest.webmanifest", "sw.js", "LICENSE"];
 const SCRIPT = /[ \t]*<script src="(js\/[^"]+)"><\/script>\r?\n/g;
 
 /** Write the site to `out`. `skip`: folders to leave out, for a quick test. */

@@ -446,6 +446,9 @@
     pass: (l, pct) => { const k = course + "." + l.id; if (!state.best[k] || pct > state.best[k].pct) state.best[k] = { pct, at: Date.now() }; did("learn"); reward(10 + Math.round(pct / 10)); },
     onward: (l) => { const n = beside(l.id, 1); return n ? mainBtn(t().nextLesson, () => openLesson(n)) : mainBtn(t().toPath, () => goTo("#/")); },
     toLearn: (level) => PATH[course].filter((s) => s.level === level).flatMap((s) => s.lessons).filter((l) => PATH.core(l) && l.kind !== "checkpoint" && !done(l.id)) }));
+  /* The letters met in the alphabet area, and whether each is still missed. */
+  const lettersMet = () => { const out = new Map(); for (const l of lessonsIn(true)) for (const it of l.items) { const c = it.c || it.a, m = state.mem[it.id]; if (c && m && L().alphabet.letterKinds.includes(it.kind)) out.set(c.ch, { ch: c.ch, shaky: m[5] > 0 && Memory.strength(m) < 3 }); } return [...out.values()]; };
+  const sheets = window.sheetViews(Object.assign({}, shared, { letters: lettersMet })), drills = window.drillViews(Object.assign({}, shared, { pitch }));
   const tales = window.taleViews(shared), checkup = window.checkupViews(shared);
   const workshop = window.workshopViews({ h, btn, main: (label, fn) => mainBtn(label, fn), t, course: () => course, rom, L: () => L() });
   /* A row of choices, one of them on. */
@@ -971,10 +974,17 @@
     const again = items.length ? btn(t().again, () => startRun(Quiz.shuffle(items).slice(0, 10).map((it, i) => Quiz.question(it, !!voice(), [0, 3, 1][i % 3])), null, null, back), "btn") : null;
     const nextLes = run.lessonId && passed && beside(run.lessonId, 1);
     const checkNote = run.check ? (passed ? h("div", { class: "passed" }, h("h2", {}, "🏅 " + t().levelPassed(levelInfo(run.check).name)), h("a", { class: "btn", href: "#/cert/" + run.check }, t().seeCert), exams.levels().includes(run.check) ? h("a", { class: "btn", href: "#/exam/" + run.check }, t().ex.after(run.check)) : null) : h("p", { class: "bubble" }, t().notYet)) : null;
-    screen([Guide.says(passed ? lines().done : Guide.one(lines().bad), passed ? "happy" : "sad", "stack"), h("h1", {}, t().done), checkNote, kept ? h("p", { class: "kept" }, kept) : null, froze ? h("p", { class: "bubble" }, t().frozeUsed(froze)) : null, h("div", { class: "scores" }, h("div", { class: "score" }, h("b", {}, "+" + xp), "XP"), h("div", { class: "score" }, h("b", {}, pct + "%"), t().accuracy), h("div", { class: "score" }, h("b", {}, "🔥 " + streakNow()), t().streak)), recap, again],
+    screen([Guide.says(passed ? lines().done : Guide.one(lines().bad), passed ? "happy" : "sad", "stack"), h("h1", {}, t().done), checkNote, kept ? h("p", { class: "kept" }, kept) : null, froze ? h("p", { class: "bubble" }, t().frozeUsed(froze)) : null, h("div", { class: "scores" }, h("div", { class: "score" }, h("b", {}, "+" + xp), "XP"), h("div", { class: "score" }, h("b", {}, pct + "%"), t().accuracy), h("div", { class: "score" }, h("b", {}, "🔥 " + streakNow()), t().streak)), recap, again, onPaper(run)],
       step && passed ? h("div", { class: "finishnav" }, after(step), nextLes ? btn(t().nextLesson, () => openLesson(nextLes), "btn link") : null) : nextLes ? h("div", { class: "row2" }, btn(t().toPath, leave, "btn"), mainBtn(t().nextLesson, () => openLesson(nextLes))) : mainBtn(t().cont, leave));
     if (pct >= 60) confetti();
     chime("done");
+  }
+
+  /* After a lesson with new letters: the same ones on paper, and out loud. */
+  function onPaper(r) {
+    const mine = [...new Set((r.items || []).filter((it) => L().alphabet.letterKinds.includes(it.kind) && (it.c || it.a)).map((it) => (it.c || it.a).ch))], all = (window.SHEETS[course] || { all: [] }).all;
+    const list = mine.map((ch) => all.find((x) => x[0] === ch)).filter(Boolean);
+    return r.lessonId && trackOf(r.lessonId) && list.length ? h("div", { class: "row center" }, h("a", { class: "btn", href: "#/sheets/trace/" + encodeURIComponent(list.join(".")) }, "🖨️ " + t().sh.lessonLink), h("a", { class: "btn", href: "#/drills/mouth/" + encodeURIComponent(L().ownScript ? mine[0] : mine[0].toLowerCase()) }, "🗣️ " + t().dr.lessonLink)) : null;
   }
 
   /* One line per item for the end-of-lesson recap. */
@@ -1146,6 +1156,7 @@
   function alphabetArea() {
     const A = L().alphabet, go = (kinds) => () => startRun(session(kinds, undefined, 12, true));
     return h("div", { class: "area" }, h("div", { class: "col pad" }, h("h1", {}, t().letters), h("p", {}, A.intro),
+      h("div", { class: "bigcards" }, window.SHEETS[course] ? sheets.card() : null, window.DRILLS[course] ? drills.card() : null),
       h("div", { class: "options" }, h("a", { class: "opt link", href: "#/chart" }, A.all), A.checker ? h("a", { class: "opt link", href: "#/tones" }, "🎵 " + t().checker) : null,
         btn(A.letters, go(A.letterKinds), "opt"), btn(A.reading, go(["read"]), "opt"))), home(true));
   }
@@ -1165,22 +1176,6 @@
     input.addEventListener("input", show);
     return h("div", { class: "col pad" }, h("p", {}, h("a", { href: "#/letters" }, "← " + t().letters)), h("h1", {}, t().checker), h("p", {}, "Type one Thai syllable to see how its tone is worked out. Irregular spellings are not covered."), input, out);
   }
-  function writeView(ch) {
-    const size = 320;
-    const cv = h("canvas", { width: size, height: size, "aria-label": "Writing practice for " + ch });
-    const ctx = cv.getContext("2d");
-    const guide = () => { ctx.clearRect(0, 0, size, size); ctx.fillStyle = "rgba(130,130,150,.3)"; ctx.font = '220px "Sarabun","Noto Sans Thai","Leelawadee UI",sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(ch, size / 2, size / 2); };
-    let drawing = false;
-    const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * size / r.width, (e.clientY - r.top) * size / r.height]; };
-    cv.addEventListener("pointerdown", (e) => { drawing = true; cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.moveTo(...at(e)); });
-    cv.addEventListener("pointermove", (e) => { if (!drawing) return; ctx.lineTo(...at(e)); ctx.strokeStyle = "#a07c20"; ctx.lineWidth = 9; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke(); });
-    for (const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, () => { drawing = false; });
-    guide();
-    return h("div", { class: "col pad" }, h("p", {}, h("a", { href: "#/chart" }, "← " + t().letters)), h("h1", {}, t().trace + ": " + ch),
-      h("p", {}, L().alphabet.trace),
-      cv, h("div", { class: "row" }, btn(t().clear, guide)));
-  }
-
   /* Sign in, register, or recover an account; or who is signed in. */
   function signInBox() {
     const box = h("div", { class: "col signin" }), msg = h("p", { role: "alert" });
@@ -1279,7 +1274,7 @@
   function route() {
     if (run && !run.over) { save(); if (run.lessonId) tally("left"); } /* left with the browser's Back button */
     hush();
-    studio.leaveScreen(); workshop.leave(); tales.leave(); checkup.leave(); exams.leave(); sweep();
+    studio.leaveScreen(); workshop.leave(); tales.leave(); checkup.leave(); exams.leave(); sheets.leave(); drills.leave(); sweep();
     run = null;
     const [, name = "", raw, more] = location.hash.split("/"), arg = decode(raw);
     if (course) weeklyFreeze();
@@ -1293,8 +1288,8 @@
     }
     const pages = { words: () => studio.words(), word: () => studio.word(arg), speak: () => studio.studio(arg), talks: () => studio.talks(arg), hear: () => studio.hear(arg), sound: () => studio.soundPage(), check: () => workshop.check(), record: () => workshop.record(), listen: () => studio.listen(), phrases: () => studio.phrases(), tale: () => tales.tale(arg), speed: () => tales.speed(), test: () => checkup.test(), exam: () => exams.page(arg, decode(more)), progress: () => { const v = studio.progress(), past = checkup.table(); if (past) v.append(h("h2", {}, t().testPast), past); return v; }, place: () => studio.place() };
     const view = Object.hasOwn(pages, name) ? pages[name]() : name === "goal" ? goalView() : name === "cert" ? certView(arg) : name === "read" ? readingRoom() : name === "practice" || name === "practise" || name === "review" ? practiceView() : name === "ai" ? (arg && arg.startsWith("mission-") && LabAI.ready() ? ai.mission(arg.slice(8)) : arg === "write" && LabAI.ready() ? ai.write() : arg && arg.startsWith("talk-") && ai.scenes.includes(arg.slice(5)) && LabAI.ready() ? ai.talk(arg.slice(5)) : ai.menu()) : name === "letters" ? alphabetArea() : name === "chart" ? lettersView() : name === "tones" && L().alphabet.checker ? analyzerView()
-      : name === "write" && arg ? writeView(arg.slice(0, 1)) : name === "me" ? accountView() : home();
-    const tab = ["review", "practise", "read", "speak", "talks", "hear", "listen", "phrases", "tale", "speed", "test", "exam"].includes(name) ? "practice" : name === "word" || name === "words" ? "words" : name === "progress" ? name : ["practice", "ai", "letters", "me"].includes(name) ? name : name === "check" || name === "record" || name === "sound" ? "me" : name === "write" || name === "tones" || name === "chart" ? "letters" : "";
+      : name === "write" && arg && window.SHEETS[course] ? sheets.write(arg.slice(0, 1)) : name === "sheets" && window.SHEETS[course] ? (arg ? sheets.sheet(arg, decode(more)) : sheets.shelf()) : name === "drills" && window.DRILLS[course] ? (arg ? drills.view(arg, decode(more)) : drills.menu()) : name === "me" ? accountView() : home();
+    const tab = ["review", "practise", "read", "speak", "talks", "hear", "listen", "phrases", "tale", "speed", "test", "exam"].includes(name) ? "practice" : name === "word" || name === "words" ? "words" : name === "progress" ? name : ["practice", "ai", "letters", "me"].includes(name) ? name : name === "check" || name === "record" || name === "sound" ? "me" : ["write", "tones", "chart", "sheets", "drills"].includes(name) ? "letters" : "";
     setBg(pageSlot(tab));
     app.replaceChildren(view);
     chrome(tab);

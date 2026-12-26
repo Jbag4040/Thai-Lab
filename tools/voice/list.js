@@ -25,6 +25,8 @@ for (const e of globalThis.SERIES) for (const l of e.lines) { const x = Langs.ge
  * not teach: a phrase with one of those in it is left whole here, and make_voice.py divides it. */
 const phrase = (p) => { const w = Reader.thai(p).filter((x) => !x.sep); return w.every((x) => x.w) ? w.map((x) => x.t) : [p]; };
 for (const [who, text] of globalThis.Exams.spoken("th")) add(text, null, "exam", who, VoiceKey.clean(text).replace(/ ๆ/g, "ๆ").split(" ").flatMap((p, i) => [...(i ? [","] : []), ...phrase(p)]));
+/* The sound drills of the alphabet area (js/data/drills.js). */
+for (const x of globalThis.DRILLS.th.spoken()) for (const v of x.v) add(x.say, x.rom, x.words ? "sent" : "word", v, x.words);
 /* Numbers are spoken as up to four joined pieces: ten thousands, thousands, hundreds, and the last two digits. */
 const addNumber = (n) => { const x = Langs.get("th").number(n); add(x.say, x.text, "number"); };
 for (let n = 1; n < 100; n++) addNumber(n);

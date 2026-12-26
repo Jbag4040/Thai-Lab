@@ -68,15 +68,19 @@
   /* ── the microphone ── */
   const SENSE = { low: 0.5, normal: 1, high: 2.5 };
   const sense = () => SENSE[get().mic] || 1;
-  let ctx = null, stream = null;
+  let ctx = null, stream = null, plain = false;
   const phone = () => g.matchMedia && g.matchMedia("(pointer: coarse)").matches;
   /* Safari hands over a far quieter signal when its own voice processing is off. */
   const safari = () => /^((?!chrome|chromium|android|crios|edg).)*safari/i.test(navigator.userAgent);
-  async function open() {
+  /** `even`: false for a recording that will be measured. The browser's own volume control turns a breath before a word up
+   * until it is as loud as the word. */
+  async function open(even = true) {
+    if (stream && plain === even) close();
+    plain = !even;
     if (!navigator.mediaDevices || !g.MediaRecorder) throw new Error("none");
     ctx = ctx || new (g.AudioContext || g.webkitAudioContext)();
     if (ctx.state !== "running") await ctx.resume();
-    if (!stream || !stream.active) stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: safari(), noiseSuppression: false, autoGainControl: true } });
+    if (!stream || !stream.active) stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: safari(), noiseSuppression: false, autoGainControl: even } });
     return stream;
   }
   if (g.Device) g.Device.onReturn(() => { if (ctx && !stream && ctx.state !== "running") { ctx.close().catch(() => {}); ctx = null; } });
@@ -86,8 +90,8 @@
   const meter = (rms) => Math.round(Math.max(0, Math.min(100, (20 * Math.log10(rms + 1e-6) + 62) * 2.2)));
   /** Record one thing said. Waits up to `patience` seconds for the voice to begin, then goes on until it has stopped,
    * or for `max` seconds. live(pitches so far, level 0 to 100). ready() is called when it is really listening. */
-  async function record(max, { live, ready, patience = 5 } = {}) {
-    const s = await open(), node = ctx.createMediaStreamSource(s), an = ctx.createAnalyser();
+  async function record(max, { live, ready, patience = 5, even = true } = {}) {
+    const s = await open(even), node = ctx.createMediaStreamSource(s), an = ctx.createAnalyser();
     an.fftSize = 2048; node.connect(an);
     const rec = new MediaRecorder(s), bits = [], buf = new Float32Array(2048), seen = [], rooms = [];
     rec.ondataavailable = (e) => bits.push(e.data);
@@ -114,7 +118,7 @@
     rec.stop(); await over; node.disconnect();
     if (phone()) close(); /* with the microphone open, phones play everything through the quiet earpiece */
     const a = await ctx.decodeAudioData(await new Blob(bits, { type: rec.mimeType || "audio/webm" }).arrayBuffer()), x = a.getChannelData(0);
-    return { url: URL.createObjectURL(new Blob([wav(level(x, a.sampleRate, Math.max(100, get().voice)), a.sampleRate)], { type: "audio/wav" })), list: g.Tones.track(x, a.sampleRate, sense()), level: meter(top) };
+    return { url: URL.createObjectURL(new Blob([wav(level(x, a.sampleRate, Math.max(100, get().voice)), a.sampleRate)], { type: "audio/wav" })), list: g.Tones.track(x, a.sampleRate, sense()), level: meter(top), samples: x, rate: a.sampleRate };
   }
   /** From "voice or not" at even steps: how long was spoken, and the longest pause between two stretches of speech.
    * Gaps under a third of a second are part of speaking. */

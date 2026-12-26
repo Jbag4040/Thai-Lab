@@ -70,7 +70,7 @@ const story = lessons.find((l) => l.kind === "story");
 ok(Math.abs(Reader.coverage(L.split(story.read.text), new Set(["tengo", "un", "gato"]), L.counts) - 3 / 7) < 1e-9, "how much of a story is known");
 
 /* The engine names no language. */
-for (const f of ["path", "quiz", "studio", "resume", "memory", "sync", "tales", "checkup"]) {
+for (const f of ["path", "quiz", "studio", "resume", "memory", "sync", "tales", "checkup", "exam", "exams", "hand", "sheets", "sheetviews", "drills", "phones", "mouth"]) {
   const file = path.join(root, "js", f + ".js"); if (!fs.existsSync(file)) continue;
   const code = fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/h\("th"/g, ""); /* a table heading */
   ok(!/[\u0E00-\u0E7F]|"th"|"en"|\bThai\./.test(code), `js/${f}.js names a language`);

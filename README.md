@@ -41,7 +41,7 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
 - **Spoken missions** with the AI tutor (`js/data/missions.js`): ten situations with three things to get done out loud.
 - **A check-up** (`js/checkup.js`) at the start, after 30 and after 90 days: words known, listening, writing from memory.
 - **A speed round**: one minute with words already known.
-- **A voice on every device**: 4,921 Thai clips (`audio/th/`) and 5,232 American English ones (`audio/en/`), with four
+- **A voice on every device**: 5,478 Thai clips (`audio/th/`) and 5,537 American English ones (`audio/en/`), with four
   voices each for ear training.
 - **The melody line** (`js/tones.js`). Every Thai word is drawn as its tune, one shape and color for each tone.
 - **Word stress** for the English course: every longer word shows which syllable is strong, and the ear training asks.
@@ -51,7 +51,8 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
   **hands-free listening**; a **phrasebook** with a full-screen view
   to show someone; a **word list** with search, strength, example sentences and the reason for each tone.
 - **Answers that teach.** After the second try, a wrong choice shows what that word means, beside the right one, with both to hear.
-- **Reading room** with tap-a-word meanings and read-along sound. **Alphabet area** with letters, tracing and tone rules.
+- **Reading room** with tap-a-word meanings and read-along sound. **Alphabet area** with letter lessons and tone rules.
+- **Writing sheets and sound drills** for both alphabets, [described below](#writing-sheets-and-sound-drills).
 - **Find my level**, a three-minute check that lets people skip ahead. **Progress** page. Works offline once opened,
   and can be installed like an app (`sw.js`, `manifest.webmanifest`).
 - **An app on an iPhone** without the App Store: open the site in Safari, Share, Add to Home Screen, Open as Web App on.
@@ -60,6 +61,33 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
   works around: no sound after reopening (WebKit 291892, 295518) and a microphone that reports nothing (321436).
 - **AI tab** (signed-in users): spoken missions, free chat, writing correction, fresh drills, and "Why?" on answers.
 - Unfinished lessons are kept and synced (`js/resume.js`); streak freezes; a daily reminder as a calendar file.
+
+## Writing sheets and sound drills
+
+| A sheet to print | Writing on the screen | What the mouth does |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/sheet.png" width="260" alt="A printed page: Thai letters with numbered arrows, then dotted, then only a starting dot, then empty lines"> | <img src="docs/screenshots/write.png" width="200" alt="The letter ก with arrows along the path of the pen"> | <img src="docs/screenshots/mouth.png" width="200" alt="A side view of the mouth making the sound of ก, with the steps in words"> |
+
+Both are on the Alphabet page, for Thai and for English.
+
+**Writing sheets** (`#/sheets`): 18 kinds for Thai and 19 for English, on Letter or A4 paper, in three sizes, for any set of letters, the letters
+learned so far, or the ones a learner keeps missing.
+
+- *Learn the letters*: trace with numbered arrows and less help each time; one letter on a page; look, cover, write, check;
+  look-alike letters; what comes next; Thai vowel and tone marks.
+- *Write words*: words, families of words (English), numbers, sentences, and a learner's own words.
+- *Test*: find the letter, match, write from memory, and a dictation that the app reads aloud (a code on the page says which one).
+- *Keep*: cards to cut out, a wall chart, a progress list, and lined paper.
+- **Workbooks**: everything in one PDF, 102 pages for Thai and 84 for English on Letter paper (98 and 78 on A4).
+
+**On the screen** (`#/write/ก`): watch the letter being written, then draw it with arrows, with dots, or from memory. The app
+checks where the pen started, which way it went and what is missing.
+
+**Sound drills** (`#/drills`), 14 for each language: say the alphabet, the vowel map, how the mouth makes each sound, spelling
+aloud, syllable ladders, five tones (Thai) or voice on and off (English), endings, two letters together, sounds that get mixed up, the puff of
+air, short and long, a one-minute rush, tongue twisters, and one with nothing to look at. In all but the listening games you can record yourself and
+compare. Where a microphone can measure something, it does: tones, the puff of air in thousandths of a second, length, buzz in
+the throat, and the hiss at the end of "rice". Recordings stay on the device.
 
 ## Practice exams
 
@@ -112,6 +140,9 @@ building and rewriting are made for how Thai works.
 | Training the ear on several voices works, for tones as much as for vowels, and most of the gain lasts [9]; several voices help a little more than one with speakers never heard before [10] | Tone and sound training in four voices |
 | Seeing your own pitch beside a model: one study of 44 beginners found clear gains [11], a small one of 16 found none [12] | The voice studio offers it beside listening, never as a grade |
 | Speaking along with a recording can help fluency and rhythm; for single sounds the evidence is unclear [13] | "Say it along" on every word, and hands-free listening that leaves time to answer |
+| Numbered arrows, then covering the letter and writing it from memory, helped beginning writers more than either alone [15] | Every sheet starts with arrows and ends with an empty line; "Look, cover, write, check" |
+| Adults learned the letters of a new script faster by writing them by hand than by typing or looking [16] | Sheets to print, and a writing page that follows the pen |
+| Seeing many different shapes of a symbol helps children recognize it [17] | "Find the letter" shows each one in several typefaces |
 | In Duolingo's own experiment, asking for one lesson a day instead of the full daily goal kept more people learning [14] | One session keeps the streak |
 
 **How far this goes.** Most of these studies are about learners of English, or of Mandarin tones, often in classrooms. They
@@ -134,6 +165,9 @@ Thai voices are also one computer voice changed four ways, not the real speakers
 12. Cheng, C. (2017). *Can visual feedback improve English speakers' Mandarin tone production?* Boston University. [open.bu.edu](https://open.bu.edu/items/abd739eb-7dd7-420d-bb61-48d7e7e8e003)
 13. Whitworth, B. N. (2024). *Shadowing for pronunciation: A systematic review* (44 studies) [Master's dissertation, University of Oxford]. [ora.ox.ac.uk](https://ora.ox.ac.uk/objects/uuid:3104cae1-3a6b-400a-b173-de44384238d2)
 14. Yu, A. (2020, November 19). *Improving the streak*. Duolingo Blog. [blog.duolingo.com](https://blog.duolingo.com/improving-the-streak). A company's report on its own app, not a reviewed study.
+15. Berninger, V. W., Vaughan, K. B., Abbott, R. D., Abbott, S. P., Rogan, L. W., Brooks, A., Reed, E., & Graham, S. (1997). Treatment of handwriting problems in beginning writers: Transfer from handwriting to composition. *Journal of Educational Psychology, 89*(4), 652–666. [doi.org/10.1037/0022-0663.89.4.652](https://doi.org/10.1037/0022-0663.89.4.652)
+16. Wiley, R. W., & Rapp, B. (2021). The effects of handwriting experience on literacy learning. *Psychological Science, 32*(7), 1086–1103. [doi.org/10.1177/0956797621993111](https://doi.org/10.1177/0956797621993111)
+17. Li, J. X., & James, K. H. (2016). Handwriting generates variable visual output to facilitate symbol learning. *Journal of Experimental Psychology: General, 145*(3), 298–313. [doi.org/10.1037/xge0000134](https://doi.org/10.1037/xge0000134)
 
 The questions the design set out to answer are in [docs/design-brief.md](docs/design-brief.md).
 
@@ -197,6 +231,17 @@ lines. That file reads and marks them, `js/exam.js` shows them, and `tests/examt
 exam and that every question can be answered. The practice for them is `js/data/train-a1.js` to `train-b2.js`, in the same format;
 `tests/covertest.js` checks that lessons and practice cover each exam. A paper being taken stays in the browser; only the best points for each skill are synced.
 
+## Letters, sheets and drills
+
+`js/data/strokes.js` holds the path of the pen for every letter. `tools/letters/make_strokes.py` makes it: the Thai letters are the middle
+lines of IBM Plex Sans Thai Looped, with the order and direction of the strokes written by hand; the English ones are drawn in
+`english_letters.py`. `js/hand.js` puts letters and marks together and checks a learner's strokes, `js/sheets.js` draws the pages,
+`js/sheetviews.js` shows them, and `js/data/sheets.js` says which letters and words go on them. After a change to any of these, make the
+workbooks again with `python tools/letters/make_workbooks.py`.
+
+The drills are `js/data/drills.js` (what is said), `js/drills.js` (the pages), `js/phones.js` (what is measured) and `js/mouth.js` (the drawings
+of the mouth). `tests/phonetest.js` runs the measurements over the course's own clips; they are right for 99 of 104.
+
 ## Pictures
 
 `js/scenes.js` draws 128 illustrated scenes of Thailand, each in four lights, in a travel-poster style
@@ -258,6 +303,10 @@ saves nothing. "Labs" in the top bar (on a phone: first screen and Me tab) goes 
 - **Speech checks use the browser's own speech service**, which may send the recording to Google or Apple. The app says so.
 - **Listening questions and other new texts** (`js/data/listenq.js`, `bank7.js`, `bank8.js` to `bank10.js`, `grammar3.js`, `extra.js`, `series.js`) need the native-speaker review too.
 - **The practice exams and the practice for them** (`js/data/exam-*.js`, `train-*.js`) need it most of all: their answers have to be beyond doubt.
+- **The letters' strokes, the sheets and the drills** (`js/data/strokes.js`, `sheets.js`, `drills.js`, `js/i18n5.js`) have not been checked by a teacher of
+  Thai. The usual rule is followed: start at the head; ก and ธ have none and start at the bottom left and on the left side.
+- **What the drills measure is an estimate**, tried on the course's clips through a pretend microphone and not on people. A noisy room or a poor
+  microphone will make it wrong more often.
 - **`index.html` has a content policy** that names every server the page may contact. A new one must be added there.
 - **The voice studio estimates.** It hears the right tone in 94% of the course's own clips when it knows the speaker's
   usual pitch; real rooms and real learners will do less well. It judges tone, not consonants or vowels.
