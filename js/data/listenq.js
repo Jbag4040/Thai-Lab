@@ -6,6 +6,36 @@
   "use strict";
   const T = (t) => new Map(t.trim().split("\n").map((l) => { const [id, q, ...a] = l.split("|").map((x) => x.trim()); return [id, { q, a }]; }));
   g.LISTENQ = { th: T(`
+signs1.0|What does the sign say?|Smoking is not allowed|The pool is closed|No shoes in the hotel
+signs1.1|How does the man pay?|In cash|By card|He does not pay
+about1.0|Who is Ton?|A new student|A teacher|A musician
+about1.1|What did the man get twice?|An umbrella|A bag|A cake
+trip2.0|Why does the man prefer camping?|The view is beautiful|It is cheaper|He likes insects
+trip2.1|Why don't they take the stairs?|A bag is too heavy|They are closed|They have lots of time
+past2.0|What went wrong before the party?|The cake burned|Nobody came|The bakery was closed
+past2.1|Who had the phone?|A new friend|A thief|The man's sister
+course4.0|Whose equipment will the woman use?|The club's|Her own|Her friend's
+course4.1|When will the man not be at home?|At noon|In the morning|In the evening
+mind4.0|What was good about the movie?|The music|The story|The actors
+mind4.1|What is the woman's advice?|To practice|To stay at home|To speak faster
+world4.0|Why do they have to wait?|It is windy|The park is closed|The child is too young
+world4.1|What does the woman study?|Sleep|Languages|Animals
+people5.0|Why hasn't the man told his boss?|He did not want to bother him|He likes the work|His boss is away
+people5.1|What will the woman do about the criticism?|Correct her story|Ignore it|Write a new story
+career5.0|Why did the man quit?|He was bored|He was paid badly|He was ill
+career5.1|What does success mean to the woman now?|Helping other people|Being a manager|Retiring early
+argue5.0|What solution does the man suggest?|Two days a week in the office|Always working from home|Shorter trips
+argue5.1|What does the man think cities need more?|Parks|Roads|Offices
+city5.0|Who is not happy about the otters?|People who keep fish|The city council|The factory
+city5.1|What does the woman miss?|The silence|Her car|Her family
+letter5.0|What does the man want?|His money back|A new TV|A visit from a technician
+letter5.1|What is the woman worried about?|Not being polite|Not getting an answer|Writing too much
+story5.0|Where did they meet?|On the wrong train|At a party|At work
+story5.1|What has the man done with his grandmother's stories?|He has recorded them|He has sold them|He has forgotten them
+health5.0|What will the woman have an operation on?|Her knee|Her arm|Her back
+health5.1|What does the man think boredom is good for?|It makes children think|It helps them sleep|It is not good for anything
+links5.0|Why might the man stay?|He has not found a better place|The rent has gone down|He has a large room
+links5.1|What does the woman decide to do?|Talk to one person at a time|Leave the city|Become more patient
 hello.0|What are the two people doing?|Greeting each other|Buying something|Making an appointment
 hello.1|What do we learn about the man?|He is from Chiang Mai|He is a doctor|He is late
 people.0|Who is with Ton?|His younger sibling|His father|His teacher
@@ -158,6 +188,36 @@ tale.23|Who took the ring?|A bird|The cat|A customer
 tale.24|Where do they look for the ring?|In the forest|At the market|In the shop
 tale.25|Where does Ton ask Mali to marry him?|Up in a tree|In the shop|By the lake
 tale.26|Where is the ring in the end?|On the cat's tail|In the curry|In the bank`), en: T(`
+signs1.0|ป้ายบอกว่าอะไร|ห้ามสูบบุหรี่|สระว่ายน้ำปิด|ห้ามใส่รองเท้าในโรงแรม
+signs1.1|ผู้ชายจ่ายเงินยังไง|เงินสด|บัตร|ไม่ได้จ่าย
+about1.0|ต้นเป็นใคร|นักเรียนใหม่|ครู|นักดนตรี
+about1.1|ผู้ชายได้อะไรซ้ำกันสองชิ้น|ร่ม|กระเป๋า|เค้ก
+trip2.0|ทำไมผู้ชายชอบกางเต็นท์มากกว่า|วิวสวย|ถูกกว่า|ชอบแมลง
+trip2.1|ทำไมเขาไม่ใช้บันได|กระเป๋าหนักเกินไป|บันไดปิด|มีเวลาเยอะ
+past2.0|ก่อนงานเลี้ยงเกิดปัญหาอะไร|เค้กไหม้|ไม่มีใครมา|ร้านขนมปังปิด
+past2.1|โทรศัพท์อยู่ที่ใคร|เพื่อนใหม่|ขโมย|น้องสาวของผู้ชาย
+course4.0|ผู้หญิงจะใช้อุปกรณ์ของใคร|ของชมรม|ของตัวเอง|ของเพื่อน
+course4.1|ผู้ชายไม่อยู่บ้านตอนไหน|ตอนเที่ยง|ตอนเช้า|ตอนเย็น
+mind4.0|หนังเรื่องนั้นดีตรงไหน|เพลง|เนื้อเรื่อง|นักแสดง
+mind4.1|ผู้หญิงแนะนำอะไร|ให้ฝึกพูด|ให้อยู่บ้าน|ให้พูดเร็วขึ้น
+world4.0|ทำไมต้องรอ|ลมแรง|อุทยานปิด|เด็กอายุน้อยเกินไป
+world4.1|ผู้หญิงศึกษาเรื่องอะไร|การนอน|ภาษา|สัตว์
+people5.0|ทำไมผู้ชายยังไม่บอกหัวหน้า|ไม่อยากรบกวน|ชอบงานนี้|หัวหน้าไม่อยู่
+people5.1|ผู้หญิงจะทำยังไงกับคำวิจารณ์|แก้ไขเรื่อง|ไม่สนใจ|เขียนเรื่องใหม่
+career5.0|ทำไมผู้ชายลาออก|เบื่อ|เงินเดือนน้อย|ป่วย
+career5.1|ตอนนี้ความสำเร็จของผู้หญิงคืออะไร|ได้ช่วยคนอื่น|เป็นผู้จัดการ|เกษียณเร็ว
+argue5.0|ผู้ชายเสนอวิธีแก้อะไร|เข้าสำนักงานสัปดาห์ละสองวัน|ทำงานที่บ้านตลอด|เดินทางสั้นลง
+argue5.1|ผู้ชายคิดว่าเมืองควรมีอะไรมากกว่า|สวน|ถนน|สำนักงาน
+city5.0|ใครไม่ดีใจที่นากกลับมา|คนเลี้ยงปลา|เทศบาล|โรงงาน
+city5.1|ผู้หญิงคิดถึงอะไร|ความเงียบ|รถ|ครอบครัว
+letter5.0|ผู้ชายต้องการอะไร|เงินคืน|ทีวีเครื่องใหม่|ให้ช่างมาดู
+letter5.1|ผู้หญิงกังวลเรื่องอะไร|กลัวไม่สุภาพ|กลัวไม่ได้คำตอบ|เขียนยาวเกินไป
+story5.0|สองคนนี้เจอกันที่ไหน|บนรถไฟผิดขบวน|ในงานเลี้ยง|ที่ทำงาน
+story5.1|ผู้ชายทำอะไรกับเรื่องของยาย|อัดเสียงไว้|ขายไปแล้ว|ลืมหมดแล้ว
+health5.0|ผู้หญิงต้องผ่าตัดอะไร|เข่า|แขน|หลัง
+health5.1|ผู้ชายคิดว่าความเบื่อดียังไง|ทำให้เด็กคิดเอง|ช่วยให้หลับ|ไม่มีข้อดี
+links5.0|ทำไมผู้ชายอาจจะไม่ย้าย|ยังไม่เจอที่ดีกว่า|ค่าเช่าลดลง|ห้องกว้าง
+links5.1|ผู้หญิงตัดสินใจทำอะไร|คุยกับคนทีละคน|ออกจากเมือง|ใจเย็นขึ้น
 hello.0|สองคนนี้กำลังทำอะไร|ทักทายกัน|ซื้อของ|นัดหมาย
 hello.1|เรารู้อะไรเกี่ยวกับผู้ชาย|มาจากเชียงใหม่|เป็นหมอ|มาสาย
 people.0|ใครอยู่กับต้น|น้อง|พ่อ|ครู

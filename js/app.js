@@ -29,7 +29,13 @@
     TSync.points(st);
     st.mem = Memory.adopt(st.mem || {}, st.weak); st.weak = {}; st.log = st.log || {};
     delete st.voiceHz; /* the learner's pitch stays in this browser (see pitch) and is no part of the progress */
+    /* Words can move to an earlier section, and a lesson that loses all of its words goes away. If it was done, the
+     * lesson its last words joined is done too. */
+    const there = new Set(Langs.ids().flatMap((c) => PATH[c].flatMap((s) => s.lessons.map((l) => c + "." + l.id)))), left = new Map();
+    for (const k of Object.keys(st.best)) { const m = /^(.+-w)\d+$/.exec(k); if (m && !there.has(k)) left.set(m[1], st.best[k]); }
     for (const c of Langs.ids()) for (const s of PATH[c]) for (const l of s.lessons) {
+      const m = left.size && !l.fresh && /^(.+-w)\d+$/.exec(c + "." + l.id), was = m && left.get(m[1]);
+      if (was && !st.best[c + "." + l.id] && l.items.every((it) => it.kind === "word")) st.best[c + "." + l.id] = { pct: was.pct, at: was.at };
       /* Lessons on little words and on words again are newer than the rest: for a section finished without them, what
        * they hold goes straight on the schedule instead of calling the learner back. */
       const late = l.useful || l.added;
@@ -435,7 +441,11 @@
   const paperKey = (k) => `thailab.exam.${owner || "guest"}.${k}`;
   function dropPapers() { try { for (const k of Object.keys(localStorage)) if (k.startsWith(paperKey(""))) localStorage.removeItem(k); } catch (e) { /* private mode */ } }
   const exams = window.examViews(Object.assign({}, shared, { store: { read: (k) => read(paperKey(course + "." + k)), write: (k, v) => write(paperKey(course + "." + k), v) }, redraw: () => route(), tell: (s) => tell(s),
-    name: (v) => { if (v !== undefined) { state.settings.name = v; save(); } return state.settings.name || LabAccount.user() || ""; }, levels: () => PATH.levels[course].levels.map((l) => l.id) }));
+    name: (v) => { if (v !== undefined) { state.settings.name = v; save(); } return state.settings.name || LabAccount.user() || ""; }, 
+    /* Training for an exam is a lesson like any other: it is kept, counts for the day and leads on to the next. */
+    pass: (l, pct) => { const k = course + "." + l.id; if (!state.best[k] || pct > state.best[k].pct) state.best[k] = { pct, at: Date.now() }; did("learn"); reward(10 + Math.round(pct / 10)); },
+    onward: (l) => { const n = beside(l.id, 1); return n ? mainBtn(t().nextLesson, () => openLesson(n)) : mainBtn(t().toPath, () => goTo("#/")); },
+    toLearn: (level) => PATH[course].filter((s) => s.level === level).flatMap((s) => s.lessons).filter((l) => PATH.core(l) && l.kind !== "checkpoint" && !done(l.id)) }));
   const tales = window.taleViews(shared), checkup = window.checkupViews(shared);
   const workshop = window.workshopViews({ h, btn, main: (label, fn) => mainBtn(label, fn), t, course: () => course, rom, L: () => L() });
   /* A row of choices, one of them on. */
@@ -503,7 +513,7 @@
     const d0 = new Date(), monday = (d0.getDay() + 6) % 7;
     const week = h("div", { class: "weekrow" }, t().days.map((name, i) => { const xp = (state.log[today(monday - i)] || [0])[0]; return h("div", { class: (i === monday ? "now" : "") + (xp ? " did" : "") + (i > monday ? " later" : "") }, h("i", {}, xp ? "✓" : ""), h("small", {}, name)); }));
     /* From the section being worked on, so it is a word the learner can use this week. */
-    const here = PATH[course].find((s) => !s.abc && !s.review && s.lessons.some((l) => PATH.core(l) && !done(l.id))) || PATH[course][0];
+    const up = nextUp(false), here = PATH[course].find((s) => s.lessons.includes(up)) || PATH[course][0];
     const words = [...new Set(here.lessons.flatMap((l) => l.items))].filter((it) => it.kind === "word" && !L().little(it.w)), w = words[(Memory.day() * 7) % words.length];
     return h("aside", { class: "side" }, h("section", {}, h("h3", {}, t().week), week),
       h("section", {}, h("h3", {}, t().memory), studio.memoryBar(), Object.keys(state.mem).some((k) => k.startsWith(course + ".")) ? [h("h4", {}, t().coming), studio.comingBack()] : null, h("a", { href: "#/progress" }, t().seeProgress)),
@@ -677,8 +687,12 @@
     const all = lessonsIn(trackOf(id)), at = all.findIndex((l) => l.id === id);
     for (let i = at + by; i >= 0 && i < all.length; i += by) if (PATH.core(all[i])) return all[i];
   }
-  /* The lesson to do next: extra practice is never the next lesson. */
-  const nextUp = (abc) => lessonsIn(abc).find((l) => PATH.core(l) && !done(l.id));
+  /* The lesson to do next: extra practice is never the next lesson. Someone who was past a place when lessons were
+   * added there (`fresh`) goes on from where they were, and meets the new ones at the end or from the exam's page. */
+  const nextUp = (abc) => {
+    const all = lessonsIn(abc).filter(PATH.core), far = all.reduce((n, l, i) => (!l.fresh && done(l.id) ? i : n), -1);
+    return all.find((l, i) => !done(l.id) && !(l.fresh && i < far)) || all.find((l) => !done(l.id));
+  };
   /* Open: finished, begun, next in line, or earlier than something already finished. Extra practice opens with the
    * first finished lesson of its section. */
   const isLocked = (l) => {
@@ -700,6 +714,7 @@
     const all = lessonsIn(trackOf(l.id)), older = [...new Set(all.slice(0, all.findIndex((x) => x.id === l.id)).flatMap((x) => x.items))].filter((it) => it.kind !== "sent" && !l.items.includes(it));
     const pic = setBg(lessons().indexOf(l));
     if (l.kind === "story") return story(l, pic);
+    if (l.kind === "train") { app.replaceChildren(exams.train(l)); return chrome(""); }
     /* Unfinished: carry on from the same step, or start over. */
     const old = partOf(l.id), back = old && Resume.unpack(old, l, pic, Quiz, !!voice());
     if (back) {

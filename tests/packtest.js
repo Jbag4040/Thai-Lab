@@ -18,7 +18,13 @@ assert.deepStrictEqual(Pack.open({ xp: 3, best: { "th.a": { pct: 1 } } }), { xp:
 assert.strictEqual(Pack.open(null), null);
 assert.deepStrictEqual(Pack.open(Pack.close({ xp: 1 })), { xp: 1, best: {}, mem: {}, log: {} });
 /* Something from a newer version comes back out as it went in, and is not lost on the way through an older one. */
-{ const p = { v: 1, best: "zzzzzz2s1a00", mem: "yyyyyy00a1e1a00130", log: "" }, s = Pack.open({ xp: 1, p }), again = Pack.close(TSync.mergeState({ best: {}, mem: {}, log: {} }, s)); assert.strictEqual(again.p.best, p.best); assert.strictEqual(again.p.mem, p.mem); }
+{ const q = { v: 2, best: "zzzzz4567", mem: "yyyyy456789ABC", log: "" }, s = Pack.open({ xp: 1, q }), again = Pack.close(TSync.mergeState({ best: {}, mem: {}, log: {} }, s)); assert.strictEqual(Pack.close(Pack.open(again)).q.best, again.q.best); assert(again.q.best.length === 9 && again.q.mem.length === 14, "unknown records are carried along"); }
+/* The form used until December 2026 (base 36 under `p`) is still read. */
+{ const p = { v: 1, best: "", mem: "", log: "3aq03c00a009" }, old = (id) => { let a = 0x811c9dc5, b = 0x9e3779b9; for (const ch of id) { const c = ch.charCodeAt(0); a = Math.imul(a ^ c, 0x01000193) >>> 0; b = Math.imul(b ^ c, 0x5bd1e995) >>> 0; } return (((a ^ (b >>> 7)) >>> 0) % 2176782336).toString(36).padStart(6, "0"); };
+  for (const c of ["th", "en"]) for (const l of PATH[c].flatMap((x) => x.lessons)) p.best += old(c + "." + l.id) + "2b" + "0rs" + "0";
+  for (const x of PATH.items.keys()) p.mem += old(x) + "00w" + "1e" + "0rs" + "05" + "3" + "1";
+  const s = Pack.open({ xp: 5, p });
+  assert.strictEqual(Object.keys(s.mem).length, PATH.items.size); assert.deepStrictEqual(s.mem["th.w.ข้าว"], [3.2, 5, 21000, 21005, 3, 1]); assert.deepStrictEqual(s.best["th.hello-w0"], { pct: 83, at: 21000 * 864e5 }); assert(!s.p && Object.keys(s.log).length === 1 && !s.kept, "older form read in full"); }
 /* An older version merges the packed text without reading it and adds its own lists: nothing is lost. */
 { const old = TSync.mergeState({ best: { "th.hello-w1": { pct: 90, at: 0 } }, mem: {}, log: {}, seeded: 1 }, Pack.close({ best: { "th.hello-w0": { pct: 80, at: 0 } }, mem: { "th.w.ข้าว": [3, 5, today, today + 3, 1, 0] } }), true), s = Pack.open(old); assert(s.best["th.hello-w0"] && s.best["th.hello-w1"] && s.mem["th.w.ข้าว"]); }
 { const all = ["th", "en"].flatMap((c) => PATH[c].flatMap((x) => x.lessons.map((l) => c + "." + l.id))); assert.strictEqual(new Set(all.map(Pack.code)).size, all.length, "two lessons with one short name"); }

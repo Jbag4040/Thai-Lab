@@ -48,7 +48,7 @@
         h("div", { class: "exlist" }, levels().map((l) => h("a", { class: "excard", href: "#/exam/" + l }, h("b", { class: "exlevel", "aria-hidden": "true" }, l), h("span", {}, h("b", {}, T().exam(l)), h("small", {}, T().aim[l])), badge(l)))), smallprint());
     }
     function overview(level) {
-      const e = exam(level), r = E.result(level, marksOf(level)), top = !(x.levels() || []).includes(level);
+      const e = exam(level), r = E.result(level, marksOf(level)), top = level === E.LEVELS[E.LEVELS.length - 1];
       const rows = e.papers.map((p) => {
         const a = load(level, p.id), best = E.skillsOf(p).filter((k) => marksOf(level)[k]), go = (label, cls) => h("a", { class: cls || "btn", href: `#/exam/${level}/${p.id}` }, label);
         return h("li", { class: "expaper" }, h("div", {}, h("h3", {}, paperName(p)), h("p", { class: "muted small" }, `${T().mins(p.min)}. ${sizeOf(p)}`),
@@ -56,7 +56,7 @@
           h("div", { class: "row" }, begun(a) ? go(T().resume, "btn-main") : waiting(p, a) ? go(T().mark, "btn-main") : a && a.over ? [go(T().review), btn(T().again, () => { if (confirm(T().againSure)) { keep(level, p.id, null); location.hash = `#/exam/${level}/${p.id}`; } }, "btn")] : go(T().start, "btn-main")));
       });
       return h("div", { class: "col pad wide exam" }, back("#/exam", T().name), h("h1", {}, T().exam(level)), h("p", { class: "lead" }, T().aim[level]), top ? h("p", { class: "want" }, T().above) : null,
-        h("ul", { class: "expapers" }, rows), statement(level, r),
+        h("ul", { class: "expapers" }, rows), statement(level, r), getReady(level),
         h("section", { class: "noprint" }, h("h2", {}, T().how), h("ul", { class: "exrules" }, T().rules.map((k) => h("li", {}, k)), x.plain() && T().script ? h("li", {}, T().script) : null)), smallprint(level));
     }
     function statement(level, r) {
@@ -66,7 +66,7 @@
       return h("section", { class: "exresult" }, h("h2", {}, T().statement), r.all ? h("div", { class: "exwho" }, name, h("p", {}, T().took(level))) : null,
         h("table", {}, h("tbody", {}, r.skills.map((k) => h("tr", {}, h("th", { scope: "row" }, T().skill[k]), h("td", {}, m[k] ? h("span", { class: "exbar" + (m[k][0] >= 60 ? " ok" : ""), "aria-hidden": "true" }, h("i", { style: `width:${m[k][0]}%` })) : null), h("td", { class: "num" }, m[k] ? String(m[k][0]) : "–"))),
           r.all ? h("tr", { class: "sum" }, h("th", { scope: "row" }, T().total), h("td", {}, h("b", {}, T().grade[r.grade])), h("td", { class: "num" }, String(r.total))) : null)),
-        h("p", { class: "muted small" }, [r.all ? T().even : T().needAll(r.skills.length - r.have.length), T().pass + "."].join(" ")), r.all && r.total < 75 ? h("p", { class: "noprint" }, T().weak(T().skill[low])) : null,
+        h("p", { class: "muted small" }, [r.all ? T().even : T().needAll(r.skills.length - r.have.length), T().pass + "."].join(" ")), r.all && r.total < 75 ? h("p", { class: "noprint" }, T().weak(T().skill[low]), " ", h("a", { href: `#/lesson/train-${level}-${low}` }, T().trainFor(T().skill[low]))) : null,
         r.all ? [h("p", { class: "muted small" }, new Date(r.at).toLocaleDateString()), h("p", { class: "muted small onlyprint" }, T().not), h("p", { class: "noprint" }, btn("🖨️ " + t().print, () => g.print(), "btn"))] : null);
     }
 
@@ -328,13 +328,14 @@
         return box;
       };
       const script = (rec) => (over && rec.length ? h("details", { class: "exscript" }, h("summary", {}, T().transcript), btn("🔊 " + t().listen, () => says(rec), "btn"), rec.map((r) => h("p", {}, face(r.t), aid(level, part, r.t), mean(r)))) : null);
+      const player = (rec) => (o.hear && !over && rec.length ? h("p", {}, btn("▶ " + t().play, () => says(rec), "btn")) : null);
       const question = (q, j) => {
         if (part.type === "write") return writing(q, j);
         const hole = /^\(\d+\)$/.test(q.q.t);
         if (typed && hole) return null; /* written, and put right, inside the text */
         const text = !hole && /___/.test(q.q.t) ? h("p", { class: "exask " + L().type, lang: L().id }, q.q.t.split("___")[0], field(q, j), q.q.t.split("___")[1]) : hole ? null : h("p", { class: "exask" }, face(q.q.t), aid(level, part, q.q.t));
         const keyword = q.key ? h("p", { class: "small" }, T().use + ": ", h("b", { class: "exkey", lang: L().id }, q.key)) : null;
-        return h("div", { class: "exq" + (over ? " " + verdict(q, j) : ""), "data-q": id(j) }, h("b", { class: "exnum" }, String(q.n)), h("div", {}, q.text.map((y) => h("div", { class: "exnote" }, h("p", { class: L().type, lang: L().id }, y.t), over ? mean(y) : null)), keyword, text, over && text ? mean({ m: q.q.m.replace("___", "…") }) : null,
+        return h("div", { class: "exq" + (over ? " " + verdict(q, j) : ""), "data-q": id(j) }, h("b", { class: "exnum" }, String(q.n)), h("div", {}, player(q.rec), q.text.map((y) => h("div", { class: "exnote" }, h("p", { class: L().type, lang: L().id }, y.t), over ? mean(y) : null)), keyword, text, over && text ? mean({ m: q.q.m.replace("___", "…") }) : null,
           part.type === "mc" ? choices(q, j) : part.type === "match" ? letters(q, j) : null, over && !has(a.ans[id(j)]) ? h("p", { class: "muted small" }, T().none) : null, script(q.rec)));
       };
       function writing(q, j) {
@@ -351,11 +352,79 @@
       const texts = part.title || part.text.length || part.bank.length ? h("div", { class: "extext", tabindex: !over && ["r", "u"].includes(part.skill) ? "0" : null }, part.title ? h("h3", {}, face(part.title.t)) : null, over && part.title ? mean(part.title) : null, part.text.map(para),
         part.bank.length ? h("ol", { class: "exbank", "aria-label": T().list }, part.bank.map((y) => h("li", {}, face(y.t), aid(level, part, y.t), over ? mean(y) : null))) : null) : null;
       const rows = part.qs.map(question).filter(Boolean);
-      return [h("div", { class: "exhow" }, h("h2", { class: "exno" }, T().part(i + 1, o.of)), h("p", {}, part.how.m), part.marks > 1 ? h("p", { class: "muted small" }, T().two) : null),
+      return [h("div", { class: "exhow" }, h("h2", { class: "exno" }, T().part(i + 1, o.of)), h("p", {}, part.how.m), part.marks > 1 ? h("p", { class: "muted small" }, T().two) : null, player(part.rec)),
         h("div", { class: "exbody" + (texts && rows.length && (part.skill === "r" || part.skill === "u") ? " two" : "") }, texts, rows.length ? h("div", { class: "exqs" }, rows) : null), over ? script(part.rec) : null];
     }
 
+    /* ── training: a lesson with the same kinds of task, advice, and the answers after every part ── */
+    /** l: the lesson { id, level, paper }. x.pass(l, pct) keeps the result, x.onward(l) gives the buttons that follow. */
+    function train(l) {
+      const e = E.training(course(), l.level), p = e && E.paperOf(e, l.paper), root = h("div", { class: "col pad wide exam paper" }), mine = turn;
+      if (!p) return list();
+      const a = { seed: "t" + Date.now() % 1e6, ans: {}, heard: {} }, sum = { got: 0, of: 0 }, live = () => mine === turn;
+      const advice = (part) => (part.tips.length ? h("div", { class: "extips" }, part.tips.map((y) => h("p", {}, y.m))) : null);
+      const head = (i) => [h("p", { class: "back" }, h("a", { href: "#/" }, "‹ " + t().learn)), h("div", { class: "exhead" }, h("h1", {}, l.title), h("span", { class: "exclock" }, `${Math.min(i + 1, p.parts.length)} / ${p.parts.length}`))];
+      let tape = null, urls = [];
+      gone.push(() => { g.Voice.stop(); if (tape) tape.stop(); urls.forEach((u) => URL.revokeObjectURL(u)); g.Sound.close(); });
+      const model = (q) => [h("p", { class: "exown " + L().type, lang: L().id }, q.model.t), aid(l.level, { skill: "s" }, q.model.t), mean(q.model)];
+      function part(i) {
+        const k = p.parts[i], next = () => part(i + 1);
+        g.Voice.stop();
+        if (!k) return end();
+        if (k.type === "say") return say(i, 0);
+        const view = (over) => partView(l.level, k, i, a, { over, hear: true, changed: () => {}, of: p.parts.length });
+        const foot = h("div", {});
+        if (k.type === "write") put(foot, main(T().compare, () => {
+          const q = k.qs[0], text = a.ans[`${i}.0`] || "", n = countWords(text);
+          put(root, head(i), text ? h("p", { class: "exown " + L().type, lang: L().id }, text) : null, text && n < k.words * 0.8 ? h("p", { class: "want" }, T().short(n, k.words)) : null, h("h2", {}, T().model), model(q), q.points.length ? [h("h2", {}, T().didYou), h("ul", { class: "exrules" }, q.points.map((y) => h("li", {}, y.m || y.t)))] : null, advice(k), h("div", { class: "row2" }, btn(T().writeMore, () => part(i), "btn"), main(t().cont, next)));
+          scrollTo(0, 0);
+        }));
+        else put(foot, main(t().check, () => {
+          const m = k.qs.reduce((s, q, j) => { const v = E.mark(q, k, a.ans[`${i}.${j}`], L()); return { got: s.got + v.got, of: s.of + v.of }; }, { got: 0, of: 0 }), ok = m.got / m.of >= 0.6;
+          g.Voice.stop(); chime(ok ? "right" : "wrong");
+          put(root, head(i), h("p", { class: "want", role: "status" }, T().marks(m.got, m.of)), view(true), h("div", { class: "row2" }, btn(t().again, () => { k.qs.forEach((_, j) => delete a.ans[`${i}.${j}`]); a.seed += "x"; part(i); }, "btn"), main(t().cont, () => { sum.got += m.got; sum.of += m.of; next(); })));
+          scrollTo(0, 0);
+        }));
+        put(root, head(i), advice(k), view(false), foot);
+        g.Voice.ready([...k.rec, ...k.qs.flatMap((q) => q.rec)].flatMap((r) => r.say.map((s) => [s, r.who])));
+        scrollTo(0, 0);
+      }
+      function say(i, j) {
+        const k = p.parts[i], q = k.qs[j];
+        g.Voice.stop();
+        if (!q) return part(i + 1);
+        const out = h("div", { class: "exwrites" }), vu = h("div", { class: "vu", "aria-hidden": "true" }, h("i", {})), secs = (q.time || [0, 20])[1];
+        const after = (url) => { if (url) urls.push(url); put(out, url ? h("p", {}, h("small", {}, T().speakMine), h("audio", { controls: true, src: url })) : null, h("h2", {}, T().model), model(q), h("div", { class: "row2" }, btn(t().again, () => say(i, j), "btn"), main(t().cont, () => say(i, j + 1)))); };
+        const rec = btn("🎙️ " + T().speakNow, async () => {
+          if (tape) return tape.stop();
+          g.Voice.stop();
+          try { tape = await g.Sound.telling(secs + 5, (v) => { vu.firstChild.style.width = v + "%"; }); } catch (err) { x.tell(T().speakNoMic); return after(null); }
+          if (!live()) { tape.stop(); return; }
+          rec.textContent = "■ " + T().speakDone;
+          const r = await tape.done.catch(() => null);
+          tape = null; rec.textContent = "🎙️ " + T().speakNow;
+          if (live()) after(r && r.url);
+        }, "btn-main");
+        put(root, head(i), j ? null : advice(k), h("div", { class: "expart exspeak" }, h("p", {}, k.how.m), q.pics.length ? h("div", { class: "expics n" + q.pics.length }, q.pics.map(picture)) : null,
+          q.rec.map((r) => h("div", {}, h("p", { class: "exask" }, btn("🔊", () => says([r]), "btn round", { "aria-label": t().listen }), " ", face(r.t)), aid(l.level, k, r.t), mean(r))), h("p", { class: "muted" }, T().seconds(secs)), rec, vu, btn(T().showModel, () => after(null), "btn link")), out);
+        scrollTo(0, 0);
+        says(q.rec);
+      }
+      function end() {
+        const pct = sum.of ? Math.round(100 * sum.got / sum.of) : 100;
+        x.pass(l, pct); chime("done");
+        put(root, head(p.parts.length - 1), h("div", { class: "checkup" }, h("h2", {}, t().done), sum.of ? h("p", { class: "want" }, T().marks(sum.got, sum.of)) : null, h("p", { class: "muted" }, sum.of && pct < 60 ? T().trainLow : T().trainGood), x.onward(l), h("p", {}, h("a", { href: "#/exam/" + l.level }, T().exam(l.level)))));
+        scrollTo(0, 0);
+      }
+      part(0);
+      return root;
+    }
+    const lessonsFor = (level) => g.PATH[course()].flatMap((s) => s.lessons).filter((l) => l.kind === "train" && l.level === level);
+    const passed = (l) => { const b = (x.state().best || {})[course() + "." + l.id]; return !!b && b.pct >= 60; };
+    /** What to do before the exam: its training lessons, with a tick for the ones done well. */
+    const getReady = (level) => { const all = lessonsFor(level), left = x.toLearn(level); return all.length ? h("section", { class: "noprint" }, h("h2", {}, T().ready2), h("p", { class: "muted" }, left.length ? T().lessonsLeft(left.length) : T().lessonsDone, left.length ? [" ", h("a", { href: "#/lesson/" + left[0].id }, `${t().nextLesson}: ${left[0].title}`)] : null), h("div", { class: "row quick" }, all.map((l) => h("a", { class: "btn", href: "#/lesson/" + l.id }, `${passed(l) ? "✓" : l.icon} ${T().skill[l.paper]}`)))) : null; };
+
     const page = (arg, id) => (!exam(arg) ? list() : id ? paper(arg, id) : overview(arg));
-    return { page, card, line, leave, levels };
+    return { train, page, card, line, leave, levels };
   };
 })(typeof window !== "undefined" ? window : globalThis);

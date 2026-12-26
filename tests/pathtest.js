@@ -2,7 +2,7 @@
 /* Reading lessons only use letters already taught, every lesson can be played, every answer is accepted. */
 "use strict";
 require("./load.js");
-const { Quiz, PATH, Thai, DICT, THEMES, READ_TH, Langs } = globalThis, TH = Langs.get("th"), EN = Langs.get("en");
+const { Quiz, PATH, Thai, DICT, THEMES, READ_TH, Langs, Exams } = globalThis, TH = Langs.get("th"), EN = Langs.get("en");
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; if (fails < 30) console.log("FAIL " + m); } };
 
@@ -20,7 +20,7 @@ for (const course of ["th", "en"]) {
   const ids = new Set();
   for (const l of PATH[course].flatMap((s) => s.lessons)) {
     ok(!ids.has(l.id), "duplicate lesson " + l.id); ids.add(l.id);
-    ok(l.title && l.icon && (l.kind === "story" ? l.read : l.items.length), course + " empty lesson " + l.id);
+    ok(l.title && l.icon && (l.kind === "story" ? l.read : l.kind === "train" ? Exams.training(course, l.level).papers.some((p) => p.id === l.paper) : l.items.length), course + " empty lesson " + l.id);
     ok(!l.items.some((x) => !x), l.id + " missing item");
   }
 }
@@ -39,7 +39,7 @@ for (const it of Quiz.items.values()) for (const audio of [true, false]) for (co
   }
   if (!audio) ok(!q.hear, it.id + " listening without a voice");
 }
-for (const course of ["th", "en"]) for (const l of PATH[course].flatMap((s) => s.lessons)) if (l.kind !== "story") ok(Quiz.lesson(l, false).every(Boolean), l.id + " steps");
+for (const course of ["th", "en"]) for (const l of PATH[course].flatMap((s) => s.lessons)) if (l.kind !== "story" && l.kind !== "train") ok(Quiz.lesson(l, false).every(Boolean), l.id + " steps");
 /* Recall questions: the right answer, typed plainly or spoken, is always accepted; a wrong word is not. */
 Quiz.setMic(true);
 const strip = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/-/g, " ");
@@ -56,7 +56,7 @@ for (const it of Quiz.items.values()) {
     ok(q.recall && Quiz.correct(q, q.words.join(q.joiner)) && (!q.rom || Quiz.correct(q, strip(q.rom))), it.id + " build from memory");
   }
 }
-for (const l of PATH.th.flatMap((s) => s.lessons).slice(0, 40)) if (l.kind !== "story") ok(Quiz.lesson(l, true, [], [...l.items]).every(Boolean), l.id + " steps with warm-up");
+for (const l of PATH.th.flatMap((s) => s.lessons).slice(0, 40)) if (l.kind !== "story" && l.kind !== "train") ok(Quiz.lesson(l, true, [], [...l.items]).every(Boolean), l.id + " steps with warm-up");
 Quiz.setMic(false);
 /* Levels: every word section has a goal and a level, and each level ends in a checkpoint. */
 for (const course of ["th", "en"]) {
@@ -69,7 +69,7 @@ for (const course of ["th", "en"]) {
 /* Practice: every section has some, reviews come round, and a section never uses a word that no earlier lesson taught
  * (checked for the themes from bank4.js on, which were written in lesson order). */
 for (const course of ["th", "en"]) {
-  for (const s of PATH[course]) if (s.lessons.some((l) => l.items.length)) ok(s.lessons.filter((l) => l.kind === "practice").length >= 3, `${course} "${s.title}" has practice`);
+  for (const s of PATH[course]) if (s.lessons.some((l) => l.items.length && l.kind !== "checkpoint")) ok(s.lessons.filter((l) => l.kind === "practice").length >= 3, `${course} "${s.title}" has practice`);
   ok(PATH[course].filter((s) => s.review).length >= 8, course + " reviews");
   for (const s of PATH[course]) for (const l of s.lessons) if (l.kind === "practice") ok(l.items.length >= 5, l.id + " enough to practice");
 }
@@ -114,5 +114,9 @@ for (const course of ["th", "en"]) for (const s of PATH[course].filter((x) => !x
   ok(!l.items.some((x) => ["cons", "vowel", "mark", "read", "alpha"].includes(x.kind) || x.rules), `${course} ${l.id}: script lesson on the word path`);
 }
 for (const it of Quiz.items.values()) if (it.kind === "word") ok(it.reading, it.w.th + " has no romanization");
+/* Progress is kept under these names, so they stay although their sections have changed since. */
+for (const c of ["th", "en"]) { const ids = new Set(PATH[c].flatMap((s) => s.lessons.map((l) => l.id))); for (const id of ["small2-w0-check1", "school-w0-mix1", "work-w1-check1", "phone-w0-fill1", "society-w0-build1", "rev-small2-w0-mix1", "rev-hobbies-w0-check1", "check-A1", "check-A2", "check-B1"]) ok(ids.has(id), `${c}: ${id} is still there`); }
+/* What was added after people had begun is marked, so that nobody is called back to it. */
+for (const c of ["th", "en"]) for (const s of PATH[c]) for (const l of s.lessons) if (l.kind === "train" || (/^(signs1|about1|trip2|past2|course4|mind4|world4)-[wsx]\d/.test(l.id) && PATH.core(l))) ok(l.fresh, `${c}: ${l.id} is marked as new`);
 console.log(`${checks} checks, ${fails} failures`);
 process.exit(fails ? 1 : 0);

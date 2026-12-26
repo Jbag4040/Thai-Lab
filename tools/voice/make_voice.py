@@ -37,7 +37,7 @@ MARK = {"mid": "→", "low": "↓", "falling": "↘", "high": "↑", "rising": "
 NAME = {v: k for k, v in MARK.items()}
 
 # Words the pronunciation dictionary gets wrong or splits badly: spoken from the course's romanization instead.
-FROM_ROM = set("นม ไทย กบ แคร์รอต สุก วันพฤหัส ออสเตรเลีย ผิว สมัครงาน จบ อพาร์ตเมนต์ ฟิตเนส บาสเกตบอล อย่างไรก็ตาม ปกติ ภรรยา ชวน".split())
+FROM_ROM = set("คลาส บางอย่าง โปรดทราบ คอร์ส เมฆมาก ประสบความสำเร็จ เงียบสนิท นม ไทย กบ แคร์รอต สุก วันพฤหัส ออสเตรเลีย ผิว สมัครงาน จบ อพาร์ตเมนต์ ฟิตเนส บาสเกตบอล อย่างไรก็ตาม ปกติ ภรรยา ชวน".split())
 # People and birds in the practice exams.
 NAMES = {"ลิน", "นีน่า", "นิดา", "ตะวัน", "นกแต้วแล้ว", "ลุงสิงห์"}
 INIT = [("kh", "kʰ"), ("th", "tʰ"), ("ph", "pʰ"), ("ch", "ʨʰ"), ("dt", "t"), ("bp", "p"), ("ng", "ŋ"), ("j", "ʨ"), ("g", "k"), ("y", "j")]

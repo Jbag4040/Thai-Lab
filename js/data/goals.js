@@ -1,17 +1,23 @@
 /* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* What each section lets the learner do ("can do" goals), and which level it belongs to.
- * Levels are aimed at the European framework's A1, A2 and B1; they are a guide, not an exam result.
+ * Levels are aimed at the European framework's A1, A2, B1 and B2; they are a guide, not an exam result.
  * Keyed by section title as built in js/path.js. A level ends with the section named in `last`. */
 (function (g) {
   "use strict";
   g.GOALS = {
     th: {
       levels: [
-        { id: "A1", name: "Beginner", last: "Countries and people" },
-        { id: "A2", name: "Elementary", last: "Intermediate" },
-        { id: "B1", name: "Intermediate", last: "Advanced" },
+        { id: "A1", name: "Beginner", last: "Get ready for the A1 exam" },
+        { id: "A2", name: "Elementary", last: "Get ready for the A2 exam" },
+        { id: "B1", name: "Intermediate", last: "Get ready for the B1 exam" },
+        { id: "B2", name: "Upper intermediate", last: "Get ready for the B2 exam" },
       ],
       can: {
+        "Get ready for the A1 exam": "I can do every kind of task in the A1 exam.",
+        "Get ready for the A2 exam": "I can do every kind of task in the A2 exam.",
+        "Get ready for the B1 exam": "I can do every kind of task in the B1 exam.",
+        "Get ready for the B2 exam": "I can do every kind of task in the B2 exam.",
+        "Precise sentences": "I can say the same thing in several ways, build words from other words, and write formally.",
         "Building sentences": "I can say where things are, ask politely, and say what I can and cannot do.",
         "Longer sentences": "I can join ideas with if, because, that, before and after.",
         "Say hello": "I can greet people, say thank you and sorry, and introduce myself.",
@@ -45,11 +51,17 @@
     },
     en: {
       levels: [
-        { id: "A1", name: "ระดับเริ่มต้น", last: "ประเทศและผู้คน" },
-        { id: "A2", name: "ระดับพื้นฐาน", last: "ขั้นกลาง" },
-        { id: "B1", name: "ระดับกลาง", last: "ขั้นสูง" },
+        { id: "A1", name: "ระดับเริ่มต้น", last: "เตรียมสอบ A1" },
+        { id: "A2", name: "ระดับพื้นฐาน", last: "เตรียมสอบ A2" },
+        { id: "B1", name: "ระดับกลาง", last: "เตรียมสอบ B1" },
+        { id: "B2", name: "ระดับกลางตอนปลาย", last: "เตรียมสอบ B2" },
       ],
       can: {
+        "เตรียมสอบ A1": "ฉันทำโจทย์ทุกแบบในข้อสอบ A1 ได้",
+        "เตรียมสอบ A2": "ฉันทำโจทย์ทุกแบบในข้อสอบ A2 ได้",
+        "เตรียมสอบ B1": "ฉันทำโจทย์ทุกแบบในข้อสอบ B1 ได้",
+        "เตรียมสอบ B2": "ฉันทำโจทย์ทุกแบบในข้อสอบ B2 ได้",
+        "ประโยคระดับสูง": "ฉันพูดเรื่องเดียวกันได้หลายแบบ สร้างคำใหม่จากคำเดิม และเขียนแบบทางการได้",
         "สร้างประโยค": "ฉันใช้ can, will, there is และเปรียบเทียบสิ่งต่าง ๆ ได้",
         "ประโยคที่ยาวขึ้น": "ฉันใช้ if, should, passive และเล่าคำพูดของคนอื่นได้",
         "ทักทาย": "ฉันทักทาย ขอบคุณ ขอโทษ และแนะนำตัวเป็นภาษาอังกฤษได้",

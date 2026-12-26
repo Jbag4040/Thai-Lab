@@ -60,7 +60,7 @@
     names: {
       words: (title, n) => `${title}: words ${n}`, sentences: (title, n) => `${title}: sentences ${n}`, talk: (title, n) => `${title}: conversation${n > 1 ? " " + n : ""}`,
       extra: (title, n) => `${title}: words again${n > 1 ? " " + n : ""}`,
-      useful: (title, n) => `${title}: words you'll need${n}`, review: (n) => "Review " + n, reviewCan: (names) => `I still remember: ${names.join(", ")}.`, checkpoint: (id, name) => `Level checkpoint: ${name}`,
+      useful: (title, n) => `${title}: words you'll need${n}`, review: (n) => "Review " + n, reviewCan: (names) => `I still remember: ${names.join(", ")}.`, train: (k) => `Exam practice: ${t.ex.skill[k].toLowerCase()}`, checkpoint: (id, name) => `Level checkpoint: ${name}`,
       modes: { recall: "Recall", match: "Matching pairs", listen: "Listen and pick", type: "Type from memory", build: "Build sentences", fill: "Fill in the blank", mix: "Mixed practice", check: "Section checkpoint" },
     },
 
@@ -91,7 +91,9 @@
       sec("High and low letters", reads.slice(13, 17), true);
       sec("Food", themeLessons(theme("food")));
       sec("Tones on the page", [...reads.slice(17, 23), tone("tone-rules", "The tone rules", true)], true);
-      themes("home travel time small relatives numbers2 fruitveg kitchen town routine dates countries");
+      themes("home travel time small relatives numbers2 fruitveg kitchen town routine dates countries signs1 about1");
+      const ready = (level, list = []) => sec(`Get ready for the ${level} exam`, [...list.map((x) => sentences(x)), ...b.train(level)]);
+      ready("A1", GRAMMAR2.th.A1);
       themes("useful describe clothes2 looks feel personality weather animals2");
       const rare = old("rare").letters.map((ch) => add({ id: "th.c." + ch, kind: "cons", c: Thai.BY.get(ch), letters: ch }));
       sec("The rest of the alphabet", chunk(rare, 4).map((ls, i) => ({ id: "rare" + i, title: "Rare letters " + (i + 1), icon: ls[0].c.ch, tip: old("rare").notes.join("\n"), items: ls })), true);
@@ -99,9 +101,16 @@
       themes("housework transport thaifood jobs now2 doing describe3 feel2 help2 speak3 move3 thing3");
       sec("Building sentences", GRAMMAR2.th.A2.map((x) => sentences(x)));
       sec("Intermediate", ["s-compare", "s-link"].map((id) => gram(id, "🔗")));
+      themes("trip2 past2");
+      ready("A2");
       themes("small2 school work restaurant health hotel hobbies phone festival tech money beach renting fitness emergency nature2 love opinions society learn2 work2 link2 world2 people3 think3 place3 life3 link3");
       sec("Longer sentences", GRAMMAR2.th.B1.map((x) => sentences(x)));
       sec("Advanced", [gram("s-formal", "📰"), ...GRAMMAR2.th.C1.map((x) => sentences(x))]);
+      themes("course4 mind4 world4");
+      ready("B1");
+      themes("people5 career5 argue5 city5 letter5 story5 health5 links5");
+      sec("Precise sentences", GRAMMAR2.th.B2.map((x) => sentences(x)));
+      ready("B2");
       sec("Reading and stories", [...STORIES.filter((x) => x.level < 4).map(tale), plain(old("r-inter")), plain(old("r-adv")), ...STORIES.filter((x) => x.level === 4).map(tale)], true);
     },
 

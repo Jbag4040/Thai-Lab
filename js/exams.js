@@ -13,7 +13,7 @@
  *   ~ text           something to read for the next question
  *   ? question       ___ is a gap; "? (1)" stands for a gap in the paragraphs
  *   * right  - wrong  + accepted / also accepted  k KEYWORD (given for the next question)
- *   . a point to cover   o one of several tasks   m a model answer   p Picture | Picture   t seconds to prepare, to talk */
+ *   i advice (training only)   . a point to cover   o one of several tasks   m a model answer   p Picture | Picture   t seconds to prepare, to talk */
 (function (g) {
   "use strict";
   const SIDES = g.EXAM_SIDES || [];
@@ -60,11 +60,12 @@
       if (sign === "@") { const [id, min] = rest.split(" "); papers.push(paper = { id, min: +min, parts: [] }); nr = 0; return; }
       if (sign === "=") {
         const p = rest.split(" ;; "), w = p[0].split(" ");
-        paper.parts.push(part = { skill: w[0], type: w[1], words: w[1] === "write" ? +w[2] : 0, marks: w.includes("x2") || w[1] === "trans" ? 2 : 1, how: { t: p[1 + at], m: p[2 - at] }, title: null, text: [], bank: [], rec: [], qs: [] });
+        paper.parts.push(part = { skill: w[0], type: w[1], words: w[1] === "write" ? +w[2] : 0, marks: w.includes("x2") || w[1] === "trans" ? 2 : 1, how: { t: p[1 + at], m: p[2 - at] }, tips: [], title: null, text: [], bank: [], rec: [], qs: [] });
         time = null; pics = []; fresh(); return;
       }
       const x = () => both(rest);
       switch (sign) {
+        case "i": part.tips.push(x()); break;
         case "#": part.title = x(); break;
         case "|": part.text.push(x()); break;
         case ":": part.bank.push(x()); break;
@@ -92,6 +93,13 @@
   /** The exam of a level in a language, or null. */
   function get(side, level) {
     const src = (g.EXAM_TEXT || {})[level], k = side + level;
+    if (!src || !SIDES.includes(side)) return null;
+    if (!cache.has(k)) cache.set(k, Object.assign(parse(src, side), { level }));
+    return cache.get(k);
+  }
+  /** Training for a level's exam: the same kinds of task with advice, as papers named after their skill, or null. */
+  function training(side, level) {
+    const src = (g.TRAIN_TEXT || {})[level], k = "train" + side + level;
     if (!src || !SIDES.includes(side)) return null;
     if (!cache.has(k)) cache.set(k, Object.assign(parse(src, side), { level }));
     return cache.get(k);
@@ -173,8 +181,8 @@
   /** Every line that is spoken in the exams of a language: [who, text, words]. For the voice tools. */
   function spoken(side) {
     const out = [];
-    for (const l of levels(side)) for (const p of get(side, l).papers) for (const part of p.parts) for (const r of [...part.rec, ...part.qs.flatMap((q) => q.rec)]) for (const s of r.say) out.push([r.who, s]);
+    for (const e of LEVELS.flatMap((l) => [get(side, l), training(side, l)]).filter(Boolean)) for (const p of e.papers) for (const part of p.parts) for (const r of [...part.rec, ...part.qs.flatMap((q) => q.rec)]) for (const s of r.say) out.push([r.who, s]);
     return out;
   }
-  g.Exams = { LEVELS, SIDES, PASS, CRITERIA, parse, get, levels, paperOf, skillsOf, each, order, norm, reading, mark, score, judged, points, result, spoken, breaths };
+  g.Exams = { LEVELS, SIDES, PASS, CRITERIA, parse, get, training, levels, paperOf, skillsOf, each, order, norm, reading, mark, score, judged, points, result, spoken, breaths };
 })(typeof window !== "undefined" ? window : globalThis);

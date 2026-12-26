@@ -62,7 +62,7 @@
     names: {
       words: (title, n) => `${title}: คำศัพท์ ${n}`, sentences: (title, n) => `${title}: ประโยค ${n}`, talk: (title, n) => `${title}: บทสนทนา${n > 1 ? " " + n : ""}`,
       extra: (title, n) => `${title}: เจอคำเดิมอีกครั้ง${n > 1 ? " " + n : ""}`,
-      useful: (title, n) => `${title}: คำที่ต้องใช้${n}`, review: (n) => "ทบทวนครั้งที่ " + n, reviewCan: (names) => `ฉันยังจำเรื่องเหล่านี้ได้: ${names.join(", ")}`, checkpoint: (id, name) => `ทดสอบ: ${name}`,
+      useful: (title, n) => `${title}: คำที่ต้องใช้${n}`, review: (n) => "ทบทวนครั้งที่ " + n, reviewCan: (names) => `ฉันยังจำเรื่องเหล่านี้ได้: ${names.join(", ")}`, train: (k) => `ฝึกทำข้อสอบ: ${t.ex.skill[k]}`, checkpoint: (id, name) => `ทดสอบ: ${name}`,
       modes: { recall: "ทบทวนคำ", match: "จับคู่", listen: "ฟังแล้วเลือก", type: "พิมพ์จากความจำ", build: "แต่งประโยค", fill: "เติมคำที่หายไป", mix: "ฝึกรวม", check: "ทดสอบท้ายหมวด" },
     },
 
@@ -86,13 +86,22 @@
       sec("ที่บ้าน", [...themeLessons(theme("home")), gram("s-question")]);
       sec("การเดินทาง", themeLessons(theme("travel")));
       sec("ชีวิตประจำวัน", [...themeLessons(theme("time")), gram("s-past")]);
-      themes("small relatives numbers2 fruitveg kitchen town routine dates countries");
+      themes("small relatives numbers2 fruitveg kitchen town routine dates countries signs1 about1");
+      const ready = (level, list = []) => sec(`เตรียมสอบ ${level}`, [...list.map((x) => sentences(x)), ...b.train(level)]);
+      ready("A1", GRAMMAR2.en.A1);
       themes("useful describe clothes2 looks feel personality weather animals2 housework transport thaifood jobs now2 doing describe3 feel2 help2 speak3 move3 thing3");
       sec("สร้างประโยค", GRAMMAR2.en.A2.map((x) => sentences(x)));
       sec("ขั้นกลาง", [gram("s-perfect"), gram("s-link")]);
+      themes("trip2 past2");
+      ready("A2", GRAMMAR2.en.A2x);
       themes("small2 school work restaurant health hotel hobbies phone festival tech money beach renting fitness emergency nature2 love opinions society learn2 work2 link2 world2 people3 think3 place3 life3 link3");
       sec("ประโยคที่ยาวขึ้น", GRAMMAR2.en.B1.map((x) => sentences(x)));
       sec("ขั้นสูง", [gram("s-adv"), ...GRAMMAR2.en.C1.map((x) => sentences(x))]);
+      themes("course4 mind4 world4");
+      ready("B1", GRAMMAR2.en.B1x);
+      themes("people5 career5 argue5 city5 letter5 story5 health5 links5");
+      sec("ประโยคระดับสูง", GRAMMAR2.en.B2.map((x) => sentences(x)));
+      ready("B2");
       sec("การอ่านและเรื่องสั้น", [...STORIES.filter((x) => x.level < 4).map(tale), story("r-inter"), story("r-adv"), ...STORIES.filter((x) => x.level === 4).map(tale)], true);
     },
 

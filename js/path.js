@@ -33,12 +33,20 @@
       return out;
     };
     const themes = (ids) => { for (const id of ids.split(" ")) sec(L.title(theme(id).title), themeLessons(theme(id))); };
-    const sentences = (x, icon) => ({ id: x.id, title: x.title, icon: icon || x.icon, tip: x.notes.join("\n"), items: x.sentences.map((s, i) => Object.assign(lineItem(L, `${L.grammarId}.${x.id}.${i}`, s, x.sentences), { review: true })) });
+    const sentences = (x, icon) => ({ id: x.id, fresh: x.fresh, title: x.title, icon: icon || x.icon, tip: x.notes.join("\n"), items: x.sentences.map((s, i) => Object.assign(lineItem(L, `${L.grammarId}.${x.id}.${i}`, s, x.sentences), { review: true })) });
     const tale = (x) => ({ id: x.id, title: L.title(x.title), icon: "📖", kind: "story", items: [], read: L.story(x) });
     const reading = (u, title) => ({ id: u.id, title, icon: "📖", tip: u.notes.join("\n"), kind: "story", items: [], read: L.story(u.read) });
-    L.sections({ add, chunk, sec, theme, themes, themeLessons, sentences, tale, reading, read: (w, key) => readItem(L, w, key), word: (w) => wordItem(L, w) });
+    /* Practice with every kind of task in a level's exam (js/data/train-*.js, js/exam.js). */
+    const train = (level) => { const x = g.Exams.training(L.id, level); return x ? x.papers.map((p) => ({ id: `train-${level}-${p.id}`, title: L.names.train(p.id), icon: { l: "🎧", r: "📄", u: "🧩", w: "✍️", s: "🎙️" }[p.id], kind: "train", level, paper: p.id, items: [] })) : []; };
+    L.sections({ train, add, chunk, sec, theme, themes, themeLessons, sentences, tale, reading, read: (w, key) => readItem(L, w, key), word: (w) => wordItem(L, w) });
     for (const th of L.themes) markKey(L, th);
     return sections;
+  }
+  /* Added after people had begun the course (js/app.js nextUp): the exam training, and the themes and grammar marked
+   * `fresh` in their data, with the little words that belong to them. */
+  function markFresh(L, sections) {
+    const ids = new Set(L.themes.filter((th) => th.fresh).map((th) => th.id));
+    for (const s of sections) for (const l of s.lessons) if (l.kind === "train" || ids.has(l.id.split("-")[0]) || (l.useful && s.lessons.every((x) => x.fresh || x.useful || x.kind))) l.fresh = true;
   }
   /* Whole sentences come back for review too, as single words do. Not all of them: every sentence on grammar and on
    * words again, and from each theme the three that use the most of its words. Conversations have their own practice. */
@@ -56,6 +64,7 @@
    * sentences need them first, just before those sentences. */
   function useful(L, sections) {
     const COUNT = L.inOrder || new Set(), can = L.asUseful || L.teachable, make = (w) => wordItem(L, w), taught = new Set(), later = new Map();
+    let before = null; /* the last lesson of plain words in the sections so far */
     const wordsOf = (it) => (it.kind === "sent" ? it.words : []);
     for (const s of sections) for (const l of s.lessons) for (const it of l.items) if (it.kind === "word" && !later.has(it.key)) later.set(it.key, l);
     for (const s of sections) {
@@ -75,8 +84,9 @@
       });
       if (blocks[1].length < 3 || blocks[0].length < 3) { blocks[0].push(...blocks[1]); blocks[1] = []; }
       const all = blocks[0].length + blocks[1].length, last = s.lessons.filter((l) => !l.kind && l.items.every((it) => it.kind === "word")).pop();
-      if (!all) continue;
-      if (all < 3 && last) { last.items.push(...blocks[0].map(make)); continue; }
+      if (!all) { before = last || before; continue; }
+      if (all < 3 && (last || before)) { (last || before).items.push(...blocks[0].map(make)); before = last || before; continue; } /* no lesson for one or two words */
+      before = last || before;
       const id = s.lessons[0].id.replace(/-w0$/, ""), title = s.title;
       let n = 0;
       const lessons = blocks.map((ws) => (ws.length ? chunk(ws, 5) : []).map((c) => { n++; return { id: `${id}-u${n - 1}`, title: L.names.useful(title, n > 1 ? " " + n : ""), icon: "🧷", useful: true, items: c.map(make) }; }));
@@ -90,10 +100,14 @@
     for (const s of sections) {
       const plain = s.lessons.filter((l) => !l.kind && !l.useful && l.items.every((it) => it.kind === "word"));
       plain.forEach((l, i) => { const to = plain[i - 1] && plain[i - 1].items.length ? plain[i - 1] : plain[i + 1]; if (l.items.length < 3 && to) { to.items = i && to === plain[i - 1] ? [...to.items, ...l.items] : [...l.items, ...to.items]; l.items = []; } });
-      s.lessons = s.lessons.filter((l) => l.items.length || l.kind === "story");
+      s.lessons = s.lessons.filter((l) => l.items.length || l.kind === "story" || l.kind === "train");
     }
   }
 
+  /* Practice lessons are named after the first lesson of their section, and progress is kept under that name. Where the
+   * first lesson has changed since (its words are taught earlier now), the old name stays. */
+  const WAS = { "s-order": "s-order-u0", "small2-w1": "small2-w0", "school-w1": "school-w0", "work-s0": "work-w1", "hobbies-w1": "hobbies-w0", "phone-w1": "phone-w0", "society-w1": "society-w0" };
+  const nameOf = (s) => WAS[s.lessons[0].id] || s.lessons[0].id;
   const MIN = 8;
   const ICONS = { recall: "🧠", match: "🔗", listen: "🎧", type: "⌨️", build: "🧱", fill: "✏️", mix: "🎯", check: "🏆" };
   /* Every section has at least MIN lessons: short ones end with practice on their own material. */
@@ -106,7 +120,7 @@
     const seen = {};
     for (const mode of [...order, "check"]) {
       seen[mode] = (seen[mode] || 0) + 1;
-      s.lessons.push({ id: `${s.lessons[0].id}-${mode}${seen[mode]}`, title: L.names.modes[mode] + (seen[mode] > 1 ? " " + seen[mode] : ""), icon: ICONS[mode], kind: "practice", mode, items: pool });
+      s.lessons.push({ id: `${nameOf(s)}-${mode}${seen[mode]}`, title: L.names.modes[mode] + (seen[mode] > 1 ? " " + seen[mode] : ""), icon: ICONS[mode], kind: "practice", mode, items: pool });
     }
   });
   /* Practice in every section, next to what it practices: words after the word lessons, sentences after the
@@ -117,7 +131,7 @@
     if (pool.length < 5) return;
     const only = (kinds) => pool.filter((it) => kinds.includes(it.kind));
     const words = only(WORDS), sents = only(SENTS), script = pool.filter((it) => ![...WORDS, ...SENTS, ...FLAT].includes(it.kind));
-    const first = s.lessons[0].id, has = (mode) => s.lessons.some((l) => l.mode === mode);
+    const first = nameOf(s), has = (mode) => s.lessons.some((l) => l.mode === mode);
     const make = (modes, items) => modes.filter((m) => !has(m)).map((mode) => ({ id: `${first}-${mode}1`, title: L.names.modes[mode], icon: ICONS[mode], kind: "practice", mode, items }));
     /* Put lessons after the last one made only of these kinds of item. */
     const after = (kinds, lessons) => {
@@ -143,7 +157,7 @@
       if (ends.includes(s.title)) { group = []; continue; } /* the level's checkpoint covers these */
       if (group.length < 3) continue;
       const pool = [...new Set(group.flatMap((x) => x.lessons.flatMap((l) => l.items)))], words = pool.filter((it) => WORDS.includes(it.kind)), sents = pool.filter((it) => SENTS.includes(it.kind));
-      const id = "rev-" + group[0].lessons[0].id;
+      const id = "rev-" + nameOf(group[0]);
       const lesson = (mode, items, k) => ({ id: `${id}-${mode}${k}`, title: L.names.modes[mode] + (k > 1 ? " " + k : ""), icon: ICONS[mode], kind: "practice", mode, items });
       const lessons = [...(words.length >= 5 ? [lesson("match", words, 1), lesson("listen", words, 1)] : []), lesson("fill", sents, 1), ...(words.length >= 5 ? [lesson("recall", words, 1), lesson("type", words, 1)] : []), lesson("build", sents, 1), lesson("mix", pool, 1), lesson("mix", pool, 2), lesson("check", pool, 1)];
       out.push({ title: L.names.review(++n), can: L.names.reviewCan(group.map((x) => x.title)), lessons, abc: false, review: true });
@@ -177,7 +191,7 @@
   const PATH = g.PATH = { items, core, levels: {} };
   for (const L of Langs.all()) {
     let sections = build(L);
-    useful(L, sections); fill(L, sections); practice(L, sections);
+    useful(L, sections); markFresh(L, sections); fill(L, sections); practice(L, sections);
     sections = reviews(L, sections);
     levels(L, sections);
     PATH[L.id] = paint(sections);

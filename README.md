@@ -26,11 +26,11 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
 - **Today's session.** One button on the first page runs the day in order: refresh the words about to be forgotten,
   one new lesson, then listening, speaking, conversation and reading by turns. How many steps depends on the daily
   goal. When more words are fading than two rounds can catch, new words wait a day. One session keeps the streak.
-- **A lesson path** for each course: 731 lessons for Thai and 712 for English, about 1,300 words, each word taught
-  before a sentence uses it. About 740 more practice lessons per course are folded away as extra. Three levels end with
-  a checkpoint and a certificate.
+- **A lesson path** for each course: 931 lessons for Thai and 922 for English, about 1,550 words, each word taught
+  before a sentence uses it. About 930 more practice lessons per course are folded away as extra. Four levels, aimed at A1,
+  A2, B1 and B2, each end with practice for the exam, a checkpoint and a certificate.
 - **Practice exams** at A1, A2, B1 and B2 in both courses, all four skills, [described below](#practice-exams).
-- **A memory schedule for everything taught** (`js/memory.js`): words, letters, and about 600 whole sentences. Each
+- **A memory schedule for everything taught** (`js/memory.js`): words, letters, and 850 to 900 whole sentences. Each
   comes back when the chance of recalling it falls to about 90%, using the open FSRS model. New words are asked for by
   recognition, better-known ones from memory; sentences are built, then built by ear, then typed or said aloud.
 - **A second try.** A first wrong answer gets a hint, not the answer: which word was picked, how much of the sentence is
@@ -41,7 +41,7 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
 - **Spoken missions** with the AI tutor (`js/data/missions.js`): ten situations with three things to get done out loud.
 - **A check-up** (`js/checkup.js`) at the start, after 30 and after 90 days: words known, listening, writing from memory.
 - **A speed round**: one minute with words already known.
-- **A voice on every device**: 4,056 Thai clips (`audio/th/`) and 4,236 American English ones (`audio/en/`), with four
+- **A voice on every device**: 4,921 Thai clips (`audio/th/`) and 5,232 American English ones (`audio/en/`), with four
   voices each for ear training.
 - **The melody line** (`js/tones.js`). Every Thai word is drawn as its tune, one shape and color for each tone.
 - **Word stress** for the English course: every longer word shows which syllable is strong, and the ear training asks.
@@ -68,9 +68,21 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
 | <img src="docs/screenshots/exam-listening.png" width="260" alt="The A2 listening paper: a clock, a recording playing for the first time, and pictures to choose from"> | <img src="docs/screenshots/exam-result.png" width="260" alt="A statement of results with listening, reading, writing and speaking, each with a mark at 60, the pass"> |
 
 Eight full exams, one for each of four levels in Thai and in American English. Each has the same parts, number of questions,
-minutes and pass mark as an accredited exam of its level; every text, question and recording was written for Thai Lab. The A1, A2
-and B1 exams stand on the path after the section that ends their level. The course teaches up to about B1, so B2 comes last,
-marked as beyond the course. All of them can be taken at any time from the Practice page.
+minutes and pass mark as an accredited exam of its level; every text, question and recording was written for Thai Lab. Each stands on
+the path after the section that ends its level, and all of them can be taken at any time from the Practice page.
+
+**What the lessons teach for them.** Each level ends with a section called "Get ready": a short lesson for every paper, with
+every kind of task in it, advice, and the answers after each part. Fifteen topics and 31 grammar lessons (10 in Thai, 21 in English) were written for what the
+exams asked and the course did not teach. Of all the words in each exam, names left out, the lessons before it now teach:
+
+| | A1 | A2 | B1 | B2 |
+|---|:---:|:---:|:---:|:---:|
+| Thai, before and now | 86.7%, 99.0% | 92.7%, 98.8% | 96.4%, 98.8% | 93.8%, 98.5% |
+| English, before and now | 90.5%, 99.8% | 94.0%, 99.7% | 95.5%, 99.5% | 92.7%, 99.3% |
+
+`tests/covertest.js` measures this and fails if an exam asks for a kind of task that was not practiced, or if a practice text gives
+away an exam text. Knowing the words of these exams is not the same as knowing all the words of a level: the course teaches about
+1,550, and a B2 learner usually knows several thousand.
 
 | Level | Modeled on | Papers |
 |---|---|---|
@@ -90,7 +102,7 @@ building and rewriting are made for how Thai works.
 
 | What the research found | What Thai Lab does with it |
 |---|---|
-| Spacing practice out has a medium-to-large effect on language learning, and longer gaps win when the test comes later [1] | Words, letters and about 600 sentences per course come back on a schedule |
+| Spacing practice out has a medium-to-large effect on language learning, and longer gaps win when the test comes later [1] | Words, letters and 850 to 900 sentences per course come back on a schedule |
 | When to review can be worked out from how people really forget: a model built on 220 million review records [2] | The FSRS model, which grew out of that work, brings a word back at about a 90% chance of recall |
 | The more often a new word is met, the better it is learned; the link is moderate [3] | Extra sentences and a 26-episode story written around the words that would otherwise come up once |
 | A course should balance listening and reading, speaking and writing, study of the language, and fluency [4] | A daily session that takes turns between all four |
@@ -182,7 +194,8 @@ dictionary, that no word is used before it is taught, and that hardly any is met
 
 The practice exams are `js/data/exam-a1.js` to `exam-b2.js`, both languages side by side; the top of `js/exams.js` explains the
 lines. That file reads and marks them, `js/exam.js` shows them, and `tests/examtest.js` checks that each keeps the parts of the real
-exam and that every question can be answered. A paper being taken stays in the browser; only the best points for each skill are synced.
+exam and that every question can be answered. The practice for them is `js/data/train-a1.js` to `train-b2.js`, in the same format;
+`tests/covertest.js` checks that lessons and practice cover each exam. A paper being taken stays in the browser; only the best points for each skill are synced.
 
 ## Pictures
 
@@ -243,14 +256,14 @@ saves nothing. "Labs" in the top bar (on a phone: first screen and Me tab) goes 
 - **AI answers can be wrong**, especially Thai tones and romanization.
 - **The voices are synthetic** and no native speaker has reviewed them.
 - **Speech checks use the browser's own speech service**, which may send the recording to Google or Apple. The app says so.
-- **Listening questions and other new texts** (`js/data/listenq.js`, `bank7.js`, `bank8.js`, `extra.js`, `series.js`) need the native-speaker review too.
-- **The practice exams** (`js/data/exam-*.js`) need it most of all: their answers have to be beyond doubt.
+- **Listening questions and other new texts** (`js/data/listenq.js`, `bank7.js`, `bank8.js` to `bank10.js`, `grammar3.js`, `extra.js`, `series.js`) need the native-speaker review too.
+- **The practice exams and the practice for them** (`js/data/exam-*.js`, `train-*.js`) need it most of all: their answers have to be beyond doubt.
 - **`index.html` has a content policy** that names every server the page may contact. A new one must be added there.
 - **The voice studio estimates.** It hears the right tone in 94% of the course's own clips when it knows the speaker's
   usual pitch; real rooms and real learners will do less well. It judges tone, not consonants or vowels.
 - **The content has not been reviewed by a native Thai speaker.** `tests/tonetest.js` checks that the
   romanized tones match the spelling rules; it cannot check meaning or naturalness.
-- **Advanced is a start, not a full level**: a few formal sentences and one reading per course.
+- **The B2 level is a start, not a full level**: eight topics and nine to eleven grammar lessons, built around what the B2 exam asks.
 - **Much of the newer content was written for this app** and needs the same native-speaker check,
   especially the Thai spellings of English sounds.
 

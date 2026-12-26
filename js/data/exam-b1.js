@@ -324,7 +324,7 @@ m When I opened the door, there was a small dog sitting outside. It was raining,
 
 = l mc ;; You will hear an interview with a young woman, Dao, who opened a restaurant on a train. Choose the best answer. ;; คุณจะได้ยินการสัมภาษณ์ผู้หญิงชื่อดาวที่เปิดร้านอาหารในตู้รถไฟ เลือกคำตอบที่ดีที่สุด
 >> m: Today I'm talking to Dao, who has opened a restaurant in an old train. Dao, where did the idea come from? ;; วันนี้ผมคุยกับคุณดาว ผู้เปิดร้านอาหารในตู้รถไฟเก่า คุณดาวครับ ได้ความคิดนี้มาจากไหน
->> f: People think that my family worked on the railway, but no. I was studying design, and we had to find a new use for something old. Everyone else chose bottles or clothes. ;; คนชอบคิดว่าครอบครัวฉันทำงานรถไฟ แต่ไม่ใช่ค่ะ ตอนนั้นฉันเรียนออกแบบ อาจารย์ให้หาวิธีใช้ของเก่าแบบใหม่ คนอื่นเลือกขวดหรือเสื้อผ้ากันหมด
+>> f: People think that my family worked on the railroad, but no. I was studying design, and we had to find a new use for something old. Everyone else chose bottles or clothes. ;; คนชอบคิดว่าครอบครัวฉันทำงานรถไฟ แต่ไม่ใช่ค่ะ ตอนนั้นฉันเรียนออกแบบ อาจารย์ให้หาวิธีใช้ของเก่าแบบใหม่ คนอื่นเลือกขวดหรือเสื้อผ้ากันหมด
 >> m: And you chose a train! Was it difficult to get one? ;; แต่คุณเลือกรถไฟ หายากไหมครับ
 >> f: Getting it was easy. It was standing in a field, and the owner was happy to sell it. Moving it was the hard part. We had to close a road for a whole night. ;; การหาไม่ยากค่ะ มันจอดอยู่ในทุ่งนา เจ้าของก็ยินดีขาย ที่ยากคือการย้าย เราต้องปิดถนนทั้งคืน
 >> m: How did you pay for all this? ;; แล้วเอาเงินมาจากไหนครับ

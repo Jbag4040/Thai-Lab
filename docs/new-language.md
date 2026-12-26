@@ -38,6 +38,8 @@ Spanish course from nothing but a pack to prove it. Everything about a language 
 - The tools that make voice clips (`tools/voice/`): one for each language, because the voices differ.
 
 - The practice exams (`js/data/exam-*.js`): each line holds English and Thai. A pack without exams simply shows none.
+  The practice for them is `js/data/train-*.js`, in the same format. `node tests/covertest.js 1` prints the exam words that no
+  lesson teaches.
 
 ## Order of work that the research supports
 

@@ -232,7 +232,7 @@
 : No smoking ;; ห้ามสูบบุหรี่
 : Pool open 6 a.m. to noon ;; สระว่ายน้ำเปิดหกโมงเช้าถึงเที่ยง
 : Please take off your shoes ;; กรุณาถอดรองเท้า
-: This toilet is broken ;; ห้องน้ำเสีย
+: This bathroom is out of order ;; ห้องน้ำเสีย
 : Buy two, get one free ;; ซื้อสองแถมหนึ่ง
 : Quiet, please. Exam today. ;; กรุณาเงียบ วันนี้มีสอบ
 : Staff only ;; เฉพาะพนักงาน

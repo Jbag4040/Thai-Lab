@@ -336,9 +336,10 @@
 ลูก โต แล้ว แต่ พ่อแม่ ยัง สนับสนุน | The children are grown, but their parents still support them
 = link3
 หาก ฝน ตก เรา จะ ใช้ แผน เดิม | If it rains, we will use the original plan
-ผม ชอบ แมว เธอ ก็ เช่นกัน | I like cats, and she does likewise`.trim().split(/\n?= /).filter(Boolean)) {
+ผม ชอบ แมว เธอ ก็ เช่นกัน | I like cats, and she does likewise`.trim().split(/\n?= /).filter(Boolean).concat(Object.entries(g.EXTRA_TEXT || {}).map(([id, t]) => id + t.replace(/;/g, " | ")))) {
     const [id, ...rows] = block.trim().split("\n"), theme = g.THEMES.find((t) => t.id === id.trim());
     if (!theme) throw new Error("no such theme: " + id);
+    if (g.EXTRA_TEXT && g.EXTRA_TEXT[theme.id]) theme.fresh = true; /* a theme added later: see markFresh in js/path.js */
     theme.extra = rows.map((r) => { const [th, en] = r.split(" | "); return { th: th.trim().split(" "), en: en.trim() }; });
   }
 })(typeof window !== "undefined" ? window : globalThis);
