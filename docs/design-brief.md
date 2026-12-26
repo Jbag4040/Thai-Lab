@@ -37,6 +37,8 @@ Written before the work, and used to judge it afterwards. Each prompt is a quest
 - **Layout:** one column on a phone; a side rail, the lesson path and a memory panel on a computer.
 
 ## Evidence used
+What was known when the brief was written. The current list, with full references and links, is in the README.
+
 - Spaced practice has a medium-to-large effect on language learning, and longer gaps win on delayed tests:
   Kim & Webb 2022, *Language Learning* (48 experiments).
 - Training ears with varied voices works and lasts: Uchihara, Karas & Thomson 2025, *Studies in Second Language

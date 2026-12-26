@@ -1,14 +1,25 @@
 # Thai Lab
 
-Learn Thai from zero in English, or learn English from zero in Thai. A sister to Latin Lab: plain
-HTML, CSS and JavaScript, no build step, hosted on GitHub Pages, sharing the Linux Lab account.
+**Learn Thai from zero in English, or American English from zero in Thai.** Thai Lab is a free website that also installs
+as an app on a phone or computer, and works without a connection once it has been saved. It is made for children,
+teenagers and adults who start with nothing: no Thai letters, no grammar terms, and as little as five or ten minutes a day.
 
-## Run it
+One button starts the day. The app brings back the words you are about to forget, teaches one short lesson, and then has you
+listen, speak, talk or read by turns. Every Thai word is drawn as its **melody**, one shape and color for each of the five
+tones, and you can see your own voice drawn over it.
 
-    npm start          # then open http://localhost:8080
-    npm test
+Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it teaches rests on published research, listed
+[below](#the-research-behind-it) with links. Created by Jonathan Philip Mayo.
 
-Use port 8080: it is the only localhost origin the account server accepts.
+![The first page on a computer: today's session with four steps, the week, and how well each word is remembered](docs/screenshots/today.png)
+
+| Every word has a melody | A hint, then a second try | See your own voice | One long story |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/word.png" width="200" alt="The word khâao, rice, with its falling tone drawn as a line, buttons to hear it, and a note on how it is used"> | <img src="docs/screenshots/second-try.png" width="200" alt="A wrong answer: the app says what the picked word means and asks to try again"> | <img src="docs/screenshots/voice-studio.png" width="200" alt="The voice studio: a recorded voice drawn as a white line over the orange line of the falling tone"> | <img src="docs/screenshots/story.png" width="200" alt="The list of episodes of The orange cat"> |
+| **Conversations** | **Spoken missions** | **The Thai alphabet** | **English, taught in Thai** |
+| <img src="docs/screenshots/conversation.png" width="200" alt="A conversation to listen to and then act out, with a note on greeting politely"> | <img src="docs/screenshots/missions.png" width="200" alt="A mission at a fruit stall with three things to get done, such as bargaining the price down"> | <img src="docs/screenshots/alphabet.png" width="200" alt="Thai consonants by class, each with its name and a pencil to practice writing it"> | <img src="docs/screenshots/english-course.png" width="200" alt="The first page of the English course, with everything written in Thai"> |
+
+*Screenshots show sample progress. The recording in the voice studio is a demonstration clip.*
 
 ## What is in it
 
@@ -29,7 +40,7 @@ Use port 8080: it is the only localhost origin the account server accepts.
 - **Spoken missions** with the AI tutor (`js/data/missions.js`): ten situations with three things to get done out loud.
 - **A check-up** (`js/checkup.js`) at the start, after 30 and after 90 days: words known, listening, writing from memory.
 - **A speed round**: one minute with words already known.
-- **A voice on every device**: 3,756 Thai clips (`audio/th/`) and 3,999 American English ones (`audio/en/`), with four
+- **A voice on every device**: 3,758 Thai clips (`audio/th/`) and 3,999 American English ones (`audio/en/`), with four
   voices each for ear training.
 - **The melody line** (`js/tones.js`). Every Thai word is drawn as its tune, one shape and color for each tone.
 - **Word stress** for the English course: every longer word shows which syllable is strong, and the ear training asks.
@@ -49,7 +60,55 @@ Use port 8080: it is the only localhost origin the account server accepts.
 - **AI tab** (signed-in users): spoken missions, free chat, writing correction, fresh drills, and "Why?" on answers.
 - Unfinished lessons are kept and synced (`js/resume.js`); streak freezes; a daily reminder as a calendar file.
 
-The thinking and the research behind this version are in [docs/design-brief.md](docs/design-brief.md).
+## The research behind it
+
+| What the research found | What Thai Lab does with it |
+|---|---|
+| Spacing practice out has a medium-to-large effect on language learning, and longer gaps win when the test comes later [1] | Words, letters and about 600 sentences per course come back on a schedule |
+| When to review can be worked out from how people really forget: a model built on 220 million review records [2] | The FSRS model, which grew out of that work, brings a word back at about a 90% chance of recall |
+| The more often a new word is met, the better it is learned; the link is moderate [3] | Extra sentences and a 26-episode story written around the words that would otherwise come up once |
+| A course should balance listening and reading, speaking and writing, study of the language, and fluency [4] | A daily session that takes turns between all four |
+| Prompting learners to repair a mistake themselves worked better in classrooms than supplying the right form [5] | A first wrong answer gets a hint and a second try, not the answer |
+| Repeating a talk in less and less time makes it more fluent [6], and those who repeated the same talk kept the gain weeks later [7] | Tell each episode yourself in 60, 45, then 30 seconds |
+| Talking with a computer helps speaking, most of all when there is a goal to reach and voice is combined with text [8] | Missions with three things to get done, said out loud |
+| Training the ear on several voices works, for tones as much as for vowels, and most of the gain lasts [9]; several voices help a little more than one with speakers never heard before [10] | Tone and sound training in four voices |
+| Seeing your own pitch beside a model: one study of 44 beginners found clear gains [11], a small one of 16 found none [12] | The voice studio offers it beside listening, never as a grade |
+| Speaking along with a recording can help fluency and rhythm; for single sounds the evidence is unclear [13] | "Say it along" on every word, and hands-free listening that leaves time to answer |
+| In Duolingo's own experiment, asking for one lesson a day instead of the full daily goal kept more people learning [14] | One session keeps the streak |
+
+**How far this goes.** Most of these studies are about learners of English, or of Mandarin tones, often in classrooms. They
+give the direction, not exact numbers, and nobody has yet measured how much people learn with Thai Lab itself. Its four
+Thai voices are also one computer voice changed four ways, not the real speakers that the voice studies used.
+
+### References
+
+1. Kim, S. K., & Webb, S. (2022). The effects of spaced practice on second language learning: A meta-analysis. *Language Learning, 72*(1), 269–319. Free to read as part of [Kim's thesis](https://ir.lib.uwo.ca/etd/8600/).
+2. Ye, J., Su, J., & Cao, Y. (2022). A stochastic shortest path algorithm for optimizing spaced repetition scheduling. *Proceedings of the 28th ACM SIGKDD Conference*, 4381–4390. [doi.org/10.1145/3534678.3539081](https://doi.org/10.1145/3534678.3539081). The model itself: [Open Spaced Repetition](https://github.com/open-spaced-repetition).
+3. Uchihara, T., Webb, S., & Yanagisawa, A. (2019). The effects of repetition on incidental vocabulary learning: A meta-analysis of correlational studies. *Language Learning, 69*(3), 559–599. [doi.org/10.1111/lang.12343](https://doi.org/10.1111/lang.12343)
+4. Nation, P. (2007). The four strands. *Innovation in Language Learning and Teaching, 1*(1), 2–13. [doi.org/10.2167/illt039.0](https://doi.org/10.2167/illt039.0)
+5. Lyster, R., & Saito, K. (2010). Oral feedback in classroom SLA: A meta-analysis. *Studies in Second Language Acquisition, 32*(2), 265–302. [doi.org/10.1017/S0272263109990520](https://doi.org/10.1017/S0272263109990520)
+6. Nation, P. (1989). Improving speaking fluency. *System, 17*(3), 377–384.
+7. de Jong, N., & Perfetti, C. A. (2011). Fluency training in the ESL classroom: An experimental study of fluency development and proceduralization. *Language Learning, 61*(2), 533–568. [doi.org/10.1111/j.1467-9922.2010.00620.x](https://doi.org/10.1111/j.1467-9922.2010.00620.x)
+8. Hou, Z., & Min, S. (2025). Dialogue-based computer-assisted language learning systems for second language speaking development: A three-level meta-analysis. *ReCALL*. [doi.org/10.1017/S0958344025100268](https://doi.org/10.1017/S0958344025100268)
+9. Uchihara, T., Karas, M., & Thomson, R. I. (2025). High variability phonetic training (HVPT): A meta-analysis of L2 perceptual training studies. *Studies in Second Language Acquisition*. [doi.org/10.1017/S0272263125100879](https://doi.org/10.1017/S0272263125100879)
+10. Zhang, X., Cheng, B., & Zhang, Y. (2021). The role of talker variability in nonnative phonetic learning: A systematic review and meta-analysis. *Journal of Speech, Language, and Hearing Research, 64*(12), 4802–4825. [doi.org/10.1044/2021_JSLHR-21-00181](https://doi.org/10.1044/2021_JSLHR-21-00181)
+11. Chen, M. (2024). Computer-aided feedback on the pronunciation of Mandarin Chinese tones: Using Praat to promote multimedia foreign language learning. *Computer Assisted Language Learning, 37*(3), 363–388. [doi.org/10.1080/09588221.2022.2037652](https://doi.org/10.1080/09588221.2022.2037652)
+12. Cheng, C. (2017). *Can visual feedback improve English speakers' Mandarin tone production?* Boston University. [open.bu.edu](https://open.bu.edu/items/abd739eb-7dd7-420d-bb61-48d7e7e8e003)
+13. Whitworth, B. N. (2024). *Shadowing for pronunciation: A systematic review* (44 studies) [Master's dissertation, University of Oxford]. [ora.ox.ac.uk](https://ora.ox.ac.uk/objects/uuid:3104cae1-3a6b-400a-b173-de44384238d2)
+14. Yu, A. (2020, November 19). *Improving the streak*. Duolingo Blog. [blog.duolingo.com](https://blog.duolingo.com/improving-the-streak). A company's report on its own app, not a reviewed study.
+
+The questions the design set out to answer are in [docs/design-brief.md](docs/design-brief.md).
+
+# For developers
+
+Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages, sharing the Linux Lab account. A sister to Latin Lab.
+
+## Run it
+
+    npm start          # then open http://localhost:8080
+    npm test
+
+Use port 8080: it is the only localhost origin the account server accepts.
 
 ## Volume and microphone
 
@@ -94,20 +153,6 @@ Content lives in `js/data/`. To add a section, add a theme to one of the `bank` 
 `bank4.js`) and its id to the lists in both packs. `extra.js` holds sentences written around words that would otherwise
 come up only once; `series.js` the story. The tests check tones against the spelling, that every word is in the
 dictionary, that no word is used before it is taught, and that hardly any is met only once.
-
-## What the design rests on
-
-| What research found | What the app does |
-|---|---|
-| Spaced review helps long-term retention, for grammar as well as words (Kim and Webb 2022) | Words and whole sentences on one schedule |
-| Words are picked up through repeated meetings (Uchihara, Webb and Yanagisawa 2019) | Extra sentences and a story that reuse the rare ones |
-| Course time is best split between input, output, language study and fluency (Nation) | Story series, missions, lessons, retelling and speed round |
-| Prompting learners to repair their errors works better than giving the correction (Lyster and Saito 2010) | A hint and a second try |
-| Repeating a speaking task builds fluency (Nation 1989; de Jong and Perfetti 2011) | The 60, 45, 30 second retelling |
-| Dialogue systems help speaking most with goals and voice (Hou and Min 2025) | Spoken missions |
-| Several voices train the ear for tones (Uchihara, Karas and Thomson 2025) | Four computer voices now; real speakers are still needed |
-
-Most of these studies are on learners of English in classrooms, so they give the direction, not exact numbers.
 
 ## Pictures
 
@@ -176,6 +221,8 @@ saves nothing. "Labs" in the top bar (on a phone: first screen and Me tab) goes 
 - **Much of the newer content was written for this app** and needs the same native-speaker check,
   especially the Thai spellings of English sounds.
 
-## Security audit
+## Security
 
-An independent penetration test of the whole jmayo-dev.com labs suite on **24 December 2026** found **no exploitable vulnerabilities** across the four apps or either Cloudflare Worker: 103 checks against the real server code passed, and the client code is free of DOM-based XSS. The full write-up — methodology, results per component, and the low-severity hardening items — is in [SECURITY-AUDIT-2026-12-24.md](SECURITY-AUDIT-2026-12-24.md).
+The code was reviewed on 24 and 26 December 2026, by the project itself and not by an outside firm. What was found in Thai
+Lab has been fixed, and `tests/fixtest.js` and `tests/workertest.js` keep it so. The last fix, to the AI's daily limit per person, takes effect
+when the worker is deployed. To report a problem, open an issue without the details and ask for a private way to send them.

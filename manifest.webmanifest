@@ -1,7 +1,7 @@
 {
   "name": "Thai Lab",
   "short_name": "Thai Lab",
-  "description": "Learn Thai from English, or English from Thai: hear it, see its melody, say it, keep it.",
+  "description": "Learn Thai from zero in English, or American English from zero in Thai. Hear it, see its melody, say it, keep it.",
   "id": "/Thai-Lab/",
   "start_url": "./",
   "scope": "./",
