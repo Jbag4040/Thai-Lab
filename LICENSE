@@ -1,0 +1,37 @@
+Thai Lab
+Copyright © 2026 Jonathan Philip Mayo. All rights reserved.
+
+Jonathan Philip Mayo is the primary developer and the sole copyright holder of
+Thai Lab (the "Software"), apart from the third-party components listed below,
+each of which keeps its own license.
+
+The source of the Software is published so that the Software can run in a web
+browser and so that its workings can be inspected. Publishing it in this way
+grants no license to use, copy, modify, merge, publish, distribute, sublicense,
+or sell the Software or any part of it, or to make derivative works from it,
+except with the prior written permission of the copyright holder.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+Third-party components
+======================
+These are included in the Software or used to build it, and each keeps its own
+license. The copyright notice above does not cover them.
+
+  IBM Plex Sans, IBM Plex Sans Thai Looped, and Anuphan (the typefaces in
+  fonts/) are used under the SIL Open Font License 1.1. The full texts are in
+  fonts/OFL-IBM-Plex-Sans.txt, fonts/OFL-IBM-Plex-Sans-Thai-Looped.txt, and
+  fonts/OFL-Anuphan.txt.
+
+  The English speech in audio/en/ was generated with the Kokoro-82M model, and
+  the Thai speech in audio/th/ with PyThaiNLP's MakHamTTS "Paradee" model, each
+  under the Apache License 2.0.
+
+  The word-stress data in js/data/stress.js is derived from the CMU Pronouncing
+  Dictionary, under the BSD-2-Clause license.
