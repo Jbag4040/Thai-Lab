@@ -53,6 +53,7 @@
     typedKey: (s) => s.toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim(),
     spokenKey: (s) => s.toLowerCase().replace(/-/g, " ").replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim(),
     split: (text) => Reader.english(text),
+    dropped: /^(a|an|the) (?=.)/, /* does no harm in front of a typed answer in an exam */
     find: (k) => words().get(k) || null, counts: (x) => words().has(x.k),
     number: (n) => ({ say: say(n), text: say(n) }),
     beats: beat,

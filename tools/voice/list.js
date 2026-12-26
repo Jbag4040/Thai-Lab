@@ -21,6 +21,10 @@ for (const it of PATH.items.values()) if (it.kind === "sent") if (it.id.startsWi
 for (const l of PATH.th.flatMap((s) => s.lessons)) if (l.kind === "story") for (const p of VoiceKey.parts(l.read.text)) add(p, null, "story", VoiceKey.voiceOf(l.read.text), Reader.thai(p).filter((x) => !x.sep).map((x) => x.t));
 /* The story series: a storyteller (f2), a woman and a man. */
 for (const e of globalThis.SERIES) for (const l of e.lines) { const x = Langs.get("th").line(l); add(x.say, x.reading, "sent", l.who === "n" ? "f2" : l.who, x.words); }
+/* The practice exams, in pieces of one breath (js/exams.js); a space is a short pause. They use words the course does
+ * not teach: a phrase with one of those in it is left whole here, and make_voice.py divides it. */
+const phrase = (p) => { const w = Reader.thai(p).filter((x) => !x.sep); return w.every((x) => x.w) ? w.map((x) => x.t) : [p]; };
+for (const [who, text] of globalThis.Exams.spoken("th")) add(text, null, "exam", who, VoiceKey.clean(text).replace(/ ๆ/g, "ๆ").split(" ").flatMap((p, i) => [...(i ? [","] : []), ...phrase(p)]));
 /* Numbers are spoken as up to four joined pieces: ten thousands, thousands, hundreds, and the last two digits. */
 const addNumber = (n) => { const x = Langs.get("th").number(n); add(x.say, x.text, "number"); };
 for (let n = 1; n < 100; n++) addNumber(n);

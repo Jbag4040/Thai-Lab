@@ -154,8 +154,8 @@
     }
   }
   function stop() { job++; player.pause(); if (synth) synth.cancel(); say("end", ""); }
-  /** Fetch clips ahead of time, quietly. */
-  const ready = (texts) => { for (const t of texts) { const p = pieces(t); if (p) p.forEach((c) => source(c).catch(() => {})); } };
+  /** Fetch clips ahead of time, quietly: texts, or [text, who]. */
+  const ready = (texts) => { for (const t of texts) { const p = Array.isArray(t) ? pieces(t[0], t[1]) : pieces(t); if (p) p.forEach((c) => source(c).catch(() => {})); } };
   /** The sound itself, for comparing with the learner's voice: { samples, rate }. */
   async function samples(text, who) {
     const c = clip(text, who);

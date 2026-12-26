@@ -21,6 +21,7 @@ for (const it of PATH.items.values()) if (it.id.startsWith("en.")) {
 for (const l of PATH.en.flatMap((s) => s.lessons)) if (l.kind === "talk") for (const x of l.talk) add(x.en, "sent", x.who);
 for (const e of globalThis.SERIES) for (const l of e.lines) add(l.en, "sent", l.who === "n" ? "f2" : l.who);
 for (const l of PATH.en.flatMap((s) => s.lessons)) if (l.kind === "story") for (const p of VoiceKey.parts(l.read.text)) add(p, "story", "f");
+for (const [who, text] of globalThis.Exams.spoken("en")) add(text, "sent", who); /* the practice exams */
 for (const w of DICT.WORDS.values()) if (!/^classifier|question word|particle/.test(w.en)) add(w.en, "word");
 for (const a of ALPHABET_EN) { add(a.ch, "letter"); add(`${a.ch}. ${a.word}`, "letter"); }
 /* Numbers are put together from pieces: "forty five" "thousand" "three hundred". */

@@ -9,7 +9,7 @@ Spanish course from nothing but a pack to prove it. Everything about a language 
 | Part | Thai's | What it holds |
 |---|---|---|
 | Pack | `js/lang/th.js` | Letters, how answers are compared, titles, and the order of the lessons |
-| Interface texts | `js/i18n.js`, `i18n2.js`, `i18n3.js` | Every button and message, in the learner's language |
+| Interface texts | `js/i18n.js`, `i18n2.js`, `i18n3.js`, `i18n4.js` | Every button and message, in the learner's language |
 | Words and themes | `js/data/bank*.js` | Words with meaning, reading and picture; sentences; two conversations per theme |
 | Goals | `js/data/goals.js` | What each section enables, and the levels |
 | Optional | `culture`, `listenq`, `series`, `extra` in `js/data/` | Notes, listening questions, the story series, more sentences |
@@ -36,6 +36,8 @@ Spanish course from nothing but a pack to prove it. Everything about a language 
   `js/data/missions.js`, and the two languages in `langs()` in `worker/src/worker.js`.
 - The pictures behind the lessons, which are scenes of Thailand, and the five guides (`js/scenes.js`, `js/guide.js`).
 - The tools that make voice clips (`tools/voice/`): one for each language, because the voices differ.
+
+- The practice exams (`js/data/exam-*.js`): each line holds English and Thai. A pack without exams simply shows none.
 
 ## Order of work that the research supports
 

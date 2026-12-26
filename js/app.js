@@ -431,6 +431,11 @@
   });
   const shared = { h, btn, main: (label, fn) => mainBtn(label, fn), t, L: () => L(), course: () => course, state: () => state, save, rom, lineFace, canRead: (w) => canRead(w), plain: () => plain(), chime, did, after, reward, seg, studio,
     speak: (text, o = {}) => speak(text, o.slow, o.quiet, o.which, o.who), knows: () => knownWords(), learned: () => learned(), done, count: (...a) => { if (!ADMIN) Count.send(...a, state.settings.counts !== false); }, voice: () => !!voice() };
+  /* A practice exam being taken stays in this browser, under the name of whoever is signed in. */
+  const paperKey = (k) => `thailab.exam.${owner || "guest"}.${k}`;
+  function dropPapers() { try { for (const k of Object.keys(localStorage)) if (k.startsWith(paperKey(""))) localStorage.removeItem(k); } catch (e) { /* private mode */ } }
+  const exams = window.examViews(Object.assign({}, shared, { store: { read: (k) => read(paperKey(course + "." + k)), write: (k, v) => write(paperKey(course + "." + k), v) }, redraw: () => route(), tell: (s) => tell(s),
+    name: (v) => { if (v !== undefined) { state.settings.name = v; save(); } return state.settings.name || LabAccount.user() || ""; }, levels: () => PATH.levels[course].levels.map((l) => l.id) }));
   const tales = window.taleViews(shared), checkup = window.checkupViews(shared);
   const workshop = window.workshopViews({ h, btn, main: (label, fn) => mainBtn(label, fn), t, course: () => course, rom, L: () => L() });
   /* A row of choices, one of them on. */
@@ -490,7 +495,7 @@
       next ? mainBtn(some ? t().planGo : t().planStart, next.go) : null,
       pace().hold && nextUp(false) ? h("a", { class: "resume", href: "#/lesson/" + nextUp(false).id }, t().learnAnyway) : null,
       open ? h("a", { class: "resume", href: "#/lesson/" + open.id }, `${t().unfinished}: ${open.title}, ${partPct(open)}%`) : null, storyOfDay(),
-      checkup.link(), window.Device.installed && !read(offlineKey()) ? offlineBox() : null, !Object.keys(state.best).length ? h("a", { class: "resume", href: "#/place" }, h("b", {}, t().place), " ", t().placeSub) : null));
+      exams.line((l) => !!done("check-" + l)), checkup.link(), window.Device.installed && !read(offlineKey()) ? offlineBox() : null, !Object.keys(state.best).length ? h("a", { class: "resume", href: "#/place" }, h("b", {}, t().place), " ", t().placeSub) : null));
   }
   const all_ = () => lessonsIn(false);
   /* The side column on a computer: the week, the memory, a word. */
@@ -554,7 +559,13 @@
         sec.append(stop);
       }); if (more.length) sec.append(extras(more, t().extraPractice(more.length), s)); };
       if (s === openSec) draw();
+      /* The practice exam of a level follows the section that ends it. */
+      const ends = !abc && PATH.levels[course].levels.find((l) => l.last === s.title);
+      if (ends && exams.card(ends.id)) into.append(exams.card(ends.id));
     });
+    /* And exams for levels above what the course teaches come last. */
+    const above = abc ? [] : exams.levels().filter((l) => !levelInfo(l));
+    if (above.length) root.append(h("div", { class: "beyond" }, h("h2", {}, t().ex.aboveTitle), h("p", { class: "muted" }, t().ex.above), above.map(exams.card)));
     const at = current && nodes.has(current.id) ? current : all.filter((l) => nodes.has(l.id)).pop();
     const stop = nodes.get(at.id);
     const whole = abc ? root : h("div", { class: "home" }, h("div", { class: "maincol" }, todayCard(at ? order.indexOf(at.id) : 0), h("h2", { class: "pathhead" }, t().sections), root), sidePanel());
@@ -944,7 +955,7 @@
     })) : null;
     const again = items.length ? btn(t().again, () => startRun(Quiz.shuffle(items).slice(0, 10).map((it, i) => Quiz.question(it, !!voice(), [0, 3, 1][i % 3])), null, null, back), "btn") : null;
     const nextLes = run.lessonId && passed && beside(run.lessonId, 1);
-    const checkNote = run.check ? (passed ? h("div", { class: "passed" }, h("h2", {}, "🏅 " + t().levelPassed(levelInfo(run.check).name)), h("a", { class: "btn", href: "#/cert/" + run.check }, t().seeCert)) : h("p", { class: "bubble" }, t().notYet)) : null;
+    const checkNote = run.check ? (passed ? h("div", { class: "passed" }, h("h2", {}, "🏅 " + t().levelPassed(levelInfo(run.check).name)), h("a", { class: "btn", href: "#/cert/" + run.check }, t().seeCert), exams.levels().includes(run.check) ? h("a", { class: "btn", href: "#/exam/" + run.check }, t().ex.after(run.check)) : null) : h("p", { class: "bubble" }, t().notYet)) : null;
     screen([Guide.says(passed ? lines().done : Guide.one(lines().bad), passed ? "happy" : "sad", "stack"), h("h1", {}, t().done), checkNote, kept ? h("p", { class: "kept" }, kept) : null, froze ? h("p", { class: "bubble" }, t().frozeUsed(froze)) : null, h("div", { class: "scores" }, h("div", { class: "score" }, h("b", {}, "+" + xp), "XP"), h("div", { class: "score" }, h("b", {}, pct + "%"), t().accuracy), h("div", { class: "score" }, h("b", {}, "🔥 " + streakNow()), t().streak)), recap, again],
       step && passed ? h("div", { class: "finishnav" }, after(step), nextLes ? btn(t().nextLesson, () => openLesson(nextLes), "btn link") : null) : nextLes ? h("div", { class: "row2" }, btn(t().toPath, leave, "btn"), mainBtn(t().nextLesson, () => openLesson(nextLes))) : mainBtn(t().cont, leave));
     if (pct >= 60) confetti();
@@ -1107,7 +1118,7 @@
       h("section", { class: "duebox" + (due ? "" : " none") }, h("div", {}, h("h2", {}, due ? t().stepSub.refresh(due) : t().reviewNone), h("p", {}, due > pace().size ? t().capNote(pace().size) : due ? "" : t().nothing)), due ? mainBtn(t().review, startReview) : null),
       h("h2", {}, t().pr.ears), h("div", { class: "tiles" }, card("🎵", t().gymName, (gymDone() ? "✓ " : "") + t().stepSub.ear, startGym), card("👂", t().hear, t().hearSub, "#/hear"), card("📻", t().tale, t().taleSub, "#/tale"), card("🎧", t().listenMode, t().listenSub, "#/listen")),
       h("h2", {}, t().pr.voice), h("div", { class: "tiles" }, card("🎙️", t().studio, t().studioSub, "#/speak"), card("💬", t().talks, t().talksSub, "#/talks"), card("⏱️", t().speed, t().speedSub, "#/speed"), card("✨", t().aiTab, ai.pitch(), "#/ai")),
-      h("h2", {}, t().pr.eyes), h("div", { class: "tiles" }, card("📖", t().room, t().tapWords, "#/read"), card("🗒️", t().phrases, t().phrasesSub, "#/phrases"), card("📊", t().test, t().testSub, "#/test")),
+      h("h2", {}, t().pr.eyes), h("div", { class: "tiles" }, card("📖", t().room, t().tapWords, "#/read"), card("🗒️", t().phrases, t().phrasesSub, "#/phrases"), card("📊", t().test, t().testSub, "#/test"), exams.levels().length ? card("📝", t().ex.name, t().ex.sub, "#/exam") : null),
       h("h2", {}, t().pr.quick), h("div", { class: "row quick" }, [
         quick("📚", q.words, () => session(words)), quick("✍️", q.type, () => session(words, 3)), voice() ? quick("👂", q.hear, () => session(words, 2)) : null,
         L().tune ? quick("〰️", q.melody, () => session(words, 6)) : null, L().beats && voice() ? quick("🥁", q.beat, () => Quiz.shuffle(learned().concat(all_().slice(0, 40).flatMap((l) => l.items)).filter((it, i, a) => it.kind === "word" && L().beats(it.w) && a.indexOf(it) === i)).slice(0, 12).map((it) => Quiz.question(it, true, 6))) : null, Rec ? quick("🗣️", q.speech, () => session(words, 4)) : null,
@@ -1202,13 +1213,14 @@
    * device, with the account left as it is, or giving up the progress itself, everywhere. */
   function eraseBox() {
     const note = h("p", { role: "alert" }), who = LabAccount.user();
-    if (!who || ADMIN) return h("div", { class: "row" }, btn(t().reset, () => { if (confirm(t().confirmReset)) { state = blank(); write(key(), state); route(); } }));
+    if (!who || ADMIN) return h("div", { class: "row" }, btn(t().reset, () => { if (confirm(t().confirmReset)) { state = blank(); dropPapers(); write(key(), state); route(); } }));
     const here = btn(t().eraseHere, async () => {
       if (!confirm(t().eraseHereSure)) return;
       here.disabled = true; note.textContent = t().eraseWait;
       /* Only once the account has everything that is here, along with what other devices added. */
       await pull(true);
       if (!(await LabAccount.settle(state).catch(() => false)) || LabAccount.user() !== who) { here.disabled = false; note.textContent = t().eraseOffline; return; }
+      dropPapers();
       await LabAccount.signOut();
       try { localStorage.removeItem("thailab.p.acct:" + who); localStorage.removeItem("thailab.p.guest"); } catch (e) { /* private mode */ }
       state = load(); route(); tell(t().erasedHere);
@@ -1219,7 +1231,7 @@
       const old = state;
       state = Object.assign(blank(), { erased: Date.now(), settings: old.settings });
       if (!(await LabAccount.settle(state).catch(() => false))) { if (LabAccount.user() === who) LabAccount.push(old); state = old; note.textContent = t().eraseOffline; all.disabled = false; return; }
-      save(); route(); tell(t().erasedAll);
+      dropPapers(); save(); route(); tell(t().erasedAll);
     }, "btn danger", { disabled: true });
     return h("div", { class: "erase" }, h("h2", {}, t().eraseTitle), h("p", { class: "muted small" }, t().eraseHereSub), h("p", {}, here),
       h("details", {}, h("summary", {}, t().eraseAll), h("p", {}, t().eraseAllSub), h("p", {}, t().eraseType(who)), h("div", { class: "row" }, name, all)), note);
@@ -1252,9 +1264,9 @@
   function route() {
     if (run && !run.over) { save(); if (run.lessonId) tally("left"); } /* left with the browser's Back button */
     hush();
-    studio.leaveScreen(); workshop.leave(); tales.leave(); checkup.leave(); sweep();
+    studio.leaveScreen(); workshop.leave(); tales.leave(); checkup.leave(); exams.leave(); sweep();
     run = null;
-    const [, name = "", raw] = location.hash.split("/"), arg = decode(raw);
+    const [, name = "", raw, more] = location.hash.split("/"), arg = decode(raw);
     if (course) weeklyFreeze();
     Langs.use(course);
     document.documentElement.lang = L().page;
@@ -1264,10 +1276,10 @@
       const l = lessons().find((x) => x.id === arg);
       if (l) return startLesson(l);
     }
-    const pages = { words: () => studio.words(), word: () => studio.word(arg), speak: () => studio.studio(arg), talks: () => studio.talks(arg), hear: () => studio.hear(arg), sound: () => studio.soundPage(), check: () => workshop.check(), record: () => workshop.record(), listen: () => studio.listen(), phrases: () => studio.phrases(), tale: () => tales.tale(arg), speed: () => tales.speed(), test: () => checkup.test(), progress: () => { const v = studio.progress(), past = checkup.table(); if (past) v.append(h("h2", {}, t().testPast), past); return v; }, place: () => studio.place() };
+    const pages = { words: () => studio.words(), word: () => studio.word(arg), speak: () => studio.studio(arg), talks: () => studio.talks(arg), hear: () => studio.hear(arg), sound: () => studio.soundPage(), check: () => workshop.check(), record: () => workshop.record(), listen: () => studio.listen(), phrases: () => studio.phrases(), tale: () => tales.tale(arg), speed: () => tales.speed(), test: () => checkup.test(), exam: () => exams.page(arg, decode(more)), progress: () => { const v = studio.progress(), past = checkup.table(); if (past) v.append(h("h2", {}, t().testPast), past); return v; }, place: () => studio.place() };
     const view = Object.hasOwn(pages, name) ? pages[name]() : name === "goal" ? goalView() : name === "cert" ? certView(arg) : name === "read" ? readingRoom() : name === "practice" || name === "practise" || name === "review" ? practiceView() : name === "ai" ? (arg && arg.startsWith("mission-") && LabAI.ready() ? ai.mission(arg.slice(8)) : arg === "write" && LabAI.ready() ? ai.write() : arg && arg.startsWith("talk-") && ai.scenes.includes(arg.slice(5)) && LabAI.ready() ? ai.talk(arg.slice(5)) : ai.menu()) : name === "letters" ? alphabetArea() : name === "chart" ? lettersView() : name === "tones" && L().alphabet.checker ? analyzerView()
       : name === "write" && arg ? writeView(arg.slice(0, 1)) : name === "me" ? accountView() : home();
-    const tab = ["review", "practise", "read", "speak", "talks", "hear", "listen", "phrases", "tale", "speed", "test"].includes(name) ? "practice" : name === "word" || name === "words" ? "words" : name === "progress" ? name : ["practice", "ai", "letters", "me"].includes(name) ? name : name === "check" || name === "record" || name === "sound" ? "me" : name === "write" || name === "tones" || name === "chart" ? "letters" : "";
+    const tab = ["review", "practise", "read", "speak", "talks", "hear", "listen", "phrases", "tale", "speed", "test", "exam"].includes(name) ? "practice" : name === "word" || name === "words" ? "words" : name === "progress" ? name : ["practice", "ai", "letters", "me"].includes(name) ? name : name === "check" || name === "record" || name === "sound" ? "me" : name === "write" || name === "tones" || name === "chart" ? "letters" : "";
     setBg(pageSlot(tab));
     app.replaceChildren(view);
     chrome(tab);

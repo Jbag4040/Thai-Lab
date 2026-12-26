@@ -5,7 +5,7 @@
  * AUDIO goes up (tools/voice/import_recordings.py does it) and every copy is fetched again. */
 "use strict";
 let weak = 0; /* until when the saved copy is used, because the connection is too slow */
-const SHELL = "thailab-shell-5", AUDIO = "thailab-audio-3";
+const SHELL = "thailab-shell-6", AUDIO = "thailab-audio-3";
 const named = (html) => [...html.matchAll(/(?:src|href)="((?:js|css|fonts|icons)\/[^"]+)"/g)].map((m) => m[1]);
 /* A new page is kept only together with every file it names, so that a start without a connection never finds a page
  * whose program is missing. The program of the version before it is then no longer needed. */

@@ -45,6 +45,7 @@
         : (mine.daily || {}).day === (theirs.daily || {}).day ? { day: (mine.daily || {}).day, xp: Math.max(num((mine.daily || {}).xp), num((theirs.daily || {}).xp)) } : theirs.daily,
       settings: (theirsNewer ? theirs.settings : mine.settings) || mine.settings,
       part: mergeMap(mine.part, theirs.part, (x, y) => (num(y && y.at) > num(x && x.at) ? y : x)), /* unfinished lessons: the latest wins */
+      exams: mergeMap(mine.exams, theirs.exams, (x, y) => mergeMap(x, y, (a, b) => (num(b && b[0]) > num(a && a[0]) ? b : a))), /* practice exams: the best of each paper */
       certs: mergeMap(mine.certs, theirs.certs, (x, y) => (num(y && y.pct) > num(x && x.pct) ? y : x)),
       talks: mergeMap(mine.talks, theirs.talks, (x, y) => [Math.max(num(x && x[0]), num(y && y[0])), Math.max(num(x && x[1]), num(y && y[1]))]), /* conversations: hardest role done, best listening score */
       tests: Object.values(Object.fromEntries([...(Array.isArray(mine.tests) ? mine.tests : []), ...(Array.isArray(theirs.tests) ? theirs.tests : [])].filter((x) => x && num(x.at)).map((x) => [x.course + x.at, x]))).sort((x, y) => x.at - y.at), /* check-ups: every one of them */

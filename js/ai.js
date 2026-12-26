@@ -7,7 +7,7 @@
   async function ask(body) {
     const t = token();
     if (!t) throw new Error("session");
-    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 40000);
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), body.mode === "mark" ? 75000 : 40000);
     let res, out;
     try {
       res = await fetch(BASE + "/api/ai", { method: "POST", signal: ctrl.signal, headers: { "content-type": "application/json", authorization: "Bearer " + t }, body: JSON.stringify(body) });

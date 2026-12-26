@@ -340,3 +340,126 @@ button,.tabs,.chip,.tile2{-webkit-touch-callout:none;-webkit-user-select:none;us
 .installed,.installed body{overscroll-behavior-y:none}
 .opt:active,.btn:active,.tile:active,.tile2:active,.planstep:active{filter:brightness(1.18)}
 .pad>.signin{padding:0;margin:16px 0 0;max-width:none;display:grid;gap:12px}.signin>*{margin:0}
+
+/* ── practice exams: a paper, a tape and an answer sheet ── */
+.exlist { display: grid; gap: 12px; }
+.excard { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid var(--line2); border-radius: 14px; background: var(--sheet); color: inherit; text-decoration: none; line-height: 1.35; }
+.excard:hover { border-color: var(--main); }
+.excard b, .excard small { display: block; }
+.excard small { color: var(--ink2); font-size: .89rem; margin-top: 2px; }
+.excard > span:nth-child(2) { flex: 1; }
+.exlevel { flex: none; width: 54px; height: 54px; display: grid !important; place-content: center; border: 2px solid var(--gold); border-radius: 50%; color: var(--gold-ink); font-size: 1.1rem; }
+.exbadge { font-weight: 700; font-size: 1.05rem; color: var(--ink2); }
+.exbadge.ok { color: var(--good); }
+.level > .excard { margin: 14px 0 6px; }
+.beyond { display: grid; gap: 10px; margin-top: 30px; }
+.expapers, .exrules, .exturns { margin: 0; padding: 0; list-style: none; }
+.expaper { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+.expaper:last-child { border-bottom: 1px solid var(--line); }
+.expaper > div:first-child { flex: 1 1 240px; }
+.exrules { padding-left: 20px; list-style: disc; display: grid; gap: 4px; }
+.exresult { border: 3px double var(--gold); border-radius: 14px; background: var(--sheet); padding: 20px; display: grid; gap: 12px; }
+.exwho { text-align: center; }
+.exresult table { width: 100%; border-collapse: collapse; }
+.exresult th { text-align: left; font-weight: 400; padding: 8px 12px 8px 0; }
+.exresult td { padding: 8px 0; width: 50%; }
+.exresult .num { width: 3.4em; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.exresult .sum > * { border-top: 1px solid var(--line2); font-weight: 700; }
+.exbar { position: relative; display: block; height: 12px; border-radius: 99px; background: var(--line); }
+.exbar i { display: block; height: 100%; border-radius: 99px; background: var(--line2); }
+.exbar.ok i { background: var(--good); }
+.exbar::after { content: ""; position: absolute; left: 60%; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+.onlyprint { display: none; }
+.exhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.exhead h1 { font-size: 1.4rem; }
+.exclock { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; padding: 3px 12px; border: 1px solid var(--line2); border-radius: 99px; }
+.exclock.low { border-color: var(--bad); color: var(--bad); }
+.exam .emo { font-size: 2rem; line-height: 1.3; font-family: var(--font); }
+.exam .aid { display: block; font-weight: 400; font-size: .92rem; color: var(--ink2); }
+.expart, .exhow, .exqs, .extext, .exwrites, .exwrite { display: grid; gap: 14px; align-content: start; }
+.exhow { gap: 4px; }
+.exno { font-size: 1.1rem; font-weight: 700; }
+.exbody { display: grid; gap: 22px; }
+.extext > p { max-width: 68ch; line-height: 1.75; }
+.extext .th, .exnote .th { line-height: 2; }
+.exbank { list-style: upper-alpha; margin: 0; padding: 0 0 0 30px; display: grid; gap: 10px; }
+.exbank ::marker { font-weight: 700; color: var(--gold-ink); }
+.exbank li { padding-left: 6px; }
+.exq { display: grid; grid-template-columns: 34px 1fr; gap: 4px; padding: 12px 10px 12px 6px; border-radius: 12px; }
+.exq > div { display: grid; gap: 10px; min-width: 0; }
+.exq.now { background: var(--soft); box-shadow: inset 3px 0 0 var(--gold); }
+.exq.small { display: block; font-size: .92rem; padding: 4px 6px; }
+.exnum { font-variant-numeric: tabular-nums; color: var(--ink2); }
+.exask { font-weight: 600; }
+.exnote { background: var(--sheet); border: 1px solid var(--line); border-left: 3px solid var(--line2); border-radius: 4px 10px 10px 4px; padding: 11px 14px; }
+.exopts { display: grid; gap: 8px; }
+.exopts.short { grid-template-columns: repeat(auto-fit, minmax(116px, 1fr)); }
+.exopts button, .exletters button { border: 1px solid var(--line2); border-radius: 10px; background: var(--sheet); padding: 9px 13px; min-height: 44px; text-align: left; line-height: 1.4; }
+.exopts.drawn { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.exopts.short button { text-align: center; padding: 9px 6px; overflow-wrap: anywhere; }
+.exam .btn-main { text-decoration: none; justify-content: center; white-space: nowrap; flex: none; }
+.exam > section > h2 { margin: 12px 0 8px; }
+.exopts small { display: block; color: var(--ink2); }
+.exletters { display: flex; flex-wrap: wrap; gap: 6px; }
+.exletters button { width: 44px; padding: 0; text-align: center; border-radius: 50%; font-weight: 600; }
+.exopts button:hover:not(:disabled), .exletters button:hover:not(:disabled) { background: var(--soft); }
+.exam button[aria-pressed="true"] { background: var(--sel); border-color: var(--sel-b); box-shadow: inset 0 0 0 1px var(--sel-b); }
+.exam button.right { background: var(--good-bg); border-color: var(--good); box-shadow: none; }
+.exam button.wrong { background: var(--bad-bg); border-color: var(--bad); box-shadow: none; }
+.exam .seg button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); box-shadow: none; }
+.exhole { display: inline-block; min-width: 2.6em; padding: 0 9px; margin: 0 2px; border: 1px dashed var(--line2); border-radius: 7px; text-align: center; line-height: 1.5; color: var(--ink2); }
+.exhole.on { border-style: solid; border-color: var(--sel-b); background: var(--sel); color: var(--ink); }
+.exgap { min-height: 36px; padding: 3px 9px; margin: 2px 3px; border-radius: 8px; font-family: var(--study); }
+.exkey { font-size: .92em; color: var(--gold-ink); margin-right: 4px; }
+.exhole.ok, .exgap.ok { border-color: var(--good); background: var(--good-bg); }
+.exhole.no, .exgap.no { border-color: var(--bad); background: var(--bad-bg); }
+.exgap.half { border-color: var(--gold); background: var(--gold-soft); }
+.exfix { color: var(--good); font-weight: 600; margin: 0 4px; }
+.exwriting { font-size: 1.08rem; line-height: 1.8; }
+.expoints { margin: 0; padding-left: 20px; }
+.expics { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.expics img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
+.expics.n1 img { max-width: 460px; }
+.extape { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 66px; padding: 11px 16px; border-radius: 12px; background: var(--gold-soft); color: var(--gold-ink); position: sticky; top: calc(var(--notch) + 8px); z-index: 5; }
+.extape b, .extape small { display: block; }
+.eq { display: flex; gap: 4px; align-items: flex-end; height: 24px; }
+.eq i { width: 5px; height: 40%; background: var(--gold); border-radius: 2px; animation: eq .9s ease-in-out infinite alternate; }
+.eq i:nth-child(2) { animation-delay: -.5s; }
+.eq i:nth-child(3) { animation-delay: -.2s; }
+@keyframes eq { to { height: 100%; } }
+.exfoot { position: sticky; bottom: var(--tabs); z-index: 6; display: grid; gap: 10px; padding: 10px 0 12px; background: var(--ground); border-top: 1px solid var(--line); }
+.exsheet { position: relative; display: flex; gap: 12px; overflow-x: auto; padding: 3px; scrollbar-width: thin; }
+.exset { display: flex; gap: 3px; opacity: .6; }
+.exset.now { opacity: 1; }
+.bubble1 { flex: none; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line2); border-radius: 50%; background: none; font-size: .74rem; font-variant-numeric: tabular-nums; }
+.bubble1.on { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.exscores { display: flex; flex-wrap: wrap; gap: 12px; }
+.exscore { flex: 0 1 210px; padding: 14px 16px; border: 1px solid var(--line2); border-radius: 14px; background: var(--sheet); display: grid; gap: 2px; }
+.exscore b { font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.exscore small { color: var(--ink2); }
+.exscore.ok { border-color: var(--good); }
+.exscore.ok b { color: var(--good); }
+.expartrev { border-top: 1px solid var(--line); padding: 10px 0; }
+.expartrev > summary, .exam summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.expartrev > summary small { float: right; color: var(--ink2); font-weight: 400; }
+.expartrev > *:not(summary) { margin-top: 12px; }
+.exscript > *:not(summary), .exsaid > *:not(summary) { margin: 8px 0; }
+.exwrite { border-top: 1px solid var(--line); padding-top: 16px; }
+.exown { white-space: pre-wrap; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 14px; line-height: 1.8; }
+.excrits { display: grid; gap: 14px; }
+.excrit { display: grid; gap: 5px; }
+.excrit .seg > span { flex: 1 1 130px; color: var(--ink); font-weight: 600; }
+.excrit .seg button { min-width: 40px; min-height: 40px; }
+.exspeak { justify-items: center; text-align: center; }
+.exspeak .expics, .exspeak .vu { width: 100%; }
+.exsaid { width: 100%; }
+.exturns { display: grid; gap: 6px; }
+.exturns li { border-top: 1px solid var(--line); padding: 12px 0; display: grid; gap: 8px; }
+.exturns audio { display: block; width: 100%; max-width: 420px; height: 40px; }
+@media (min-width: 1000px) {
+  .paper { max-width: 1120px !important; }
+  .exbody.two { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 34px; }
+  .exbody.two > .extext { position: sticky; top: 16px; max-height: calc(100vh - 150px); overflow-y: auto; padding-right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .eq i { animation: none; height: 70%; } }
+@media print { .onlyprint { display: block; } .expapers { display: none; } }

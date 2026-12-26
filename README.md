@@ -29,6 +29,7 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
 - **A lesson path** for each course: 731 lessons for Thai and 712 for English, about 1,300 words, each word taught
   before a sentence uses it. About 740 more practice lessons per course are folded away as extra. Three levels end with
   a checkpoint and a certificate.
+- **Practice exams** at A1, A2, B1 and B2 in both courses, all four skills, [described below](#practice-exams).
 - **A memory schedule for everything taught** (`js/memory.js`): words, letters, and about 600 whole sentences. Each
   comes back when the chance of recalling it falls to about 90%, using the open FSRS model. New words are asked for by
   recognition, better-known ones from memory; sentences are built, then built by ear, then typed or said aloud.
@@ -40,7 +41,7 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
 - **Spoken missions** with the AI tutor (`js/data/missions.js`): ten situations with three things to get done out loud.
 - **A check-up** (`js/checkup.js`) at the start, after 30 and after 90 days: words known, listening, writing from memory.
 - **A speed round**: one minute with words already known.
-- **A voice on every device**: 3,758 Thai clips (`audio/th/`) and 3,999 American English ones (`audio/en/`), with four
+- **A voice on every device**: 4,056 Thai clips (`audio/th/`) and 4,236 American English ones (`audio/en/`), with four
   voices each for ear training.
 - **The melody line** (`js/tones.js`). Every Thai word is drawn as its tune, one shape and color for each tone.
 - **Word stress** for the English course: every longer word shows which syllable is strong, and the ear training asks.
@@ -59,6 +60,31 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
   works around: no sound after reopening (WebKit 291892, 295518) and a microphone that reports nothing (321436).
 - **AI tab** (signed-in users): spoken missions, free chat, writing correction, fresh drills, and "Why?" on answers.
 - Unfinished lessons are kept and synced (`js/resume.js`); streak freezes; a daily reminder as a calendar file.
+
+## Practice exams
+
+| The recording plays twice and can't be stopped | A result for each skill |
+|:---:|:---:|
+| <img src="docs/screenshots/exam-listening.png" width="260" alt="The A2 listening paper: a clock, a recording playing for the first time, and pictures to choose from"> | <img src="docs/screenshots/exam-result.png" width="260" alt="A statement of results with listening, reading, writing and speaking, each with a mark at 60, the pass"> |
+
+Eight full exams, one for each of four levels in Thai and in American English. Each has the same parts, number of questions,
+minutes and pass mark as an accredited exam of its level; every text, question and recording was written for Thai Lab. The A1, A2
+and B1 exams stand on the path after the section that ends their level. The course teaches up to about B1, so B2 comes last,
+marked as beyond the course. All of them can be taken at any time from the Practice page.
+
+| Level | Modeled on | Papers |
+|---|---|---|
+| A1 | [LanguageCert International ESOL A1](https://languagecert.org/en/language-exams/english/languagecert-international-esol/a1-preliminary-2275) | Listening 20 min, 26 questions. Reading and writing 80 min, 26 questions and 2 tasks. Speaking 6 min, 4 parts |
+| A2 | [Cambridge A2 Key](https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/format/) | Reading and writing 60 min, 30 questions and 2 tasks. Listening 30 min, 25 questions. Speaking 10 min, 2 parts |
+| B1 | [Cambridge B1 Preliminary](https://www.cambridgeenglish.org/exams-and-tests/qualifications/preliminary/format/) | Reading 45 min, 32 questions. Writing 45 min, 2 tasks. Listening 30 min, 25 questions. Speaking 12 min, 4 parts |
+| B2 | [Cambridge B2 First](https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/format/) | Reading and use of language 75 min, 52 questions. Writing 80 min, 2 tasks. Listening 40 min, 30 questions. Speaking 14 min, 4 parts |
+
+**What is not like the real thing.** These are practice exams. They are not accredited, have no connection with the exam boards, and
+have not been tried out on groups of candidates, so a pass here is a sign and not a promise. Listening and reading are marked by the
+app. Writing is marked by the learner against the criteria, or by the AI for those signed in. Speaking has no human examiner or
+partner: the learner listens back and marks it. Thailand's own test, [CU-TFL](https://www.sti.chula.ac.th/operation-service/thai-test/thai-test-for-non-native/cu-tfl-en),
+is a single test for all levels, so the Thai exams borrow the European one-level format, and two B2 parts on word
+building and rewriting are made for how Thai works.
 
 ## The research behind it
 
@@ -154,6 +180,10 @@ Content lives in `js/data/`. To add a section, add a theme to one of the `bank` 
 come up only once; `series.js` the story. The tests check tones against the spelling, that every word is in the
 dictionary, that no word is used before it is taught, and that hardly any is met only once.
 
+The practice exams are `js/data/exam-a1.js` to `exam-b2.js`, both languages side by side; the top of `js/exams.js` explains the
+lines. That file reads and marks them, `js/exam.js` shows them, and `tests/examtest.js` checks that each keeps the parts of the real
+exam and that every question can be answered. A paper being taken stays in the browser; only the best points for each skill are synced.
+
 ## Pictures
 
 `js/scenes.js` draws 128 illustrated scenes of Thailand, each in four lights, in a travel-poster style
@@ -177,6 +207,8 @@ type is sent to the model to get an answer and is not stored by the worker.
 
 **Missions need the worker deployed again** (`npx wrangler deploy`). Until then they still run, on the older chat, and
 learners tick off the goals themselves. One mission takes about five to eight requests.
+
+**So does the marking of exam writing.** Until then the AI button says it can't, and learners mark their own text.
 
 ## Finding the lessons that lose people
 
@@ -212,6 +244,7 @@ saves nothing. "Labs" in the top bar (on a phone: first screen and Me tab) goes 
 - **The voices are synthetic** and no native speaker has reviewed them.
 - **Speech checks use the browser's own speech service**, which may send the recording to Google or Apple. The app says so.
 - **Listening questions and other new texts** (`js/data/listenq.js`, `bank7.js`, `bank8.js`, `extra.js`, `series.js`) need the native-speaker review too.
+- **The practice exams** (`js/data/exam-*.js`) need it most of all: their answers have to be beyond doubt.
 - **`index.html` has a content policy** that names every server the page may contact. A new one must be added there.
 - **The voice studio estimates.** It hears the right tone in 94% of the course's own clips when it knows the speaker's
   usual pitch; real rooms and real learners will do less well. It judges tone, not consonants or vowels.

@@ -19,6 +19,9 @@ warnings.filterwarnings("ignore")
 import numpy as np, parselmouth
 from parselmouth.praat import call
 import index_js
+from pythainlp.corpus import thai_words
+from pythainlp.tokenize import word_tokenize
+from pythainlp.util import Trie
 from pythaitts.pretrained.makham.paradee_tts import MakHamTTSParadee
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,6 +38,8 @@ NAME = {v: k for k, v in MARK.items()}
 
 # Words the pronunciation dictionary gets wrong or splits badly: spoken from the course's romanization instead.
 FROM_ROM = set("นม ไทย กบ แคร์รอต สุก วันพฤหัส ออสเตรเลีย ผิว สมัครงาน จบ อพาร์ตเมนต์ ฟิตเนส บาสเกตบอล อย่างไรก็ตาม ปกติ ภรรยา ชวน".split())
+# People and birds in the practice exams.
+NAMES = {"ลิน", "นีน่า", "นิดา", "ตะวัน", "นกแต้วแล้ว", "ลุงสิงห์"}
 INIT = [("kh", "kʰ"), ("th", "tʰ"), ("ph", "pʰ"), ("ch", "ʨʰ"), ("dt", "t"), ("bp", "p"), ("ng", "ŋ"), ("j", "ʨ"), ("g", "k"), ("y", "j")]
 VOWEL = [("uuea", "ɯa"), ("iia", "ia"), ("uua", "ua"), ("uue", "ɯː"), ("aae", "ɛː"), ("aaw", "ɔː"), ("ooe", "ɤː"), ("aa", "aː"), ("ii", "iː"), ("uu", "uː"), ("ee", "eː"), ("oo", "oː"),
          ("ue", "ɯ"), ("ae", "ɛ"), ("aw", "ɔ"), ("oe", "ɤ"), ("a", "a"), ("i", "i"), ("u", "u"), ("e", "e"), ("o", "o")]
@@ -147,9 +152,15 @@ def main():
             return from_rom(roms[w])
         return tts._text_to_phonemes(w).strip()
 
+    # Phrases of the practice exams with a word in them that the course does not know. "บอกว่า" would become "บอ กว่า".
+    trie = Trie(set(thai_words()) | set(roms) | NAMES | {"บอกว่า"})
+    def divide(t):
+        out = [w for p in word_tokenize(t, engine="newmm", custom_dict=trie) for w in (["บอก", "ว่า"] if p == "บอกว่า" else [p]) if w.strip()]
+        return [out[i - 1] if w == "ๆ" else w for i, w in enumerate(out)]  # "ๆ" says the word before it again
+
     wrong, jobs = [], []
     for x, k in zip(items, keys):
-        ph = " ".join(sounds(w) for w in x["words"])
+        ph = " ".join(w if w == "," else sounds(w) if w in roms or x["kind"] != "exam" else " ".join(sounds(p) for p in divide(w)) for w in x["words"])
         if x["rom"]:
             got = [NAME[c] for c in ph if c in NAME]
             want = [rom_tone(r) for r in re.split(r"[-\s]+", x["rom"]) if r]

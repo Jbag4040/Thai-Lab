@@ -383,8 +383,8 @@
   for (let i = N - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   const start = S.map(() => Math.floor(Math.random() * HOURS));
   const slot = (n) => { const scene = order[n % N]; return { scene, time: (start[scene] + Math.floor(n / N)) % HOURS }; };
-  function art(n, still) {
-    const { scene, time } = slot(n);
+  function art(n, still, chosen) {
+    const { scene, time } = chosen || slot(n);
     T = TIMES[AFTER_DARK.has(S[scene][0]) ? 3 + (time % 2) : time]; defs = new Map(); framed = true; inside = false;
     const body = S[scene][2](), near = framed ? frame() : "", back = sky(T);
     const fade = (o) => `rgb(${T.haze})" stop-opacity="${o}`;
@@ -402,5 +402,12 @@
     if (!cache.has(key)) cache.set(key, "data:image/svg+xml," + encodeURIComponent(art(n, still)));
     return { url: cache.get(key), caption: lang === "en" ? s[1] : s[0] };
   }
-  g.Scenes = { art, get, slot, list: S.map(([en, th]) => ({ en, th })), size: S.length };
+  /** One picture by its English name, still and in daylight, for the exams. */
+  function named(en, lang) {
+    const scene = S.findIndex((s) => s[0] === en);
+    if (scene < 0) return null;
+    if (!cache.has(en)) cache.set(en, "data:image/svg+xml," + encodeURIComponent(art(0, true, { scene, time: 0 })));
+    return { url: cache.get(en), caption: lang === "en" ? S[scene][1] : S[scene][0] };
+  }
+  g.Scenes = { art, named, get, slot, list: S.map(([en, th]) => ({ en, th })), size: S.length };
 })(typeof window !== "undefined" ? window : globalThis);
