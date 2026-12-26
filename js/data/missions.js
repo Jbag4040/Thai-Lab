@@ -1,0 +1,20 @@
+/* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
+/* Spoken missions for the AI tutor: a situation, and three things to get done in it. worker/src/worker.js holds the
+ * same ids with what the AI is told; tests/workertest.js checks that the two agree.
+ * scene: the older chat scene used while the worker has not been updated. theme: whose conversation prepares for it.
+ * Each text by course: "th" in English, "en" in Thai: [title, where you are, goal, goal, goal]. */
+(function (g) {
+  "use strict";
+  g.MISSIONS = [
+    { id: "neighbor", icon: "👋", scene: "meet", theme: "hello", th: ["Meet a neighbor", "Someone has just moved in next door.", "Say hello and tell them your name", "Find out where they are from", "Say goodbye politely"], en: ["ทักทายเพื่อนบ้าน", "มีคนเพิ่งย้ายมาอยู่ข้างบ้าน", "ทักทายและบอกชื่อ", "ถามว่ามาจากไหน", "กล่าวลาอย่างสุภาพ"] },
+    { id: "mango", icon: "🥭", scene: "market", theme: "numbers", th: ["Mangoes for less", "You are at a fruit stall. The mangoes cost 100 baht a kilo.", "Ask the price", "Get the price down to 80 baht or less", "Say how many you want"], en: ["ต่อราคามะม่วง", "คุณอยู่ที่ร้านผลไม้ มะม่วงกิโลละ 10 ดอลลาร์", "ถามราคา", "ต่อราคาให้เหลือ 8 ดอลลาร์หรือน้อยกว่า", "บอกว่าต้องการกี่ลูก"] },
+    { id: "lunch", icon: "🍜", scene: "food", theme: "food", th: ["Lunch, not spicy", "You sit down in a small restaurant.", "Order a dish and a drink", "Say you do not want it spicy", "Ask for the bill"], en: ["มื้อกลางวันไม่เผ็ด", "คุณนั่งอยู่ในร้านอาหารเล็ก ๆ", "สั่งอาหารและเครื่องดื่ม", "บอกว่าไม่เอาเผ็ด", "ขอเช็กบิล"] },
+    { id: "station", icon: "🚉", scene: "directions", theme: "travel", th: ["Find the train station", "You are lost, and your train leaves soon.", "Ask where the station is", "Find out how far it is", "Repeat the way back to be sure"], en: ["หาสถานีรถไฟ", "คุณหลงทาง และรถไฟใกล้ออกแล้ว", "ถามว่าสถานีอยู่ที่ไหน", "ถามว่าไกลแค่ไหน", "ทวนเส้นทางเพื่อความแน่ใจ"] },
+    { id: "taxi", icon: "🚕", scene: "directions", theme: "transport", th: ["Taxi to the airport", "You get into a taxi with a big suitcase.", "Say where you are going", "Ask how much it will cost", "Tell the driver where to stop"], en: ["แท็กซี่ไปสนามบิน", "คุณขึ้นแท็กซี่พร้อมกระเป๋าใบใหญ่", "บอกว่าจะไปไหน", "ถามว่าราคาเท่าไร", "บอกคนขับว่าให้จอดตรงไหน"] },
+    { id: "doctor", icon: "🩺", scene: "doctor", theme: "health", th: ["At the doctor's", "You do not feel well.", "Say what hurts", "Say how long it has hurt", "Ask how often to take the medicine"], en: ["ไปหาหมอ", "คุณรู้สึกไม่สบาย", "บอกว่าเจ็บตรงไหน", "บอกว่าเจ็บมานานแค่ไหน", "ถามว่าต้องกินยาบ่อยแค่ไหน"] },
+    { id: "room", icon: "🏨", scene: "hotel", theme: "hotel", th: ["A room with a problem", "You arrive at your hotel, tired.", "Say you have a booking", "Ask for the Wi-Fi password", "Say that something in the room is broken"], en: ["ห้องพักมีปัญหา", "คุณมาถึงโรงแรมด้วยความเหนื่อย", "บอกว่าจองห้องไว้แล้ว", "ถามรหัสไวไฟ", "บอกว่ามีของในห้องเสีย"] },
+    { id: "plans", icon: "📞", scene: "friend", theme: "phone", th: ["Change of plans", "You were going to see a friend on Friday. You call them.", "Say you cannot come on Friday", "Suggest another day", "Agree on a time and a place"], en: ["เปลี่ยนแผน", "คุณนัดเพื่อนไว้วันศุกร์ แล้วโทรหาเพื่อน", "บอกว่าวันศุกร์ไปไม่ได้", "เสนอวันอื่น", "ตกลงเวลาและสถานที่"] },
+    { id: "rent", icon: "🔑", scene: "friend", theme: "renting", th: ["Rent a room", "You call the owner of an apartment you saw online.", "Ask how much the rent is", "Find out whether water and electricity are included", "Set a time to see it"], en: ["เช่าห้อง", "คุณโทรหาเจ้าของอพาร์ตเมนต์ที่เห็นในอินเทอร์เน็ต", "ถามค่าเช่า", "ถามว่ารวมค่าน้ำค่าไฟไหม", "นัดเวลาไปดูห้อง"] },
+    { id: "interview", icon: "💼", scene: "friend", theme: "work", th: ["A job interview", "A small company has invited you to talk.", "Say what you have done before", "Say why you want this job", "Ask a question about the work"], en: ["สัมภาษณ์งาน", "บริษัทเล็ก ๆ เชิญคุณมาคุย", "เล่าว่าเคยทำอะไรมาก่อน", "บอกว่าทำไมอยากได้งานนี้", "ถามคำถามเกี่ยวกับงาน"] },
+  ];
+})(typeof window !== "undefined" ? window : globalThis);

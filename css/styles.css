@@ -286,3 +286,40 @@ canvas{border:1px solid var(--line2);border-radius:14px;background:var(--sheet);
 /* ── volume and microphone ── */
 .slide{display:grid;gap:4px;width:min(100%,420px)}.slide output{color:var(--ink2)}.slide input{width:100%;height:34px;margin:0;accent-color:var(--main)}
 .vu i{transition:width .06s linear}.vu.big{height:18px;width:min(100%,420px)}.vols{gap:12px;min-width:min(280px,80vw)}.vols .slide{padding:4px 10px}
+
+/* A hint before the second try */
+.hintbox { border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; text-align: left; }
+.hintbox p { margin: 4px 0; }
+.opt.wrong:disabled { opacity: .55; }
+/* The story series, retelling, speed round and check-up */
+.clock { font-size: 64px; font-weight: 700; line-height: 1.1; text-align: center; font-variant-numeric: tabular-nums; }
+.cues { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0 14px; }
+.cue { border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; display: grid; text-align: center; }
+.cue small { color: var(--ink2); }
+.fresh { width: 100%; text-align: left; }
+.fresh summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.tile2.later { opacity: .72; }
+.rounds { display: grid; gap: 10px; width: 100%; margin: 12px 0; }
+.rounds > div { display: grid; grid-template-columns: minmax(0, 1fr) 40% 52px; gap: 10px; align-items: center; text-align: left; }
+.rounds .bar, .tests .bar { display: block; height: 10px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.rounds .bar i, .tests .bar i { display: block; height: 100%; background: var(--main); }
+.tests { overflow-x: auto; width: 100%; }
+.tests table { width: 100%; border-collapse: collapse; text-align: left; }
+.tests th, .tests td { padding: 8px 10px 8px 0; vertical-align: middle; font-weight: 400; }
+.tests thead th { color: var(--ink2); font-size: 14px; }
+.tests td .bar { width: 96px; display: inline-block; margin-right: 8px; vertical-align: middle; }
+.goals { display: grid; gap: 6px; text-align: left; padding: 0; margin: 10px 0; list-style: none; }
+.goals li { display: flex; gap: 10px; align-items: flex-start; }
+.goals .tick { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 13px; }
+.goals .done .tick { background: var(--main); border-color: var(--main); color: var(--on-main); }
+.checkup { display: grid; gap: 14px; }
+.demo { text-align: left; }
+.demo h3 { margin: 4px 0; }
+.after { display: grid; gap: 14px; width: 100%; justify-items: center; }
+.after > * { margin: 0; max-width: 100%; }
+.after details { width: 100%; }
+.line.n .said { background: none; border: 0; padding: 4px 8px; max-width: none; text-align: left; }
+.line.n { justify-content: flex-start; flex-direction: row; }
+.speed, .checkup { text-align: center; }
+.checkup table { text-align: left; }
+.speed .glyph { margin: 10px 0 18px; }

@@ -19,7 +19,7 @@
   let known = null;
   const names = () => (known = known || {
     words: new Map([...g.PATH.items.keys()].map((id) => [code(id), id])),
-    lessons: new Map(["th", "en"].flatMap((c) => g.PATH[c].flatMap((s) => s.lessons.map((l) => c + "." + l.id))).map((id) => [code(id), id])),
+    lessons: new Map(g.Langs.ids().flatMap((c) => g.PATH[c].flatMap((s) => s.lessons.map((l) => c + "." + l.id))).map((id) => [code(id), id])),
   });
   const cut = (text, w) => { const s = String(text || ""), out = []; for (let i = 0; i + w <= s.length; i += w) out.push(s.slice(i, i + w)); return out; };
 

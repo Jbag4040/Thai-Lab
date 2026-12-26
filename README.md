@@ -15,12 +15,21 @@ Use port 8080: it is the only localhost origin the account server accepts.
 - **Today's session.** One button on the first page runs the day in order: refresh the words about to be forgotten,
   one new lesson, then listening, speaking, conversation and reading by turns. How many steps depends on the daily
   goal. When more words are fading than two rounds can catch, new words wait a day. One session keeps the streak.
-- **A lesson path** for each course: 586 lessons for Thai and 568 for English, about 1,100 words, each word taught
-  before a sentence uses it. The Thai course covers 95 of the 100 commonest Thai words and 366 of the first 500.
-  About 660 more practice lessons per course are folded away as extra. Three levels end with a checkpoint and a certificate.
-- **A memory schedule for everything taught** (`js/memory.js`). Each word comes back when the chance of recalling it
-  falls to about 90%, using the open FSRS model. New words are asked for by recognition, better-known ones from memory.
-- **A voice on every device**: 2,865 Thai clips (`audio/th/`) and 3,078 American English ones (`audio/en/`), with four
+- **A lesson path** for each course: 731 lessons for Thai and 712 for English, about 1,300 words, each word taught
+  before a sentence uses it. About 740 more practice lessons per course are folded away as extra. Three levels end with
+  a checkpoint and a certificate.
+- **A memory schedule for everything taught** (`js/memory.js`): words, letters, and about 600 whole sentences. Each
+  comes back when the chance of recalling it falls to about 90%, using the open FSRS model. New words are asked for by
+  recognition, better-known ones from memory; sentences are built, then built by ear, then typed or said aloud.
+- **A second try.** A first wrong answer gets a hint, not the answer: which word was picked, how much of the sentence is
+  right, or the first letters. Checkpoints and ear training mark at once.
+- **A story series** (`js/tales.js`, `js/data/series.js`): "The orange cat", 26 episodes in words the course has taught.
+  Listen without text, answer three questions, read along, then **tell it yourself** in 60, 45 and 30 seconds; the app
+  measures how long you spoke and your longest pause.
+- **Spoken missions** with the AI tutor (`js/data/missions.js`): ten situations with three things to get done out loud.
+- **A check-up** (`js/checkup.js`) at the start, after 30 and after 90 days: words known, listening, writing from memory.
+- **A speed round**: one minute with words already known.
+- **A voice on every device**: 3,756 Thai clips (`audio/th/`) and 3,999 American English ones (`audio/en/`), with four
   voices each for ear training.
 - **The melody line** (`js/tones.js`). Every Thai word is drawn as its tune, one shape and color for each tone.
 - **Word stress** for the English course: every longer word shows which syllable is strong, and the ear training asks.
@@ -29,11 +38,11 @@ Use port 8080: it is the only localhost origin the account server accepts.
 - **Conversations** to act out, harder each time: pick your lines, build them, then say or type them;
   **hands-free listening**; a **phrasebook** with a full-screen view
   to show someone; a **word list** with search, strength, example sentences and the reason for each tone.
-- **Answers that teach.** A wrong choice shows what that word means, beside the right one, with both to hear.
+- **Answers that teach.** After the second try, a wrong choice shows what that word means, beside the right one, with both to hear.
 - **Reading room** with tap-a-word meanings and read-along sound. **Alphabet area** with letters, tracing and tone rules.
 - **Find my level**, a three-minute check that lets people skip ahead. **Progress** page. Works offline once opened,
   and can be installed like an app (`sw.js`, `manifest.webmanifest`).
-- **AI tab** (signed-in users): conversation practice, writing correction, fresh drills, and "Why?" on answers.
+- **AI tab** (signed-in users): spoken missions, free chat, writing correction, fresh drills, and "Why?" on answers.
 - Unfinished lessons are kept and synced (`js/resume.js`); streak freezes; a daily reminder as a calendar file.
 
 The thinking and the research behind this version are in [docs/design-brief.md](docs/design-brief.md).
@@ -73,9 +82,28 @@ are worth more than one speaker with more words. `tools/voice/script.csv` lists 
 
 ## How content is organized
 
-`js/path.js` decides the lesson order; content lives in `js/data/`. To add a section, add a theme to one of the
-`bank` files (the format is at the top of `bank4.js`) and its id to both lists in `js/path.js`. The tests check tones
-against the spelling, that every word is in the dictionary, and that no word is used before it is taught.
+The program is an engine and a set of language packs. A pack (`js/lang/th.js`, `js/lang/en.js`) holds everything about
+one language, including the order of its lessons; the engine names no language. [docs/new-language.md](docs/new-language.md)
+is the guide to adding one, and `node tools/check-pack.js` says what a pack still needs.
+
+Content lives in `js/data/`. To add a section, add a theme to one of the `bank` files (the format is at the top of
+`bank4.js`) and its id to the lists in both packs. `extra.js` holds sentences written around words that would otherwise
+come up only once; `series.js` the story. The tests check tones against the spelling, that every word is in the
+dictionary, that no word is used before it is taught, and that hardly any is met only once.
+
+## What the design rests on
+
+| What research found | What the app does |
+|---|---|
+| Spaced review helps long-term retention, for grammar as well as words (Kim and Webb 2022) | Words and whole sentences on one schedule |
+| Words are picked up through repeated meetings (Uchihara, Webb and Yanagisawa 2019) | Extra sentences and a story that reuse the rare ones |
+| Course time is best split between input, output, language study and fluency (Nation) | Story series, missions, lessons, retelling and speed round |
+| Prompting learners to repair their errors works better than giving the correction (Lyster and Saito 2010) | A hint and a second try |
+| Repeating a speaking task builds fluency (Nation 1989; de Jong and Perfetti 2011) | The 60, 45, 30 second retelling |
+| Dialogue systems help speaking most with goals and voice (Hou and Min 2025) | Spoken missions |
+| Several voices train the ear for tones (Uchihara, Karas and Thomson 2025) | Four computer voices now; real speakers are still needed |
+
+Most of these studies are on learners of English in classrooms, so they give the direction, not exact numbers.
 
 ## Pictures
 
@@ -98,6 +126,9 @@ wrangler prints a different one. It checks sign-ins with the existing account se
 changed. Daily limits (60 requests a user, 400 in total) are in `worker/wrangler.jsonc`. What learners
 type is sent to the model to get an answer and is not stored by the worker.
 
+**Missions need the worker deployed again** (`npx wrangler deploy`). Until then they still run, on the older chat, and
+learners tick off the goals themselves. One mission takes about five to eight requests.
+
 ## Finding the lessons that lose people
 
 The app counts, without saying who, which lesson was started, finished or left halfway and at which step. The worker
@@ -109,6 +140,9 @@ a password and set it once, then ask for the table:
     npx wrangler secret put STATS_KEY
     cd ..
     $env:STATS_KEY = "the password"; node tools/stats.js
+
+The same table ends with the check-ups: the average result at the start, after 30 days and after 90, for everyone together.
+It compares groups, not the same people, because nothing says who is who.
 
 ## Publishing
 
@@ -125,7 +159,7 @@ saves nothing. "Labs" in the top bar (on a phone: first screen and Me tab) goes 
 - **AI answers can be wrong**, especially Thai tones and romanization.
 - **The voices are synthetic** and no native speaker has reviewed them.
 - **Speech checks use the browser's own speech service**, which may send the recording to Google or Apple. The app says so.
-- **Listening questions and other new texts** (`js/data/listenq.js`, `js/data/bank7.js`) need the native-speaker review too.
+- **Listening questions and other new texts** (`js/data/listenq.js`, `bank7.js`, `bank8.js`, `extra.js`, `series.js`) need the native-speaker review too.
 - **`index.html` has a content policy** that names every server the page may contact. A new one must be added there.
 - **The voice studio estimates.** It hears the right tone in 94% of the course's own clips when it knows the speaker's
   usual pitch; real rooms and real learners will do less well. It judges tone, not consonants or vowels.

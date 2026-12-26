@@ -1,8 +1,8 @@
 /* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Reading lessons only use letters already taught, every lesson can be played, every answer is accepted. */
 "use strict";
-for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/bank4", "data/bank5", "data/bank6", "data/bank7", "data/grammar2", "data/reading", "data/goals", "data/culture", "i18n", "i18n2", "data/listenq", "data/stress", "path", "quiz"]) require(`../js/${f}.js`);
-const { Quiz, PATH, Thai, DICT, THEMES, READ_TH } = globalThis;
+require("./load.js");
+const { Quiz, PATH, Thai, DICT, THEMES, READ_TH, Langs } = globalThis, TH = Langs.get("th"), EN = Langs.get("en");
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; if (fails < 30) console.log("FAIL " + m); } };
 
@@ -44,16 +44,16 @@ for (const course of ["th", "en"]) for (const l of PATH[course].flatMap((s) => s
 Quiz.setMic(true);
 const strip = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/-/g, " ");
 for (const it of Quiz.items.values()) {
-  if (it.kind === "word" || it.kind === "enword") {
+  if (it.kind === "word") {
     const q = Quiz.question(it, false, 3), sp = Quiz.question(it, false, 4);
     ok(q.type === "type" && Quiz.correct(q, q.answer) && Quiz.correct(q, strip(q.answer)) && !Quiz.correct(q, "zzzz"), it.id + " typed recall");
     ok(sp.type === "speak" && Quiz.correct(sp, "x\n" + sp.answer) && !Quiz.correct(sp, "zzzz"), it.id + " spoken recall");
     const c = Quiz.question(it, false, 0, new Set());
     ok(c.options.length === 4 && c.options.includes(c.answer) && new Set(c.options).size === 4, it.id + " close options");
   }
-  if (it.kind === "sent" || it.kind === "ensent") {
+  if (it.kind === "sent") {
     const q = Quiz.question(it, false, 3);
-    ok(q.recall && Quiz.correct(q, q.words.join(q.joiner)) && (it.kind === "ensent" || Quiz.correct(q, strip(q.rom))), it.id + " build from memory");
+    ok(q.recall && Quiz.correct(q, q.words.join(q.joiner)) && (!q.rom || Quiz.correct(q, strip(q.rom))), it.id + " build from memory");
   }
 }
 for (const l of PATH.th.flatMap((s) => s.lessons).slice(0, 40)) if (l.kind !== "story") ok(Quiz.lesson(l, true, [], [...l.items]).every(Boolean), l.id + " steps with warm-up");
@@ -74,25 +74,25 @@ for (const course of ["th", "en"]) {
   for (const s of PATH[course]) for (const l of s.lessons) if (l.kind === "practice") ok(l.items.length >= 5, l.id + " enough to practice");
 }
 /* No sentence uses a word the learner has not been taught, and no word is taught twice. */
-for (const [course, kind] of [["th", "word"], ["en", "enword"]]) {
+for (const course of ["th", "en"]) {
   const seen = new Set();
   for (const l of PATH[course].filter((s) => !s.abc && !s.review).flatMap((s) => s.lessons).filter(PATH.core)) {
-    for (const it of l.items) if (it.kind === kind && l.kind !== "checkpoint") { ok(!seen.has(it.w.th) || /^numbers-/.test(l.id), `${l.id}: ${it.w.th} taught twice`); seen.add(it.w.th); }
-    if (course === "th") for (const it of l.items) if (it.kind === "sent") for (const w of it.s.th) ok(seen.has(w), `${l.id}: ${w} used before it is taught`);
+    for (const it of l.items) if (it.kind === "word" && l.kind !== "checkpoint") { ok(!seen.has(it.w.th) || /^numbers-/.test(l.id), `${l.id}: ${it.w.th} taught twice`); seen.add(it.w.th); }
+    if (course === "th") for (const it of l.items) if (it.kind === "sent") for (const w of it.words) ok(seen.has(w), `${l.id}: ${w} used before it is taught`);
     if (l.useful) ok(l.items.length >= 3, l.id + " too short");
   }
 }
 /* Two right answers: words that sound the same are never offered against each other. */
-for (const it of Quiz.items.values()) if (it.kind === "word" || it.kind === "enword") for (const v of [0, 1, 2]) {
-  const q = Quiz.question(it, true, v), en = it.kind === "enword", side = q.answer === (en ? it.w.en : it.w.th) ? (en ? "en" : "th") : en ? "th" : "en";
+for (const it of Quiz.items.values()) if (it.kind === "word") for (const v of [0, 1, 2]) {
+  const q = Quiz.question(it, true, v), en = it.id.startsWith("en."), side = q.answer === (en ? it.w.en : it.w.th) ? (en ? "en" : "th") : en ? "th" : "en";
   for (const o of q.options) if (o !== q.answer) { const same = [...DICT.WORDS.values()].filter((w) => w[side] === o); ok(!same.length || same.some((w) => (en ? w.enth !== it.w.enth : w.rom !== it.w.rom)), `${it.id} v${v}: ${o} sounds the same`); }
 }
-{ const g_ = (th) => Quiz.items.get("th.w." + th), pair = [["รถ", "รส"], ["นี่", "หนี้"]].map((p) => p.map(g_)).filter((p) => p.every(Boolean)); ok(pair.length, "homophones to test"); for (const p of pair) for (let i = 0; i < 20; i++) { const m = Quiz.match([...p, ...Quiz.shuffle([...Quiz.items.values()].filter((x) => x.kind === "word")).slice(0, 8)]); ok(!m || p.filter((x) => m.pairs.some((y) => y.id === x.id)).length < 2, "homophones in one match round"); } }
+{ const g_ = (th) => Quiz.items.get("th.w." + th), pair = [["รถ", "รส"], ["นี่", "หนี้"]].map((p) => p.map(g_)).filter((p) => p.every(Boolean)); ok(pair.length, "homophones to test"); for (const p of pair) for (let i = 0; i < 20; i++) { const m = Quiz.match([...p, ...Quiz.shuffle([...Quiz.items.values()].filter((x) => x.kind === "word" && x.id.startsWith("th."))).slice(0, 8)]); ok(!m || p.filter((x) => m.pairs.some((y) => y.id === x.id)).length < 2, "homophones in one match round"); } }
 /* Whole lines, typed or heard: the right one passes, another one does not. */
 for (const t of THEMES) for (const l of t.talk) {
   const rom = l.th.map((w) => DICT.WORDS.get(w).rom).join(" "), other = t.talk.find((o) => o.en !== l.en && Math.abs(o.th.length - l.th.length) < 3);
-  ok(Quiz.close(l.th.join(""), l) === 1 && Quiz.close(rom, l) === 1 && Quiz.close(rom.normalize("NFD").replace(/[\u0300-\u036f-]/g, ""), l) === 1 && Quiz.close(l.en, l, true) === 1, "line accepted: " + l.en);
-  if (other) ok(Quiz.close(other.th.join(""), l) < 0.8, `${other.en} taken for ${l.en}`);
+  ok(Quiz.close(l.th.join(""), l, TH) === 1 && Quiz.close(rom, l, TH) === 1 && Quiz.close(rom.normalize("NFD").replace(/[\u0300-\u036f-]/g, ""), l, TH) === 1 && Quiz.close(l.en, l, EN) === 1, "line accepted: " + l.en);
+  if (other) ok(Quiz.close(other.th.join(""), l, TH) < 0.8, `${other.en} taken for ${l.en}`);
 }
 /* Every conversation has its listening question, with three different answers. */
 for (const course of ["th", "en"]) for (const t of THEMES) [t.talk, ...(t.more || [])].forEach((_, i) => { const x = globalThis.LISTENQ[course].get(t.id + "." + i); ok(x && x.q && new Set(x.a).size === 3 && x.a.every(Boolean), `listening question ${course} ${t.id}.${i}`); });
@@ -100,7 +100,7 @@ for (const course of ["th", "en"]) for (const t of THEMES) [t.talk, ...(t.more |
 for (const [w, s] of Object.entries(globalThis.STRESS)) ok(/^0*10*$/.test(s) && s.length > 1, "stress " + w + " " + s);
 { const it = Quiz.items.get("en.w.กล้วย"), q = it && Quiz.question(it, true, 6); ok(q && q.beat && q.answer === "010" && q.options.length === 3, "banana is ba-NA-na"); }
 /* Numbers. */
-for (const [n, th, en] of [[11, "สิบเอ็ด", "eleven"], [21, "ยี่สิบเอ็ด", "twenty-one"], [100, "หนึ่งร้อย", "one hundred"], [101, "หนึ่งร้อยหนึ่ง", "one hundred one"], [350, "สามร้อยห้าสิบ", "three hundred fifty"], [12500, "หนึ่งหมื่นสองพันห้าร้อย", "twelve thousand five hundred"]]) ok(Quiz.sayNumber(n).th === th && Quiz.sayNumber(n, "en") === en, `number ${n}: ${Quiz.sayNumber(n).th} / ${Quiz.sayNumber(n, "en")}`);
+for (const [n, th, en] of [[11, "สิบเอ็ด", "eleven"], [21, "ยี่สิบเอ็ด", "twenty-one"], [100, "หนึ่งร้อย", "one hundred"], [101, "หนึ่งร้อยหนึ่ง", "one hundred one"], [350, "สามร้อยห้าสิบ", "three hundred fifty"], [12500, "หนึ่งหมื่นสองพันห้าร้อย", "twelve thousand five hundred"]]) ok(TH.number(n).say === th && EN.number(n).say === en, `number ${n}: ${TH.number(n).say} / ${EN.number(n).say}`);
 for (let i = 0; i < 40; i++) for (const course of ["th", "en"]) for (const audio of [true, false]) for (const q of Quiz.numbers(course, audio)) ok(q.options.length === 4 && new Set(q.options).size === 4 && q.options.includes(q.answer) && (q.big || q.hear) && !/undefined|NaN/.test(JSON.stringify(q)), "numbers " + JSON.stringify(q.options));
 /* Either meaning is accepted: "house" or "home". */
 { const q = Quiz.question(Quiz.items.get("en.w.บ้าน"), false, 3); ok(["house", "home", "house / home"].every((x) => Quiz.correct(q, x)) && !Quiz.correct(q, "horse / zzz"), "either meaning"); }
@@ -111,8 +111,8 @@ for (const set of globalThis.TONE_SETS) {
 }
 for (const course of ["th", "en"]) for (const s of PATH[course].filter((x) => !x.abc)) for (const l of s.lessons) {
   ok(l.kind !== "story", `${course} ${l.id}: reading belongs in the alphabet area`);
-  ok(!l.items.some((x) => ["cons", "vowel", "mark", "read", "alpha", "enread"].includes(x.kind) || x.rules), `${course} ${l.id}: script lesson on the word path`);
+  ok(!l.items.some((x) => ["cons", "vowel", "mark", "read", "alpha"].includes(x.kind) || x.rules), `${course} ${l.id}: script lesson on the word path`);
 }
-for (const it of Quiz.items.values()) if (it.kind === "word") ok(it.w.rom, it.w.th + " has no romanization");
+for (const it of Quiz.items.values()) if (it.kind === "word") ok(it.reading, it.w.th + " has no romanization");
 console.log(`${checks} checks, ${fails} failures`);
 process.exit(fails ? 1 : 0);

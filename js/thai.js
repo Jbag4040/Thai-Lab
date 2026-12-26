@@ -175,5 +175,8 @@
     return "mid";
   }
 
-  g.Thai = { CONSONANTS, VOWELS, TONES, BY, analyze, analyzeWord, toneFor, romTone };
+  /** Words as a written line: Thai leaves no space between words, but one after the polite word that ends a sentence. */
+  const write = (words) => words.map((w, i) => (i < words.length - 1 && /^(ครับ|ค่ะ|คะ)$/.test(w) ? w + " " : w)).join("");
+
+  g.Thai = { write, CONSONANTS, VOWELS, TONES, BY, analyze, analyzeWord, toneFor, romTone };
 })(typeof window !== "undefined" ? window : globalThis);

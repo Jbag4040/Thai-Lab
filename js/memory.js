@@ -3,7 +3,7 @@
  *
  * Every word and letter that has been taught is on the schedule, not only the missed ones: a word answered
  * correctly today still fades, and the only way to keep it is to recall it again shortly before it is lost.
- * Whole sentences join the schedule only after a miss; their words are already on it.
+ * So does a choice of whole sentences (`review` in js/path.js): knowing the words is not yet being able to use them.
  *
  * The model is FSRS (open-spaced-repetition, version 5, published default weights). Each item has a stability
  * (days until the chance of recalling it falls to 90%) and a difficulty from 1 to 10. A correct answer after a
@@ -67,10 +67,10 @@
   }
   /* A lesson finished before this schedule existed, or skipped by the placement check: assume it is known, and
    * spread the first look over two weeks so nobody opens the site to hundreds of reviews. */
-  function seed(id, stability, today = day(), learned = today) {
+  function seed(id, stability, today = day(), learned = today, spread = 14) {
     let h = 3; for (const c of id) h = (h * 33 + c.charCodeAt(0)) % 1009;
     /* Dated to when the lesson was done, so that a real answer from another device always wins over it. */
-    return [stability, 5, Math.min(today, Math.max(0, learned)), today + 1 + (h % 14), 1, 0];
+    return [stability, 5, Math.min(today, Math.max(0, learned)), today + 1 + (h % spread), 1, 0];
   }
   /* How much to take on today. Every new word is a promise of about eight reviews, and they come due in a wave some
    * weeks later. When more is waiting than two sittings can clear, new words wait instead: `hold`.

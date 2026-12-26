@@ -4,7 +4,7 @@
  * those files into better clips with tools/voice/import_recordings.py. */
 (function (g) {
   "use strict";
-  const { PATH, Quiz, Voice, VoiceKey, TONE_SETS } = g;
+  const { PATH, Quiz, Voice, VoiceKey, Langs } = g;
   const TEXT = {
     en: {
       me: "Me", checkTitle: "Check the voices", checkLead: "Listen to each one. Is it what a native speaker would say, with the right sound and the right tone?", fine: "Sounds right", wrong: "Something's off", why: "What is it?", reasons: ["Wrong tone or stress", "Wrong sound", "Unnatural or hard to follow", "The text or translation is wrong"], note: "Anything to add (optional)", next: "Save and go on", left: (n, of) => `${n} of ${of} checked`, saveList: "Save my list", again: "Undo the last one", all: "You have checked everything here. Thank you.", kinds: "What to check", kind: { word: "Words", sent: "Sentences" }, savedHere: "Your marks are kept in this browser. Save the list and send it to the person who runs this site.", bad: (n) => `${n} marked`,
@@ -48,8 +48,9 @@
   const db = () => new Promise((ok, no) => { const r = indexedDB.open("thailab-recordings", 1); r.onupgradeneeded = () => r.result.createObjectStore("clips"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
   const store = async (mode, fn) => { const d = await db(); return new Promise((ok, no) => { const tx = d.transaction("clips", mode), r = fn(tx.objectStore("clips")); tx.oncomplete = () => { d.close(); ok(r && r.result); }; tx.onerror = tx.onabort = () => { d.close(); no(tx.error); }; }); };
 
-  g.workshopViews = function ({ h, btn, main, course, rom, latin }) {
-    const T = () => TEXT[course() === "en" ? "th" : "en"];
+  g.workshopViews = function ({ h, btn, main, course, rom, L }) {
+    const T = () => TEXT[L().page];
+    const R = () => Langs.get(L().records || L().id); /* the language the learner speaks natively is the one to record */
     const back = () => h("p", { class: "back" }, h("a", { href: "#/me" }, "‹ " + T().me));
     const save = (name, blob) => { const a = h("a", { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
     let quit = () => {};
@@ -57,17 +58,14 @@
 
     /* What to check, most important first: the words that differ only by tone, then the course in order. */
     function clipsToCheck(kind) {
-      const out = new Map(), th = course() === "th";
+      const out = new Map();
       const add = (say, shown, mean) => { const k = VoiceKey.key(say); if (!out.has(k) && Voice.voicesOf(say).length) out.set(k, { k, say, shown, mean }); };
-      if (kind === "word" && th) for (const [a, b, c] of TONE_SETS.flat()) add(a, b, c);
+      if (kind === "word") for (const [a, b, c] of (L().toneSets || []).flat()) add(a, b, c);
       for (const l of PATH[course()].flatMap((s) => s.lessons)) for (const it of l.items) {
         if (kind === "word") {
-          if (it.kind === "word" || it.kind === "read") add(it.w.th, it.w.rom, it.w.en);
-          if (it.kind === "enword") add(Quiz.oneOf(it.w.en), null, it.w.th);
-          if (it.kind === "enread") add(it.w.en, null, it.w.th);
+          if (it.kind === "word" || it.kind === "read") add(it.say, L().ownScript ? it.reading : null, it.back);
           if (it.kind === "pair") { add(it.a, null, it.why); add(it.b, null, it.why); }
-        } else if (it.kind === "sent") add(it.s.th.join(""), it.s.th.map(latin).join(" "), it.s.en);
-        else if (it.kind === "ensent") add(it.s.en, null, Array.isArray(it.s.th) ? it.s.th.join("") : it.s.th);
+        } else if (it.kind === "sent") add(it.say, it.reading, it.mean);
       }
       return [...out.values()];
     }
@@ -88,7 +86,7 @@
         const picked = new Set(), note = h("input", { "aria-label": T().note, placeholder: T().note });
         more.append(h("h2", {}, T().why), h("div", { class: "row" }, T().reasons.map((r, i) => btn(r, (e) => { picked.has(i) ? picked.delete(i) : picked.add(i); e.currentTarget.setAttribute("aria-pressed", String(picked.has(i))); }, "btn pressable", { "aria-pressed": "false" }))), note, main(T().next, () => done(["bad", [...picked].map((i) => TEXT.en.reasons[i]).join("; "), note.value.trim()])));
         const no = btn("✗ " + T().wrong, () => { more.hidden = false; no.setAttribute("aria-expanded", "true"); }, "btn no", { "aria-expanded": "false" });
-        box.replaceChildren(h("div", { class: "glyph word th" }, it.say), it.shown ? h("p", {}, rom(it.shown)) : "", h("p", { class: "mean" }, it.mean),
+        box.replaceChildren(h("div", { class: "glyph word " + L().type }, it.say), it.shown ? h("p", {}, rom(it.shown)) : "", h("p", { class: "mean" }, it.mean),
           h("div", { class: "row center" }, voices.map((v, i) => btn(i ? `🔊 ${i + 1}` : "🔊", () => Voice.speak(it.say, { who: v }), i ? "btn round" : "btn ear", { "aria-label": `🔊 ${i + 1} ${it.say}` }))),
           h("div", { class: "row2" }, no, btn("✓ " + T().fine, () => done(["ok"]), "btn main yes")), more);
         Voice.speak(it.say, { who: voices[0] });
@@ -106,8 +104,8 @@
     /* ── recording Thai ── */
     function toRecord(which) {
       const seen = new Set(), out = [], add = (th, r, en) => { if (!seen.has(th)) { seen.add(th); out.push({ th, rom: r, en }); } };
-      if (which === "start") { for (const [a, b, c] of TONE_SETS.flat()) add(a, b, c); return out; }
-      for (const l of PATH.th.filter((s) => !s.abc).flatMap((s) => s.lessons)) for (const it of l.items) if (it.kind === "word" && out.length < 300) add(it.w.th, it.w.rom, it.w.en);
+      if (which === "start") { for (const [a, b, c] of (R().toneSets || []).flat()) add(a, b, c); if (out.length) return out; }
+      for (const l of PATH[R().id].filter((s) => !s.abc).flatMap((s) => s.lessons)) for (const it of l.items) if (it.kind === "word" && out.length < 300) add(it.front, it.reading, it.back);
       return out;
     }
     function record() {
@@ -152,7 +150,7 @@
           new Audio(src).play().catch(() => {});
           acts.replaceChildren(btn("▶ " + T().hear, () => new Audio(src).play(), "btn"), main(T().keep, async () => { await store("readwrite", (s) => s.put(clip, name(it))); have.add(name(it)); go(); }));
         }, "btn mic");
-        box.replaceChildren(h("div", { class: "count" }, `${at + 1} / ${list.length}${have.has(name(it)) ? " ✓" : ""}`), h("div", { class: "glyph word th" }, it.th), h("p", { class: "muted" }, it.rom + " · " + it.en), b, note, acts, btn(T().skip, go, "btn link"));
+        box.replaceChildren(h("div", { class: "count" }, `${at + 1} / ${list.length}${have.has(name(it)) ? " ✓" : ""}`), h("div", { class: "glyph word " + L().type }, it.th), h("p", { class: "muted" }, it.rom + " · " + it.en), b, note, acts, btn(T().skip, go, "btn link"));
       }
       const from = () => { at = Math.max(0, list.findIndex((x) => !have.has(name(x)))); if (list.every((x) => have.has(name(x)))) at = list.length; show(); };
       const seg = (label, opts, now, fn) => h("div", { class: "seg", role: "group", "aria-label": label }, h("span", {}, label), Object.entries(opts).map(([v, text]) => btn(text, (e) => { for (const z of e.currentTarget.parentNode.querySelectorAll("button")) z.setAttribute("aria-pressed", String(z === e.currentTarget)); fn(v); from(); }, "", { "aria-pressed": String(v === now) })));

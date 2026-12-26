@@ -115,6 +115,35 @@
     const a = await ctx.decodeAudioData(await new Blob(bits, { type: rec.mimeType || "audio/webm" }).arrayBuffer()), x = a.getChannelData(0);
     return { url: URL.createObjectURL(new Blob([wav(level(x, a.sampleRate, Math.max(100, get().voice)), a.sampleRate)], { type: "audio/wav" })), list: g.Tones.track(x, a.sampleRate, sense()), level: meter(top) };
   }
+  /** From "voice or not" at even steps: how long was spoken, and the longest pause between two stretches of speech.
+   * Gaps under a third of a second are part of speaking. */
+  function flow(voice, step) {
+    const first = voice.indexOf(true), last = voice.lastIndexOf(true), short = Math.round(0.35 / step);
+    if (first < 0) return { spoke: 0, pause: 0, pauses: 0 };
+    let spoke = 0, pause = 0, pauses = 0, gap = 0;
+    for (let i = first; i <= last; i++) {
+      if (!voice[i]) { gap++; continue; }
+      if (gap > short) { pause = Math.max(pause, gap * step); if (gap * step >= 1) pauses++; } else spoke += gap * step;
+      gap = 0; spoke += step;
+    }
+    return { spoke: Math.round(spoke), pause: Math.round(pause * 10) / 10, pauses };
+  }
+  /** Record someone telling a story: goes on through pauses until stop() or `max` seconds.
+   * Gives { stop, done }, done resolving to { url, spoke, pause, pauses }. live(level) moves the meter. */
+  async function telling(max, live) {
+    const s = await open(), node = ctx.createMediaStreamSource(s), an = ctx.createAnalyser(), rec = new MediaRecorder(s), bits = [], buf = new Float32Array(2048), levels = [], STEP = 0.05;
+    an.fftSize = 2048; node.connect(an);
+    rec.ondataavailable = (e) => bits.push(e.data);
+    const over = new Promise((r) => { rec.onstop = r; });
+    rec.start();
+    const stop = () => { if (rec.state === "recording") rec.stop(); };
+    const tick = setInterval(() => { an.getFloatTimeDomainData(buf); const l = loudness(buf); levels.push(l); if (live) live(meter(l)); }, STEP * 1000), limit = setTimeout(stop, max * 1000);
+    return { stop, done: over.then(() => {
+      clearInterval(tick); clearTimeout(limit); node.disconnect(); if (phone()) close();
+      const gate = Math.max(g.Tones.gate(levels.filter((x) => x > 0), sense()) * 1.6, 0.0015);
+      return Object.assign({ url: URL.createObjectURL(new Blob(bits, { type: rec.mimeType || "audio/webm" })) }, flow(levels.map((l) => l > gate), STEP));
+    }) };
+  }
   /** For the browser's speech service: the microphone made louder, where the browser lets a page do that (Chrome and
    * Edge on a computer, from version 135). Otherwise null, and the service opens the microphone itself. */
   async function boosted() {
@@ -127,5 +156,5 @@
       return { track: out.stream.getAudioTracks()[0], end: () => { node.disconnect(); close(); } };
     } catch (e) { return null; }
   }
-  g.Sound = { get, set, level, speechLevel, target, wav, louder, open, close, record, boosted, meter };
+  g.Sound = { get, set, level, speechLevel, target, wav, louder, open, close, record, telling, flow, boosted, meter };
 })(typeof window !== "undefined" ? window : globalThis);

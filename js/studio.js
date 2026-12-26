@@ -3,19 +3,20 @@
  * the phrasebook, progress, and the placement check. app.js passes in what they share with the lessons. */
 (function (g) {
   "use strict";
-  const { DICT, THEMES, PATH, Quiz, Thai, Tones, Voice, Memory } = g;
+  const { Langs, PATH, Quiz, Tones, Voice, Memory } = g;
 
   g.studioViews = function (x) {
-    const { h, btn, main, speak, melody, rom, course, t, state, save, plain, canRead, sound } = x;
-    const th = () => course() === "th";
+    const { h, btn, main, speak, melody, rom, course, t, state, save, plain, canRead, sound, L, tuneOf, lineFace } = x;
+    const T = () => L().themes, title = (k) => L().title(k.title), tune = () => !!L().tune, mine = (it) => Langs.ofItem(it.id) === L();
     const back = (to, label) => h("p", { class: "back" }, h("a", { href: to }, "‹ " + label));
     /* Replace what an element holds, leaving out the parts that do not apply. */
     const put = (el, ...kids) => el.replaceChildren(...kids.flat().filter((k) => k != null && k !== false));
     const page = (cls, ...kids) => h("div", { class: "col pad " + cls }, kids);
     /* A line of the language being learned, written the way the learner reads it. */
-    const lineText = (l) => (th() ? (plain() && !l.th.every(canRead) ? rom(l.th.map(x.latin).join(" ")) : h("span", { class: "th" }, l.th.join(" "))) : l.en);
-    const lineSay = (l) => (th() ? l.th.join("") : l.en);
-    const lineMean = (l) => (th() ? l.en : l.th.join(""));
+    const lineText = (l) => { const k = L().line(l); return k.reading && plain() && !k.words.every(canRead) ? rom(k.reading) : h("span", { class: L().type }, k.reading ? k.words.join(" ") : k.text); };
+    const lineSay = (l) => L().line(l).say;
+    const lineMean = (l) => L().line(l).mean;
+    const size = (l) => L().line(l).tiles.length;
     let gone = () => {}; /* stops whatever the current screen has running */
     const leaveScreen = () => { gone(); gone = () => {}; Voice.stop(); };
 
@@ -62,11 +63,11 @@
           leave ? btn(t().talkSkip, leave, "btn link") : null);
       }
       /* The learner's turn, three ways: pick the line, build it from words, or produce it alone. Each ends with done(helped). */
-      const others = Quiz.shuffle([...talk, ...x.allTalks().flat()]).filter((l) => l.th.length > 1);
+      const others = Quiz.shuffle([...talk, ...x.allTalks().flat()]).filter((l) => size(l) > 1);
       const TURN = [
         (l, box, done) => {
           const say = lineSay(l), wrong = [];
-          for (const o of others) if (lineSay(o) !== say && lineMean(o) !== lineMean(l) && !wrong.some((w) => lineSay(w) === lineSay(o)) && Math.abs(o.th.length - l.th.length) < 4) { wrong.push(o); if (wrong.length === 2) break; }
+          for (const o of others) if (lineSay(o) !== say && lineMean(o) !== lineMean(l) && !wrong.some((w) => lineSay(w) === lineSay(o)) && Math.abs(size(o) - size(l)) < 4) { wrong.push(o); if (wrong.length === 2) break; }
           put(box, h("div", { class: "options one" }, Quiz.shuffle([l, ...wrong]).map((o) => btn([lineText(o)], async (e) => {
             const b = e.currentTarget;
             if (o !== l) { b.classList.add("wrong"); b.disabled = true; x.chime("wrong"); return; }
@@ -76,9 +77,9 @@
           }, "opt"))));
         },
         (l, box, done) => {
-          const words = th() ? l.th : Quiz.enTiles(l.en), extra = Quiz.shuffle([...new Set(talk.flatMap((o) => (th() ? o.th : Quiz.enTiles(o.en))))].filter((w) => !words.includes(w))).slice(0, 2);
+          const words = L().line(l).tiles, extra = Quiz.shuffle([...new Set(talk.flatMap((o) => L().line(o).tiles))].filter((w) => !words.includes(w))).slice(0, 2);
           const tiles = Quiz.shuffle([...words, ...extra]), picked = [], tray = h("div", { class: "tray" }), bank = h("div", { class: "bank" }), note = h("p", { class: "verdict", role: "status" }, " ");
-          const face = (w) => (th() && plain() && !canRead(w) ? rom(x.latin(w)) : w);
+          const face = (w) => (plain() && !canRead(w) ? rom(x.latin(w)) : w);
           const draw = () => { put(tray, picked.map((i, at) => btn([face(tiles[i])], () => { picked.splice(at, 1); draw(); }, "tile"))); put(bank, tiles.map((w, i) => btn([face(w)], () => { if (!picked.includes(i)) { picked.push(i); draw(); } }, "tile" + (picked.includes(i) ? " used" : "")))); };
           const check = () => { if (picked.map((i) => tiles[i]).join(" ").toLowerCase() === words.join(" ").toLowerCase()) { x.chime("right"); return done(false); } x.chime("wrong"); note.textContent = t().talkNear; see.hidden = false; };
           const see = btn(t().talkShow, () => done(true), "btn link", { hidden: true });
@@ -86,7 +87,7 @@
         },
         (l, box, done) => {
           const note = h("p", { class: "verdict", role: "status" }, " ");
-          const good = (list, need) => list.some((g_) => Quiz.close(g_, l, !th()) >= need);
+          const good = (list, need) => list.some((g_) => Quiz.close(g_, l, L()) >= need);
           const check = () => { if (!field.value.trim()) return; if (good([field.value], 0.8)) { x.chime("right"); done(false); } else { x.chime("wrong"); note.textContent = t().talkNear; } };
           const field = h("input", { class: "typein", placeholder: t().typeHere, "aria-label": t().typeHere, autocomplete: "off", autocapitalize: "off", spellcheck: "false", onkeydown: (e) => { if (e.key === "Enter") check(); } });
           const mic = x.hearMe && btn("🎙️ " + t().talkSay, () => x.hearMe({
@@ -126,20 +127,20 @@
       listen();
       return root;
     }
-    let list_ = null;
-    const talkList = () => (list_ = list_ || THEMES.flatMap((k) => [k.talk, ...(k.more || [])].map((talk, i) => ({ id: k.id + "." + i, theme: k, n: i + 1, talk }))));
-    const talkName = (k) => k.theme.title[course()] + (k.n > 1 ? " " + k.n : "");
+    const list_ = {};
+    const talkList = () => (list_[course()] = list_[course()] || T().flatMap((k) => [k.talk, ...(k.more || [])].map((talk, i) => ({ id: k.id + "." + i, theme: k, n: i + 1, talk }))));
+    const talkName = (k) => title(k.theme) + (k.n > 1 ? " " + k.n : "");
     /* Points are for listening to the end or taking a role, not for passing by. */
     const pay = (how) => { const xp = { heard: 4, acted: 8 }[how]; if (xp) x.reward(xp); };
     function talks(arg) {
       const one = arg && talkList().find((k) => k.id === arg);
       if (one) {
         const all = talkList(), next = all[all.indexOf(one) + 1];
-        return page("wide", back("#/talks", t().talks), h("h1", {}, `${one.theme.icon} ${talkName(one)}`), g.CULTURE[course()][one.theme.id] && one.n === 1 ? noteCard(g.CULTURE[course()][one.theme.id]) : null,
-          talkPlayer(one.talk, (how) => { pay(how); location.hash = "#/talks" + (next ? "/" + next.id : ""); }, next ? t().nextUp(next.theme.title[course()]) : t().cont));
+        return page("wide", back("#/talks", t().talks), h("h1", {}, `${one.theme.icon} ${talkName(one)}`), L().notes[one.theme.id] && one.n === 1 ? noteCard(L().notes[one.theme.id]) : null,
+          talkPlayer(one.talk, (how) => { pay(how); location.hash = "#/talks" + (next ? "/" + next.id : ""); }, next ? t().nextUp(title(next.theme)) : t().cont));
       }
       return page("wide", back("#/practice", t().practice), h("h1", {}, t().talks), h("p", { class: "lead" }, t().talksSub),
-        h("div", { class: "tiles" }, talkList().map((k) => { const n = record_(k.id)[0]; return h("a", { class: "tile2", href: "#/talks/" + k.id }, h("span", { class: "ic", "aria-hidden": "true" }, k.theme.icon), h("span", {}, h("b", {}, talkName(k)), h("small", {}, (n ? "✓ " + t().talkHow[n - 1] + ". " : "") + k.talk[0].en))); })));
+        h("div", { class: "tiles" }, talkList().map((k) => { const n = record_(k.id)[0]; return h("a", { class: "tile2", href: "#/talks/" + k.id }, h("span", { class: "ic", "aria-hidden": "true" }, k.theme.icon), h("span", {}, h("b", {}, talkName(k)), h("small", {}, (n ? "✓ " + t().talkHow[n - 1] + ". " : "") + lineMean(k.talk[0])))); })));
     }
 
     /* ── listening: a whole conversation with no text, then questions, then the text ── */
@@ -150,11 +151,11 @@
     }
     function hearQuestions(one) {
       const talk = one.talk, mean = lineMean, pick = Quiz.shuffle, uniq = (l) => talk.filter((o) => mean(o) === mean(l)).length === 1, said = new Set(talk.map(mean));
-      const gist = g.LISTENQ[course()].get(one.id), out = [];
+      const gist = L().listen && L().listen.get(one.id), out = [];
       if (gist) out.push({ ask: gist.q, options: pick(gist.a), answer: gist.a[0] });
-      const who = pick(talk.filter((l) => uniq(l) && l.th.length > 1))[0];
+      const who = pick(talk.filter((l) => uniq(l) && size(l) > 1))[0];
       if (who && new Set(talk.map((l) => l.who)).size > 1) out.push({ ask: t().hearWho(mean(who)), options: ["f", "m"].map((w) => FACE[w] + " " + t().hearWhich[w]), answer: FACE[who.who] + " " + t().hearWhich[who.who], line: who });
-      const heard = pick(talk.filter((l) => l.th.length > 2 && l !== who))[0], far = pick(talkList().filter((k) => k.theme !== one.theme).flatMap((k) => k.talk)).filter((l) => l.th.length > 2 && !said.has(mean(l)));
+      const heard = pick(talk.filter((l) => size(l) > 2 && l !== who))[0], far = pick(talkList().filter((k) => k.theme !== one.theme).flatMap((k) => k.talk)).filter((l) => size(l) > 2 && !said.has(mean(l)));
       if (heard) out.push({ ask: t().hearSaid, options: pick([mean(heard), mean(far[0]), mean(far.find((l) => mean(l) !== mean(far[0])))]), answer: mean(heard), line: heard });
       const at = pick(talk.map((_, i) => i).slice(0, -1)).find((i) => uniq(talk[i]) && uniq(talk[i + 1])), rest = at === undefined ? [] : pick(talk.filter((l, i) => i !== at && i !== at + 1 && uniq(l)));
       if (rest.length > 1) out.push({ ask: t().hearAfter(mean(talk[at])), options: pick([talk[at + 1], ...rest.slice(0, 2)].map(mean)), answer: mean(talk[at + 1]), line: talk[at + 1] });
@@ -258,25 +259,25 @@
           else put(stage, h("p", { class: "want" }, t().studioFew(said)), main(t().studioMore, () => { said = 0; card(0); }), h("p", {}, h("a", { href: "#/" }, t().skipForNow)));
           return;
         }
-        const w = it.w, say = th() ? w.th : Quiz.speakable(w.en).split(" / ")[0], one = th() && !/-/.test(w.rom);
-        const box = th() ? melody(w.rom, { height: 120, unit: one ? 170 : 78, labels: !one }, say) : h("div", {});
-        const vu = h("div", { class: "vu", "aria-hidden": "true" }, h("i", {})), status = h("div", { class: "verdict", role: "status" }, one ? t().toneTip[Thai.romTone(w.rom)] : " "), after = h("div", { class: "row" });
+        const say = it.say, one = tune() && !/-/.test(it.reading);
+        const box = tuneOf(it.reading, say, { height: 120, unit: one ? 170 : 78, labels: !one }) || h("div", {});
+        const vu = h("div", { class: "vu", "aria-hidden": "true" }, h("i", {})), status = h("div", { class: "verdict", role: "status" }, one ? t().toneTip[L().toneOf(it.reading)] : " "), after = h("div", { class: "row" });
         const b = btn(["🎙️ ", t().rec], async () => {
           Voice.stop(); b.disabled = true; after.replaceChildren(); status.className = "verdict"; status.textContent = " ";
           let mine;
           try {
             const middle = ref() || 170;
-            mine = await g.Sound.record(one ? 2.6 : 4.5, { ready: () => { status.textContent = t().recNow; }, live: (seen, n) => { vu.firstChild.style.width = n + "%"; if (!th()) return; const v = seen.filter((p) => p[1]); if (v.length > 2) lineOver(box, v.map((p) => [Math.min(1, (p[0] - v[0][0]) / (one ? 0.9 : LIVE)), Tones.semis(p[1], middle)]), "live"); } });
+            mine = await g.Sound.record(one ? 2.6 : 4.5, { ready: () => { status.textContent = t().recNow; }, live: (seen, n) => { vu.firstChild.style.width = n + "%"; if (!tune()) return; const v = seen.filter((p) => p[1]); if (v.length > 2) lineOver(box, v.map((p) => [Math.min(1, (p[0] - v[0][0]) / (one ? 0.9 : LIVE)), Tones.semis(p[1], middle)]), "live"); } });
           } catch (e) { noMic = true; status.textContent = problem(e); b.disabled = false; return; }
           if (!live) return;
           vu.firstChild.style.width = "0";
           if (Tones.voiced(mine.list).length > 7) said++; else return put(status, t().toneQuiet + " ", testLink());
           b.disabled = false; b.replaceChildren("🎙️ ", t().tryAgainWord);
           after.replaceChildren(btn("▶ " + t().recMine, () => { Voice.stop(); new Audio(mine.url).play(); }, "btn"), btn("▶ " + t().recModel, () => speak(say), "btn"));
-          if (!th()) { status.textContent = " "; return; }
+          if (!tune()) { status.textContent = " "; return; }
           const show = (cls, text) => { status.className = "verdict " + cls; put(status, text, cls ? null : [" ", testLink()]); };
           if (one) {
-            const r = Tones.classify(mine.list, ref()), want = Thai.romTone(w.rom);
+            const r = Tones.classify(mine.list, ref()), want = L().toneOf(it.reading);
             if (!r) return show("", t().toneQuiet);
             lineOver(box, r.line.map((st, k, a) => [k / (a.length - 1), st]));
             const good = r.tone === want;
@@ -293,12 +294,12 @@
             if (score > 0.7) x.chime("right");
           }
         }, "btn mic");
-        put(stage, h("div", { class: "count" }, `${i + 1} / ${list.length}`), h("div", { class: "glyph word" }, th() ? (canRead(w.th) || !plain() ? h("span", { class: "th" }, w.th) : rom(w.rom)) : w.en), th() ? null : x.beatOf(w), h("p", { class: "mean" }, th() ? w.en : w.th), box, vu, status,
-          h("div", { class: "row center" }, sound(say), b), after, main(i + 1 < list.length ? t().nextWord : t().cont, () => card(i + 1)), h("p", { class: "muted small" }, th() ? [t().estimate + " ", btn(t().calAgain, calibrate, "btn link"), " "] : null, t().studioMic));
+        put(stage, h("div", { class: "count" }, `${i + 1} / ${list.length}`), h("div", { class: "glyph word" }, plain() && !canRead(it.key) ? rom(it.reading) : h("span", { class: L().type }, it.front)), x.beatOf(it.w), h("p", { class: "mean" }, it.back), box, vu, status,
+          h("div", { class: "row center" }, sound(say), b), after, main(i + 1 < list.length ? t().nextWord : t().cont, () => card(i + 1)), h("p", { class: "muted small" }, tune() ? [t().estimate + " ", btn(t().calAgain, calibrate, "btn link"), " "] : null, t().studioMic));
         speak(say, { quiet: true });
       }
       if (!list.length) return page("", h("p", {}, t().noWords));
-      if (th() && !ref()) calibrate(); else setTimeout(() => card(0), 0);
+      if (tune() && !ref()) calibrate(); else setTimeout(() => card(0), 0);
       return page("", arg ? back("#/word/" + encodeURIComponent(arg), t().words) : back("#/practice", t().practice), h("h1", {}, t().studio), h("p", { class: "lead" }, t().studioIntro), stage);
     }
 
@@ -308,7 +309,7 @@
       const show = h("output", {}, g.Sound.get()[k] + "%");
       return h("label", { class: "slide" }, h("span", {}, label, " ", show), h("input", { type: "range", min: "0", max: "150", step: "10", value: String(g.Sound.get()[k]), oninput: (e) => { g.Sound.set(k, Number(e.target.value)); show.textContent = e.target.value + "%"; }, onchange: sample }));
     }
-    const volumes = () => [slider("voice", t().volVoice, () => speak(th() ? "สวัสดีครับ" : "Hello", {})), slider("chime", t().sounds, () => x.chime("right"))];
+    const volumes = () => [slider("voice", t().volVoice, () => speak(L().sample, {})), slider("chime", t().sounds, () => x.chime("right"))];
     function soundPage() {
       let live = true;
       gone = () => { live = false; g.Sound.close(); };
@@ -335,9 +336,8 @@
       const stop = () => { on = false; Voice.stop(); if (lock) lock.release().catch(() => {}); lock = null; };
       gone = () => { live = false; stop(); };
       const big = h("div", { class: "lbig" }), sub = h("div", { class: "lsub", role: "status" }), bar = h("div", { class: "prog" }, h("i", { style: "width:0%" }));
-      const front = (it) => (it.w ? (th() ? it.w.en : it.w.th) : th() ? it.s.en : it.s.th);
-      const target = (it) => (it.w ? (th() ? it.w.th : Quiz.speakable(it.w.en).split(" / ")[0]) : th() ? it.s.th.join("") : it.s.en);
-      const shown = (it) => (it.w ? (th() ? (plain() && !canRead(it.w.th) ? rom(it.w.rom) : it.w.th) : it.w.en) : th() ? (plain() ? rom(it.s.th.map(x.latin).join(" ")) : it.s.th.join("")) : it.s.en);
+      const front = (it) => it.back || it.mean, target = (it) => it.say;
+      const shown = (it) => { const words = it.words || [it.key]; return it.reading && plain() && !words.every(canRead) ? rom(it.reading) : it.front || it.text; };
       async function run() {
         on = true; label();
         try { lock = navigator.wakeLock && await navigator.wakeLock.request("screen"); } catch (e) { /* not allowed here */ }
@@ -345,7 +345,7 @@
           const it = items[i], first = opts.dir === "mean";
           bar.firstChild.style.width = Math.round(100 * i / items.length) + "%";
           put(big, first ? front(it) : shown(it)); sub.textContent = " ";
-          if (first) await speak(front(it).replace(/\(.*?\)/g, ""), { quiet: true }); else await speak(target(it), { quiet: true });
+          if (first) await speak((it.meanSay || front(it)).replace(/\(.*?\)/g, ""), { quiet: true, lang: L().meanLang }); else await speak(target(it), { quiet: true });
           if (!on || !live) break;
           sub.textContent = first ? t().think : " ";
           await Voice.wait(opts.pause * 1000 + target(it).length * 25);
@@ -368,80 +368,81 @@
     }
 
     /* ── the word list ── */
-    const bare = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    const idOf = (w) => (th() ? "th.w." : "en.w.") + w.th;
-    let topicsOf = null;
-    const topicOf = (w) => { if (!topicsOf) { topicsOf = new Map(); for (const k of THEMES) for (const p of k.topics) for (const y of DICT.TOPICS[p] || []) if (!topicsOf.has(y.th)) topicsOf.set(y.th, k); } return topicsOf.get(w.th); };
-    const wordsAll = () => [...DICT.WORDS.values()].filter((w) => Quiz.items.has(idOf(w)));
+    const bare = g.Pick.bare;
+    const idOf = (w) => `${course()}.w.${L().key(w)}`, itemOf = (w) => Object.assign({ key: L().key(w), w }, L().word(w));
+    const topicsOf = {};
+    const topicOf = (w) => { const c = course(); if (!topicsOf[c]) { const m = topicsOf[c] = new Map(); for (const k of T()) for (const p of k.topics) for (const y of L().dict.TOPICS[p] || []) if (!m.has(L().key(y))) m.set(L().key(y), k); } return topicsOf[c].get(L().key(w)); };
+    const wordsAll = () => [...L().dict.WORDS.values()].filter((w) => Quiz.items.has(idOf(w)));
     const starred = (w) => (state().saved || {})[idOf(w)] > 0;
     const star = (w) => { const b = btn("", () => { state().saved = Object.assign({}, state().saved, { [idOf(w)]: starred(w) ? -Date.now() : Date.now() }); save(); face(); }, "starb"); const face = () => { const on = starred(w); b.textContent = on ? "★" : "☆"; b.classList.toggle("on", on); b.setAttribute("aria-label", on ? t().unstar : t().star); b.title = on ? t().unstar : t().star; }; face(); return b; };
     const meter = (m) => { const n = Memory.strength(m); return h("span", { class: "meter s" + n, role: "img", "aria-label": t().strengthNames[n], title: t().strengthNames[n] }, [1, 2, 3, 4].map((k) => h("i", { class: k <= n ? "on" : null }))); };
+    const wordFace = (it) => (L().ownScript ? [h("b", {}, rom(it.reading)), h("span", { class: "thai" }, it.front), h("small", {}, it.back)] : [h("b", {}, it.front), h("span", { class: L().meanType ? "thai" : "" }, it.back)]);
+    /* A word in letters only: no marks, dashes or spaces. */
+    const flat = (s) => bare(s || "").replace(/[-\s]/g, "");
     let find = { q: "", level: "all", topic: "" };
     function words() {
       const list = h("div", { class: "wlist" }), count = h("p", { class: "muted small", role: "status" }), foot = h("div", {});
       const all = wordsAll(), mem = state().mem;
-      const row = (w) => h("div", { class: "wrow" }, btn("🔊", () => speak(th() ? w.th : Quiz.speakable(w.en)), "btn round", { "aria-label": t().listen }), h("a", { href: "#/word/" + encodeURIComponent(w.th) }, h("b", {}, th() ? rom(w.rom) : w.en), h("span", { class: "thai" }, w.th), th() ? h("small", {}, w.en) : null), meter(mem[idOf(w)]), star(w));
+      const row = (w) => h("div", { class: "wrow" }, btn("🔊", () => speak(itemOf(w).say), "btn round", { "aria-label": t().listen }), h("a", { href: "#/word/" + encodeURIComponent(L().key(w)) }, wordFace(itemOf(w))), meter(mem[idOf(w)]), star(w));
       let shown = 60;
       const draw = () => {
         const q = bare(find.q.trim()), raw = find.q.trim();
-        const hit = all.filter((w) => (!q || bare(w.rom).replace(/-/g, "").includes(q.replace(/[-\s]/g, "")) || w.en.toLowerCase().includes(q) || (/[\u0E00-\u0E7F]/.test(raw) && w.th.includes(raw)))
-          && (find.level === "all" || (find.level === "saved" ? starred(w) : Memory.strength(mem[idOf(w)]) === find.level)) && (!find.topic || (topicOf(w) || {}).id === find.topic));
+        const hit = all.filter((w) => { const k = itemOf(w); return (!q || flat(k.reading).includes(flat(q)) || k.front.toLowerCase().includes(raw.toLowerCase()) || k.back.toLowerCase().includes(raw.toLowerCase()) || bare(k.front).includes(q) || bare(k.back).includes(q))
+          && (find.level === "all" || (find.level === "saved" ? starred(w) : Memory.strength(mem[idOf(w)]) === find.level)) && (!find.topic || (topicOf(w) || {}).id === find.topic); });
         if (q) hit.sort((a, b) => rank(a, q) - rank(b, q));
         count.textContent = t().wordCount(hit.length);
         list.replaceChildren(...(hit.length ? hit.slice(0, shown).map(row) : [h("p", {}, t().noWords)]));
         const n = Math.min(15, hit.length);
         put(foot, hit.length > shown ? btn(t().more, () => { shown += 120; draw(); }, "btn") : "", hit.length >= 4 && hit.length < all.length ? btn(t().practiceThese(n), () => x.practiceWords(Quiz.shuffle(hit).slice(0, 15).map((w) => Quiz.items.get(idOf(w)))), "btn main") : "");
       };
-      const rank = (w, q) => { const r = bare(w.rom).replace(/-/g, ""), e = w.en.toLowerCase(); return e === q || r === q ? 0 : e.split(/[^a-z]+/).includes(q) ? 1 : e.startsWith(q) || r.startsWith(q) ? 2 : 3; };
+      const rank = (w, q) => { const k = itemOf(w), all = [flat(k.reading), bare(k.front), bare(k.back)]; return all.includes(q) ? 0 : all.some((e) => e.split(/[^\p{L}\p{M}]+/u).includes(q)) ? 1 : all.some((e) => e.startsWith(q)) ? 2 : 3; };
       const input = h("input", { type: "search", class: "find", value: find.q, placeholder: t().findWord, "aria-label": t().findWord, autocomplete: "off", autocapitalize: "off", spellcheck: "false", oninput: (e) => { find.q = e.target.value; shown = 60; draw(); } });
       const levels = h("div", { class: "seg wrap", role: "group", "aria-label": t().level }, [["all", t().allWords], [1, t().strengthNames[1]], [2, t().strengthNames[2]], [3, t().strengthNames[3]], [4, t().strengthNames[4]], ["saved", "★ " + t().saved]].map(([v, text]) => btn(text, (e) => { find.level = v; shown = 60; for (const b of e.currentTarget.parentNode.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === e.currentTarget)); draw(); }, "", { "aria-pressed": String(find.level === v) })));
-      const topic = h("select", { "aria-label": t().topic, onchange: (e) => { find.topic = e.target.value; shown = 60; draw(); } }, h("option", { value: "" }, t().topic + ": " + t().allWords), THEMES.map((k) => h("option", { value: k.id, selected: find.topic === k.id }, k.title[course()])));
+      const topic = h("select", { "aria-label": t().topic, onchange: (e) => { find.topic = e.target.value; shown = 60; draw(); } }, h("option", { value: "" }, t().topic + ": " + t().allWords), T().map((k) => h("option", { value: k.id, selected: find.topic === k.id }, title(k))));
       draw();
       return page("wide", h("h1", {}, t().words), input, levels, h("div", { class: "row spread" }, topic, count), list, foot);
     }
     function word(arg) {
-      const w = DICT.WORDS.get(arg || "");
+      const w = L().dict.WORDS.get(arg || "");
       if (!w) return words();
-      const m = state().mem[idOf(w)], met = Quiz.items.has(idOf(w)), k = topicOf(w), en = Quiz.speakable(w.en).toLowerCase();
-      const has = (it) => (th() ? it.kind === "sent" && it.s.th.includes(w.th) && it.s.th.length > 1 : it.kind === "ensent" && new RegExp(`(^|[^a-z])${en.split(" / ")[0].replace(/[^a-z ]/g, "")}([^a-z]|$)`, "i").test(it.s.en));
-      const seen = new Set(), ex = [...Quiz.items.values()].filter((it) => has(it) && !seen.has(it.s.en) && seen.add(it.s.en)).sort((a, b) => a.s.en.length - b.s.en.length).slice(0, 6);
-      const pieces = th() ? w.syl.split("|") : [], tones = th() ? Thai.analyzeWord(w.syl) : [];
-      const like = th() ? wordsAll().concat((g.TONE_SETS || []).flat().map(([a, b, c]) => ({ th: a, rom: b, en: c }))).filter((y, i, a) => y.th !== w.th && bare(y.rom) === bare(w.rom) && a.findIndex((z) => z.th === y.th) === i).slice(0, 5) : [];
-      const extra = th() ? Voice.voicesOf(w.th).filter((v) => v !== "f") : [];
+      const it = itemOf(w), m = state().mem[idOf(w)], met = Quiz.items.has(idOf(w)), k = topicOf(w), uses = L().uses(w);
+      const seen = new Set(), ex = [...Quiz.items.values()].filter((s) => s.kind === "sent" && mine(s) && s.tiles.length > 1 && uses(s) && !seen.has(s.text) && seen.add(s.text)).sort((a, b) => a.text.length - b.text.length).slice(0, 6);
+      const like = L().alike ? L().alike(w).map((y) => L().word(y)) : [];
+      const extra = tune() ? Voice.voicesOf(it.say).filter((v) => v !== "f") : [];
       return page("wide word", back("#/words", t().words),
-        h("div", { class: "whead" }, x.pic(w.en), h("div", {}, th() ? h("div", { class: "glyph word" }, rom(w.rom)) : h("div", { class: "glyph word" }, w.en), th() ? null : x.beatOf(w), th() ? h("div", { class: "thai big" }, w.th) : h("p", {}, "อ่านว่า " + w.enth), h("p", { class: "mean" }, th() ? w.en : w.th)), star(w)),
-        th() ? melody(w.rom, { height: 74, unit: 56, labels: true }, w.th) : null, h("div", { class: "row" }, sound(th() ? w.th : Quiz.oneOf(w.en)), met ? h("a", { class: "btn", href: "#/speak/" + encodeURIComponent(w.th) }, "🎙️ " + t().sayAlong) : null),
-        extra.length ? h("p", { class: "row" }, h("span", { class: "muted" }, t().otherVoices), extra.map((v, i) => btn(String(i + 1), () => speak(w.th, { who: v }), "btn round"))) : null,
-        h("p", { class: "row muted" }, meter(m), m ? `${t().strengthNames[Memory.strength(m)]}. ${t().nextSeen(m[3] - Memory.day())}` : met ? t().meet : "", k ? h("a", { href: "#/words", onclick: () => { find = { q: "", level: "all", topic: k.id }; } }, `${k.icon} ${k.title[course()]}`) : null),
-        th() && g.WORDNOTES[w.th] ? h("aside", { class: "goodnote" }, h("b", {}, t().inSpeech), h("p", {}, g.WORDNOTES[w.th])) : null,
-        ex.length ? [h("h2", {}, t().inSentences), h("div", { class: "exs" }, ex.map((it) => h("div", { class: "exrow" }, btn("🔊", () => speak(th() ? it.s.th.join("") : it.s.en), "btn round", { "aria-label": t().listen }), h("div", {}, h("div", {}, th() ? rom(it.s.th.map(x.latin).join(" ")) : it.s.en), th() ? h("div", { class: "thai" }, it.s.th.join("")) : null, h("div", { class: "muted" }, th() ? it.s.en : it.s.th)))))] : null,
-        like.length ? [h("h2", {}, t().soundsLike), h("div", { class: "exs" }, [w, ...like].map((y) => h("div", { class: "exrow" }, btn("🔊", () => speak(y.th), "btn round", { "aria-label": t().listen }), melody(y.rom, { height: 34, unit: 24, small: true }, y.th), h("div", {}, h("b", {}, rom(y.rom)), " ", y.en))))] : null,
-        tones.length && tones.every(Boolean) ? h("details", { class: "why" }, h("summary", {}, t().whyTone), h("table", {}, tones.map((a, i) => h("tr", {}, h("th", { class: "thai" }, pieces[i].replace("^", "")), h("td", {}, `${t().classes[a.cls]} class, ${a.length} vowel, ${a.ending === "open" ? "open end" : a.ending === "stop" ? "stopped end" : "sounded end"}${a.mark ? ", " + a.mark : ""}: `, h("b", { class: "t-" + a.tone }, t().tones[a.tone]), " tone"))))) : null);
+        h("div", { class: "whead" }, x.pic(w.en), h("div", {}, h("div", { class: "glyph word" }, L().ownScript ? rom(it.reading) : it.front), x.beatOf(w), L().ownScript ? h("div", { class: "thai big" }, it.front) : it.reading ? h("p", {}, (L().readingLabel || "") + it.reading) : null, h("p", { class: "mean" }, it.back)), star(w)),
+        tuneOf(it.reading, it.say, { height: 74, unit: 56, labels: true }), h("div", { class: "row" }, sound(it.say), met ? h("a", { class: "btn", href: "#/speak/" + encodeURIComponent(it.key) }, "🎙️ " + t().sayAlong) : null),
+        extra.length ? h("p", { class: "row" }, h("span", { class: "muted" }, t().otherVoices), extra.map((v, i) => btn(String(i + 1), () => speak(it.say, { who: v }), "btn round"))) : null,
+        h("p", { class: "row muted" }, meter(m), m ? `${t().strengthNames[Memory.strength(m)]}. ${t().nextSeen(m[3] - Memory.day())}` : met ? t().meet : "", k ? h("a", { href: "#/words", onclick: () => { find = { q: "", level: "all", topic: k.id }; } }, `${k.icon} ${title(k)}`) : null),
+        L().usage[it.key] ? h("aside", { class: "goodnote" }, h("b", {}, t().inSpeech), h("p", {}, L().usage[it.key])) : null,
+        ex.length ? [h("h2", {}, t().inSentences), h("div", { class: "exs" }, ex.map((s) => h("div", { class: "exrow" }, btn("🔊", () => speak(s.say), "btn round", { "aria-label": t().listen }), h("div", {}, s.reading ? [h("div", {}, rom(s.reading)), h("div", { class: "thai" }, s.text)] : h("div", {}, s.text), h("div", { class: "muted" }, s.mean)))))] : null,
+        like.length ? [h("h2", {}, t().soundsLike), h("div", { class: "exs" }, [it, ...like].map((y) => h("div", { class: "exrow" }, btn("🔊", () => speak(y.say), "btn round", { "aria-label": t().listen }), tuneOf(y.reading, y.say, { height: 34, unit: 24, small: true }), h("div", {}, h("b", {}, rom(y.reading)), " ", y.back))))] : null,
+        L().spelling ? L().spelling(w, { h }) : null);
     }
 
     /* ── phrasebook ── */
     let phraseQ = "", phraseT = "";
     function phrases() {
       const out = h("div", {});
-      const all = THEMES.map((k) => ({ k, list: [...k.sentences, ...[k.talk, ...(k.more || [])].flat()].filter((l, i, a) => l.th.length > 1 && a.findIndex((y) => y.en === l.en) === i) }));
+      const all = T().map((k) => ({ k, list: [...k.sentences, ...[k.talk, ...(k.more || [])].flat()].filter((l, i, a) => size(l) > 1 && a.findIndex((y) => lineSay(y) === lineSay(l)) === i) }));
       const showBig = (l) => {
-        const box = h("div", { class: "bigshow", role: "dialog", "aria-modal": "true", tabindex: "-1" }, h("div", { class: "thai" }, th() ? l.th.join("") : l.en), h("p", {}, th() ? l.en : l.th.join("")), h("small", {}, t().tapClose));
+        const box = h("div", { class: "bigshow", role: "dialog", "aria-modal": "true", tabindex: "-1" }, h("div", { class: "thai" }, L().line(l).text), h("p", {}, lineMean(l)), h("small", {}, t().tapClose));
         const close = () => { box.remove(); removeEventListener("keydown", key); }, key = (e) => { if (e.key === "Escape") close(); };
         box.addEventListener("click", close); addEventListener("keydown", key);
         document.body.append(box); box.focus(); speak(lineSay(l), { who: l.who });
       };
       const draw = () => {
         const q = bare(phraseQ.trim()), one = phraseT || q;
-        const rows = all.filter(({ k }) => !phraseT || k.id === phraseT).map(({ k, list }) => [k, list.filter((l) => !q || l.en.toLowerCase().includes(q) || bare(l.th.map(x.latin).join(" ")).includes(q) || l.th.join("").includes(phraseQ.trim()))]).filter((r) => r[1].length);
-        out.replaceChildren(...(rows.length ? rows.map(([k, list]) => h("details", { class: "pgroup", open: !!one }, h("summary", {}, `${k.icon} ${k.title[course()]}`, h("small", {}, String(list.length))),
-          list.map((l) => h("div", { class: "exrow" }, btn("🔊", () => speak(lineSay(l), { who: l.who }), "btn round", { "aria-label": t().listen }), h("div", {}, h("div", {}, h("b", {}, lineMean(l))), h("div", {}, th() ? rom(l.th.map(x.latin).join(" ")) : l.en)), btn("⤢", () => showBig(l), "btn round", { "aria-label": t().showBig, title: t().showBig }))))) : [h("p", {}, t().noWords)]));
+        const rows = all.filter(({ k }) => !phraseT || k.id === phraseT).map(({ k, list }) => [k, list.filter((l) => { const s = L().line(l), raw = phraseQ.trim().toLowerCase(); return !q || [s.text, s.mean].some((y) => y.toLowerCase().includes(raw)) || bare(s.reading || s.text).includes(q); })]).filter((r) => r[1].length);
+        out.replaceChildren(...(rows.length ? rows.map(([k, list]) => h("details", { class: "pgroup", open: !!one }, h("summary", {}, `${k.icon} ${title(k)}`, h("small", {}, String(list.length))),
+          list.map((l) => h("div", { class: "exrow" }, btn("🔊", () => speak(lineSay(l), { who: l.who }), "btn round", { "aria-label": t().listen }), h("div", {}, h("div", {}, h("b", {}, lineMean(l))), h("div", {}, L().line(l).reading ? rom(L().line(l).reading) : L().line(l).text)), btn("⤢", () => showBig(l), "btn round", { "aria-label": t().showBig, title: t().showBig }))))) : [h("p", {}, t().noWords)]));
       };
       draw();
       return page("wide", back("#/practice", t().practice), h("h1", {}, t().phrases), h("p", { class: "lead" }, t().phrasesSub), h("input", { type: "search", class: "find", value: phraseQ, placeholder: t().findWord, "aria-label": t().findWord, oninput: (e) => { phraseQ = e.target.value; draw(); } }), out);
     }
 
     /* ── progress ── */
-    function strengths() { const n = [0, 0, 0, 0, 0]; for (const [id, m] of Object.entries(state().mem || {})) if (id.startsWith(course() + ".") && Quiz.items.has(id) && Quiz.items.get(id).kind !== "sent" && Quiz.items.get(id).kind !== "ensent") n[Memory.strength(m)]++; return n; }
+    function strengths() { const n = [0, 0, 0, 0, 0]; for (const [id, m] of Object.entries(state().mem || {})) if (id.startsWith(course() + ".") && Quiz.items.has(id) && Quiz.items.get(id).kind !== "sent") n[Memory.strength(m)]++; return n; }
     function memoryBar() {
       const n = strengths(), all = n[1] + n[2] + n[3] + n[4];
       if (!all) return h("p", { class: "muted" }, t().memEmpty);
@@ -466,7 +467,7 @@
 
     /* ── placement check ── */
     function place() {
-      const secs = PATH[course()].filter((s) => !s.abc && !s.review && s.lessons.some((l) => l.items.some((it) => it.kind === "word" || it.kind === "enword")));
+      const secs = PATH[course()].filter((s) => !s.abc && !s.review && s.lessons.some((l) => l.items.some((it) => it.kind === "word")));
       const box = h("div", {});
       let lo = 0, hi = secs.length, asked = 0;
       const finish = () => {
@@ -478,14 +479,14 @@
       /* Halve the course each time: three of four right moves up, fewer moves down. */
       const round = () => {
         if (hi - lo < 2 || asked >= 28) return finish();
-        const mid = (lo + hi) >> 1, pool = Quiz.shuffle([...new Set(secs[mid].lessons.flatMap((l) => l.items))].filter((it) => it.kind === "word" || it.kind === "enword")).slice(0, 4);
+        const mid = (lo + hi) >> 1, pool = Quiz.shuffle([...new Set(secs[mid].lessons.flatMap((l) => l.items))].filter((it) => it.kind === "word")).slice(0, 4);
         let right = 0, i = 0;
         const ask = () => {
           if (i >= pool.length || right >= 3 || i - right >= 2) { if (right >= 3) lo = mid; else hi = mid; return round(); }
           const q = Quiz.question(pool[i], false, 0), it = pool[i], done = (good) => { asked++; i++; if (good) right++; bar.style.width = Math.min(96, asked * 4.5) + "%"; ask(); };
-          const face = th() ? [h("div", { class: "glyph word" }, rom(it.w.rom)), h("div", { class: "thai big" }, it.w.th)] : [h("div", { class: "glyph word" }, it.w.en)];
+          const face = L().ownScript ? [h("div", { class: "glyph word" }, rom(it.reading)), h("div", { class: "thai big" }, it.front)] : [h("div", { class: "glyph word" }, it.front)];
           put(box, h("h2", {}, q.ask), face, h("div", { class: "options" }, q.options.map((o) => btn(o, () => done(o === q.answer), "opt"))), btn(t().dontKnow, () => done(false), "btn wide"));
-          if (th()) speak(it.w.th);
+          if (L().ownScript) speak(it.say);
         };
         ask();
       };

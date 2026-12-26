@@ -4,13 +4,12 @@
  * answer, is put together from clips where that sounds right, and only then left to the device's own voice. */
 (function (g) {
   "use strict";
-  const { VoiceKey } = g;
+  const { VoiceKey, Langs } = g;
   const HERE = (document.currentScript && document.currentScript.src) || location.href, BASE = new URL("../audio/", HERE).href;
   const read = (list) => Object.fromEntries(Object.entries(list || {}).map(([v, all]) => { const s = new Set(); for (let i = 0; i < all.length; i += 10) s.add(all.slice(i, i + 10)); return [v, s]; }));
-  const clips = { th: read(g.VOICES), en: read(g.VOICES_EN) };
+  const clips = Object.fromEntries(Langs.all().map((p) => [p.id, read(p.clips)]));
   const people = read(g.HUMAN); /* Thai clips recorded by a person: used before the computer's (tools/voice/import_recordings.py) */
-  const thai = (t) => /[\u0E00-\u0E7F]/.test(t);
-  const synth = g.speechSynthesis;
+    const synth = g.speechSynthesis;
   /* One player for everything: phones allow sound only from a player the learner's own tap has started. */
   const player = new Audio();
   player.preload = "auto";
@@ -18,15 +17,16 @@
   const blobs = new Map(), listeners = new Set();
   let job = 0;
 
-  const langOf = (text) => (thai(text) ? "th" : "en");
+  const langOf = (text) => (asked || Langs.of(text).id);
+  let asked = null; /* the language of what is being said, when the caller knows it */
   /** The clip for a text: [voice, key, language], the voice asked for if it exists. */
   function clip(text, who) {
-    const k = VoiceKey.key(text), lang = langOf(text), have = clips[lang];
+    const k = VoiceKey.key(text), lang = langOf(text), have = clips[lang] || {};
     const person = lang === "th" ? Object.keys(people).find((v) => people[v].has(k)) : null;
     for (const v of [who, person, VoiceKey.voiceOf(text), "f", "m"]) if (v && have[v] && have[v].has(k)) return [v, k, lang];
     return null;
   }
-  const voicesOf = (text) => { const k = VoiceKey.key(text), have = clips[langOf(text)]; return Object.keys(have).filter((v) => have[v].has(k)); };
+  const voicesOf = (text) => { const k = VoiceKey.key(text), have = clips[langOf(text)] || {}; return Object.keys(have).filter((v) => have[v].has(k)); };
   /* English numbers are said in the pieces a person would pause at: "forty-two thousand", "three hundred", "ten". */
   const NUMBER = /^(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)$/;
   function piecesEn(text, who) {
@@ -42,7 +42,8 @@
   function pieces(text, who) {
     const whole = clip(text, who);
     if (whole) return [whole];
-    if (!thai(text)) return piecesEn(text, who);
+    if (langOf(text) === "en") return piecesEn(text, who);
+    if (Langs.of(text).joiner) { const all = VoiceKey.parts(text).map((p) => clip(p, who)); return all.length > 1 && all.every(Boolean) ? all : null; }
     const out = [];
     for (const run of VoiceKey.clean(text).split(" ").filter(Boolean)) {
       const n = run.length, cost = new Array(n + 1).fill(Infinity), back = new Array(n + 1);
@@ -81,7 +82,7 @@
       if (!synth || (!v && synth.getVoices().length)) return done(false);
       const u = new SpeechSynthesisUtterance(text);
       if (v) u.voice = v;
-      u.lang = v ? v.lang : lang === "en" ? "en-US" : "th-TH"; u.rate = slow ? 0.55 : 0.88; u.volume = Math.min(1, g.Sound.get().voice / 100);
+      u.lang = v ? v.lang : (Langs.get(lang) || { speech: lang }).speech; u.rate = slow ? 0.55 : 0.88; u.volume = Math.min(1, g.Sound.get().voice / 100);
       u.onend = () => done(true); u.onerror = () => done(false);
       synth.cancel(); synth.speak(u);
       setTimeout(() => done(true), 1500 + text.length * (slow ? 260 : 160)); /* some browsers never report the end */
@@ -100,11 +101,13 @@
   }
   /** Say something. Options: slow, who ("f", "m", "f2", "m2"), which (a number: picks one of the voices).
    * Resolves to true when it has been said, false if it could not be, null if something newer took its place. */
-  async function speak(text, { slow, who, which } = {}) {
+  async function speak(text, { slow, who, which, lang: want } = {}) {
+    asked = want || null;
     const mine = ++job, lang = langOf(text);
     player.pause(); if (synth) synth.cancel();
     const own = which != null ? voicesOf(text) : [];
     const list = pieces(text, own.length ? own[which % own.length] : who);
+    asked = null;
     if (!list) return deviceSay(text, lang, slow, which).then((ok) => (mine === job ? ok : null));
     try {
       const src = await Promise.all(list.map(source));

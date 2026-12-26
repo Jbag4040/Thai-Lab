@@ -5,17 +5,18 @@
 (function (g) {
   "use strict";
   const WHO = [
-    { id: "chang", th: "Nong Chang", en: "น้องช้าง", what: { th: "elephant", en: "ช้าง" } },
-    { id: "maew", th: "Nong Maew", en: "น้องแมว", what: { th: "Siamese cat", en: "แมวไทย" } },
-    { id: "ling", th: "Nong Ling", en: "น้องลิง", what: { th: "monkey", en: "ลิง" } },
-    { id: "nok", th: "Nong Nok", en: "น้องนก", what: { th: "hornbill", en: "นกเงือก" } },
-    { id: "tao", th: "Nong Tao", en: "น้องเต่า", what: { th: "turtle", en: "เต่า" } },
+    { id: "chang", name: { en: "Nong Chang", th: "น้องช้าง" }, what: { en: "elephant", th: "ช้าง" } },
+    { id: "maew", name: { en: "Nong Maew", th: "น้องแมว" }, what: { en: "Siamese cat", th: "แมวไทย" } },
+    { id: "ling", name: { en: "Nong Ling", th: "น้องลิง" }, what: { en: "monkey", th: "ลิง" } },
+    { id: "nok", name: { en: "Nong Nok", th: "น้องนก" }, what: { en: "hornbill", th: "นกเงือก" } },
+    { id: "tao", name: { en: "Nong Tao", th: "น้องเต่า" }, what: { en: "turtle", th: "เต่า" } },
   ];
   const current = () => { let id = null; try { id = localStorage.getItem("thailab.guide"); } catch (e) { /* private mode */ } return WHO.find((w) => w.id === id) || WHO[0]; };
   const set = (id) => { try { localStorage.setItem("thailab.guide", id); } catch (e) { /* private mode */ } };
+  /* Keyed by the language of the interface. */
   const SAY = {
-    th: { get name() { return current().th; }, get welcome() { return `Sawatdee! I'm ${current().th}, your guide. Which language would you like to learn?`; }, start: "Ready? Tap Continue, or any circle you have reached.", tap: ["A little every day beats cramming.", "Say it out loud. Ears learn too!", "Stuck? The Practice tab brings old words back.", "Thai people love it when you try. Keep going!", "Every tone you hear is a win."], intro: (l, c) => (c ? `This is ${c.replace(/^(A|The) /, (m) => m.toLowerCase())}. Today: ${l}` : `Let's go! Today: ${l}`), good: ["Yes!", "Nice work!", "You've got it!", "Geng mak! (very good)"], bad: ["Almost! We'll see it again.", "That one is tricky.", "No worries, mai pen rai."], done: "I'm so proud of you!", practice: "Let's polish what you know.", ai: "Chat with me. Mistakes are welcome here.", letters: "Letters live here. One small step at a time!", me: "Sign in and your progress follows you." },
-    en: { get name() { return current().en; }, get welcome() { return `สวัสดี! ฉันชื่อ${current().en} จะพาคุณเรียนเอง`; }, start: "พร้อมไหม? แตะเรียนต่อ หรือวงกลมที่เปิดแล้ว", tap: ["เรียนทีละนิดแต่บ่อย ๆ ได้ผลดีกว่า", "ลองพูดออกเสียงดัง ๆ นะ", "อยากทบทวน ไปที่แท็บฝึกฝน", "ผิดได้ ไม่เป็นไร สู้ ๆ"], intro: (l, c) => (c ? `ที่นี่คือ${c} วันนี้เรียน: ${l}` : `ไปกันเลย! วันนี้เรียน: ${l}`), good: ["ถูกต้อง!", "เก่งมาก!", "ยอดเยี่ยม!"], bad: ["เกือบแล้ว เดี๋ยวเจออีกครั้ง", "ข้อนี้ยากหน่อยนะ", "ไม่เป็นไร ลองใหม่"], done: "ภูมิใจในตัวคุณมาก!", practice: "มาทบทวนกันเถอะ", ai: "คุยกับฉันได้ ผิดได้ไม่ต้องอาย", letters: "มาเรียนตัวอักษรกันทีละขั้น", me: "เข้าสู่ระบบเพื่อเก็บความก้าวหน้า" },
+    en: { choose: "Choose your guide", yours: "Your guide", get name() { return current().name.en; }, get welcome() { return `Sawatdee! I'm ${current().name.en}, your guide. Which language would you like to learn?`; }, start: "Ready? Tap Continue, or any circle you have reached.", tap: ["A little every day beats cramming.", "Say it out loud. Ears learn too!", "Stuck? The Practice tab brings old words back.", "Thai people love it when you try. Keep going!", "Every tone you hear is a win."], intro: (l, c) => (c ? `This is ${c.replace(/^(A|The) /, (m) => m.toLowerCase())}. Today: ${l}` : `Let's go! Today: ${l}`), good: ["Yes!", "Nice work!", "You've got it!", "Geng mak! (very good)"], bad: ["Almost! We'll see it again.", "That one is tricky.", "No worries, mai pen rai."], done: "I'm so proud of you!", practice: "Let's polish what you know.", ai: "Chat with me. Mistakes are welcome here.", letters: "Letters live here. One small step at a time!", me: "Sign in and your progress follows you." },
+    th: { choose: "เลือกผู้ช่วย", yours: "ผู้ช่วยของคุณ", get name() { return current().name.th; }, get welcome() { return `สวัสดี! ฉันชื่อ${current().name.th} จะพาคุณเรียนเอง`; }, start: "พร้อมไหม? แตะเรียนต่อ หรือวงกลมที่เปิดแล้ว", tap: ["เรียนทีละนิดแต่บ่อย ๆ ได้ผลดีกว่า", "ลองพูดออกเสียงดัง ๆ นะ", "อยากทบทวน ไปที่แท็บฝึกฝน", "ผิดได้ ไม่เป็นไร สู้ ๆ"], intro: (l, c) => (c ? `ที่นี่คือ${c} วันนี้เรียน: ${l}` : `ไปกันเลย! วันนี้เรียน: ${l}`), good: ["ถูกต้อง!", "เก่งมาก!", "ยอดเยี่ยม!"], bad: ["เกือบแล้ว เดี๋ยวเจออีกครั้ง", "ข้อนี้ยากหน่อยนะ", "ไม่เป็นไร ลองใหม่"], done: "ภูมิใจในตัวคุณมาก!", practice: "มาทบทวนกันเถอะ", ai: "คุยกับฉันได้ ผิดได้ไม่ต้องอาย", letters: "มาเรียนตัวอักษรกันทีละขั้น", me: "เข้าสู่ระบบเพื่อเก็บความก้าวหน้า" },
   };
   /* Drawn from the side in natural proportions, like the animals in the scenes, with a touch of Thai
    * gold and silk. The moving parts keep the class names (body, ear, eyes, trunk) that the CSS animates. */

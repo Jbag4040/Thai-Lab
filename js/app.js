@@ -2,7 +2,7 @@
 /* Thai Lab interface: a lesson path, short lessons, and rewards. No framework, no build step. */
 (function () {
   "use strict";
-  const { Thai, DICT, ALPHABET_EN, I18N, PATH, Quiz, TSync, LabAccount, Reader, Resume, Memory, Tones, Voice, Count } = window;
+  const { Langs, PATH, Quiz, TSync, LabAccount, Reader, Resume, Memory, Tones, Voice, Count } = window;
   const app = document.getElementById("app"), top_ = document.getElementById("top"), tabs = document.getElementById("tabs");
   /* Daily goal in XP: about 5, 10 or 20 minutes. */
   const GOALS_XP = [20, 40, 80];
@@ -17,30 +17,34 @@
    * nothing is saved or synced, so a real profile is never touched. It ends with the tab. */
   const ADMIN = (() => { try { return sessionStorage.getItem("labs-admin") === "admin"; } catch (e) { return false; } })();
   const LABS_HOME = "../"; /* the chooser at jmayo-dev.com, one level above this lab */
-  /* What goes on the review schedule when it is taught. Sentences, tones and sound pairs join only after a miss. */
-  const KEEP = new Set(["word", "enword", "cons", "vowel", "mark", "read", "enread", "alpha"]);
+  /* What goes on the review schedule when it is taught: words, letters, and the sentences js/path.js marks for review.
+   * Tones, sound pairs and lines of conversations join only after a miss. */
+  const KEEP = { has: (it) => ["word", "cons", "vowel", "mark", "read", "alpha"].includes(it.kind) || !!it.review };
   let owner; /* whose progress is loaded */
   const load = () => { owner = LabAccount.user(); const old = read(key()); if (old && old.voiceHz && !read("thailab.pitch")) write("thailab.pitch", old.voiceHz); return remember(Object.assign(blank(), ADMIN ? { settings: { rom: true, fx: true, goal: 40 } } : old)); };
   /* Whatever the progress came from (this browser, an older version, another device, a file): take over the old list
    * of misses, and see that every word of a finished lesson is on the review schedule. Words that are missing from it
-   * are spread over two weeks. Run on every load and merge, so progress that arrives later is never left out. */
+   * are spread over two weeks, sentences over two months. Run on every load and merge, so progress that arrives later is never left out. */
   function remember(st) {
     st.mem = Memory.adopt(st.mem || {}, st.weak); st.weak = {}; st.log = st.log || {};
     delete st.voiceHz; /* the learner's pitch stays in this browser (see pitch) and is no part of the progress */
-    for (const c of ["th", "en"]) for (const s of PATH[c]) for (const l of s.lessons) {
-      /* The lesson on little words is newer than the rest: for a section finished without it, its words go straight on
-       * the schedule instead of calling the learner back. */
-      if (l.useful && !st.best[c + "." + l.id]) { const rest = s.lessons.filter((x) => PATH.core(x) && !x.useful && x.kind !== "checkpoint"); if (rest.every((x) => st.best[c + "." + x.id])) st.best[c + "." + l.id] = { pct: 70, at: Date.now(), skip: 1 }; }
+    for (const c of Langs.ids()) for (const s of PATH[c]) for (const l of s.lessons) {
+      /* Lessons on little words and on words again are newer than the rest: for a section finished without them, what
+       * they hold goes straight on the schedule instead of calling the learner back. */
+      const late = l.useful || l.added;
+      if (late && !st.best[c + "." + l.id]) { const rest = s.lessons.filter((x) => PATH.core(x) && !x.useful && !x.added && x.kind !== "checkpoint"); if (rest.every((x) => st.best[c + "." + x.id])) st.best[c + "." + l.id] = { pct: 70, at: Date.now(), skip: 1 }; }
       const b = st.best[c + "." + l.id];
-      if (b) for (const it of l.items) if (KEEP.has(it.kind) && !st.mem[it.id]) st.mem[it.id] = Memory.seed(it.id, b.skip ? 6 : 4, undefined, Memory.day(b.at || 0));
+      if (b) for (const it of l.items) if (KEEP.has(it) && !st.mem[it.id]) st.mem[it.id] = Memory.seed(it.id, b.skip ? 6 : 4, undefined, Memory.day(b.at || 0), it.kind === "sent" ? 60 : 14);
     }
     st.seeded = 1; /* read by versions before this one */
     return st;
   }
   const pitch = { get: () => { const n = read("thailab.pitch"); return n > 60 && n < 500 ? n : 0; }, set: (n) => write("thailab.pitch", n) };
-  let course = read("thailab.course"), state = load(), run = null;
+  let course = Langs.get(read("thailab.course")) ? read("thailab.course") : null, state = load(), run = null;
   const save = () => { if (ADMIN) return; state.savedAt = Date.now(); write(key(), state); LabAccount.push(state); };
-  const t = () => I18N[course || "th"];
+  /* The language being learned: everything the program knows about it is in its pack (js/lang/). */
+  const L = () => Langs.get(course) || Langs.all()[0];
+  const t = () => L().ui;
   const lessons = () => PATH[course].flatMap((s) => s.lessons);
   const lessonsIn = (abc) => PATH[course].filter((s) => s.abc === abc).flatMap((s) => s.lessons);
   const done = (id) => state.best[course + "." + id];
@@ -103,15 +107,15 @@
 
   /* ── sound (js/voice.js) ── */
   const voice = () => Voice.canSay(course);
-  const noVoice = () => (course === "en" ? "โหลดเสียงไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง" : "The sound could not be loaded. Check your connection and try again.");
+  const noVoice = () => t().noVoice;
   function tell(text) {
     document.querySelector(".toast")?.remove();
     const box = h("div", { class: "toast", role: "alert" }, text);
     document.body.append(box); setTimeout(() => box.remove(), 7000);
   }
   /* auto: played without a tap, so stay silent if it does not work. Resolves when it has been said. */
-  function speak(text, slow, auto, which, who) {
-    return Voice.speak(text, { slow, which, who }).then((ok) => { if (ok === false && !auto) tell(noVoice()); return ok; });
+  function speak(text, slow, auto, which, who, lang) {
+    return Voice.speak(text, { slow, which, who, lang }).then((ok) => { if (ok === false && !auto) tell(noVoice()); return ok; });
   }
   const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   Quiz.setMic(!!Rec && window.isSecureContext !== false);
@@ -119,7 +123,7 @@
   let boostFails = false; /* this browser does not take a boosted microphone after all */
   async function hearMe({ start, got, end }) {
     const r = new Rec();
-    r.lang = course === "en" ? "en-US" : "th-TH"; r.maxAlternatives = 5;
+    r.lang = L().speech; r.maxAlternatives = 5;
     /* A soft voice is often half understood and then dropped: keep the guesses, and use them if nothing better comes. */
     r.interimResults = true;
     let heard = false, guess = [], why = "";
@@ -156,31 +160,28 @@
   const sound = (text) => h("span", { class: "snd" }, btn("🔊 " + t().listen, () => speak(text), "btn round"), btn("🐢 " + t().slow, () => speak(text, true), "btn round"));
 
   /* ── English letters for new words ── */
-  /* Outside the alphabet area, Thai words are written in English letters unless the learner asks for Thai. */
-  /* "learn": a word appears in Thai once every letter in it has been taught in the Alphabet area. */
+  /* For a language with its own script, words outside the alphabet area are written in the learner's letters unless they
+   * ask for the script. "learn": a word appears in it once every letter has been taught in the alphabet area. */
   const mode = () => state.settings.letters || (state.settings.script ? "on" : "learn");
-  const plain = () => course === "th" && mode() !== "on";
+  const plain = () => L().ownScript && mode() !== "on";
   let knownKey = "", knownSet = new Set();
   function known() {
     const k = course + Object.keys(state.best).length;
     if (k === knownKey) return knownSet;
     knownKey = k; knownSet = new Set();
-    for (const l of lessonsIn(true)) if (done(l.id)) for (const it of l.items) {
-      const s = it.kind === "cons" ? it.c.ch : it.kind === "mark" ? it.ch : it.kind === "vowel" ? it.v.form.replace(/อ/g, "") : it.kind === "read" ? it.w.th : "";
-      for (const ch of s) knownSet.add(ch);
-    }
+    for (const l of lessonsIn(true)) if (done(l.id)) for (const it of l.items) for (const ch of it.letters || "") knownSet.add(ch);
     return knownSet;
   }
-  const canRead = (th) => course === "th" && mode() === "learn" && typeof th === "string" && /[\u0E00-\u0E7F]/.test(th) && [...th].every((ch) => known().has(ch));
-  const scripted = (id) => { const it = Quiz.items.get(id); return !!it && (["cons", "vowel", "mark", "read"].includes(it.kind) || !!it.rules); };
-  const latin = (w) => (DICT.WORDS.has(w) ? DICT.WORDS.get(w).rom : w);
-  const romLine = (words) => words.map(latin).join(" ");
-  const thaiLine = (words) => !plain() || words.every(canRead);
+  const canRead = (x) => L().ownScript && mode() === "learn" && typeof x === "string" && L().script.test(x) && [...x].every((ch) => known().has(ch));
+  const scripted = (id) => { const it = Quiz.items.get(id); return !!it && it.kind !== "word" && it.kind !== "sent" && (it.kind !== "tone" || !!it.rules); };
+  const isWord = (x) => L().dict.WORDS.has(x);
+  const latin = (w) => (L().reading ? L().reading(w) : w);
+  const inScript = (words) => !plain() || words.every(canRead);
 
   /* ── memory hooks for new words: a picture, the tones drawn as lines, an example sentence ── */
   const pic = (en) => (window.PICS && window.PICS[en] ? h("div", { class: "pic", "aria-hidden": "true" }, window.PICS[en]) : null);
-  /* A romanized word with each syllable in the color of its tone. */
-  const rom = (text) => h("span", { class: "rom" }, String(text).split(/([-\s]+)/).filter(Boolean).map((p) => (/^[-\s]+$/.test(p) ? p : h("span", { class: "t-" + Thai.romTone(p) }, p))));
+  /* A reading in the learner's letters; in a tone language each syllable has the color of its tone. */
+  const rom = (text) => h("span", { class: "rom" }, !L().tune ? String(text) : String(text).split(/([-\s]+)/).filter(Boolean).map((p) => (/^[-\s]+$/.test(p) ? p : h("span", { class: "t-" + L().toneOf(p) }, p))));
   /* The melody line (js/tones.js). Given the Thai text, a marker runs along it while the word is played. */
   const heard = new Set();
   function melody(text, opts, say) {
@@ -203,26 +204,25 @@
   });
   /* English: a circle for each syllable, a big one where the stress falls. "010" is ba-NA-na. */
   const beat = (s, label) => h("span", { class: "beat", role: "img", "aria-label": label || t().beatOf(s.indexOf("1") + 1, s.length) }, [...s].map((x) => h("i", { class: x === "1" ? "on" : null })));
-  const beatOf = (w) => { const s = course === "en" && window.STRESS[Quiz.oneOf(w.en).toLowerCase()]; return s ? beat(s) : null; };
-  const toneLine = (text, say) => melody(text, { height: 58, unit: 46, labels: true }, say);
-  const wordNote = (w) => (course === "th" && window.WORDNOTES[w.th] ? h("p", { class: "wnote" }, window.WORDNOTES[w.th]) : null);
-  let exTh = null;
-  function example(w) {
-    if (course === "th") {
-      if (!exTh) { exTh = new Map(); for (const it of Quiz.items.values()) if (it.kind === "sent" && it.s.th.length > 1 && it.s.th.length < 7) for (const x of it.s.th) if (!exTh.has(x)) exTh.set(x, it.s); }
-      const s = exTh.get(w.th);
-      if (!s || s.th.length < 2) return null;
-      return h("div", { class: "example" }, h("small", {}, t().example), thaiLine(s.th) ? h("div", { class: "th" }, s.th.join("")) : null, h("div", {}, rom(romLine(s.th))), h("div", { class: "muted" }, s.en), sound(s.th.join("")));
-    }
-    const word = Quiz.speakable(w.en).toLowerCase(), re = new RegExp(`(^|[^a-z])${word.replace(/[^a-z ]/g, "")}([^a-z]|$)`);
-    const it = word.length > 1 && [...Quiz.items.values()].find((x) => x.kind === "ensent" && x.s.en.split(" ").length > 1 && re.test(x.s.en.toLowerCase()));
-    return it ? h("div", { class: "example" }, h("small", {}, t().example), h("div", {}, it.s.en), h("div", { class: "muted th" }, it.s.th), sound(it.s.en)) : null;
+  const beatOf = (w) => { const s = L().beats && L().beats(w); return s ? beat(s) : null; };
+  const tuneOf = (reading, say, opts = { height: 58, unit: 46, labels: true }) => (L().tune && reading ? melody(reading, opts, say) : null);
+  const usageNote = (it) => (L().usage[it.key] ? h("p", { class: "wnote" }, L().usage[it.key]) : null);
+  /* A sentence as the learner reads it: in the script, in their own letters, or both. */
+  const lineFace = (it, big) => (!it.reading ? h("div", { class: big ? "phrase" : "" }, it.text) : [inScript(it.words) ? h("div", { class: (big ? "phrase " : "") + L().type }, big ? it.words.join(" ") : it.text) : null, h("div", { class: big && plain() ? "phrase" : "" }, rom(it.reading))]);
+  /* The first short sentence of the course that uses the word. */
+  function example(it) {
+    const uses = L().uses(it.w), ex = [...Quiz.items.values()].find((x) => x.kind === "sent" && Langs.ofItem(x.id) === L() && x.tiles.length > 1 && x.tiles.length < 9 && uses(x));
+    return ex ? h("div", { class: "example" }, h("small", {}, t().example), lineFace(ex), h("div", { class: "muted " + L().meanType }, ex.mean), sound(ex.say)) : null;
   }
-  /* In the English course, Thai speakers also see how an English word sounds, in Thai letters. */
-  let sounds;
-  const enSound = (w) => { sounds = sounds || new Map([...DICT.WORDS.values()].filter((x) => x.enth).map((x) => [x.en, x.enth])); return sounds.get(w); };
+  /* How a word on a button sounds, for learners who read it in their own letters only as a help. */
+  const readings = new Map();
+  function soundOf(x) {
+    if (L().ownScript) return null;
+    if (!readings.has(course)) readings.set(course, new Map(Quiz.cards(L()).filter((w) => w.reading).map((w) => [w.front, w.reading])));
+    return readings.get(course).get(x) || null;
+  }
   const { Guide, Scenes } = window;
-  const lines = () => Guide.SAY[course || "th"];
+  const lines = () => Guide.SAY[L().page];
   const mascot = (mood) => Guide.draw(mood === "sad" ? "sad" : "idle");
 
   /* ── backgrounds: one per lesson, one per page ── */
@@ -304,10 +304,10 @@
   function record(q, ok, near, helped) {
     const id = q.id, it = Quiz.items.get(id), old = state.mem[id];
     logDay(0, 1, ok ? 1 : 0);
-    if (!it || (!KEEP.has(it.kind) && !old && ok)) return;
+    if (!it || (!KEEP.has(it) && !old && ok)) return;
     const recalled = q.type === "type" || q.type === "speak" || (q.type === "build" && q.recall);
     const grade = !ok ? Memory.AGAIN : near || helped ? Memory.HARD : recalled && old && old[4] > 1 ? Memory.EASY : Memory.GOOD;
-    if (!old && KEEP.has(it.kind)) run.fresh = (run.fresh || 0) + 1;
+    if (!old && KEEP.has(it)) run.fresh = (run.fresh || 0) + 1;
     state.mem[id] = Memory.answer(id, old, grade);
   }
   const dueIds = () => Memory.due(state.mem, course, (id) => Quiz.items.has(id));
@@ -330,20 +330,25 @@
     if (hold) steps.push({ id: "more", min: mins(is("refresh") ? due : due - size), done: is("more") || !due, sub: t().stepSub.more(due), go: startReview });
     else if (next) steps.push({ id: "learn", min: 5, done: is("learn"), sub: next.title.includes(": ") ? next.title : `${(PATH[course].find((x) => x.lessons.includes(next)) || {}).title}: ${next.title.toLowerCase()}`, go: () => openLesson(next) });
     /* The rest take turns, two a day at the middle goal, so that all of them come round. */
-    const day = Memory.day(), read = nextUp(true), turns = course === "th" ? ["ear", "read", "speak", "talk"] : ["ear", "talk", "read", "speak"], n = { 20: 1, 40: 2 }[goal()] || 4;
+    const day = Memory.day(), read = nextUp(true), turns = L().ownScript ? ["ear", "read", "tale", "speak", "talk"] : ["ear", "tale", "talk", "read", "speak"], n = { 20: 1, 40: 2 }[goal()] || 4;
+    /* The first days: words and sounds. A conversation or a story before the first few lessons only discourages. */
+    const started = lessonsIn(false).filter((l) => done(l.id) && PATH.core(l)).length;
     const hear = day % 8 >= 4 ? studio.hearNext() : null; /* half the time the ear step is a whole conversation */
     const make = {
       ear: () => ({ min: hear ? 3 : 2, sub: hear ? t().stepSub.hear : t().stepSub.ear, go: hear ? () => goTo("#/hear/" + hear) : startGym }),
       read: () => read && { min: 4, sub: read.title, go: () => openLesson(read) },
       speak: () => ({ min: 3, sub: t().stepSub.speak, go: () => goTo("#/speak") }),
+      tale: () => { const e = tales.next(); return e && { min: 4, sub: e.name, go: () => goTo("#/tale/" + e.id) }; },
       talk: () => ({ min: 3, sub: t().stepSub.talk, go: () => goTo("#/talks/" + talkOfDay()) }),
     };
-    for (let i = 0; i < n; i++) { const id = turns[(day * (n % 4) + i) % 4], x = make[id](); if (x) steps.push(Object.assign({ id, done: is(id) }, x)); }
+    const open = started < 3 ? ["ear"] : started < 8 ? ["ear", "read", "speak"] : turns;
+    /* A turn with nothing to offer today passes to the next one. */
+    for (let i = 0, had = 0; i < open.length && had < Math.min(n, open.length); i++) { const id = open[(day * n + i) % open.length], x = make[id](); if (x) { steps.push(Object.assign({ id, done: is(id) }, x)); had++; } }
     return steps;
   }
   /* A conversation from the section being worked on, or the one before it if this one has none yet. */
   function talkOfDay() {
-    const next = nextUp(false), id = next && next.id.split("-")[0], T = window.THEMES;
+    const next = nextUp(false), id = next && next.id.split("-")[0], T = L().themes;
     return ((T.find((k) => k.id === id) || T[0]).id) + ".0";
   }
   /* After a step: what comes next today, or that it is done. */
@@ -359,6 +364,13 @@
   }
 
   /* ── chrome ── */
+  /* With two languages, straight to the other one; with more, back to the choice of all. */
+  function switchCourse() {
+    const ids = Langs.ids();
+    course = ids.length === 2 ? ids.find((x) => x !== course) : null;
+    if (course) write("thailab.course", course); else { try { localStorage.removeItem("thailab.course"); } catch (e) { /* private mode */ } }
+    if (location.hash === "#/") route(); else location.hash = "#/";
+  }
   const labsLink = (cls) => h("a", { class: cls, href: LABS_HOME, title: t().labsTitle }, h("b", { "aria-hidden": "true" }, "‹"), " " + t().labs);
   const adminChip = () => (ADMIN ? btn([h("b", {}, "🔓"), h("small", {}, t().adminOn)], () => { try { sessionStorage.removeItem("labs-admin"); } catch (e) { /* ignore */ } location.reload(); }, "chip warn", { title: t().adminLeave, "aria-label": `🔓 ${t().adminOn}. ${t().adminLeave}` }) : null);
   /* Drawn icons for the main sections: one line weight, no emoji. */
@@ -377,7 +389,7 @@
     const face = (top, label) => [h("b", {}, top), h("small", {}, label)];
     top_.replaceChildren(h("div", { class: "bar-row" },
       labsLink("chip labs"), adminChip(),
-      btn(face((course === "th" ? "🇹🇭" : "🇺🇸") + " ⇄", t().chipCourse), () => { course = course === "th" ? "en" : "th"; write("thailab.course", course); location.hash = "#/"; route(); }, "chip", { title: t().switchTo, "aria-label": `${course === "th" ? "🇹🇭" : "🇺🇸"} ⇄ ${t().chipCourse}: ${t().switchTo}` }),
+      btn(face(L().flag + " ⇄", t().chipCourse), switchCourse, "chip", { title: t().switchTo, "aria-label": `${L().flag} ⇄ ${t().chipCourse}: ${t().switchTo}` }),
       h("span", { class: "chip" + (state.lastDay === today() ? " lit" : ""), title: `${t().streak}. ${t().freezes(state.freezes || 0)}` }, face("🔥 " + streakNow(), t().chipStreak + (state.freezes ? " ❄️" + state.freezes : ""))),
       h("a", { class: "chip", href: "#/progress", title: t().seeProgress }, face("⭐ " + state.xp, t().chipXp)),
       h("span", { class: "chip goal", title: t().goal, style: `--p:${Math.min(100, Math.round(100 * todayXp() / goal()))}%` }, face(`${Math.min(todayXp(), goal())}/${goal()}`, t().chipGoal)),
@@ -389,26 +401,29 @@
   }
 
   /* ── views ── */
-  const ai = window.aiViews({ h, btn, course: () => course, sound, plain: () => plain(), drillItems, runDrill, LabAI });
+  const ai = window.aiViews({ h, btn, course: () => course, L: () => L(), t, hearMe: Rec && window.isSecureContext !== false ? hearMe : null, speak: (text, o = {}) => speak(text, o.slow, o.quiet, o.which, o.who), reward: (n) => reward(n), did: (k) => did(k), chime: (k) => chime(k), sound, plain: () => plain(), drillItems, runDrill, LabAI });
   const studio = window.studioViews({
     h, btn, rom, melody, sound, pic, latin: (w) => latin(w), canRead: (w) => canRead(w), course: () => course, t, state: () => state, save, plain: () => plain(), done, chime,
-    main: (label, fn) => mainBtn(label, fn), speak: (text, o = {}) => speak(text, o.slow, o.quiet, o.which, o.who), did, after, reward, allTalks: () => window.THEMES.map((k) => k.talk),
+    main: (label, fn) => mainBtn(label, fn), speak: (text, o = {}) => speak(text, o.slow, o.quiet, o.which, o.who, o.lang), did, after, reward, allTalks: () => L().themes.map((k) => k.talk), L: () => L(), tuneOf, lineFace,
     hearMe: Rec && window.isSecureContext !== false ? hearMe : null, beatOf, pitch, seg, wasIn: (id) => lessons().some((l) => l.id.split("-")[0] === id && done(l.id)),
     speakItems, listenItems, practiceWords: (items) => startRun(Quiz.shuffle(items).map((it, i) => Quiz.question(it, voice(), [0, 3, 2, 1, 6][i % 5]))), skipTo,
   });
-  const workshop = window.workshopViews({ h, btn, main: (label, fn) => mainBtn(label, fn), t, course: () => course, rom, latin: (w) => latin(w) });
+  const shared = { h, btn, main: (label, fn) => mainBtn(label, fn), t, L: () => L(), course: () => course, state: () => state, save, rom, lineFace, canRead: (w) => canRead(w), plain: () => plain(), chime, did, after, reward, seg, studio,
+    speak: (text, o = {}) => speak(text, o.slow, o.quiet, o.which, o.who), knows: () => knownWords(), learned: () => learned(), done, count: (...a) => { if (!ADMIN) Count.send(...a, state.settings.counts !== false); }, voice: () => !!voice() };
+  const tales = window.taleViews(shared), checkup = window.checkupViews(shared);
+  const workshop = window.workshopViews({ h, btn, main: (label, fn) => mainBtn(label, fn), t, course: () => course, rom, L: () => L() });
   /* A row of choices, one of them on. */
   function seg(name, list, now, pick) {
     return h("div", { class: "seg", role: "group", "aria-label": name }, h("span", {}, name), list.map(([v, text]) => btn(text, (e) => { for (const b of e.currentTarget.parentNode.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === e.currentTarget)); pick(v); }, "", { "aria-pressed": String(now === v) })));
   }
   /* Words to say aloud: ones just learned or due, short ones first. */
   function speakItems(n) {
-    const mine = learned().filter((it) => it.kind === "word" || it.kind === "enword"), due = new Set(dueIds());
-    const syl = (it) => (course === "th" ? it.w.rom.split("-").length : 1);
+    const mine = learned().filter((it) => it.kind === "word"), due = new Set(dueIds());
+    const syl = (it) => (L().tune ? it.reading.split("-").length : 1);
     return Quiz.shuffle(mine).sort((a, b) => due.has(b.id) - due.has(a.id)).slice(0, n * 3).sort((a, b) => syl(a) - syl(b)).slice(0, n);
   }
   function listenItems(n) {
-    const kinds = ["word", "enword", "sent", "ensent"], due = dueNow().filter((it) => kinds.includes(it.kind)), mine = learned().filter((it) => kinds.includes(it.kind));
+    const kinds = ["word", "sent"], due = dueNow().filter((it) => kinds.includes(it.kind)), mine = learned().filter((it) => kinds.includes(it.kind));
     return [...new Set([...due.slice(0, n / 2), ...Quiz.shuffle(mine)])].slice(0, n);
   }
   /* The placement check: open everything before a section and put its words on the schedule. */
@@ -420,24 +435,23 @@
         const k = course + "." + l.id;
         if (l.kind === "checkpoint" || !PATH.core(l) || state.best[k]) continue;
         state.best[k] = { pct: 70, at: Date.now(), skip: 1 };
-        for (const it of l.items) if (KEEP.has(it.kind) && !state.mem[it.id]) state.mem[it.id] = Memory.seed(it.id, 6);
+        for (const it of l.items) if (KEEP.has(it) && !state.mem[it.id]) state.mem[it.id] = Memory.seed(it.id, 6, undefined, undefined, it.kind === "sent" ? 60 : 14);
       }
     }
     save();
   }
   /* Five guides to choose from; the choice shows straight away. */
   function guidePicker(lang, onPick) {
-    const now = Guide.current().id;
-    return h("div", { class: "picker", role: "radiogroup", "aria-label": lang === "en" ? "เลือกผู้ช่วย" : "Choose your guide" }, Guide.WHO.map((w) =>
-      btn([Guide.draw(w.id === now ? "wave" : "idle", w.id), h("b", {}, w[lang].replace(/^Nong |^น้อง/, "")), h("small", {}, w.what[lang])], () => { Guide.set(w.id); onPick(); }, "pick" + (w.id === now ? " sel" : ""), { role: "radio", "aria-checked": String(w.id === now), "aria-label": `${w[lang].replace(/^Nong |^น้อง/, "")} ${w.what[lang]}` })));
+    const now = Guide.current().id, name = (w) => w.name[lang].replace(/^Nong |^น้อง/, "");
+    return h("div", { class: "picker", role: "radiogroup", "aria-label": Guide.SAY[lang].choose }, Guide.WHO.map((w) =>
+      btn([Guide.draw(w.id === now ? "wave" : "idle", w.id), h("b", {}, name(w)), h("small", {}, w.what[lang])], () => { Guide.set(w.id); onPick(); }, "pick" + (w.id === now ? " sel" : ""), { role: "radio", "aria-checked": String(w.id === now), "aria-label": `${name(w)} ${w.what[lang]}` })));
   }
   function chooser() {
     const pick = (c) => () => { course = c; write("thailab.course", c); location.hash = state.settings.goal ? "#/" : "#/goal"; route(); };
-    return h("div", { class: "col center pad" }, h("div", { class: "tolabs" }, labsLink("btn labslink"), adminChip()), Guide.says(Guide.SAY.th.welcome, "wave", "stack"),
-      h("h3", {}, "Choose your guide · เลือกผู้ช่วย"), guidePicker("th", route),
+    return h("div", { class: "col center pad" }, h("div", { class: "tolabs" }, labsLink("btn labslink"), adminChip()), Guide.says(Guide.SAY.en.welcome, "wave", "stack"),
+      h("h3", {}, [...new Set(Langs.all().map((p) => Guide.SAY[p.page].choose))].join(" · ")), guidePicker("en", route),
       h("h1", {}, "What would you like to learn?"), h("h2", {}, "คุณอยากเรียนอะไร"),
-      btn([h("strong", {}, "🇹🇭 Learn Thai"), h("small", {}, "From zero, in English")], pick("th"), "big-choice"),
-      btn([h("strong", {}, "🇺🇸 เรียนภาษาอังกฤษ"), h("small", {}, "แบบอเมริกัน เริ่มจากศูนย์ สำหรับคนไทย")], pick("en"), "big-choice"));
+      Langs.all().map((p) => btn([h("strong", {}, `${p.flag} ${p.pick[0]}`), h("small", {}, p.pick[1])], pick(p.id), "big-choice")));
   }
 
   /* The top of the first page: a picture of Thailand, today's session, and one button. */
@@ -453,20 +467,24 @@
       next ? mainBtn(some ? t().planGo : t().planStart, next.go) : null,
       pace().hold && nextUp(false) ? h("a", { class: "resume", href: "#/lesson/" + nextUp(false).id }, t().learnAnyway) : null,
       open ? h("a", { class: "resume", href: "#/lesson/" + open.id }, `${t().unfinished}: ${open.title}, ${partPct(open)}%`) : null, storyOfDay(),
-      !Object.keys(state.best).length ? h("a", { class: "resume", href: "#/place" }, h("b", {}, t().place), " ", t().placeSub) : null));
+      checkup.link(), !Object.keys(state.best).length ? h("a", { class: "resume", href: "#/place" }, h("b", {}, t().place), " ", t().placeSub) : null));
   }
   const all_ = () => lessonsIn(false);
   /* The side column on a computer: the week, the memory, a word. */
   function sidePanel() {
     const d0 = new Date(), monday = (d0.getDay() + 6) % 7;
     const week = h("div", { class: "weekrow" }, t().days.map((name, i) => { const xp = (state.log[today(monday - i)] || [0])[0]; return h("div", { class: (i === monday ? "now" : "") + (xp ? " did" : "") + (i > monday ? " later" : "") }, h("i", {}, xp ? "✓" : ""), h("small", {}, name)); }));
-    const words = [...Quiz.items.values()].filter((it) => it.kind === (course === "th" ? "word" : "enword")), w = words[(Memory.day() * 7919) % words.length].w;
+    /* From the section being worked on, so it is a word the learner can use this week. */
+    const here = PATH[course].find((s) => !s.abc && !s.review && s.lessons.some((l) => PATH.core(l) && !done(l.id))) || PATH[course][0];
+    const words = [...new Set(here.lessons.flatMap((l) => l.items))].filter((it) => it.kind === "word" && !L().little(it.w)), w = words[(Memory.day() * 7) % words.length];
     return h("aside", { class: "side" }, h("section", {}, h("h3", {}, t().week), week),
       h("section", {}, h("h3", {}, t().memory), studio.memoryBar(), Object.keys(state.mem).some((k) => k.startsWith(course + ".")) ? [h("h4", {}, t().coming), studio.comingBack()] : null, h("a", { href: "#/progress" }, t().seeProgress)),
-      h("section", { class: "wod" }, h("h3", {}, t().wordDay), h("a", { href: "#/word/" + encodeURIComponent(w.th) }, h("b", {}, course === "th" ? rom(w.rom) : w.en), h("span", { class: "thai" }, w.th), course === "th" ? h("span", {}, w.en) : null), course === "th" ? melody(w.rom, { height: 46, unit: 34 }, w.th) : null, sound(course === "th" ? w.th : Quiz.speakable(w.en))));
+      h("section", { class: "wod" }, h("h3", {}, t().wordDay), h("a", { href: "#/word/" + encodeURIComponent(w.key) }, wordFace(w)), tuneOf(w.reading, w.say, { height: 46, unit: 34 }), sound(w.say)));
   }
+  /* A word on one line: the reading, the word, the meaning. */
+  const wordFace = (it) => (L().ownScript ? [h("b", {}, rom(it.reading)), h("span", { class: "thai" }, it.front), h("span", {}, it.back)] : [h("b", {}, it.front), h("span", { class: L().meanType ? "thai" : "" }, it.back)]);
   /* What a lesson holds, in a few words: the first things it teaches. */
-  const inside = (l) => (l.kind ? "" : l.items.filter((it) => !it.w || !/^classifier|particle|question word/.test(it.w.en)).slice(0, 3).map((it) => (it.w && it.kind === "word" ? it.w.en.replace(/\s*\(.*?\)/g, "").split(" / ")[0] : it.w && it.kind === "enword" ? it.w.en.split(" / ")[0] : "")).filter(Boolean).join(", "));
+  const inside = (l) => (l.kind ? "" : l.items.filter((it) => it.kind === "word" && !L().little(it.w)).slice(0, 3).map((it) => Quiz.oneOf(L().ownScript ? it.back : it.front)).filter(Boolean).join(", "));
   const short = (title) => title.replace(/^.*?: /, "").replace(/^./, (c) => c.toUpperCase());
 
   function home(abc = false) {
@@ -594,18 +612,15 @@
   }
 
   function itemFace(it) {
-    if (it.kind === "cons") { const c = it.c; return [h("div", { class: "glyph cls-" + c.cls }, c.ch), h("div", { class: "th" }, c.say), h("div", {}, rom(c.rom)), h("p", {}, `Sounds like "${c.init}" · ${c.meaning}`), h("span", { class: "tag cls-" + c.cls }, t().classes[c.cls] + " class"), h("div", {}, sound(c.say))]; }
-    if (it.kind === "vowel") return [h("div", { class: "glyph" }, it.v.form), h("p", {}, `${it.v.rom} · ${it.v.length}`), h("p", { class: "muted" }, it.v.hint), sound(it.v.form)];
-    if (it.kind === "mark") return [h("div", { class: "glyph" }, "อ" + it.ch), h("p", {}, it.name)];
-    if (it.kind === "word" && plain() && !canRead(it.w.th)) return [pic(it.w.en), h("div", { class: "glyph word" }, rom(it.w.rom)), h("p", { class: "mean" }, it.w.en), toneLine(it.w.rom, it.w.th), sound(it.w.th), wordNote(it.w), example(it.w)];
-    if (it.kind === "word") return [pic(it.w.en), plain() ? h("span", { class: "tag can" }, t().canRead) : null, h("div", { class: "glyph word th" }, it.w.th), h("div", {}, rom(it.w.rom)), h("p", { class: "mean" }, it.w.en), toneLine(it.w.rom, it.w.th), sound(it.w.th), wordNote(it.w), example(it.w)];
-    if (it.kind === "read") return [h("div", { class: "glyph word th" }, it.w.th), h("div", {}, rom(it.w.rom)), h("p", { class: "mean" }, it.w.en), toneLine(it.w.rom, it.w.th), sound(it.w.th)];
-    if (it.kind === "enword") { const en = DICT.WORDS.get(it.w.th); return [pic(en && en.en), h("div", { class: "glyph word" }, it.w.en), beatOf(it.w), h("p", {}, "อ่านว่า " + it.w.enth), h("p", { class: "mean" }, it.w.th), sound(Quiz.speakable(it.w.en)), example(it.w)]; }
-    if (it.kind === "enread") return [h("div", { class: "glyph word" }, it.w.en), h("p", {}, "อ่านว่า " + it.w.say), h("p", { class: "mean" }, it.w.th), sound(it.w.en)];
-    if (it.kind === "alpha") return [h("div", { class: "glyph" }, it.a.ch + it.a.ch.toLowerCase()), h("p", {}, `ชื่อ ${it.a.name} · เสียง ${it.a.sound}`), h("p", { class: "muted" }, `${it.a.word} = ${it.a.mean}`), sound(`${it.a.ch}. ${it.a.word}`)];
-    if (it.kind === "pair") return [h("div", { class: "glyph word" }, it.a), sound(it.a), h("div", { class: "glyph word" }, it.b), sound(it.b), h("p", { class: "muted" }, it.why)];
-    if (it.kind === "sent") return [thaiLine(it.s.th) ? h("div", { class: "phrase th" }, it.s.th.join(" ")) : null, h("div", { class: plain() ? "phrase" : "" }, rom(romLine(it.s.th))), h("p", { class: "mean" }, it.s.en), sound(it.s.th.join(""))];
-    if (it.kind === "ensent") return [h("div", { class: "phrase" }, it.s.en), h("p", { class: "mean th" }, Array.isArray(it.s.th) ? it.s.th.join("") : it.s.th), sound(it.s.en)];
+    const own = (L().faces || {})[it.kind], mean = (x) => h("p", { class: "mean " + L().meanType }, x);
+    if (own) return own(it, { h, rom, sound });
+    if (it.kind === "word" || it.kind === "read") {
+      const letters = it.kind === "read", hide = !letters && plain() && !canRead(it.key);
+      return [letters ? null : pic(it.w.en), !letters && plain() && !hide ? h("span", { class: "tag can" }, t().canRead) : null,
+        h("div", { class: "glyph word" + (hide ? "" : " " + L().type) }, hide ? rom(it.reading) : it.front), letters ? null : beatOf(it.w),
+        hide || !it.reading ? null : L().readingLabel ? h("p", {}, L().readingLabel + it.reading) : h("div", {}, rom(it.reading)), mean(it.back), tuneOf(it.reading, it.say), sound(it.say), letters ? null : [usageNote(it), example(it)]];
+    }
+    if (it.kind === "sent") return [lineFace(it, true), mean(it.mean), sound(it.say)];
     return [];
   }
 
@@ -644,12 +659,12 @@
   function startRun(steps, lessonId, tip, back) {
     if (!lessonId) setBg(Math.floor(Math.random() * 221));
     run = { steps, i: 0, lessonId, back: back || home_(lessonId), first: 0, asked: 0, retried: new Set(), far: 0, given: {} };
-    Voice.ready(steps.slice(0, 12).flatMap((q) => [q.say, q.hear, q.item && q.item.w && q.item.w.th].filter(Boolean)));
+    Voice.ready(steps.slice(0, 12).flatMap((q) => [q.say, q.hear, q.item && q.item.say].filter(Boolean)));
     if (tip) run.steps = steps[0] && steps[0].type === "hello" ? [steps[0], { type: "tip", tip }, ...steps.slice(1)] : [{ type: "tip", tip }, ...steps];
     chrome(tabNow()); step();
   }
   function startLesson(l) {
-    const all = lessonsIn(trackOf(l.id)), older = [...new Set(all.slice(0, all.findIndex((x) => x.id === l.id)).flatMap((x) => x.items))].filter((it) => it.kind !== "sent" && it.kind !== "ensent" && !l.items.includes(it));
+    const all = lessonsIn(trackOf(l.id)), older = [...new Set(all.slice(0, all.findIndex((x) => x.id === l.id)).flatMap((x) => x.items))].filter((it) => it.kind !== "sent" && !l.items.includes(it));
     const pic = setBg(lessons().indexOf(l));
     if (l.kind === "story") return story(l, pic);
     /* Unfinished: carry on from the same step, or start over. */
@@ -699,6 +714,9 @@
     box.addEventListener("keydown", (e) => { if (e.key === "Escape") { open(false); b.focus(); } });
     return box;
   }
+  /* On a phone the tabs make room while something is typed, and come back when the field loses the focus. A tap on a
+   * button takes the focus first, so the page would move under the finger and the tap would miss: keep it in the field. */
+  app.addEventListener("mousedown", (e) => { if (document.activeElement && document.activeElement.matches(".lesson input") && e.target.closest(".lesson button")) e.preventDefault(); });
   document.addEventListener("pointerdown", (e) => { const m = document.querySelector(".lmenu:not([hidden])"); if (m && !m.parentNode.contains(e.target)) { m.hidden = true; m.previousSibling.setAttribute("aria-expanded", "false"); } });
   function screen(body, footer) {
     Voice.stop(); sweep();
@@ -725,7 +743,7 @@
     if (s.type === "teach") {
       const it = s.item;
       screen([h("span", { class: "new" }, t().newItem), h("div", { class: "card teach" }, itemFace(it))], mainBtn(t().gotIt, next));
-      const say = it.kind === "cons" ? it.c.say : it.kind === "word" || it.kind === "read" ? it.w.th : it.kind === "enword" || it.kind === "enread" ? Quiz.speakable(it.w.en) : null;
+      const own = (L().says || {})[it.kind], say = own ? own(it) : it.say;
       if (say) speak(say, false, true);
       return;
     }
@@ -734,68 +752,88 @@
     return ask(s);
   }
 
-  let byText = null;
+  const byText = new Map();
   function wordBy(text) {
-    if (!byText) { byText = new Map(); for (const w of DICT.WORDS.values()) for (const k of [w.th, w.en]) if (!byText.has(k)) byText.set(k, w); }
-    return byText.get(text) || null;
+    if (!byText.has(course)) { const m = new Map(); for (const w of Quiz.cards(L())) for (const k of [w.front, w.back]) if (!m.has(k)) m.set(k, w); byText.set(course, m); }
+    return byText.get(course).get(text) || null;
   }
   /* Choices drawn as melodies: "low mid" is two syllables, a low tone and a mid one. */
   const beatFace = (s) => { const b = beat(s); b.setAttribute("aria-hidden", "true"); return b; };
   const tuneFace = (tones) => { const box = h("span", { class: "tune" }); box.innerHTML = Tones.draw("", { tones, height: 46, unit: 22, small: true }); return tones.includes(" ") ? box : [box, h("small", { class: "say" }, t().tones[tones])]; };
   function ask(q) {
-    let answered = false, helped = false;
+    let answered = false, helped = false, tried = false;
+    /* A first wrong answer gets a hint and a second try: putting it right yourself teaches more than being shown.
+     * Not in a checkpoint, not in the gym (there the ear learns from hearing both at once), not with two choices. */
+    const second = !run.check && !run.gym && !run.retried.has(q.id) && !(q.type === "choice" && q.options.length < 3);
     const past = run.i < run.far; /* being looked back at */
     const foot = h("div", {});
     const hide = plain() && !scripted(q.id);
     const show = (x) => (hide && !canRead(x) ? latin(x) : x);
-    const note = q.note && hide ? q.note.replace(/[\u0E00-\u0E7F]+\s*/g, "") : q.note;
-    const under = (x) => (q.pair ? null : course === "en" && enSound(x) ? h("small", { class: "say" }, enSound(x)) : hide && canRead(x) && DICT.WORDS.has(x) ? h("small", { class: "say" }, latin(x)) : null);
+    const note = q.note && hide ? q.note.replace(new RegExp(L().script.source + "+\\s*", "g"), "") : q.note;
+    const under = (x) => (q.pair ? null : soundOf(x) ? h("small", { class: "say" }, soundOf(x)) : hide && canRead(x) && isWord(x) ? h("small", { class: "say" }, latin(x)) : null);
     const judge = (given, el) => {
       if (answered) return;
-      answered = true;
       const g = Quiz.grade(q, given), ok = g.ok, again = run.retried.has(q.id);
-      if (!again) { run.asked++; if (ok) run.first++; }
-      if (!q.ai) record(q, ok, g.near, helped);
-      else logDay(0, 1, ok ? 1 : 0);
-      if (!ok && !again) { run.retried.add(q.id); run.steps.push(q); }
+      if (!tried) {
+        if (!again) { run.asked++; if (ok) run.first++; }
+        if (!q.ai) record(q, ok, g.near, helped);
+        else logDay(0, 1, ok ? 1 : 0);
+        if (!ok && !again) { run.retried.add(q.id); run.steps.push(q); }
+        if (!ok && second) { tried = true; chime("wrong"); return retry(given, el); }
+      }
+      answered = true;
       chime(ok ? "right" : "wrong");
       run.given[run.i] = given;
       reach(run.i + 1); /* answered, so a later visit goes on from the next one */
       reveal(g, given, el);
     };
+    /* A hint in place of the answer. The question stays open. */
+    const retry = (given, el) => {
+      const x = Quiz.hint(q, given), heard = q.type === "speak";
+      if (el) { el.classList.add("wrong"); el.disabled = true; }
+      const text = heard ? t().heardYou(given.split("\n")[0]) : x.start !== undefined ? t().startRight(x.start, q.words.length) : x.letters ? [x.close ? t().almost + " " : null, t().startsWith(x.letters)] : t().notYet2;
+      const own = !heard && x.pick && q.type === "choice" ? h("div", { class: "cmp picked" }, btn("🔊", () => speak(x.pick.say), "btn round", { "aria-label": t().listen }), h("div", {}, h("small", {}, t().youPicked), h("div", {}, h("b", {}, L().ownScript ? rom(x.pick.reading) : x.pick.front), " ", x.pick.back))) : null;
+      const old = foot.querySelector(".hintbox"); if (old) old.remove();
+      foot.prepend(h("div", { class: "hintbox", role: "status" }, h("strong", {}, t().tryOnce), h("p", {}, text), own, btn(t().showMe, () => { answered = true; run.given[run.i] = given; reach(run.i + 1); reveal({ ok: false }, given, null); }, "btn link")));
+      if (keepStart) keepStart(x.start || 0);
+      if (heard && hintLine) hintLine();
+      const box = app.querySelector(".stage input:not([hidden])");
+      if (box && !box.hidden && q.type !== "choice" && matchMedia("(hover: hover)").matches) { box.focus({ preventScroll: true }); box.select(); }
+      if (q.hear) speak(q.hear, true, true, q.voice, q.who);
+    };
+    let keepStart = null, hintLine = null; /* set below by the kinds of question that need them */
     /* Show how it went. g is null for an answer from an earlier visit, which is not remembered. */
     const reveal = (g, given, el) => {
-      const ok = !!g && g.ok, it = Quiz.items.get(q.id), en = course === "en";
+      const ok = !!g && g.ok, it = Quiz.items.get(q.id);
       if (el) el.classList.add(ok ? "right" : "wrong");
       /* After a wrong pick, show which one is right among the choices too. */
       if (!ok) for (const b of app.querySelectorAll(".stage .opt")) if (b.dataset.o === q.answer) b.classList.add("right");
-      const line = (label, w, cls) => h("div", { class: "cmp " + (cls || "") }, btn("🔊", () => speak(en ? Quiz.speakable(w.en).split(" / ")[0] : w.th), "btn round", { "aria-label": t().listen }), en ? null : melody(w.rom, { height: 34, unit: 24, small: true }, w.th), h("div", {}, label ? h("small", {}, label) : null, h("div", {}, h("b", {}, en ? w.en : rom(w.rom)), " ", en ? w.th : w.en)));
+      const line = (label, w, cls) => h("div", { class: "cmp " + (cls || "") }, btn("🔊", () => speak(w.say), "btn round", { "aria-label": t().listen }), tuneOf(w.reading, w.say, { height: 34, unit: 24, small: true }), h("div", {}, label ? h("small", {}, label) : null, h("div", {}, h("b", {}, L().ownScript ? rom(w.reading) : w.front), " ", w.back)));
       let body;
-      if (q.compare) body = q.compare.map((x) => line(null, x, x.th === q.hear || x.th === q.say ? "target" : ""));
-      else if (it && (it.kind === "word" || it.kind === "enword")) {
+      if (q.compare) body = q.compare.map((x) => line(null, x, x.say === q.hear || x.say === q.say ? "target" : ""));
+      else if (it && it.kind === "word") {
         /* A wrong choice is a word too: say what it was, so the two are told apart next time. */
         const other = !ok && q.type === "choice" && !q.melody && typeof given === "string" ? wordBy(given) : null;
-        body = [other && other.th !== it.w.th ? line(t().pickedIs, other, "picked") : null, line(other ? t().correctIs : null, it.w, "target"), q.beat ? h("div", { class: "note" }, beat(q.answer), " ", t().beatTip) : null, ok && g.near ? h("div", {}, `${t().spelling} ${q.answer}`) : null];
-      } else if (it && (it.kind === "sent" || it.kind === "ensent")) {
-        const say = it.kind === "sent" ? it.s.th.join("") : it.s.en;
-        body = h("div", { class: "cmp target" }, btn("🔊", () => speak(say, false, false, null, it.s.who), "btn round", { "aria-label": t().listen }), h("div", {}, h("div", {}, it.kind === "sent" ? rom(romLine(it.s.th)) : h("b", {}, it.s.en)), it.kind === "sent" && thaiLine(it.s.th) ? h("div", { class: "thai" }, it.s.th.join("")) : null, h("div", {}, it.kind === "sent" ? it.s.en : Array.isArray(it.s.th) ? it.s.th.join("") : it.s.th), ok && g.near ? h("small", {}, t().spelling) : null));
+        body = [other && other.key !== it.key ? line(t().pickedIs, other, "picked") : null, line(other ? t().correctIs : null, it, "target"), q.beat ? h("div", { class: "note" }, beat(q.answer), " ", t().beatTip) : null, ok && g.near ? h("div", {}, `${t().spelling} ${q.answer}`) : null];
+      } else if (it && it.kind === "sent") {
+        body = h("div", { class: "cmp target" }, btn("🔊", () => speak(it.say, false, false, null, it.s.who), "btn round", { "aria-label": t().listen }), h("div", {}, it.reading ? [h("div", {}, rom(it.reading)), inScript(it.words) ? h("div", { class: "thai" }, it.text) : null] : h("div", {}, h("b", {}, it.text)), h("div", {}, it.mean), ok && g.near ? h("small", {}, t().spelling) : null));
       } else if (it && it.kind === "pair") {
         body = [[it.a, it.b].map((x) => h("div", { class: "cmp " + (x === q.answer ? "target" : "") }, btn("🔊", () => speak(x, false, false, q.voice), "btn round", { "aria-label": `${t().listen}: ${x}` }), h("div", {}, h("b", {}, x)))), h("div", { class: "note" }, it.why)];
-      } else body = [ok ? null : h("div", {}, `${t().answerIs} ${q.type === "build" && hide ? romLine(q.words) : show(q.answer)}`), ok && g.near ? h("div", {}, `${t().spelling} ${q.type === "build" && hide ? romLine(q.words) : q.answer}`) : null, note ? h("div", { class: "note" }, note) : null, q.say ? sound(q.say) : null];
+      } else body = [ok ? null : h("div", {}, `${t().answerIs} ${q.type === "build" && hide ? q.words.map(latin).join(" ") : show(q.answer)}`), ok && g.near ? h("div", {}, `${t().spelling} ${q.type === "build" && hide ? q.words.map(latin).join(" ") : q.answer}`) : null, note ? h("div", { class: "note" }, note) : null, q.say ? sound(q.say) : null];
       const m = run.review && it && state.mem[q.id];
       foot.replaceChildren(h("div", { class: "sheet " + (g ? (ok ? "right" : "wrong") : "past"), role: "status" },
-        h("div", { class: "verdictrow" }, past ? null : Guide.draw(ok ? "happy" : "sad"), h("strong", {}, !g ? t().answeredBefore : Guide.one(ok ? lines().good : lines().bad)), m ? h("small", {}, t().ownWord(m[3] - Memory.day())) : null),
+        h("div", { class: "verdictrow" }, past ? null : Guide.draw(ok ? "happy" : "sad"), h("strong", {}, !g ? t().answeredBefore : ok && tried ? t().fixedIt : Guide.one(ok ? lines().good : lines().bad)), m ? h("small", {}, t().ownWord(m[3] - Memory.day())) : null),
         body, past ? null : ai.why(q, given), mainBtn(t().cont, next)));
       foot.querySelector(".main").focus({ preventScroll: true });
     };
-    const head = [h("h2", {}, q.ask), q.big ? h("div", { class: "glyph" + (show(q.big).length > 3 ? " word" : "") }, hide && !canRead(q.big) && DICT.WORDS.has(q.big) ? rom(show(q.big)) : show(q.big), under(q.big)) : null, q.big && q.say && !q.hear && q.type === "choice" ? h("div", { class: "hear" }, sound(q.say)) : null, q.show ? h("div", { class: "bubble" + (q.showIn === "en" ? "" : " th") }, q.gap ? q.show : show(q.show)) : null,
+    const head = [h("h2", {}, q.ask), q.big ? h("div", { class: "glyph" + (show(q.big).length > 3 ? " word" : "") }, hide && !canRead(q.big) && isWord(q.big) ? rom(show(q.big)) : show(q.big), under(q.big)) : null, q.big && q.say && !q.hear && q.type === "choice" ? h("div", { class: "hear" }, sound(q.say)) : null, q.show ? h("div", { class: "bubble " + (q.ai ? L().type : L().meanType) }, q.gap ? q.show : show(q.show)) : null,
       q.gap ? h("div", { class: "bubble gap" }, q.gap.map((w, i) => [i ? " " : "", w === null ? h("span", { class: "blank", "aria-label": "…" }) : show(w)])) : null,
-      q.hear ? h("div", { class: "hear" }, btn("🔊", () => speak(q.hear, false, false, q.voice), "btn ear", { "aria-label": t().listen }), btn("🐢", () => speak(q.hear, true, false, q.voice), "btn round", { "aria-label": t().slow })) : null];
+      q.hear ? h("div", { class: "hear" }, btn("🔊", () => speak(q.hear, false, false, q.voice, q.who), "btn ear", { "aria-label": t().listen }), btn("🐢", () => speak(q.hear, true, false, q.voice, q.who), "btn round", { "aria-label": t().slow })) : null];
     if (q.type === "choice") {
       screen([...head, h("div", { class: "options" + (q.options.some((o) => show(o).length > 26) ? " one" : "") }, q.options.filter((o) => o === q.answer || show(o) !== show(q.answer)).map((o, i) => btn(q.melody ? tuneFace(o) : q.beat ? beatFace(o) : [show(o), under(o)], (e) => judge(o, e.currentTarget), "opt" + (past && o === q.answer ? " right" : ""), { "data-o": o, "data-n": String(i + 1), "aria-label": q.melody ? o.split(" ").map((x) => t().tones[x]).join(", ") : q.beat ? t().beatOf(o.indexOf("1") + 1, o.length) : null })))], foot);
     } else if (q.type === "type") {
       const go = () => { if (box.value.trim()) judge(box.value); };
-      const box = h("input", { class: "typein", placeholder: t().typeHere, "aria-label": q.ask, autocomplete: "off", autocapitalize: "off", spellcheck: "false", onkeydown: (e) => { if (e.key === "Enter") go(); } });
+      const box = h("input", { class: "typein", placeholder: t().typeHere, "aria-label": q.ask, autocomplete: "off", autocapitalize: "off", spellcheck: "false", onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } } }); /* or the same key press would also press Continue, and skip the feedback */
       foot.append(mainBtn(t().check, go));
       screen([...head, box, t().noMarks ? h("p", { class: "muted small" }, t().noMarks) : null], foot);
       box.focus();
@@ -807,6 +845,7 @@
         got: (alts) => { status.textContent = `${t().micHeard} ${alts[0]}`; judge(alts.join("\n")); },
         end: (heard, why) => { mic.disabled = false; if (!heard && !answered) status.replaceChildren(why + " ", h("a", { href: "#/sound", onclick: (e) => { e.preventDefault(); goTo("#/sound"); } }, t().micTest)); },
       }), "btn mic");
+      hintLine = () => { helped = true; hint.hidden = false; };
       foot.append(btn(t().micSkip, () => { answered = true; next(); }, "btn link"));
       screen([...head, h("div", { class: "hear" }, mic, btn("💡", () => { helped = true; hint.hidden = false; }, "btn round", { "aria-label": "Hint" })), hint, status, h("p", { class: "muted small" }, t().micSends)], foot);
     } else {
@@ -815,11 +854,13 @@
       /* From memory: type it; the tiles are only a fallback. */
       if (q.recall) { tray.hidden = bank.hidden = true; }
       const reveal = q.recall ? btn(t().showTiles, (e) => { helped = true; tray.hidden = bank.hidden = false; e.currentTarget.remove(); }, "btn link") : null;
-      const typed = h("input", { class: q.recall ? "typein" : null, placeholder: q.recall ? t().typeHere : t().typeInstead, "aria-label": t().typeInstead, autocomplete: "off", autocapitalize: "off", onkeydown: (e) => { if (e.key === "Enter") check(); } });
+      const typed = h("input", { class: q.recall ? "typein" : null, placeholder: q.recall ? t().typeHere : t().typeInstead, "aria-label": t().typeInstead, autocomplete: "off", autocapitalize: "off", onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); check(); } } });
       const draw = () => {
         tray.replaceChildren(...picked.map((i, at) => btn(show(q.tiles[i]), () => { if (!answered) { picked.splice(at, 1); draw(); } }, "tile")));
         bank.replaceChildren(...q.tiles.map((w, i) => btn(show(w), () => { if (!answered && !picked.includes(i)) { picked.push(i); draw(); } }, "tile" + (picked.includes(i) ? " used" : ""))));
       };
+      /* After a wrong try the tiles that are right stay where they are. */
+      keepStart = (n) => { if (picked.length) { picked.length = n; draw(); } };
       const check = () => { const given = typed.value.trim() || picked.map((i) => q.tiles[i]).join(q.joiner); if (given) judge(given); };
       draw();
       foot.append(mainBtn(t().check, check));
@@ -832,7 +873,7 @@
       for (const x of app.querySelectorAll(".stage input, .stage .mic")) { x.disabled = true; if (x.matches("input") && typeof given === "string") x.value = given; }
       return reveal(typeof given === "string" ? Quiz.grade(q, given) : null, given, [...app.querySelectorAll(".opt")].find((b) => b.dataset.o === given));
     }
-    if (q.hear) speak(q.hear, false, true, q.voice);
+    if (q.hear) speak(q.hear, false, true, q.voice, q.who);
   }
 
   function matching(s) {
@@ -840,7 +881,7 @@
     const foot = h("div", {});
     const tile = (text, id, side) => btn(text, (e) => {
       const el = e.currentTarget;
-      if (side === "left") { const it = Quiz.items.get(id), w = it && it.w; if (w) speak(it.kind === "enword" || it.kind === "enread" ? Quiz.speakable(w.en) : w.th, false, true); }
+      if (side === "left") { const it = Quiz.items.get(id); if (it && it.say) speak(it.say, false, true); }
       if (el.classList.contains("right")) return;
       if (!first || first.side === side) { if (first) first.el.classList.remove("sel"); first = { el, id, side }; el.classList.add("sel"); return; }
       const a = first; first = null; a.el.classList.remove("sel");
@@ -889,21 +930,16 @@
 
   /* One line per item for the end-of-lesson recap. */
   function recapFace(it) {
-    const w = it.w;
-    if (it.kind === "word") return plain() && !canRead(w.th) ? { a: w.rom, rom: true, b: w.en, say: w.th } : { a: `${w.th}  ${w.rom}`, b: w.en, say: w.th };
-    if (it.kind === "read") return { a: `${w.th}  ${w.rom}`, b: w.en, say: w.th };
-    if (it.kind === "enword") return { a: w.en, b: w.th, say: Quiz.speakable(w.en) };
-    if (it.kind === "enread") return { a: w.en, b: w.th, say: w.en };
-    if (it.kind === "sent") return { a: thaiLine(it.s.th) ? it.s.th.join("") : romLine(it.s.th), b: it.s.en, say: it.s.th.join("") };
-    if (it.kind === "ensent") return { a: it.s.en, b: it.s.th, say: it.s.en };
-    if (it.kind === "cons") return { a: `${it.c.ch}  ${it.c.rom}`, b: it.c.meaning, say: it.c.say };
-    if (it.kind === "vowel") return { a: it.v.form, b: it.v.rom, say: it.v.form };
-    if (it.kind === "alpha") return { a: it.a.ch + it.a.ch.toLowerCase(), b: it.a.name, say: it.a.ch };
+    const own = (L().recaps || {})[it.kind];
+    if (own) return own(it);
+    if (it.kind === "word" && plain() && !canRead(it.key)) return { a: it.reading, rom: true, b: it.back, say: it.say };
+    if (it.kind === "word" || it.kind === "read") return { a: L().ownScript ? `${it.front}  ${it.reading}` : it.front, b: it.back, say: it.say };
+    if (it.kind === "sent") return { a: it.reading && !inScript(it.words) ? it.reading : it.text, b: it.mean, say: it.say };
     return null;
   }
 
   function story(l, pic) {
-    const r = l.read, text = course === "en" ? r.en : r.th, other = course === "en" ? r.th : r.en;
+    const r = l.read, text = r.text, other = r.mean;
     run = { steps: [1], i: 0, lessonId: l.id, back: home_(l.id), first: 0, asked: r.q.length, story: true, given: {} };
     if (!partOf(l.id)) tally("start");
     const ans = Object.assign({}, (partOf(l.id) || {}).ans); /* questions answered on an earlier visit */
@@ -911,13 +947,13 @@
     const tr = h("p", { hidden: true }, other), foot = h("div", {});
     let answered = 0;
     /* Every word can be tapped for its meaning; words not met yet are underlined. */
-    const known = knownWords(), tokens = course === "en" ? Reader.english(text) : Reader.thai(text);
+    const known = knownWords(), tokens = L().split(text);
     const gloss = h("div", { class: "gloss", role: "status" });
-    const lookup = (x) => (course === "en" ? enLookup(x.k) : x.w);
-    let roman = course === "th" && plain() && !tokens.every((x) => x.sep || canRead(x.t));
-    const body = h("p", { class: course === "th" ? "story th" : "story" });
+    const lookup = (x) => L().find(x.k);
+    let roman = plain() && !tokens.every((x) => x.sep || canRead(x.t));
+    const body = h("p", { class: "story " + L().type });
     /* Read-along: the text is spoken a phrase at a time, and the phrase being said is lit. */
-    const parts = window.VoiceKey.parts(text), who = course === "th" ? window.VoiceKey.voiceOf(text) : "f";
+    const parts = window.VoiceKey.parts(text), who = L().ownScript ? window.VoiceKey.voiceOf(text) : "f";
     let reading = 0;
     const solid = (x) => x.replace(/\s/g, "").length, ends = parts.reduce((a, p) => [...a, (a[a.length - 1] || 0) + solid(p)], []);
     const light = (n) => { for (const b of body.querySelectorAll(".phr")) b.classList.toggle("now", b.dataset.p === String(n)); };
@@ -931,15 +967,15 @@
     const draw = () => { count = 0; body.replaceChildren(...tokens.flatMap((x) => { const n = ends.findIndex((e) => count < e); count += solid(x.t); return [face(x)].flat().map((k) => (k.nodeType ? (k.classList.add("phr"), k.dataset.p = n, k) : k)); })); };
     const face = (x) => {
       if (x.sep) return roman ? x.t.replace(/\s+/g, " ") : x.t;
-      const w = lookup(x), isNew = !known.has(x.w ? x.w.th : x.k || x.t);
-      const label = roman && x.w ? rom(x.w.rom) : x.t;
+      const w = lookup(x), isNew = !known.has(x.k);
+      const label = roman && w ? rom(w.reading) : x.t;
       const b = h("button", { type: "button", class: "wd" + (isNew && w ? " unk" : ""), onclick: () => {
-        gloss.replaceChildren(w ? h("div", {}, h("b", {}, course === "en" ? x.t : `${x.t}  ${w.rom}`), " = ", course === "en" ? w.th : w.en, w.gloss ? h("small", { class: "muted" }, " · " + t().notTaught) : null, sound(course === "en" ? x.t : x.t)) : h("div", {}, x.t));
+        gloss.replaceChildren(w ? h("div", {}, h("b", {}, L().ownScript ? `${x.t}  ${w.reading}` : x.t), " = ", w.back, w.untaught ? h("small", { class: "muted" }, " · " + t().notTaught) : null, sound(x.t)) : h("div", {}, x.t));
       } }, label);
       return roman ? [b, " "] : b;
     };
     draw();
-    const romBtn = course === "th" ? btn(t().romToggle, () => { roman = !roman; draw(); }, "btn") : null;
+    const romBtn = L().ownScript ? btn(t().romToggle, () => { roman = !roman; draw(); }, "btn") : null;
     screen([Guide.says(lines().intro(l.title, pic && pic.caption), "wave", "react"), h("h2", {}, t().read), h("div", { class: "card" }, body, gloss, h("p", { class: "muted small" }, t().tapWords), h("div", { class: "row center" }, readBtn, romBtn, btn(t().showTr, () => { tr.hidden = !tr.hidden; })), tr),
       r.q.map(([q, opts], n) => {
         const face = (o) => [...box.children].find((b) => b.textContent === o);
@@ -967,34 +1003,16 @@
   function knownWords() {
     const k = new Set();
     for (const l of lessons()) if (done(l.id)) for (const it of l.items) {
-      if (it.kind === "word" || it.kind === "read") k.add(it.w.th);
-      else if (it.kind === "sent") it.s.th.forEach((w) => k.add(w));
-      else if (it.kind === "enword") Quiz.speakable(it.w.en).toLowerCase().split(/[^a-z']+/).forEach((w) => w && k.add(w));
-      else if (it.kind === "enread") k.add(it.w.en.toLowerCase());
-      else if (it.kind === "ensent") Reader.english(it.s.en).forEach((x) => x.k && k.add(x.k));
+      if (it.key) k.add(it.key);
+      if (L().joiner) { if (it.front || it.text) for (const x of L().split((it.front || it.text).toLowerCase())) if (!x.sep) k.add(x.k); } else if (it.kind === "read") k.add(it.front); else if (it.kind === "sent") it.words.forEach((w) => k.add(w));
     }
     return k;
   }
-  /* English course: which English words the course teaches at all, and a Thai meaning for each. */
-  let enVocab = null;
-  function enLookup(k) {
-    if (!enVocab) {
-      enVocab = new Map();
-      for (const w of DICT.WORDS.values()) { const e = Quiz.speakable(w.en).toLowerCase(); if (/^[a-z']+$/.test(e) && !enVocab.has(e)) enVocab.set(e, { th: w.th, rom: w.enth || "", en: e }); }
-      for (const it of Quiz.items.values()) if (it.kind === "ensent") for (const x of Reader.english(it.s.en)) if (x.k && !enVocab.has(x.k)) enVocab.set(x.k, null);
-    }
-    return enVocab.get(k) || null;
-  }
   const stories = () => lessons().filter((l) => l.kind === "story");
-  function fit(l, known) {
-    const r = l.read;
-    if (course === "en") return Reader.coverage(Reader.english(r.en), known, (x) => enVocab.has(x.k));
-    return Reader.coverage(Reader.thai(r.th), known);
-  }
+  const fit = (l, known) => Reader.coverage(L().split(l.read.text), known, L().counts);
   const fitLabel = (p) => (p >= 0.95 ? ["good", t().fitGood] : p >= 0.85 ? ["stretch", t().fitStretch] : ["hard", t().fitHard]);
   function ranked() {
     const known = knownWords();
-    enLookup("");
     return stories().map((l) => ({ l, p: fit(l, known), read: !!done(l.id) })).sort((a, b) => (a.read - b.read) || (b.p - a.p));
   }
   /* The best-fitting unread story; the same one all day. */
@@ -1013,31 +1031,10 @@
       })));
   }
 
-  /* ── tone gym (sound gym in the English course) ── */
+  /* ── the gym: a few minutes on the sounds that are hardest to tell apart ── */
   const gymDone = () => state.gym && state.gym.day === today() && state.gym.course === course;
   function startGym() {
-    const audio = !!voice(), steps = [];
-    if (course === "en") {
-      const all = [...Quiz.items.values()], mine = learned().filter((it) => it.kind === "enword"), known = mine.length > 20 ? mine : all.filter((it) => it.kind === "enword").slice(0, 150);
-      steps.push(...Quiz.shuffle(all.filter((it) => it.kind === "pair")).slice(0, 8).map((it) => Quiz.question(it, audio)));
-      if (audio) steps.push(...Quiz.shuffle(known.filter((it) => window.STRESS[Quiz.oneOf(it.w.en).toLowerCase()])).slice(0, 5).map((it) => Quiz.question(it, audio, 6)));
-    } else {
-      const sets = Quiz.shuffle(window.TONE_SETS), TN = t().tones;
-      const show = (x) => `${x[1]} (${x[2]})`, all = (set) => set.map((y) => ({ th: y[0], rom: y[1], en: y[2] }));
-      sets.slice(0, 8).forEach((set, i) => {
-        const x = set[Math.floor(Math.random() * set.length)];
-        const note = set.map((y) => `${y[0]} ${y[1]} = ${y[2]} (${TN[Thai.romTone(y[1])]})`).join(" · ");
-        steps.push(audio
-          ? { id: "gym:p" + i, ai: true, type: "choice", ask: t().gymHear, hear: x[0], voice: i, answer: show(x), options: Quiz.shuffle(set.map(show)), say: x[0], note, compare: all(set) }
-          : { id: "gym:p" + i, ai: true, type: "choice", ask: t().gymWhich(x[2]), big: x[2], answer: x[1], options: Quiz.shuffle(set.map((y) => y[1])), say: x[0], note });
-      });
-      sets.slice(8, 12).forEach((set, i) => {
-        const x = set[0], tone = TN[Thai.romTone(x[1])];
-        steps.push(audio
-          ? { id: "gym:t" + i, ai: true, type: "choice", ask: t().gymTone, hear: x[0], voice: i + 1, melody: true, answer: Thai.romTone(x[1]), options: Tones.ORDER, compare: all(set), say: x[0], note: `${x[0]} ${x[1]} = ${x[2]}` }
-          : { id: "gym:t" + i, ai: true, type: "choice", ask: t().gymToneRead, big: x[1], answer: tone, options: Object.values(TN), say: x[0], note: `${x[0]} = ${x[2]}` });
-      });
-    }
+    const audio = !!voice(), steps = L().gym ? L().gym(audio, { Tones, Quiz, learned: learned() }) : session(["word"], 2);
     startRun(steps, null, audio ? null : t().gymNoVoice);
     run.gym = true;
   }
@@ -1055,7 +1052,7 @@
     return pool.map((it) => Quiz.question(it, !!voice(), variant === undefined ? Math.floor(Math.random() * 3) : variant));
   }
   function drillItems() {
-    const face = (it) => (it.w ? `${it.w.th} = ${it.w.en}` : it.s ? `${Array.isArray(it.s.th) ? it.s.th.join("") : it.s.th} = ${it.s.en}` : it.c ? it.c.ch : null);
+    const face = (it) => (it.kind === "word" || it.kind === "read" ? `${it.front} = ${it.back}` : it.kind === "sent" ? `${it.text} = ${it.mean}` : it.letters || null);
     const weak = dueNow();
     return [...Quiz.shuffle(weak).slice(0, 6), ...Quiz.shuffle(learned()).slice(0, 12)].map(face).filter(Boolean).slice(0, 12);
   }
@@ -1065,59 +1062,54 @@
   /* Reviews mix recognizing and recalling, so words are pulled from memory, not just recognized. */
   const reviewSteps = (due, size) => due.slice(0, size).map((it, i) => {
     /* The better a word is known, the more is asked: from picking it out, to hearing it, to producing it. */
-    const s = Memory.strength(state.mem[it.id]), word = it.kind === "word" || it.kind === "enword";
-    return Quiz.question(it, voice(), !word ? (SENTENCE.has(it.kind) && i % 2 ? 5 : undefined) : s <= 1 ? [0, 2, 1][i % 3] : s === 2 ? [3, 2, 1, 6][i % 4] : [3, 2][i % 2]);
+    const s = Memory.strength(state.mem[it.id]), kinds = it.kind === "word" ? { 1: [0, 2, 1], 2: [3, 2, 1, 6], 3: [3, 2] } : it.kind === "sent" ? { 1: [0, 2], 2: [2, 5, 3], 3: [3, 4, 2] } : null;
+    const list = kinds && kinds[Math.max(1, Math.min(3, s))];
+    return Quiz.question(it, !!voice(), list ? list[i % list.length] : undefined);
   });
-  const SENTENCE = new Set(["sent", "ensent"]);
   /* A session on one section of the path, reached or not. */
   function topicSteps(s) {
-    const items = [...new Set(s.lessons.flatMap((l) => l.items))].filter((it) => ["word", "enword", "sent", "ensent"].includes(it.kind));
+    const items = [...new Set(s.lessons.flatMap((l) => l.items))].filter((it) => ["word", "sent"].includes(it.kind));
     const m = Quiz.match(items), kinds = [0, 5, 1, 3, 2];
     return [...(m ? [m] : []), ...Quiz.shuffle(items).slice(0, 12).map((it, i) => Quiz.question(it, !!voice(), kinds[i % 5]))];
   }
-  const longMix = () => Quiz.shuffle(learned().filter((it) => ["word", "enword", "sent", "ensent"].includes(it.kind))).slice(0, 30).map((it, i) => Quiz.question(it, !!voice(), [0, 5, 1, 3, 2][i % 5]));
+  const longMix = () => Quiz.shuffle(learned().filter((it) => ["word", "sent"].includes(it.kind))).slice(0, 30).map((it, i) => Quiz.question(it, !!voice(), [0, 5, 1, 3, 2][i % 5]));
   function practiceView() {
-    const due = dueIds().length, th = course === "th";
+    const due = dueIds().length, q = t().quick;
     const go = (make) => () => { const steps = make(); if (steps.length) startRun(steps); else tell(t().nothing); };
     const matchRound = () => { const steps = []; for (let i = 0; i < 4; i++) { const m = Quiz.match(Quiz.shuffle(learned()).slice(0, 12)); if (m) steps.push(m); } return steps; };
     const card = (icon, title, sub, to) => (typeof to === "string" ? h("a", { class: "tile2", href: to }, h("span", { class: "ic", "aria-hidden": "true" }, icon), h("span", {}, h("b", {}, title), h("small", {}, sub))) : btn([h("span", { class: "ic", "aria-hidden": "true" }, icon), h("span", {}, h("b", {}, title), h("small", {}, sub))], to, "tile2"));
     const quick = (icon, label, make) => btn(`${icon} ${label}`, go(make), "btn");
-    const words = ["word", "enword"], sents = ["sent", "ensent"];
+    const words = ["word"], sents = ["sent"], has = (kind) => [...Quiz.items.values()].some((it) => it.kind === kind && Langs.ofItem(it.id) === L());
     return h("div", { class: "col pad wide" }, h("h1", {}, t().practice),
       h("section", { class: "duebox" + (due ? "" : " none") }, h("div", {}, h("h2", {}, due ? t().stepSub.refresh(due) : t().reviewNone), h("p", {}, due > pace().size ? t().capNote(pace().size) : due ? "" : t().nothing)), due ? mainBtn(t().review, startReview) : null),
-      h("h2", {}, t().pr.ears), h("div", { class: "tiles" }, card("🎵", t().gymName, (gymDone() ? "✓ " : "") + t().stepSub.ear, startGym), card("👂", t().hear, t().hearSub, "#/hear"), card("🎧", t().listenMode, t().listenSub, "#/listen")),
-      h("h2", {}, t().pr.voice), h("div", { class: "tiles" }, card("🎙️", t().studio, t().studioSub, "#/speak"), card("💬", t().talks, t().talksSub, "#/talks"), card("✨", t().aiTab, ai.pitch(), "#/ai")),
-      h("h2", {}, t().pr.eyes), h("div", { class: "tiles" }, card("📖", t().room, t().tapWords, "#/read"), card("🗒️", t().phrases, t().phrasesSub, "#/phrases")),
+      h("h2", {}, t().pr.ears), h("div", { class: "tiles" }, card("🎵", t().gymName, (gymDone() ? "✓ " : "") + t().stepSub.ear, startGym), card("👂", t().hear, t().hearSub, "#/hear"), card("📻", t().tale, t().taleSub, "#/tale"), card("🎧", t().listenMode, t().listenSub, "#/listen")),
+      h("h2", {}, t().pr.voice), h("div", { class: "tiles" }, card("🎙️", t().studio, t().studioSub, "#/speak"), card("💬", t().talks, t().talksSub, "#/talks"), card("⏱️", t().speed, t().speedSub, "#/speed"), card("✨", t().aiTab, ai.pitch(), "#/ai")),
+      h("h2", {}, t().pr.eyes), h("div", { class: "tiles" }, card("📖", t().room, t().tapWords, "#/read"), card("🗒️", t().phrases, t().phrasesSub, "#/phrases"), card("📊", t().test, t().testSub, "#/test")),
       h("h2", {}, t().pr.quick), h("div", { class: "row quick" }, [
-        quick("📚", th ? "Words" : "คำศัพท์", () => session(words)), quick("✍️", th ? "Type from memory" : "พิมพ์จากความจำ", () => session(words, 3)), voice() ? quick("👂", th ? "Hear and pick" : "ฟังแล้วเลือก", () => session(words, 2)) : null,
-        th ? quick("〰️", "Pick the melody", () => session(["word"], 6)) : null, !th && voice() ? quick("🥁", "พยางค์ที่เน้น", () => Quiz.shuffle(learned().concat(all_().slice(0, 40).flatMap((l) => l.items)).filter((it, i, a) => it.kind === "enword" && window.STRESS[Quiz.oneOf(it.w.en).toLowerCase()] && a.indexOf(it) === i)).slice(0, 12).map((it) => Quiz.question(it, true, 6))) : null, Rec ? quick("🗣️", th ? "Speech check" : "ตรวจการพูด", () => session(words, 4)) : null,
-        quick("🧱", th ? "Build sentences" : "แต่งประโยค", () => session(sents, 0, 8)), quick("✏️", th ? "Fill in the blank" : "เติมคำที่หายไป", () => session(sents, 5, 10)), quick("🔢", th ? "Numbers" : "ตัวเลข", () => Quiz.numbers(course, voice())),
-        quick("🔗", th ? "Matching pairs" : "จับคู่", matchRound), th ? quick("📐", "Tones from spelling", () => Quiz.shuffle([...Quiz.items.values()].filter((it) => it.kind === "tone")).slice(0, 12).map((it) => Quiz.question(it, voice()))) : null, quick("🏃", th ? "Long mix, 30 questions" : "ฝึกรวม 30 ข้อ", longMix)]),
+        quick("📚", q.words, () => session(words)), quick("✍️", q.type, () => session(words, 3)), voice() ? quick("👂", q.hear, () => session(words, 2)) : null,
+        L().tune ? quick("〰️", q.melody, () => session(words, 6)) : null, L().beats && voice() ? quick("🥁", q.beat, () => Quiz.shuffle(learned().concat(all_().slice(0, 40).flatMap((l) => l.items)).filter((it, i, a) => it.kind === "word" && L().beats(it.w) && a.indexOf(it) === i)).slice(0, 12).map((it) => Quiz.question(it, true, 6))) : null, Rec ? quick("🗣️", q.speech, () => session(words, 4)) : null,
+        quick("🧱", q.build, () => session(sents, 0, 8)), quick("✏️", q.fill, () => session(sents, 5, 10)), L().number ? quick("🔢", q.numbers, () => Quiz.numbers(course, voice())) : null,
+        quick("🔗", q.match, matchRound), has("tone") ? quick("📐", q.spelling, () => Quiz.shuffle([...Quiz.items.values()].filter((it) => it.kind === "tone" && Langs.ofItem(it.id) === L())).slice(0, 12).map((it) => Quiz.question(it, voice()))) : null, quick("🏃", q.long, longMix)]),
       h("details", { class: "topics" }, h("summary", {}, t().byTopic), h("p", { class: "muted small" }, t().allTopics),
         h("div", { class: "row quick" }, PATH[course].filter((s) => !s.abc && !s.review).map((s) => quick(s.lessons[0].icon, s.title, () => topicSteps(s))))));
   }
 
   function alphabetArea() {
-    const th = course === "th";
-    const go = (kinds) => () => startRun(session(kinds, undefined, 12, true));
-    return h("div", { class: "area" }, h("div", { class: "col pad" }, h("h1", {}, t().letters),
-      h("p", {}, th ? "Learn to read and write Thai here, at your own pace. Your word lessons use English letters, so you can do both side by side." : "เรียนอ่านและเขียนตัวอักษรภาษาอังกฤษที่นี่"),
-      h("div", { class: "options" }, h("a", { class: "opt link", href: "#/chart" }, th ? "🔡 All the letters" : "🔡 ตัวอักษรทั้งหมด"), th ? h("a", { class: "opt link", href: "#/tones" }, "🎵 " + t().checker) : null,
-        btn(th ? "🔤 Practice letters" : "🔤 ฝึกตัวอักษร", go(th ? ["cons", "vowel", "mark"] : ["alpha"]), "opt"), btn(th ? "📖 Practice reading" : "📖 ฝึกอ่าน", go(th ? ["read"] : ["enread"]), "opt"))), home(true));
+    const A = L().alphabet, go = (kinds) => () => startRun(session(kinds, undefined, 12, true));
+    return h("div", { class: "area" }, h("div", { class: "col pad" }, h("h1", {}, t().letters), h("p", {}, A.intro),
+      h("div", { class: "options" }, h("a", { class: "opt link", href: "#/chart" }, A.all), A.checker ? h("a", { class: "opt link", href: "#/tones" }, "🎵 " + t().checker) : null,
+        btn(A.letters, go(A.letterKinds), "opt"), btn(A.reading, go(["read"]), "opt"))), home(true));
   }
 
   function lettersView() {
     const tile = (label, sub, say, cls, ch) => h("div", { class: "ltile" }, btn([h("span", { class: "g " + (cls || "") }, label), h("small", {}, sub)], () => speak(say), "plain"), ch ? h("a", { href: "#/write/" + encodeURIComponent(ch), title: t().trace, "aria-label": t().trace }, "✏️") : null);
-    if (course === "en") return h("div", { class: "col pad" }, h("p", {}, h("a", { href: "#/letters" }, "← " + t().letters)), h("div", { class: "lgrid" }, ALPHABET_EN.map((a) => tile(a.ch + a.ch.toLowerCase(), a.name, a.ch, "", a.ch))));
-    return h("div", { class: "col pad" }, h("p", {}, h("a", { href: "#/letters" }, "← " + t().letters)),
-      ["mid", "high", "low"].map((c) => [h("h2", { class: "cls-" + c }, t().classes[c] + " class"), h("div", { class: "lgrid" }, Thai.CONSONANTS.filter((x) => x.cls === c).map((x) => tile(x.ch, x.rom, x.say, "cls-" + c, x.ch)))]),
-      h("h2", {}, "Vowels"), h("div", { class: "lgrid" }, Thai.VOWELS.map((v) => tile(v.form, `${v.rom} · ${v.length}`, v.form))));
+    return h("div", { class: "col pad" }, h("p", {}, h("a", { href: "#/letters" }, "← " + t().letters)), L().alphabet.chart(tile, h));
   }
   function analyzerView() {
     const out = h("div", {});
     const input = h("input", { class: "th", placeholder: "e.g. บ้าน", "aria-label": "Thai syllable" });
     const show = () => {
-      const a = input.value.trim() && Thai.analyze(input.value.trim());
+      const a = input.value.trim() && window.Thai.analyze(input.value.trim());
       out.replaceChildren(a ? h("div", {}, h("table", {}, [["Consonant class", t().classes[a.cls]], ["Vowel", a.length], ["Ending", a.ending], ["Syllable", a.live ? "live" : "dead"], ["Tone mark", a.mark || "none"], ["Tone", a.tone]].map(([k, v]) => h("tr", {}, h("th", {}, k), h("td", {}, v)))), sound(input.value.trim()))
         : h("p", { class: "muted" }, input.value ? "That is not a single regular syllable." : ""));
     };
@@ -1136,7 +1128,7 @@
     for (const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, () => { drawing = false; });
     guide();
     return h("div", { class: "col pad" }, h("p", {}, h("a", { href: "#/chart" }, "← " + t().letters)), h("h1", {}, t().trace + ": " + ch),
-      course === "th" ? h("p", {}, "Trace over the gray letter. Thai letters are usually drawn in one stroke, starting at the small loop when there is one.") : h("p", {}, "ลากเส้นตามตัวอักษรสีเทา"),
+      h("p", {}, L().alphabet.trace),
       cv, h("div", { class: "row" }, btn(t().clear, guide)));
   }
 
@@ -1144,9 +1136,9 @@
     const msg = h("p", { role: "alert" });
     const root = h("div", { class: "col pad" }, h("div", { class: "tolabs" }, labsLink("btn labslink")), mascot(), h("h1", {}, t().me),
       h("a", { class: "tile2", href: "#/progress" }, h("span", { class: "ic" }, "📈"), h("span", {}, h("b", {}, t().progress), h("small", {}, t().stat.words + ", " + t().activity.toLowerCase()))),
-      h("h2", {}, course === "en" ? "ผู้ช่วยของคุณ" : "Your guide"), guidePicker(course === "en" ? "en" : "th", route),
+      h("h2", {}, lines().yours), guidePicker(L().page, route),
       h("h2", {}, t().goalTitle), goalPicker(route), h("p", { class: "muted small" }, t().freezes(state.freezes || 0)), h("h2", {}, t().remindTitle2), reminderBox(),
-      h("h2", {}, t().levels), h("div", {}, PATH.levels[course].levels.map((L) => h("details", {}, levelHead(L.id)))), h("h2", {}, t().settings), h("p", {}, h("a", { class: "btn", href: "#/sound" }, "🔊 " + t().soundTitle)), toggle("sounds", "fx"), offlineBox(), toggle("counts", "counts"), h("p", { class: "muted small" }, t().countsNote), h("p", {}, h("a", { class: "btn", href: "#/place" }, t().place)), h("p", { class: "muted small" }, t().voiceNote + " ", t().keys), course === "th" ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, h("p", {}, btn(t().switchTo, () => { course = course === "th" ? "en" : "th"; write("thailab.course", course); location.hash = "#/"; })), h("div", { class: "tiles" }, h("a", { class: "tile2", href: "#/check" }, h("span", { class: "ic", "aria-hidden": "true" }, "🔎"), h("span", {}, h("b", {}, t().checkVoices), h("small", {}, t().checkSub))), h("a", { class: "tile2", href: "#/record" }, h("span", { class: "ic", "aria-hidden": "true" }, "🎤"), h("span", {}, h("b", {}, t().recordVoices), h("small", {}, t().recordSub)))),
+      h("h2", {}, t().levels), h("div", {}, PATH.levels[course].levels.map((L) => h("details", {}, levelHead(L.id)))), h("h2", {}, t().settings), h("p", {}, h("a", { class: "btn", href: "#/sound" }, "🔊 " + t().soundTitle)), toggle("sounds", "fx"), offlineBox(), toggle("counts", "counts"), h("p", { class: "muted small" }, t().countsNote), h("p", {}, h("a", { class: "btn", href: "#/place" }, t().place)), h("p", { class: "muted small" }, t().voiceNote + " ", t().keys), L().ownScript ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, h("p", {}, btn(t().switchTo, switchCourse)), h("div", { class: "tiles" }, h("a", { class: "tile2", href: "#/check" }, h("span", { class: "ic", "aria-hidden": "true" }, "🔎"), h("span", {}, h("b", {}, t().checkVoices), h("small", {}, t().checkSub))), h("a", { class: "tile2", href: "#/record" }, h("span", { class: "ic", "aria-hidden": "true" }, "🎤"), h("span", {}, h("b", {}, t().recordVoices), h("small", {}, t().recordSub)))),
       h("h2", {}, t().signIn), h("p", { class: "muted" }, t().sharedNote));
     const who = LabAccount.user();
     const fail = (e) => { msg.textContent = t().errors[e && e.code] || t().errors.other; };
@@ -1200,20 +1192,21 @@
   const decode = (s) => { try { return decodeURIComponent(s || ""); } catch (e) { return ""; } };
   function route() {
     if (run && run.lessonId && !run.over) { save(); tally("left"); } /* left with the browser's Back button */
-    studio.leaveScreen(); workshop.leave(); sweep();
+    studio.leaveScreen(); workshop.leave(); tales.leave(); checkup.leave(); sweep();
     run = null;
     const [, name = "", raw] = location.hash.split("/"), arg = decode(raw);
     if (course) weeklyFreeze();
-    document.documentElement.lang = course === "en" ? "th" : "en";
+    Langs.use(course);
+    document.documentElement.lang = L().page;
     if (!course) { chrome(); setBg(pageSlot("chooser")); app.replaceChildren(chooser()); return; }
     if (name === "lesson") {
       const l = lessons().find((x) => x.id === arg);
       if (l) return startLesson(l);
     }
-    const pages = { words: () => studio.words(), word: () => studio.word(arg), speak: () => studio.studio(arg), talks: () => studio.talks(arg), hear: () => studio.hear(arg), sound: () => studio.soundPage(), check: () => workshop.check(), record: () => workshop.record(), listen: () => studio.listen(), phrases: () => studio.phrases(), progress: () => studio.progress(), place: () => studio.place() };
-    const view = Object.hasOwn(pages, name) ? pages[name]() : name === "goal" ? goalView() : name === "cert" ? certView(arg) : name === "read" ? readingRoom() : name === "practice" || name === "practise" || name === "review" ? practiceView() : name === "ai" ? (arg === "write" && LabAI.ready() ? ai.write() : arg && arg.startsWith("talk-") && ai.scenes.includes(arg.slice(5)) && LabAI.ready() ? ai.talk(arg.slice(5)) : ai.menu()) : name === "letters" ? alphabetArea() : name === "chart" ? lettersView() : name === "tones" && course === "th" ? analyzerView()
+    const pages = { words: () => studio.words(), word: () => studio.word(arg), speak: () => studio.studio(arg), talks: () => studio.talks(arg), hear: () => studio.hear(arg), sound: () => studio.soundPage(), check: () => workshop.check(), record: () => workshop.record(), listen: () => studio.listen(), phrases: () => studio.phrases(), tale: () => tales.tale(arg), speed: () => tales.speed(), test: () => checkup.test(), progress: () => { const v = studio.progress(), past = checkup.table(); if (past) v.append(h("h2", {}, t().testPast), past); return v; }, place: () => studio.place() };
+    const view = Object.hasOwn(pages, name) ? pages[name]() : name === "goal" ? goalView() : name === "cert" ? certView(arg) : name === "read" ? readingRoom() : name === "practice" || name === "practise" || name === "review" ? practiceView() : name === "ai" ? (arg && arg.startsWith("mission-") && LabAI.ready() ? ai.mission(arg.slice(8)) : arg === "write" && LabAI.ready() ? ai.write() : arg && arg.startsWith("talk-") && ai.scenes.includes(arg.slice(5)) && LabAI.ready() ? ai.talk(arg.slice(5)) : ai.menu()) : name === "letters" ? alphabetArea() : name === "chart" ? lettersView() : name === "tones" && L().alphabet.checker ? analyzerView()
       : name === "write" && arg ? writeView(arg.slice(0, 1)) : name === "me" ? accountView() : home();
-    const tab = ["review", "practise", "read", "speak", "talks", "hear", "listen", "phrases"].includes(name) ? "practice" : name === "word" || name === "words" ? "words" : name === "progress" ? name : ["practice", "ai", "letters", "me"].includes(name) ? name : name === "check" || name === "record" || name === "sound" ? "me" : name === "write" || name === "tones" || name === "chart" ? "letters" : "";
+    const tab = ["review", "practise", "read", "speak", "talks", "hear", "listen", "phrases", "tale", "speed", "test"].includes(name) ? "practice" : name === "word" || name === "words" ? "words" : name === "progress" ? name : ["practice", "ai", "letters", "me"].includes(name) ? name : name === "check" || name === "record" || name === "sound" ? "me" : name === "write" || name === "tones" || name === "chart" ? "letters" : "";
     setBg(pageSlot(tab));
     app.replaceChildren(view);
     chrome(tab);

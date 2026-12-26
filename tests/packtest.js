@@ -2,17 +2,17 @@
 /* The shorter form of the progress sent to the account server: nothing is lost, both finished courses fit, and
  * progress from any version is put on the review schedule. */
 "use strict";
-for (const f of ["thai", "data/words", "data/course-th", "data/course-en", "data/bank", "data/bank2", "data/bank3", "data/bank4", "data/bank5", "data/bank6", "data/bank7", "data/grammar2", "data/reading", "data/goals", "data/culture", "i18n", "i18n2", "path", "quiz", "memory", "sync", "pack"]) require(`../js/${f}.js`);
+require("./load.js");
 const assert = require("assert"), { PATH, Memory, Pack, TSync } = globalThis;
-const KEEP = new Set(["word", "enword", "cons", "vowel", "mark", "read", "enread", "alpha"]), today = Memory.day(), full = { xp: 91234, streak: 400, best: {}, mem: {}, log: {}, talks: { "th.food.0": [3, 75] }, part: {}, saved: { "th.w.ข้าว": 1 }, settings: { goal: 40 }, certs: {} };
+const KEEP = new Set(["word", "cons", "vowel", "mark", "read", "alpha"]), today = Memory.day(), full = { xp: 91234, streak: 400, best: {}, mem: {}, log: {}, talks: { "th.food.0": [3, 75] }, part: {}, saved: { "th.w.ข้าว": 1 }, settings: { goal: 40 }, certs: {} };
 for (const c of ["th", "en"]) for (const l of PATH[c].flatMap((s) => s.lessons)) full.best[c + "." + l.id] = { pct: 60 + (l.id.length * 7) % 41, at: (today - 200) * 864e5 };
 let i = 0;
-for (const it of PATH.items.values()) if (KEEP.has(it.kind) || i % 9 === 0) { i++; full.mem[it.id] = [[0.4, 3.2, 47.1, 365][i % 4], 1 + (i % 90) / 10, today - (i % 200), today - (i % 200) + (i % 366), i % 12, i % 7]; }
+for (const it of PATH.items.values()) if (KEEP.has(it.kind) || it.review || i % 9 === 0) { i++; full.mem[it.id] = [[0.4, 3.2, 47.1, 365][i % 4], 1 + (i % 90) / 10, today - (i % 200), today - (i % 200) + (i % 366), i % 12, i % 7]; }
 for (let d = 0; d < 400; d++) full.log[new Date(Date.UTC(2026, 0, 1) + d * 864e5).toISOString().slice(0, 10)] = [d % 300, d % 250, d % 200];
 const sent = Pack.close(full), size = Buffer.byteLength(JSON.stringify(sent)), before = Buffer.byteLength(JSON.stringify(full));
 assert(!sent.best && !sent.mem && !sent.log, "older versions must not see text where they expect a list");
 assert.deepStrictEqual(Pack.open(JSON.parse(JSON.stringify(sent))), full);
-assert(size < 105000, "both finished courses take " + size);
+assert(size < 118000, "both finished courses take " + size);
 assert.strictEqual(new Set([...PATH.items.keys()].map(Pack.code)).size, PATH.items.size, "two items with one short name");
 assert.deepStrictEqual(Pack.open({ xp: 3, best: { "th.a": { pct: 1 } } }), { xp: 3, best: { "th.a": { pct: 1 } } }); /* from before */
 assert.strictEqual(Pack.open(null), null);

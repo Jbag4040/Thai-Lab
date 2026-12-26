@@ -14,6 +14,20 @@ export const SCENES = {
   friend: "a friendly chat about daily life and hobbies",
 };
 
+/* Spoken missions: who the AI is, and three things the learner has to get done. js/data/missions.js has the same ids. */
+export const MISSIONS = {
+  neighbor: ["you are a friendly person who has just moved in next door", "greeted you and told you their name", "asked where you are from", "said goodbye politely"],
+  mango: ["you sell mangoes at a market, first asking 100 baht a kilo in Thailand or 10 dollars in America; you like to bargain and give in after one or two good tries, but never at once", "asked the price", "bargained you down to 80 baht or 8 dollars, or less", "said how many or how much they want"],
+  lunch: ["you are the server in a small restaurant", "ordered a dish and a drink", "said they do not want it spicy", "asked for the bill"],
+  station: ["you are a passerby who knows the way to the train station", "asked where the station is", "asked how far it is", "repeated the directions back to you"],
+  taxi: ["you are a taxi driver taking the learner to the airport", "said where they are going", "asked how much it costs", "told you where to stop"],
+  doctor: ["you are a doctor and the learner has a minor complaint", "said what hurts", "said how long it has hurt", "asked how often to take the medicine"],
+  room: ["you are the receptionist of a hotel; there is indeed a booking", "said they have a booking", "asked for the Wi-Fi password", "said that something in the room is broken"],
+  plans: ["you are a good friend on the phone who expects to meet the learner on Friday", "said they cannot come on Friday", "suggested another day", "agreed with you on a time and a place"],
+  rent: ["you are the owner of an apartment, on the phone", "asked how much the rent is", "asked whether water and electricity are included", "arranged a time to see the apartment"],
+  interview: ["you run a small company and are interviewing the learner for a job", "said what they have done before", "said why they want this job", "asked a question about the work"],
+};
+
 const text = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const langs = (course) => (course === "en" ? { target: "American English", base: "Thai" } : { target: "Thai", base: "American English" });
 const history = (list) => (Array.isArray(list) ? list : []).slice(-12)
@@ -32,6 +46,13 @@ export function buildPrompt(body) {
     if (!scene) return null;
     if (!messages.length) messages.push({ role: "user", content: "Start the conversation." });
     return { max: 400, json: true, messages: [{ role: "system", content: `${who} Role-play: ${scene}. Say one or two short ${target} sentences suited to the level and keep the scene going with a question. ${json} Keys: "reply" (your ${target} line), ${romRule}, "meaning" (your line in ${base}), "correction" (if the learner's last message had a mistake, the corrected ${target} followed by a short explanation in ${base}; otherwise an empty string).` }, ...messages] };
+  }
+  if (body.mode === "mission") {
+    const m = Object.hasOwn(MISSIONS, body.mission) ? MISSIONS[body.mission] : null;
+    if (!m) return null;
+    const [role, ...goals] = m, messages = history(body.messages);
+    if (!messages.length) messages.push({ role: "user", content: "Start the conversation." });
+    return { max: 450, json: true, messages: [{ role: "system", content: `${who} Role-play: ${role}. The learner speaks aloud and a machine writes it down, so forgive small slips of spelling and missing marks. Say one or two short, natural ${target} sentences suited to the level. Stay in your role, react to what was said, and leave it to the learner to bring up what they came for: never do a goal for them. The learner's goals: ${goals.map((x, i) => `${i + 1}) the learner has ${x}`).join("; ")}. ${json} Keys: "reply" (your ${target} line), ${romRule}, "meaning" (your line in ${base}), "correction" (if the learner's last message had a real mistake, the better ${target} followed by a short explanation in ${base}; otherwise an empty string), "done" (a list of the numbers of all goals the learner has reached so far in the whole conversation, such as [1,3]; an empty list if none).` }, ...messages] };
   }
   if (body.mode === "correct") {
     const written = text(body.text, 500);
@@ -69,6 +90,7 @@ export function shape(mode, raw) {
     return j.reply ? { reply: text(j.reply, 600), rom: text(j.rom, 600), meaning: text(j.meaning, 600), correction: text(j.correction, 600) } : null;
   }
   if (!j) return null;
+  if (mode === "mission") return j.reply ? { reply: text(j.reply, 600), rom: text(j.rom, 600), meaning: text(j.meaning, 600), correction: text(j.correction, 600), done: [1, 2, 3].filter((n) => (Array.isArray(j.done) ? j.done : []).map(Number).includes(n)) } : null;
   if (mode === "correct") return j.corrected ? { ok: j.ok === true, corrected: text(j.corrected, 700), rom: text(j.rom, 700), explanation: text(j.explanation, 900) } : null;
   const questions = (Array.isArray(j.questions) ? j.questions : []).map((q) => {
     const options = [...new Set((Array.isArray(q && q.options) ? q.options : []).map((o) => text(o, 120)).filter(Boolean))];
@@ -110,7 +132,7 @@ export class Counter {
     if (!m || m.day !== day) m = { day, n: 0, month: now.slice(0, 7), names: m && m.month === now.slice(0, 7) ? m.names : 0 };
     if (m.n >= limit) return Response.json({ ok: false });
     let c = await this.storage.get(key);
-    if (!c) { if (m.names >= 2500) return Response.json({ ok: false }); c = { start: 0, done: 0, left: {} }; m.names += 1; }
+    if (!c) { if (m.names >= 4000) return Response.json({ ok: false }); c = { start: 0, done: 0, left: {} }; m.names += 1; }
     if (what === "left") c.left[step] = (c.left[step] || 0) + 1; else c[what] += 1;
     m.n += 1;
     await this.storage.put({ [key]: c, meta: m });

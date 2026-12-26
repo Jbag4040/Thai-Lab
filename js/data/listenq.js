@@ -115,7 +115,49 @@ work2.1|What do they want this year?|More customers|Fewer workers|A new office
 link2.0|Which one is for children?|The smaller one|The bigger one|Neither one
 link2.1|What made her want to learn Thai?|Thai songs|A Thai friend|Her job
 world2.0|What is in the news?|A flood in the north|A big storm at sea|An election
-world2.1|Where is the job?|In Europe|In Bangkok|In Japan`), en: T(`
+world2.1|Where is the job?|In Europe|In Bangkok|In Japan
+speak3.0|What is wrong with the man?|His shoulder hurts|He is late|He lost his phone
+speak3.1|What is the man looking for?|The police station|The bridge|A gas station
+move3.0|What are they about to do?|Cook|Go to the market|Clean the kitchen
+move3.1|What are they watching?|A bird|A cat|Some children
+thing3.0|What was the sound?|Only the wind|A ghost|A dog
+thing3.1|What are they talking about?|A TV drama|A concert|A book
+people3.0|What kind of group is it?|A dance group|A music group|A soccer team
+people3.1|What does the man like?|A picture|A song|A dress
+think3.0|What is wrong with the project?|The details are not clear|It costs too much|It is too late
+think3.1|What does the man want to do first?|Learn from the customers|Hire more people|Close the office
+place3.0|Where is the hotel?|By the river|By the sea|On a mountain
+place3.1|What can people do on the lake?|Row and fish|Swim and dive|Ride a big ship
+life3.0|Why is the man sad?|He broke up with his girlfriend|He lost his job|He is ill
+life3.1|What still stands in the city?|An old temple|An old school|An old bridge
+link3.0|Why is the man late?|His bus broke down|He slept too long|He got lost
+link3.1|What is the same in both parks?|The entry fee|The flowers|The animals
+tale.1|Who is Som?|Ton's cat|Mali's brother|A teacher
+tale.2|What does Mali buy?|Mangoes and bananas|Fish and rice|A white shirt
+tale.3|Where did the pork go?|The cat ate it|Mali cooked it|Ton forgot to buy it
+tale.4|What are they looking for?|A key|A glass|The cat
+tale.5|Where does Ton end up?|At the airport|At the hotel|At the hospital
+tale.6|What does Ton want to do on the day off?|Sleep|See a movie|Buy shirts
+tale.7|Why does the family come together?|It is Grandma's birthday|There is a wedding|Uncle is ill
+tale.8|Where does this episode take place?|In a garden|In a kitchen|On a boat
+tale.9|Why did Ton not need to hurry?|It was a holiday|He was early|The clock was wrong
+tale.10|What do Ton and Mali decide to do?|Open a coffee shop|Move to America|Sell their house
+tale.11|Why do they dress up?|They are going to the bank|They are going to a wedding|They are going to work
+tale.12|What is the problem with the man at the bank?|He is allergic to cats|He is angry|He does not like coffee
+tale.13|What are the neighbors doing?|Helping with the shop|Having a party|Looking for the cat
+tale.14|What happened?|The cat disappeared|The shop flooded|Ton fell in the river
+tale.15|What do they find out about Som?|She has kittens|She is ill|She belongs to someone else
+tale.16|How does Ton sell his coffee?|To drivers stuck in traffic|To children at a school|On a train
+tale.17|What is wrong with Aunt's food?|It does not taste good|It is too expensive|There is not enough
+tale.18|Who makes the shop famous?|An actress|A police officer|A lawyer
+tale.19|Why can't Ton sleep?|Mali may go back to her old job|The shop is too loud|He drank too much coffee
+tale.20|What is Ton hiding?|A small box|A letter from the bank|A new kitten
+tale.21|Who does Mali ask for advice?|Her aunt|Her boss|Ton
+tale.22|What does Ton give Mali?|A key to the shop|A new cat|A plane ticket
+tale.23|Who took the ring?|A bird|The cat|A customer
+tale.24|Where do they look for the ring?|In the forest|At the market|In the shop
+tale.25|Where does Ton ask Mali to marry him?|Up in a tree|In the shop|By the lake
+tale.26|Where is the ring in the end?|On the cat's tail|In the curry|In the bank`), en: T(`
 hello.0|สองคนนี้กำลังทำอะไร|ทักทายกัน|ซื้อของ|นัดหมาย
 hello.1|เรารู้อะไรเกี่ยวกับผู้ชาย|มาจากเชียงใหม่|เป็นหมอ|มาสาย
 people.0|ใครอยู่กับต้น|น้อง|พ่อ|ครู
@@ -225,5 +267,47 @@ work2.1|ปีนี้ต้องการอะไร|ลูกค้าเ�
 link2.0|อันไหนสำหรับเด็ก|อันเล็กกว่า|อันใหญ่กว่า|ไม่มี
 link2.1|อะไรทำให้เธออยากเรียนภาษาไทย|เพลงไทย|เพื่อนคนไทย|งาน
 world2.0|มีข่าวอะไร|น้ำท่วมภาคเหนือ|พายุในทะเล|การเลือกตั้ง
-world2.1|งานอยู่ที่ไหน|ยุโรป|กรุงเทพ|ญี่ปุ่น`) };
+world2.1|งานอยู่ที่ไหน|ยุโรป|กรุงเทพ|ญี่ปุ่น
+speak3.0|ผู้ชายเป็นอะไร|ปวดไหล่|มาสาย|โทรศัพท์หาย
+speak3.1|ผู้ชายกำลังหาอะไร|สถานีตำรวจ|สะพาน|ปั๊มน้ำมัน
+move3.0|พวกเขากำลังจะทำอะไร|ทำอาหาร|ไปตลาด|ทำความสะอาดครัว
+move3.1|พวกเขากำลังดูอะไร|นก|แมว|เด็ก ๆ
+thing3.0|เสียงนั้นคืออะไร|เสียงลม|ผี|หมา
+thing3.1|พวกเขาคุยกันเรื่องอะไร|ละคร|คอนเสิร์ต|หนังสือ
+people3.0|เป็นกลุ่มอะไร|กลุ่มเต้น|กลุ่มดนตรี|ทีมฟุตบอล
+people3.1|ผู้ชายชอบอะไร|ภาพ|เพลง|ชุด
+think3.0|โครงการมีปัญหาอะไร|รายละเอียดยังไม่ชัดเจน|แพงเกินไป|สายเกินไป
+think3.1|ผู้ชายอยากทำอะไรก่อน|เรียนรู้จากลูกค้า|รับคนเพิ่ม|ปิดสำนักงาน
+place3.0|โรงแรมอยู่ที่ไหน|ริมแม่น้ำ|ริมทะเล|บนภูเขา
+place3.1|ที่ทะเลสาบทำอะไรได้บ้าง|พายเรือและตกปลา|ว่ายน้ำและดำน้ำ|นั่งเรือใหญ่
+life3.0|ทำไมผู้ชายเศร้า|เลิกกับแฟน|ตกงาน|ป่วย
+life3.1|อะไรยังอยู่ในเมืองนี้|วัดเก่า|โรงเรียนเก่า|สะพานเก่า
+link3.0|ทำไมผู้ชายมาสาย|รถเมล์เสีย|ตื่นสาย|หลงทาง
+link3.1|อะไรเหมือนกันในสวนสองแห่ง|ค่าเข้า|ดอกไม้|สัตว์
+tale.1|ส้มคือใคร|แมวของต้น|น้องของมะลิ|ครู
+tale.2|มะลิซื้ออะไร|มะม่วงกับกล้วย|ปลากับข้าว|เสื้อสีขาว
+tale.3|หมูหายไปไหน|แมวกิน|มะลิทำอาหาร|ต้นลืมซื้อ
+tale.4|พวกเขากำลังหาอะไร|กุญแจ|แก้ว|แมว
+tale.5|สุดท้ายต้นไปถึงที่ไหน|สนามบิน|โรงแรม|โรงพยาบาล
+tale.6|วันหยุดต้นอยากทำอะไร|นอน|ดูหนัง|ซื้อเสื้อ
+tale.7|ทำไมครอบครัวมาเจอกัน|วันเกิดของยาย|งานแต่งงาน|ลุงป่วย
+tale.8|ตอนนี้เกิดขึ้นที่ไหน|ในสวน|ในครัว|บนเรือ
+tale.9|ทำไมต้นไม่ต้องรีบ|เป็นวันหยุด|มาเร็วเกินไป|นาฬิกาผิด
+tale.10|ต้นกับมะลิตัดสินใจทำอะไร|เปิดร้านกาแฟ|ย้ายไปอเมริกา|ขายบ้าน
+tale.11|ทำไมพวกเขาแต่งตัวดี|จะไปธนาคาร|จะไปงานแต่งงาน|จะไปทำงาน
+tale.12|ผู้ชายที่ธนาคารมีปัญหาอะไร|แพ้แมว|โกรธ|ไม่ชอบกาแฟ
+tale.13|คนในหมู่บ้านกำลังทำอะไร|ช่วยงานที่ร้าน|จัดงานเลี้ยง|หาแมว
+tale.14|เกิดอะไรขึ้น|แมวหาย|น้ำท่วมร้าน|ต้นตกน้ำ
+tale.15|พวกเขารู้อะไรเกี่ยวกับส้ม|มีลูกแมว|ป่วย|เป็นแมวของคนอื่น
+tale.16|ต้นขายกาแฟให้ใคร|คนขับรถที่รถติด|เด็กที่โรงเรียน|คนบนรถไฟ
+tale.17|อาหารของป้าเป็นอย่างไร|ไม่อร่อย|แพงเกินไป|น้อยเกินไป
+tale.18|ใครทำให้ร้านดัง|นักแสดง|ตำรวจ|ทนายความ
+tale.19|ทำไมต้นนอนไม่หลับ|มะลิอาจกลับไปทำงานเก่า|ร้านเสียงดัง|ดื่มกาแฟมากไป
+tale.20|ต้นซ่อนอะไร|กล่องเล็ก|จดหมายจากธนาคาร|ลูกแมวตัวใหม่
+tale.21|มะลิปรึกษาใคร|ป้า|เจ้านาย|ต้น
+tale.22|ต้นให้อะไรมะลิ|กุญแจร้าน|แมวตัวใหม่|ตั๋วเครื่องบิน
+tale.23|ใครเอาแหวนไป|นก|แมว|ลูกค้า
+tale.24|พวกเขาไปหาแหวนที่ไหน|ในป่า|ที่ตลาด|ในร้าน
+tale.25|ต้นขอมะลิแต่งงานที่ไหน|บนต้นไม้|ในร้าน|ริมทะเลสาบ
+tale.26|สุดท้ายแหวนอยู่ที่ไหน|บนหางแมว|ในแกง|ในธนาคาร`) };
 })(typeof window !== "undefined" ? window : globalThis);
