@@ -5,11 +5,20 @@
  * AUDIO goes up (tools/voice/import_recordings.py does it) and every copy is fetched again. */
 "use strict";
 let weak = 0; /* until when the saved copy is used, because the connection is too slow */
-const SHELL = "thailab-shell-4", AUDIO = "thailab-audio-3";
+const SHELL = "thailab-shell-5", AUDIO = "thailab-audio-3";
+const named = (html) => [...html.matchAll(/(?:src|href)="((?:js|css|fonts|icons)\/[^"]+)"/g)].map((m) => m[1]);
+/* A new page is kept only together with every file it names, so that a start without a connection never finds a page
+ * whose program is missing. The program of the version before it is then no longer needed. */
+async function keepPage(request, r) {
+  if (!r.ok || r.status !== 200) return;
+  const box = await caches.open(SHELL), files = named(await r.clone().text());
+  await Promise.all(files.map(async (f) => { if (!(await box.match(f))) await box.add(f); }));
+  await box.put(request, r);
+  for (const k of await box.keys()) { const m = k.url.match(/js\/all\.\w+\.js$/); if (m && files.some((f) => f.startsWith("js/all.")) && !files.includes(m[0])) await box.delete(k); }
+}
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
-    const html = await (await fetch("./", { cache: "no-store" })).text(), box = await caches.open(SHELL);
-    const files = [...html.matchAll(/(?:src|href)="((?:js|css|fonts|icons)\/[^"]+)"/g)].map((m) => m[1]);
+    const html = await (await fetch("./", { cache: "no-store" })).text(), box = await caches.open(SHELL), files = named(html);
     const css = await (await fetch("css/styles.css", { cache: "no-store" })).text();
     const fonts = [...css.matchAll(/url\("?\.\.\/(fonts\/[^")]+)/g)].map((m) => m[1]);
     await Promise.all(["./", "manifest.webmanifest", ...new Set([...files, ...fonts])].map((f) => box.add(f)));
@@ -29,9 +38,12 @@ self.addEventListener("fetch", (e) => {
   if (/^(audio|fonts)\//.test(path)) return e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => keep(path.startsWith("audio") ? AUDIO : SHELL, r))));
   /* One bar of signal is worse than none: if the page itself has not come after three seconds, the whole program starts
    * from the saved copy, so that old and new files are never mixed. */
+  const page = e.request.mode === "navigate";
+  let kept = null, saving = () => {};
+  if (page) e.waitUntil(new Promise((r) => { saving = r; }));
   e.respondWith((async () => {
-    const page = e.request.mode === "navigate", net = fetch(e.request).then((r) => keep(SHELL, r));
-    net.catch(() => {});
+    const net = fetch(e.request).then((r) => { if (!page) return keep(SHELL, r); kept = keepPage(e.request, r.clone()); return r; });
+    net.then(() => kept).catch(() => {}).then(saving);
     if (page) weak = 0;
     if (Date.now() < weak) { const hit = await saved(); if (hit) return hit; }
     try {

@@ -89,8 +89,14 @@
     }
     return mem;
   }
-  /** Two devices: the record answered last wins. */
-  const pick = (a, b) => (!valid(b) ? a : !valid(a) ? b : b[LAST] > a[LAST] || (b[LAST] === a[LAST] && b[REPS] + b[LAPSES] > a[REPS] + a[LAPSES]) ? b : a);
+  /** Two devices: the record answered last wins. On the same day a miss does, whichever came first: it sets the count of
+   * right answers back to nothing, so the number of misses is looked at before anything else. */
+  const pick = (a, b) => {
+    if (!valid(b)) return a;
+    if (!valid(a)) return b;
+    for (const at of [LAST, LAPSES, REPS]) if (a[at] !== b[at]) return b[at] > a[at] ? b : a;
+    return b[S] < a[S] ? b : a;
+  };
 
   g.Memory = { AGAIN, HARD, GOOD, EASY, TARGET, day, answer, recall, isDue, due, strength, forecast, pace, seed, adopt, pick, valid };
 })(typeof window !== "undefined" ? window : globalThis);

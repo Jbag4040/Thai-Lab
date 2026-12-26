@@ -5,3 +5,10 @@ node_modules/
 !.dev.vars.example
 .env*
 !.env.example
+
+# What tools/site.js puts together
+_site/
+__pycache__/
+
+# Private notes: this repository is public
+SECURITY-AUDIT*.md

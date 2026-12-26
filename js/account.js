@@ -27,8 +27,19 @@
         return e ? { data: global.Pack.open(e.data) || null, updated: Number(e.updated) || 0 } : { data: null, updated: 0 };
       }).catch(() => null);
     },
-    push(state) {
-      if (!user()) return;
+    push(state) { if (user()) auth().then((a) => a.push(this.packed(state))).catch(() => {}); },
+    /** Send it now, and say whether the account really has it. */
+    async settle(state) {
+      const a = await auth(), sent = this.packed(state);
+      for (let i = 0; i < 3; i++) { /* an earlier save may still be on its way */
+        await a.push(sent, { now: true });
+        const p = await a.pull(), e = p && p.labs && p.labs.thai;
+        if (e && Number(e.updated) >= sent.labs.thai.updated) return true;
+        await new Promise((r) => setTimeout(r, 700));
+      }
+      return false;
+    },
+    packed(state) {
       /* The server keeps at most 128 KB per lab and quietly ignores more. Near that size, leave out the review
        * records that are due furthest away. They stay in this browser. */
       const size = (x) => new Blob([JSON.stringify(x)]).size;
@@ -37,7 +48,7 @@
         const mem = Object.assign({}, state.mem), later = Object.keys(mem).sort((a, b) => mem[b][3] - mem[a][3]);
         while (later.length && size(data) > 120000) { for (const k of later.splice(0, 100)) delete mem[k]; data = global.Pack.close(Object.assign({}, state, { mem })); }
       }
-      auth().then((a) => a.push({ labs: { thai: { updated: Date.now(), data } } })).catch(() => {});
+      return { labs: { thai: { updated: Date.now(), data } } };
     },
   };
 })(window);

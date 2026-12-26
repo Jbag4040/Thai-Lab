@@ -41,7 +41,7 @@ export function buildPrompt(body) {
   const json = "Reply with one JSON object and nothing else.";
   const romRule = target === "Thai" ? '"rom" is its romanization with tone marks' : '"rom" is an empty string';
   if (body.mode === "chat") {
-    const scene = SCENES[body.scene];
+    const scene = Object.hasOwn(SCENES, body.scene) ? SCENES[body.scene] : null;
     const messages = history(body.messages);
     if (!scene) return null;
     if (!messages.length) messages.push({ role: "user", content: "Start the conversation." });
@@ -119,9 +119,9 @@ export class Counter {
     const day = new Date().toISOString().slice(0, 10);
     let c = await this.storage.get("count");
     if (!c || c.day !== day) c = { day, all: 0, users: {} };
-    const mine = c.users[user] || 0;
+    const who = "u:" + user, mine = c.users[who] || 0; /* a name such as "constructor" already means something on its own */
     if (mine >= perUser || c.all >= total) return Response.json({ ok: false, left: 0 });
-    c.users[user] = mine + 1; c.all += 1;
+    c.users[who] = mine + 1; c.all += 1;
     await this.storage.put("count", c);
     return Response.json({ ok: true, left: Math.min(perUser - mine - 1, total - c.all) });
   }

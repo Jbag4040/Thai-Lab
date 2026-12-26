@@ -179,7 +179,7 @@
         const tick = setInterval(() => { const left = Math.ceil((until - Date.now()) / 1000); clock.textContent = String(Math.max(0, left)); if (left <= 0 || !live || !box.isConnected) { clearInterval(tick); if (live && box.isConnected) finish(); } }, 200);
         const card = () => {
           if (Date.now() >= until) return;
-          const it = g.Pick.shuffle(known.filter((k) => k !== last))[0], others = g.Pick.shuffle(known.filter((k) => k !== it && k.back !== it.back && k.reading !== it.reading)).slice(0, 2);
+          const it = g.Pick.shuffle(known.filter((k) => k !== last))[0], others = g.Pick.shuffle(known.filter((k) => k !== it && k.back !== it.back && k.reading !== it.reading && !g.Quiz.alike(k, it))).slice(0, 2);
           last = it;
           put(stage, h("div", { class: "glyph word" }, L().ownScript && x.plain() && !x.canRead(it.key) ? x.rom(it.reading) : it.front), h("div", { class: "options one" }, g.Pick.shuffle([it, ...others]).map((o, i) => btn(o.back, (ev) => {
             if (o === it) { right++; ev.currentTarget.classList.add("right"); setTimeout(card, 90); } else { ev.currentTarget.classList.add("wrong"); ev.currentTarget.disabled = true; }

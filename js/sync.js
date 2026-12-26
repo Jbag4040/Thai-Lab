@@ -9,11 +9,27 @@
     for (const k of Object.keys(obj(b))) out[k] = k in out ? pick(out[k], b[k]) : b[k];
     return out;
   }
+  /* Points are counted for each browser apart, in `by`: { name: points }. The same browser never counts down, so the
+   * higher number is the later one, and the total is the sum of them all. Points from before this existed, or added by
+   * an older version, are under "0". */
+  const total = (by) => Object.values(by).reduce((a, n) => a + num(n), 0);
+  function points(st) {
+    const by = Object.assign({}, obj(st.by)), more = num(st.xp) - total(by);
+    if (more > 0) by["0"] = num(by["0"]) + more;
+    st.by = by; st.xp = total(by);
+    return st;
+  }
+  function earn(st, name, n) { points(st); st.by[name] = num(st.by[name]) + n; st.xp = total(st.by); }
+  /* What was done before signing in, to be added to an account: its points count as another browser's. */
+  const guest = (g_, account) => { const n = num(points(Object.assign({}, g_)).xp); return Object.assign({}, g_, { erased: account.erased, xp: n, by: n ? { ["g" + (g_.savedAt || Date.now()).toString(36)]: n } : {} }); };
   function mergeState(mine, theirs, theirsNewer) {
     if (!theirs || typeof theirs !== "object") return mine;
+    /* Erased on purpose (js/app.js, eraseBox): whatever is left from before that, on any device, is not brought back. */
+    if (num(mine.erased) !== num(theirs.erased)) return num(mine.erased) > num(theirs.erased) ? mine : Object.assign({}, theirs);
+    const by = mergeMap(points(Object.assign({}, mine)).by, points(Object.assign({}, theirs)).by, (x, y) => Math.max(num(x), num(y)));
     const day = String(mine.lastDay || "") >= String(theirs.lastDay || "") ? mine : theirs;
     return Object.assign({}, mine, theirs, {
-      xp: Math.max(num(mine.xp), num(theirs.xp)),
+      by, xp: total(by),
       lastDay: day.lastDay || null,
       streak: mine.lastDay === theirs.lastDay ? Math.max(num(mine.streak), num(theirs.streak)) : num(day.streak),
       best: mergeMap(mine.best, theirs.best, (x, y) => (num(y && y.pct) > num(x && x.pct) ? y : x)),
@@ -36,5 +52,5 @@
       freezes: day.freezes, freezeWeek: String(mine.freezeWeek || "") >= String(theirs.freezeWeek || "") ? mine.freezeWeek : theirs.freezeWeek,
     });
   }
-  g.TSync = { mergeState };
+  g.TSync = { mergeState, points, earn, guest };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -25,6 +25,7 @@ def save(im, *p): im.save(at(*p), optimize=True)
 full, face = src.crop(FULL), src.crop(FACE)
 save(shrink(full, 180), "icons", "icon-180.png")             # iPhone and iPad round the corners themselves
 for s in (192, 512): save(rounded(shrink(full, s)), "icons", f"icon-{s}.png")
+save(rounded(shrink(full, 96)), "icons", "icon-96.png")     # on the page while it loads
 for s in (32, 48): save(rounded(shrink(face, s), 0.18), "icons", f"tab-{s}.png")
 # Android may cut the icon to a circle: the figure stays inside the middle 80%, on a background that goes on to the edge.
 wide = 1160; pad = (wide - N) // 2

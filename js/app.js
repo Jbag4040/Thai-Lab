@@ -26,6 +26,7 @@
    * of misses, and see that every word of a finished lesson is on the review schedule. Words that are missing from it
    * are spread over two weeks, sentences over two months. Run on every load and merge, so progress that arrives later is never left out. */
   function remember(st) {
+    TSync.points(st);
     st.mem = Memory.adopt(st.mem || {}, st.weak); st.weak = {}; st.log = st.log || {};
     delete st.voiceHz; /* the learner's pitch stays in this browser (see pitch) and is no part of the progress */
     for (const c of Langs.ids()) for (const s of PATH[c]) for (const l of s.lessons) {
@@ -39,8 +40,14 @@
     st.seeded = 1; /* read by versions before this one */
     return st;
   }
+  /* A name for this browser, made up here and with nothing in it: points are counted for each one apart, so that
+   * what was earned on two of them without a connection adds up (js/sync.js). */
+  let deviceName = null;
+  const device = () => { if (!deviceName) { deviceName = read("thailab.device") || Math.random().toString(36).slice(2, 8); write("thailab.device", deviceName); } return deviceName; };
   const pitch = { get: () => { const n = read("thailab.pitch"); return n > 60 && n < 500 ? n : 0; }, set: (n) => write("thailab.pitch", n) };
   let course = Langs.get(read("thailab.course")) ? read("thailab.course") : null, state = load(), run = null;
+  /* Written to this browser only: after every answer, so that closing the app loses nothing. */
+  const keep = () => { state.savedAt = Date.now(); write(key(), state); };
   const save = () => { if (ADMIN) return; state.savedAt = Date.now(); write(key(), state); LabAccount.push(state); };
   /* The language being learned: everything the program knows about it is in its pack (js/lang/). */
   const L = () => Langs.get(course) || Langs.all()[0];
@@ -63,7 +70,8 @@
     const p = run && run.lessonId && !run.story && !run.over && Resume.pack(run, i, Date.now());
     if (p) keepPart(run.lessonId, p);
   }
-  document.addEventListener("visibilitychange", () => { if (document.hidden && run && run.lessonId) save(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && run && !run.over) save(); });
+  window.addEventListener("pagehide", () => { if (run && !run.over) save(); });
   /* Anonymous counts of where lessons are left (js/count.js). */
   const tally = (what) => { if (run && run.lessonId && !ADMIN) Count.send(what, course, run.lessonId, run.story ? 0 : Math.min(run.far, run.steps.length - 1), state.settings.counts !== false); };
 
@@ -82,7 +90,7 @@
     const guest = read("thailab.p.guest");
     if (ADMIN || !owner || !guest || (!guest.xp && !Object.values(guest.part || {}).some(Resume.live)) || read("thailab.guestkept") === owner) return;
     if (confirm(t().mergeGuest)) {
-      state = remember(TSync.mergeState(state, guest, false));
+      state = remember(TSync.mergeState(state, TSync.guest(guest, state), false));
       try { localStorage.removeItem("thailab.p.guest"); } catch (e) { /* ignore */ }
       write(key(), state);
     } else write("thailab.guestkept", owner);
@@ -121,18 +129,21 @@
   Quiz.setMic(!!Rec && window.isSecureContext !== false);
   /* Hear the learner and give back what the browser understood: got([texts]). The browser does the listening. */
   let boostFails = false; /* this browser does not take a boosted microphone after all */
+  let hush = () => {}; /* stops listening: called when the question or the page it belongs to is left */
   async function hearMe({ start, got, end }) {
+    hush();
     const r = new Rec();
     r.lang = L().speech; r.maxAlternatives = 5;
     /* A soft voice is often half understood and then dropped: keep the guesses, and use them if nothing better comes. */
     r.interimResults = true;
-    let heard = false, guess = [], why = "";
+    let heard = false, guess = [], why = "", over = false, limit = 0, mic = null;
+    hush = () => { if (over) return; over = heard = true; clearTimeout(limit); try { r.abort(); } catch (e) { /* never began */ } if (mic) mic.end(); };
     Voice.stop();
-    const mic = boostFails ? null : await window.Sound.boosted();
+    mic = boostFails ? null : await window.Sound.boosted();
+    if (over) { if (mic) mic.end(); return; } /* left while the microphone was being opened */
     const done = (list) => { if (!heard && list.length) { heard = true; got(list); } };
     /* iPhones sometimes open the microphone and then report nothing at all, not even the end (WebKit bug 321436).
      * After 14 seconds without a sign of life the question goes on without it. */
-    let over = false, limit = 0;
     const alive = () => { clearTimeout(limit); limit = setTimeout(() => { why = "deaf"; try { r.abort(); } catch (e) { /* never began */ } finish(); }, 14000); };
     const finish = () => {
       if (over) return;
@@ -143,7 +154,7 @@
       const blocked = why === "not-allowed" || why === "service-not-allowed";
       end(heard, blocked ? (window.Device.ios ? t().micPhone : t().micBlocked) : why === "network" ? t().micNet : why === "deaf" && window.Device.ios ? t().micDeaf : t().micFail);
     };
-    r.onresult = (e) => { alive(); const x = e.results[e.results.length - 1], list = [...x].map((a) => a.transcript).filter((s) => s.trim()); if (x.isFinal) done(list); else guess = [...new Set([...list, ...guess])].slice(0, 8); };
+    r.onresult = (e) => { if (over) return; alive(); const x = e.results[e.results.length - 1], list = [...x].map((a) => a.transcript).filter((s) => s.trim()); if (x.isFinal) done(list); else guess = [...new Set([...list, ...guess])].slice(0, 8); };
     r.onerror = (e) => { why = e.error; };
     r.onspeechstart = alive;
     r.onend = finish;
@@ -300,7 +311,7 @@
     }
     state.daily = { day: today(), xp: todayXp() + xp };
     logDay(xp, 0, 0);
-    state.xp += xp;
+    TSync.earn(state, device(), xp);
     save();
   }
   /* What was done each day: { day: [XP, answers, right] }, the last 400 days. */
@@ -643,7 +654,7 @@
   function goTo(to) {
     let kept = false;
     if (run && !run.over) {
-      if (!run.lessonId) { if (!confirm(t().quit)) return; } else { kept = !!partOf(run.lessonId); save(); if (kept) tally("left"); }
+      if (!run.lessonId) { if (!confirm(t().quit)) return; save(); } else { kept = !!partOf(run.lessonId); save(); if (kept) tally("left"); }
     }
     run = null;
     if (location.hash === to) { window.scrollTo(0, 0); route(); } else location.hash = to;
@@ -730,7 +741,7 @@
   app.addEventListener("mousedown", (e) => { if (document.activeElement && document.activeElement.matches(".lesson input") && e.target.closest(".lesson button")) e.preventDefault(); });
   document.addEventListener("pointerdown", (e) => { const m = document.querySelector(".lmenu:not([hidden])"); if (m && !m.parentNode.contains(e.target)) { m.hidden = true; m.previousSibling.setAttribute("aria-expanded", "false"); } });
   function screen(body, footer) {
-    Voice.stop(); sweep();
+    Voice.stop(); hush(); sweep();
     const pct = Math.round(100 * Math.max(run.i, run.far || 0) / run.steps.length);
     const canBack = run.i > 0 && !run.over && !run.waiting;
     app.replaceChildren(h("div", { class: "lesson col" },
@@ -789,6 +800,7 @@
         if (!again) { run.asked++; if (ok) run.first++; }
         if (!q.ai) record(q, ok, g.near, helped);
         else logDay(0, 1, ok ? 1 : 0);
+        keep();
         if (!ok && !again) { run.retried.add(q.id); run.steps.push(q); }
         if (!ok && second) { tried = true; chime("wrong"); return retry(given, el); }
       }
@@ -1178,12 +1190,39 @@
     file.addEventListener("change", () => file.files[0] && file.files[0].text().then((x) => {
       const d = JSON.parse(x);
       if (!d || typeof d.best !== "object") return;
-      state = remember(TSync.mergeState(state, d, false)); save(); route();
+      state = remember(TSync.mergeState(state, Object.assign(d, { erased: state.erased }), false)); save(); route();
     }).catch(fail));
     root.append(h("h2", {}, t().export), btn(t().export, () => {
       window.Device.save("thai-lab-progress.json", new Blob([JSON.stringify(state)], { type: "application/json" }));
-    }), h("h2", {}, t().import), file, h("div", { class: "row" }, btn(t().reset, () => { if (confirm(t().confirmReset)) { state = blank(); write(key(), state); route(); } })));
+    }), h("h2", {}, t().import), file, eraseBox());
     return root;
+  }
+
+  /* Starting again. Signed in, there are two different things to want, and they are kept well apart: clearing this
+   * device, with the account left as it is, or giving up the progress itself, everywhere. */
+  function eraseBox() {
+    const note = h("p", { role: "alert" }), who = LabAccount.user();
+    if (!who || ADMIN) return h("div", { class: "row" }, btn(t().reset, () => { if (confirm(t().confirmReset)) { state = blank(); write(key(), state); route(); } }));
+    const here = btn(t().eraseHere, async () => {
+      if (!confirm(t().eraseHereSure)) return;
+      here.disabled = true; note.textContent = t().eraseWait;
+      /* Only once the account has everything that is here, along with what other devices added. */
+      await pull(true);
+      if (!(await LabAccount.settle(state).catch(() => false)) || LabAccount.user() !== who) { here.disabled = false; note.textContent = t().eraseOffline; return; }
+      await LabAccount.signOut();
+      try { localStorage.removeItem("thailab.p.acct:" + who); localStorage.removeItem("thailab.p.guest"); } catch (e) { /* private mode */ }
+      state = load(); route(); tell(t().erasedHere);
+    });
+    const name = h("input", { "aria-label": t().eraseType(who), placeholder: who, autocomplete: "off", autocapitalize: "off", spellcheck: "false", oninput: () => { all.disabled = name.value.trim().toLowerCase() !== who; } });
+    const all = btn(t().eraseAll, async () => {
+      all.disabled = true; note.textContent = t().eraseWait;
+      const old = state;
+      state = Object.assign(blank(), { erased: Date.now(), settings: old.settings });
+      if (!(await LabAccount.settle(state).catch(() => false))) { if (LabAccount.user() === who) LabAccount.push(old); state = old; note.textContent = t().eraseOffline; all.disabled = false; return; }
+      save(); route(); tell(t().erasedAll);
+    }, "btn danger", { disabled: true });
+    return h("div", { class: "erase" }, h("h2", {}, t().eraseTitle), h("p", { class: "muted small" }, t().eraseHereSub), h("p", {}, here),
+      h("details", {}, h("summary", {}, t().eraseAll), h("p", {}, t().eraseAllSub), h("p", {}, t().eraseType(who)), h("div", { class: "row" }, name, all)), note);
   }
 
   /* Save the program and every clip in this browser (sw.js keeps them). */
@@ -1211,7 +1250,8 @@
   /* What an address names: "%" alone or a broken code is no reason for an empty page. */
   const decode = (s) => { try { return decodeURIComponent(s || ""); } catch (e) { return ""; } };
   function route() {
-    if (run && run.lessonId && !run.over) { save(); tally("left"); } /* left with the browser's Back button */
+    if (run && !run.over) { save(); if (run.lessonId) tally("left"); } /* left with the browser's Back button */
+    hush();
     studio.leaveScreen(); workshop.leave(); tales.leave(); checkup.leave(); sweep();
     run = null;
     const [, name = "", raw] = location.hash.split("/"), arg = decode(raw);

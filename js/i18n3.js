@@ -21,6 +21,13 @@
     renew: "Get the latest version", micDeaf: "Your iPhone stopped listening. Close Thai Lab completely, open it again, and the microphone works. Until then you can type or skip.",
     micPhone: "The iPhone did not allow it. Turn on Settings > General > Keyboard > Enable Dictation, and allow the microphone when Thai Lab asks.",
   });
+  Object.assign(g.I18N.th, {
+    eraseTitle: "Clear or start over", eraseHere: "Clear this device", eraseHereSub: "Signs you out and removes Thai Lab's progress from this device. Your account keeps everything.", eraseHereSure: "Sign out and clear your progress from this device? It stays safe in your account.",
+    eraseAll: "Erase my progress everywhere", eraseAllSub: "Your lessons, reviews, points and certificates go back to zero on every device. This can't be undone, so export a copy first if you might want it back. Your account and the other labs stay as they are.",
+    eraseType: (who) => `Type ${who} to confirm`, eraseWait: "Checking with your account…", eraseOffline: "Your account can't be reached right now, so nothing was erased. Try again when you have a connection.",
+    erasedHere: "This device is clear. Sign in to get your progress back.", erasedAll: "Your progress was erased. You're starting fresh.",
+  });
+
   Object.assign(g.I18N.en, {
     renew: "รับเวอร์ชันล่าสุด", micDeaf: "iPhone หยุดฟังแล้ว ปิด Thai Lab ให้สนิทแล้วเปิดใหม่ ไมโครโฟนจะใช้ได้อีก ระหว่างนี้พิมพ์หรือข้ามไปก่อนได้",
     micPhone: "iPhone ไม่อนุญาต เปิดที่ การตั้งค่า > ทั่วไป > แป้นพิมพ์ > เปิดใช้การป้อนตามคำบอก แล้วอนุญาตไมโครโฟนเมื่อ Thai Lab ถาม",
@@ -41,4 +48,10 @@
   Object.assign(g.I18N.en.steps, { tale: "ฟังนิยาย" });
   Object.assign(g.I18N.en.stepSub, { tale: (t) => t });
   g.I18N.en.countsNote = "ส่งเฉพาะข้อมูลว่าบทไหนถูกเริ่ม เรียนจบ หรือหยุดกลางทางที่ขั้นไหน และคะแนนวัดผลเป็นตัวเลขอย่างเดียว ไม่เก็บชื่อ บัญชี คำตอบ หรือที่อยู่เครื่อง จึงย้อนมาถึงคุณไม่ได้";
+  Object.assign(g.I18N.en, {
+    eraseTitle: "ล้างข้อมูลหรือเริ่มใหม่", eraseHere: "ล้างข้อมูลในเครื่องนี้", eraseHereSub: "ออกจากระบบและลบความก้าวหน้าของ Thai Lab ออกจากเครื่องนี้ ข้อมูลในบัญชียังอยู่ครบ", eraseHereSure: "ออกจากระบบและล้างความก้าวหน้าในเครื่องนี้หรือไม่ ข้อมูลในบัญชียังอยู่",
+    eraseAll: "ลบความก้าวหน้าทั้งหมดทุกเครื่อง", eraseAllSub: "บทเรียน การทบทวน คะแนน และใบรับรองจะกลับเป็นศูนย์ในทุกเครื่อง และกู้คืนไม่ได้ ถ้าอาจต้องใช้อีก ให้ส่งออกข้อมูลเก็บไว้ก่อน บัญชีและแล็บอื่นไม่เปลี่ยนแปลง",
+    eraseType: (who) => `พิมพ์ ${who} เพื่อยืนยัน`, eraseWait: "กำลังตรวจสอบกับบัญชี…", eraseOffline: "ตอนนี้ติดต่อบัญชีไม่ได้ จึงยังไม่ได้ลบอะไร ลองใหม่เมื่อมีอินเทอร์เน็ต",
+    erasedHere: "ล้างข้อมูลในเครื่องนี้แล้ว เข้าสู่ระบบเพื่อเรียนต่อจากเดิม", erasedAll: "ลบความก้าวหน้าแล้ว เริ่มต้นใหม่ได้เลย",
+  });
 })(typeof window !== "undefined" ? window : globalThis);

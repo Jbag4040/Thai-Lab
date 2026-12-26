@@ -32,10 +32,10 @@ n | ส้ม เป็น แมว | Som is a cat.
 = 2 | numbers | ที่ตลาด | At the market
 n | มะลิ ซื้อ ผลไม้ | Mali is buying fruit.
 f | มะม่วง ราคา เท่าไหร่ คะ | How much are the mangoes?
-m | สาม อัน หนึ่ง ร้อย บาท ครับ | Three for one hundred baht.
+m | สาม ลูก หนึ่ง ร้อย บาท ครับ | Three for one hundred baht.
 f | แพง ค่ะ ลด หน่อย ได้ ไหม คะ | That is expensive. Can you lower the price a little?
 m | ได้ ครับ เก้า สิบ บาท | Okay. Ninety baht.
-f | เอา มะม่วง สาม อัน กล้วย หก อัน ค่ะ | I will take three mangoes and six bananas.
+f | เอา มะม่วง สาม ลูก กล้วย หก ลูก ค่ะ | I will take three mangoes and six bananas.
 m | กล้วย สี่ สิบ บาท ครับ | The bananas are forty baht.
 n | มะลิ จ่าย สด | Mali pays in cash.
 n | แล้ว มะลิ พบ ต้น | Then Mali meets Ton.

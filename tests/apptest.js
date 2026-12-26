@@ -22,13 +22,14 @@ ok(/env\(safe-area-inset-top/.test(text("css/styles.css")) && /env\(safe-area-in
 /* ── sw.js with a pretend network ── */
 (async () => {
   const on = {}, store = new Map(), base = "https://x.test/Thai-Lab/";
-  const box = { put: async (r, res) => { store.set(r.url || r, res); }, add: async () => {} };
+  const at = (r) => (r.url || (/^https:/.test(r) ? r : base + r));
+  const box = { put: async (r, res) => { store.set(at(r), res); }, add: async (f) => { store.set(base + f, await net({ url: base + f })); }, match: async (f) => store.get(at(f)), keys: async () => [...store.keys()].map((url) => ({ url })), delete: async (r) => store.delete(at(r)) };
   let net = () => Promise.reject(new Error("offline")), now = 0, waits = [];
-  const reply = (body) => ({ ok: true, status: 200, body, clone: () => reply(body) });
+  const reply = (body) => ({ ok: true, status: 200, body, clone: () => reply(body), text: async () => body });
   const ctx = { URL, Promise, Set, Response: { error: () => "error" }, Date: { now: () => now }, setTimeout: (fn, ms) => { waits.push([ms, fn]); }, fetch: (r) => net(r),
     caches: { open: async () => box, match: async (r) => store.get(r.url || base), keys: async () => [], delete: async () => {} }, self: { registration: { scope: base }, addEventListener: (n, f) => { on[n] = f; } } };
   vm.runInNewContext(text("sw.js"), ctx);
-  const get = async (p, mode = "no-cors") => { let out = null; on.fetch({ request: { url: base + p, method: "GET", mode, headers: { has: () => false } }, respondWith: (x) => { out = x; } }); const r = out && Promise.resolve(out); await new Promise((d) => setImmediate(d)); for (const [, fn] of waits.splice(0)) fn(); return r; };
+  const get = async (p, mode = "no-cors") => { let out = null; on.fetch({ request: { url: base + p, method: "GET", mode, headers: { has: () => false } }, respondWith: (x) => { out = x; }, waitUntil: () => {} }); const r = out && Promise.resolve(out); await new Promise((d) => setImmediate(d)); for (const [, fn] of waits.splice(0)) fn(); return r; };
   net = async (r) => reply("new " + r.url.slice(base.length));
   ok((await get("", "navigate")).body === "new " && (await get("js/app.js")).body === "new js/app.js", "with a connection: the newest version");
   await new Promise((d) => setImmediate(d));
@@ -40,6 +41,17 @@ ok(/env\(safe-area-inset-top/.test(text("css/styles.css")) && /env\(safe-area-in
   ok((await get("js/app.js")).body === "new js/app.js", "and not mixed with newer files half way");
   now = 40000;
   ok((await get("js/app.js")).body === "newer", "later: the newest again");
+  /* A page is kept only with the files it names; then the program before it goes. */
+  const settle = async () => { for (let i = 0; i < 20; i++) await new Promise((d) => setImmediate(d)); }, page = (n) => `<script src="js/all.${n}.js"></script>`;
+  net = async (r) => reply(r.url === base ? page("aaa") : "program aaa");
+  await get("", "navigate"); await settle();
+  ok(store.get(base).body === page("aaa") && store.has(base + "js/all.aaa.js"), "the page and its program are kept together");
+  net = async (r) => { if (r.url === base) return reply(page("bbb")); throw new Error("the connection went"); };
+  await get("", "navigate"); await settle();
+  ok(store.get(base).body === page("aaa") && store.has(base + "js/all.aaa.js"), "a page whose program did not come is not kept");
+  net = async (r) => reply(r.url === base ? page("bbb") : "program bbb");
+  await get("", "navigate"); await settle();
+  ok(store.get(base).body === page("bbb") && store.has(base + "js/all.bbb.js") && !store.has(base + "js/all.aaa.js"), "the program before it goes");
   ok((await get("../Latin-Lab/", "navigate")) === null, "leaves the other labs alone");
   console.log(`${checks} checks, ${fails} failures`);
   process.exit(fails ? 1 : 0);

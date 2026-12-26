@@ -270,9 +270,9 @@
             mine = await g.Sound.record(one ? 2.6 : 4.5, { ready: () => { status.textContent = t().recNow; }, live: (seen, n) => { vu.firstChild.style.width = n + "%"; if (!tune()) return; const v = seen.filter((p) => p[1]); if (v.length > 2) lineOver(box, v.map((p) => [Math.min(1, (p[0] - v[0][0]) / (one ? 0.9 : LIVE)), Tones.semis(p[1], middle)]), "live"); } });
           } catch (e) { noMic = true; status.textContent = problem(e); b.disabled = false; return; }
           if (!live) return;
-          vu.firstChild.style.width = "0";
+          vu.firstChild.style.width = "0"; b.disabled = false;
           if (Tones.voiced(mine.list).length > 7) said++; else return put(status, t().toneQuiet + " ", testLink());
-          b.disabled = false; b.replaceChildren("🎙️ ", t().tryAgainWord);
+          b.replaceChildren("🎙️ ", t().tryAgainWord);
           after.replaceChildren(btn("▶ " + t().recMine, () => { Voice.stop(); new Audio(mine.url).play(); }, "btn"), btn("▶ " + t().recModel, () => speak(say), "btn"));
           if (!tune()) { status.textContent = " "; return; }
           const show = (cls, text) => { status.className = "verdict " + cls; put(status, text, cls ? null : [" ", testLink()]); };

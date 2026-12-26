@@ -11,3 +11,14 @@ node_modules
 .git
 .DS_Store
 .npmrc
+# not part of the app
+worker
+tools
+tests
+docs
+_site
+.github
+*.md
+package*.json
+icons/source.jpg
+icons/icon.svg

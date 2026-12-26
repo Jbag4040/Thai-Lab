@@ -150,7 +150,10 @@ It compares groups, not the same people, because nothing says who is who.
 
 ## Publishing
 
-Push to a repository named `Thai-Lab` and set Pages to deploy from GitHub Actions. Sign-in works on the
+Push to a repository named `Thai-Lab` and set Pages to deploy from GitHub Actions. After every
+push the workflow runs the tests, then `node tools/site.js` puts together what goes out: only what the app needs, with
+the scripts joined into one file. Nothing else in the repository appears on the website. There is still no build step
+for working on the program: `npm start` serves the files as they are. Sign-in works on the
 origins listed in `linux-lab/worker/wrangler.toml`. Progress is saved under `labs.thai`; no server change
 is needed. `js/vendor/linuxlab/` is a verbatim copy from Latin Lab.
 

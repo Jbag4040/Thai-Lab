@@ -51,7 +51,7 @@
     meaning: () => null,
     sounds: (w) => oneOf(w.en),
     typedKey: (s) => s.toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim(),
-    spokenKey: (s) => s.toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim(),
+    spokenKey: (s) => s.toLowerCase().replace(/-/g, " ").replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim(),
     split: (text) => Reader.english(text),
     find: (k) => words().get(k) || null, counts: (x) => words().has(x.k),
     number: (n) => ({ say: say(n), text: say(n) }),

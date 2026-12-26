@@ -6,7 +6,7 @@
   const { Langs, Pick, PATH } = g;
   const { shuffle, uniq, options, closest, bare, speakable, oneOf, dist } = Pick;
   /* Two words with the same reading cannot be told apart by ear, nor in the learner's letters: rót is a car and a flavor. */
-  const sameSound = (a, b) => a.reading && a.reading === b.reading;
+  const sameSound = (a, b) => (a.reading && a.reading === b.reading) || a.say === b.say;
   /* Every word of a language, with its two sides, worked out once: the list is long and used for every question. */
   const cards = new Map();
   function allWords(L) {
@@ -16,6 +16,12 @@
     }).filter((x) => x.front && x.reading !== undefined));
     return cards.get(L.id);
   }
+  /* The meanings a word stands for, "snack / sweet" being two, each with the note in brackets that tells it from others. */
+  const senses = (text) => String(text).toLowerCase().split(" / ").map((s) => { const m = s.match(/\(([^)]*)\)/); return [speakable(s).replace(/^(to|a|an|the) /, ""), m ? m[1] : ""]; }).filter((x) => x[0]);
+  /** Could one of these two words pass for the other? "this" and "this (thing)" could, so they are never choices in the
+   * same question. "I (male)" and "I (female)" could not: both say which is meant. */
+  const alike = (a, b) => ["front", "back"].some((side) => { const x = a.senses || (a.senses = {}), y = b.senses || (b.senses = {}); x[side] = x[side] || senses(a[side]); y[side] = y[side] || senses(b[side]); return x[side].some(([m, n]) => y[side].some(([k, l]) => m === k && (n === l || !n || !l))); });
+
   /* Can this browser listen? app.js sets it; tests leave it off. */
   let mic = false;
   const setMic = (on) => { mic = !!on; };
@@ -23,9 +29,9 @@
   /* Wrong choices that look or sound like the answer, so it has to be remembered, not guessed.
    * `near`: words from this lesson and the ones before it. */
   function closeWords(it, L, near) {
-    const all = allWords(L), me = all.find((x) => x.key === it.key) || { bare: bare(L.sounds(it.w)), syl: 1 };
+    const all = allWords(L), me = all.find((x) => x.key === it.key) || { bare: bare(L.sounds(it.w)), syl: 1, front: it.front, back: it.back };
     const score = (x) => (near && near.has(x.key) ? 3 : 0) + (x.bare === me.bare ? 4 : 0) + (x.syl === me.syl ? 1 : 0) + (x.bare[0] === me.bare[0] ? 1 : 0) + Math.random() * 1.5;
-    return all.filter((x) => x.key !== it.key && x.front !== it.front && x.back !== it.back && !sameSound(x, it)).map((x) => [score(x), x]).sort((a, c) => c[0] - a[0]).map((p) => p[1]);
+    return all.filter((x) => x.key !== it.key && x.front !== it.front && x.back !== it.back && !sameSound(x, it) && !alike(x, me)).map((x) => [score(x), x]).sort((a, c) => c[0] - a[0]).map((p) => p[1]);
   }
 
   /** One question about one item. `audio`: a voice is available. `variant` picks the form:
@@ -72,7 +78,7 @@
     const pairs = [];
     for (const it of shuffle(list)) {
       const own = (Langs.ofItem(it.id).pairs || {})[it.kind], p = own ? own(it) : it.kind === "word" ? [it.front, it.back] : it.kind === "read" ? [it.front, it.reading] : null;
-      if (p && !pairs.some((x) => x.left === p[0] || x.right === p[1] || (it.kind === "word" && x.it.kind === "word" && sameSound(x.it, it)))) pairs.push({ left: p[0], right: p[1], id: it.id, it });
+      if (p && !pairs.some((x) => x.left === p[0] || x.right === p[1] || (it.kind === "word" && x.it.kind === "word" && (sameSound(x.it, it) || alike(x.it, it))))) pairs.push({ left: p[0], right: p[1], id: it.id, it });
       if (pairs.length === 5) break;
     }
     for (const p of pairs) delete p.it;
@@ -114,10 +120,30 @@
   }
 
   const norm = (s, joiner) => (joiner ? s.toLowerCase().replace(/[.?!,']/g, "").replace(/\s+/g, " ").trim() : s.replace(/[\s.?!,]/g, ""));
+  /* A browser that listens writes "5" for "five", and in some languages with digits of their own: put the words back.
+   * Digits stand in rows of ten in Unicode, so a digit's value is its place in the row. */
+  const digit = (d) => { const c = d.codePointAt(0); let n = 0; while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(c - n - 1))) n++; return n; };
+  const NUMBER = /\d[\d,]*/g, plainDigits = (s) => s.replace(/\p{Nd}/gu, (d) => (d <= "9" ? d : digit(d)));
+  const numberSay = (d, L) => { const n = Number(d.replace(/,/g, "")); return L.number && n < 1e6 ? L.number(n).say : d; };
+  const inWords = (s, L) => plainDigits(s).replace(NUMBER, (d) => ` ${numberSay(d, L)} `);
+  /** Was `want` said, as a word of its own? "Yes, please" has "yes" in it; "yesterday" does not, and 21 is not "one". */
+  function saidIn(given, want, L) {
+    const heard = plainDigits(given), key = L.spokenKey, y = key(want), x = key(heard.replace(NUMBER, " "));
+    if (!y) return false;
+    if (key(inWords(heard, L)) === y || (heard.match(NUMBER) || []).some((d) => key(numberSay(d, L)) === y)) return true;
+    if (L.joiner) return ` ${x} `.includes(` ${y} `) || x.replace(/ /g, "") === y.replace(/ /g, ""); /* "wifi" for "Wi-Fi" */
+    if (!x.includes(y)) return false;
+    /* Written without spaces: it has to begin and end where words do. */
+    const cuts = new Set([0]);
+    L.split(x).reduce((at, k) => { cuts.add(at + k.t.length); return at + k.t.length; }, 0);
+    for (let i = x.indexOf(y); i >= 0; i = x.indexOf(y, i + 1)) if (cuts.has(i) && cuts.has(i + y.length)) return true;
+    return false;
+  }
   /** How close a typed or spoken line is to the one wanted, 0 to 1. It may be given in the language's own letters or in
    * the learner's. For whole lines, where one letter or one misheard word should not count as a failure. */
   function close(given, line, L) {
-    const x = L.line(line), a = L.typedKey(given), b = L.typedKey(x.reading && !L.script.test(given) ? x.reading : x.text), n = Math.max(a.length, b.length);
+    given = inWords(given, L);
+    const x = L.line(line), a = L.typedKey(given), b = L.typedKey(inWords(x.reading && !L.script.test(given) ? x.reading : x.text, L)), n = Math.max(a.length, b.length);
     return a && n ? 1 - dist(a, b) / n : 0;
   }
   /** { ok, near }: near means accepted with a small slip (one letter off), worth pointing out. */
@@ -136,8 +162,7 @@
     if (q.type === "speak") {
       /* A whole line: most of it understood is enough, since the browser mishears a word now and then. */
       if (q.line) { const best = Math.max(...given.split("\n").map((x) => close(x, q.line, L))); return { ok: best >= 0.7, near: best < 0.9 && best >= 0.7 }; }
-      const heard = given.split("\n").map(L.spokenKey), wants = q.answer.split(" / ").map(L.spokenKey).filter(Boolean);
-      return { ok: heard.some((x) => wants.some((want) => x === want || x.includes(want))) };
+      return { ok: given.split("\n").some((x) => q.answer.split(" / ").some((want) => saidIn(x, want, L))) };
     }
     return { ok: given === q.answer };
   }
@@ -182,5 +207,5 @@
     });
   }
 
-  g.Quiz = { numbers, items: PATH.items, cards: allWords, question, match, lesson, close, oneOf, correct, grade, hint, shuffle, speakable, setMic };
+  g.Quiz = { numbers, items: PATH.items, cards: allWords, question, match, lesson, close, oneOf, correct, grade, hint, shuffle, speakable, setMic, alike };
 })(typeof window !== "undefined" ? window : globalThis);
