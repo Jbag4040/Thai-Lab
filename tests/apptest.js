@@ -10,12 +10,13 @@ const png = (f) => { const b = fs.readFileSync(path.join(root, f)); return [b.re
 
 ok(/viewport-fit=cover/.test(html) && /apple-mobile-web-app-capable" content="yes"/.test(html) && /apple-mobile-web-app-title" content="Thai Lab"/.test(html), "opens full screen under its own name");
 const icon = png("icons/icon-180.png");
-ok(/apple-touch-icon" sizes="180x180" href="icons\/icon-180\.png"/.test(html) && icon[0] === 180 && icon[1] === 180 && icon[2] !== 6, "icon: 180 px, without transparent corners, which an iPhone would turn black");
-const starts = [...html.matchAll(/href="(splash\/(\d+)x(\d+)\.png)" media="\(device-width: (\d+)px\) and \(device-height: (\d+)px\) and \(-webkit-device-pixel-ratio: (\d)\)/g)];
+ok(/apple-touch-icon" sizes="180x180" href="icons\/icon-180\.png(\?v=\d+)?"/.test(html) && icon[0] === 180 && icon[1] === 180 && icon[2] !== 6, "icon: 180 px, without transparent corners, which an iPhone would turn black");
+const starts = [...html.matchAll(/href="(splash\/(\d+)x(\d+)\.png)(?:\?v=\d+)?" media="\(device-width: (\d+)px\) and \(device-height: (\d+)px\) and \(-webkit-device-pixel-ratio: (\d)\)/g)];
 ok(starts.length > 10, "launch pictures");
 for (const [, f, w, h, dw, dh, d] of starts) { const s = png(f); ok(s[0] === +w && s[1] === +h && dw * d === +w && dh * d === +h, f + " fits its screen"); }
+for (const [, f, w] of html.matchAll(/rel="icon" href="([^"?]+)[^"]*" type="image\/png" sizes="(\d+)x/g)) ok(png(f)[0] === +w, f + " size");
 const m = JSON.parse(text("manifest.webmanifest"));
-ok(m.display === "standalone" && m.icons.every((i) => fs.existsSync(path.join(root, i.src))), "manifest");
+ok(m.display === "standalone" && m.icons.every((i) => fs.existsSync(path.join(root, i.src.split("?")[0]))), "manifest");
 ok(/env\(safe-area-inset-top/.test(text("css/styles.css")) && /env\(safe-area-inset-bottom/.test(text("css/styles.css")), "keeps clear of the clock and the home bar");
 
 /* ── sw.js with a pretend network ── */
