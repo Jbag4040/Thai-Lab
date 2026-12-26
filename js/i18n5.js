@@ -4,7 +4,7 @@
 (function (g) {
   "use strict";
   Object.assign(g.I18N.th, { sh: {
-    title: "Writing sheets", sub: "Print them, or save them as a PDF. 18 kinds, from first strokes to whole lines",
+    title: "Writing sheets", sub: "Print them, or fill them in on the screen. 18 kinds, from first strokes to whole lines",
     intro: "Writing a letter by hand teaches you to read it faster than looking at it or typing it. Start with Trace and write, then use Look, cover, write: writing from memory is what makes a letter stay.",
     groups: { write: "Learn to write the letters", words: "Words, lines and numbers", play: "Games and quizzes", keep: "Cards, charts and blank paper" },
     kinds: {
@@ -35,7 +35,7 @@
     book: "The whole workbook", bookSub: (n) => `${n} pages in one PDF, ready to print`, watch: "Watch it", watchSub: "See how it is written", tryIt: "Help", helps: ["Arrows", "Dots", "From memory"], lessonSet: "Letters from your lesson", lessonLink: "Print a sheet for these letters", goodTry: "Well written", offTry: "Off the path. Start at the dot and follow the letter.", startTry: "Start at the dot.", shortTry: "There is more of it to write.", dirTry: "Right shape, but the other way round. Follow the arrows.", nextLetter: "Next letter", sheetFor: "Print a sheet for this letter",
   } });
   Object.assign(g.I18N.en, { sh: {
-    title: "แบบฝึกคัดตัวอักษร", sub: "พิมพ์ลงกระดาษหรือบันทึกเป็น PDF มี 19 แบบ ตั้งแต่ลากเส้นแรกจนถึงเขียนทั้งบรรทัด",
+    title: "แบบฝึกคัดตัวอักษร", sub: "พิมพ์ลงกระดาษหรือเขียนบนหน้าจอเลย มี 19 แบบ ตั้งแต่ลากเส้นแรกจนถึงเขียนทั้งบรรทัด",
     intro: "การเขียนด้วยมือช่วยให้จำตัวอักษรได้เร็วกว่าการดูหรือการพิมพ์ เริ่มจาก \"ลากตามแล้วเขียน\" แล้วทำ \"ดู ปิด เขียน\" เพราะการเขียนจากความจำทำให้จำได้นาน",
     groups: { write: "หัดเขียนตัวอักษร", words: "คำ ประโยค และตัวเลข", play: "เกมและแบบทดสอบ", keep: "บัตรคำ แผ่นภาพ และกระดาษเปล่า" },
     kinds: {

@@ -1,12 +1,12 @@
 /* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The pages for writing by hand: the shelf of practice sheets, one sheet with its choices and the print button, the
- * dictation that belongs to a printed sheet, and writing a letter on the screen. js/sheets.js makes the paper. */
+ * dictation that belongs to a printed sheet. js/sheets.js makes the paper; js/pad.js lets it be written on, on a tablet. */
 (function (g) {
   "use strict";
   /** Fill a box: lists inside lists are fine, and nothing is shown for what is missing. */
   const put = (box, ...kids) => box.replaceChildren(...kids.flat(9).filter((k) => k !== null && k !== undefined && k !== false));
   g.sheetViews = (x) => {
-    const { h, btn, main, t, L, course, speak, chime } = x, { Sheets, Hand, Voice } = g;
+    const { h, btn, main, t, L, course, speak, chime } = x, { Sheets, Hand, Pad, Voice } = g, W = () => t().wr;
     const T = () => t().sh, D = () => g.SHEETS[course()], mine = () => ({ lang: L().id, page: L().page, t: T() });
     const back = (href, label) => h("p", { class: "noprint" }, h("a", { href }, "← " + label));
     const svg = (text) => { const d = document.createElement("div"); d.innerHTML = text; return [...d.children]; };
@@ -36,7 +36,7 @@
       if (!kind) return shelf();
       leave();
       const uses = (c) => kind.uses.includes(c), o = { ...pick, paper: pick.paper || paperHere() }, papers = h("div", { class: "papers" }), info = h("p", { class: "muted small noprint", role: "status" }), size = h("style", {});
-      let seed = 1 + Math.floor(Math.random() * 98), wait = 0;
+      let seed = 1 + Math.floor(Math.random() * 98), wait = 0, filled = () => false;
       const theirs = (letters || "").split(".").filter(Boolean).filter((ch) => { try { return Hand.knows(L().id, ch) && D().info(ch).name; } catch (e) { return false; } }), lists = { mine: met, miss: missed, lesson: () => theirs };
       if (theirs.length && uses("L")) o.set = "lesson"; else if (o.set === "lesson") o.set = "s1";
       const draw = () => {
@@ -46,6 +46,7 @@
         size.textContent = `@page{size:${o.paper === "a4" ? "A4" : "letter"} portrait;margin:0}`;
         info.textContent = `${T().preview}: ${T().pages(pages.length)}. ${pages.length > 6 ? T().many + " " : ""}${T().printTip}`;
         if (play) put(play, dictate(o.set, seed));
+        pads = []; at = 0; if (filled()) turnTo(0);
       };
       const choose = (label, options, now, set) => h("label", { class: "pickone" }, h("span", {}, label), h("select", { onchange: (e) => { set(e.target.value); Object.assign(pick, { set: o.set === "lesson" ? pick.set : o.set, size: o.size, paper: o.paper, word: o.word }); draw(); } }, options.map(([v, name]) => h("option", { value: v, selected: String(v) === String(now) }, name))));
       const sets = [...(theirs.length ? [["lesson", T().lessonSet]] : []), ["all", T().allLetters], ...(met().length > 2 ? [["mine", `${T().learned} (${met().length})`]] : []), ...(missed().length > 1 ? [["miss", `${T().missed} (${missed().length})`]] : []), ...D().sets.filter((s) => !(["hunt", "match", "recall", "dictation", "order"].includes(id) && s.kind !== "letter")).map((s) => [s.id, s.title])];
@@ -53,11 +54,26 @@
       const area = id === "own" ? h("textarea", { class: "typein", rows: 4, "aria-label": T().ownLabel, placeholder: D().sample, maxlength: 300, oninput: () => { o.own = pick.own = area.value; clearTimeout(wait); wait = setTimeout(draw, 350); } }) : null;
       if (area) area.value = o.own;
       const play = id === "dictation" ? h("div", { class: "noprint" }) : null;
+      /* One page at a time, as large as the screen allows, to write on. What was written stays, and is printed with it. */
+      const bar = h("div", { class: "fillbar noprint", hidden: true });
+      let pads = [], at = 0;
+      function turnTo(n) {
+        const all = [...papers.children]; at = Math.max(0, Math.min(all.length - 1, n));
+        all.forEach((p, i) => p.classList.toggle("off", i !== at));
+        if (!pads[at]) pads[at] = Pad.on(all[at], { width: 1.9, pan: true });
+        const pad = pads[at], rub = btn("🧽 " + W().rub, (e) => { pad.tool.rub = !pad.tool.rub; e.currentTarget.setAttribute("aria-pressed", String(pad.tool.rub)); }, "btn", { "aria-pressed": String(pad.tool.rub) });
+        put(bar, btn("‹", () => turnTo(at - 1), "btn", { "aria-label": W().prev, disabled: at === 0 }), h("b", { role: "status" }, W().page(at + 1, all.length)), btn("›", () => turnTo(at + 1), "btn", { "aria-label": W().next, disabled: at === all.length - 1 }), rub, btn("↶ " + W().undo, () => pad.undo(), "btn"), btn(W().clear, () => pad.clear(), "btn"), btn(W().fillStop, () => fill(false), "btn"));
+      }
+      function fill(on) {
+        root.classList.toggle("filling", on); bar.hidden = !on;
+        if (on) { const head = document.querySelector(".top"); bar.style.setProperty("--under", (head ? head.offsetHeight : 0) + "px"); info.textContent = W().fillTip; turnTo(at); bar.scrollIntoView({ block: "start" }); } else for (const p of papers.children) p.classList.remove("off");
+      }
       const root = h("div", { class: "col pad wide sheetpage" }, back("#/sheets", T().back), h("h1", { class: "noprint" }, `${kind.icon} ${T().kinds[id][0]}`), h("p", { class: "lead noprint" }, T().kinds[id][1]),
         h("div", { class: "picks noprint" }, uses("L") ? choose(T().letters, id === "dictation" ? sets.filter((s) => !lists[s[0]]) : sets, o.set, (v) => { o.set = v; }) : null, uses("W") ? choose(T().wordsOf, D().words.map((w, i) => [i, w.title]), o.word, (v) => { o.word = Number(v); }) : null, uses("S") ? choose(T().size, Object.entries(T().sizes), o.size, (v) => { o.size = v; }) : null, choose(T().paper, Object.entries(T().papers), o.paper, (v) => { o.paper = v; })),
         area ? h("label", { class: "noprint" }, h("span", { class: "muted small" }, T().ownLabel), area) : null,
-        h("div", { class: "row noprint" }, main("🖨️ " + T().print, () => { g.Voice.stop(); g.print(); }), uses("N") ? btn("🔀 " + T().fresh, () => { seed = 1 + Math.floor(Math.random() * 98); draw(); }, "btn") : null),
-        play, info, papers, size);
+        h("div", { class: "row noprint" }, main("✏️ " + W().fill, () => { fill(!root.classList.contains("filling")); }), btn("🖨️ " + T().print, () => { g.Voice.stop(); g.print(); }, "btn"), uses("N") ? btn("🔀 " + T().fresh, () => { seed = 1 + Math.floor(Math.random() * 98); draw(); }, "btn") : null),
+        play, bar, info, papers, size);
+      filled = () => root.classList.contains("filling");
       draw();
       gone = () => { Voice.stop(); clearTimeout(wait); };
       return root;
@@ -87,62 +103,6 @@
       return box;
     }
 
-    /* ── writing on the screen ── */
-    function write(ch) {
-      const D0 = D(), it = D0.info(D0.all.find((a) => a.includes(ch)) || ch), forms = it.forms.length > 1 ? it.forms : [ch];
-      leave();
-      let form = Math.max(0, forms.indexOf(ch)), help = 0, strokes = [], live = null, playing = 0;
-      const S = 340, lang = L().id, NS = "http://www.w3.org/2000/svg", pad = document.createElementNS(NS, "svg"), says = h("p", { class: "verdict", role: "status" }, T().watchSub), info = h("div", { class: "center" });
-      pad.setAttribute("viewBox", `0 0 ${S} ${S}`); pad.setAttribute("class", "writepad"); pad.setAttribute("role", "img");
-      const fit = () => { const A = Hand.lines(lang), [lo, hi] = Hand.reach(forms[form], lang), w = Hand.width(forms[form], lang), span = Math.max(A.top - A.base, hi) - Math.min(0, lo), k = Math.min(230 / span, 260 / w); return { k, x: (S - w * k) / 2, y: (S + span * k) / 2 + Math.min(0, lo) * k, A }; };
-      const poly = (s) => { const p = document.createElementNS(NS, "path"); p.setAttribute("class", "mypen"); p.setAttribute("d", s.length > 1 ? "M" + s.map((q) => q.map((v) => v.toFixed(1)).join(" ")).join("L") : `M${s[0][0]} ${s[0][1]}h.1`); return p; };
-      function draw() {
-        const f = fit(), top = f.y - (f.A.top - f.A.base) * f.k, midY = f.A.mid ? f.y - (f.A.mid - f.A.base) * f.k : (f.y + top) / 2;
-        pad.setAttribute("aria-label", forms[form]);
-        pad.innerHTML = `<path class="wrule" d="M16 ${f.y}H${S - 16}M16 ${top}H${S - 16}"/><path class="wrule dash" d="M16 ${midY}H${S - 16}"/>` + (help < 2 ? Hand.draw(forms[form], lang, f.x, f.y, f.k, help ? "dots" : "guide") : "") + (help === 1 ? Hand.draw(forms[form], lang, f.x, f.y, f.k, "start") : "");
-        for (const s of strokes) pad.append(poly(s));
-      }
-      const at = (e) => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * S / r.width, (e.clientY - r.top) * S / r.height]; };
-      pad.addEventListener("pointerdown", (e) => { if (playing) stop(); e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch (err) { /* gone already */ } live = [at(e)]; strokes.push(live); pad.append(poly(live)); });
-      pad.addEventListener("pointermove", (e) => { if (!live) return; for (const q of e.getCoalescedEvents ? e.getCoalescedEvents() : [e]) live.push(at(q)); pad.lastChild.replaceWith(poly(live)); });
-      for (const n of ["pointerup", "pointercancel"]) pad.addEventListener(n, () => { if (!live) return; live = null; judge(); });
-      function judge() {
-        const f = fit(), mine_ = strokes.map((s) => s.map(([a, b]) => [(a - f.x) / f.k, (f.y - b) / f.k])), v = Hand.check(forms[form], lang, mine_);
-        says.className = "verdict " + (v === "good" ? "good" : "near");
-        says.textContent = { good: T().goodTry, start: T().startTry, off: T().offTry, short: T().shortTry, dir: T().dirTry }[v];
-        if (v === "good") { chime("right"); if (help === 2) { help = 0; const keep = strokes; draw(); strokes = keep; help = 2; } }
-      }
-      const stop = () => { playing++; clear(); playing = 0; };
-      const clear = () => { strokes = []; live = null; says.className = "verdict"; says.textContent = help === 2 ? it.name : T().startTry; draw(); };
-      /* The pen writes the letter by itself, at the speed of a teacher's hand. */
-      async function watch() {
-        const me = ++playing, f = fit(), keep = help;
-        strokes = []; help = 0; draw(); pad.querySelectorAll(".way,.tip,.num,.numt").forEach((n) => n.remove()); help = keep;
-        says.className = "verdict"; says.textContent = it.name; speak(it.say, { quiet: true });
-        const parts = Hand.lay(forms[form], lang).parts.flatMap((p) => p.strokes.map((s) => s.map((q) => [f.x + (p.x + q[0]) * f.k, f.y - (p.y + q[1] - f.A.base) * f.k])));
-        for (const s of parts) {
-          const p = document.createElementNS(NS, "path"); p.setAttribute("class", "mypen"); p.setAttribute("d", s.length > 2 || Hand.long(s) > 3 ? Hand.line(s) : `M${s[0][0]} ${s[0][1]}h.1`); pad.append(p);
-          const len = Math.max(1, p.getTotalLength()), ms = Math.max(160, len * 3.6), dot = document.createElementNS(NS, "circle");
-          dot.setAttribute("r", "9"); dot.setAttribute("class", "pentip"); pad.append(dot); p.style.strokeDasharray = len + " " + len;
-          await new Promise((done) => { const t0 = performance.now(); const go = () => { if (me !== playing || !pad.isConnected) return done(); const u = Math.min(1, (performance.now() - t0) / ms), q = p.getPointAtLength(u * len); p.style.strokeDashoffset = String(len * (1 - u)); dot.setAttribute("cx", q.x); dot.setAttribute("cy", q.y); if (u < 1) requestAnimationFrame(go); else done(); }; go(); });
-          dot.remove();
-          if (me !== playing || !pad.isConnected) return;
-          await Voice.wait(260);
-        }
-        await Voice.wait(700);
-        if (me === playing && pad.isConnected) { playing = 0; clear(); }
-      }
-      const all = D0.all, order = all.findIndex((a) => a.includes(ch)), next = all[(order + 1) % all.length];
-      about(info, it);
-      function about(box, one) { put(box, h("p", {}, one.pic ? one.pic + " " : null, h("b", {}, one.name), one.mean ? ", " + (one.word ? one.word + " = " : "") + one.mean : null)); }
-      clear(); says.textContent = T().startTry;
-      gone = () => { playing++; Voice.stop(); };
-      return h("div", { class: "col pad writeview" }, back("#/chart", t().letters), h("h1", {}, t().trace), info,
-        forms.length > 1 ? x.seg("", forms.map((f, i) => [i, f]), form, (v) => { form = v; clear(); }) : null,
-        x.seg(T().tryIt, [[0, "➡️"], [1, "⋯"], [2, "🧠"]].map(([v, icon]) => [v, `${icon} ${T().helps[v]}`]), help, (v) => { help = v; clear(); }), pad, says,
-        h("div", { class: "row center" }, btn("▶ " + T().watch, watch, "btn"), btn("🔊 " + t().listen, () => speak(it.say), "btn"), btn(t().clear, () => { playing++; playing = 0; clear(); }, "btn")),
-        h("p", { class: "center" }, h("a", { class: "btn", href: "#/write/" + encodeURIComponent(next[0]) }, `${T().nextLetter}: ${next}`)), h("p", { class: "center" }, h("a", { href: "#/sheets/one" }, "🖨️ " + T().sheetFor)));
-    }
-    return { card, shelf, sheet, write, leave };
+    return { card, shelf, sheet, leave };
   };
 })(typeof window !== "undefined" ? window : globalThis);

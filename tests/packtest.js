@@ -9,10 +9,13 @@ for (const c of ["th", "en"]) for (const l of PATH[c].flatMap((s) => s.lessons))
 let i = 0;
 for (const it of PATH.items.values()) if (KEEP.has(it.kind) || it.review || i % 9 === 0) { i++; full.mem[it.id] = [[0.4, 3.2, 47.1, 365][i % 4], 1 + (i % 90) / 10, today - (i % 200), today - (i % 200) + (i % 366), i % 12, i % 7]; }
 for (let d = 0; d < 400; d++) full.log[new Date(Date.UTC(2026, 0, 1) + d * 864e5).toISOString().slice(0, 10)] = [d % 300, d % 250, d % 200];
+/* Every letter written on the screen in both alphabets, every drill and every writing test. */
+for (const c of ["th", "en"]) { for (const s of SHEETS[c].sets) { full.talks[`${c}.write.${s.id}`] = [12, 90]; for (const f of s.items.flatMap((x) => SHEETS[c].info(x).forms)) full.talks[`${c}.pen.${f}`] = [3, 0]; } for (const id of "chant mouth vowels spell ladder tones buzz ends cluster twins air long rush twist walk".split(" ")) full.talks[`${c}.drill.${id}`] = [40, 100]; }
 const sent = Pack.close(full), size = Buffer.byteLength(JSON.stringify(sent)), before = Buffer.byteLength(JSON.stringify(full));
 assert(!sent.best && !sent.mem && !sent.log, "older versions must not see text where they expect a list");
 assert.deepStrictEqual(Pack.open(JSON.parse(JSON.stringify(sent))), full);
 assert(size < 118000, "both finished courses take " + size);
+if (process.argv[2]) console.log("bytes for the account:", size);
 assert.strictEqual(new Set([...PATH.items.keys()].map(Pack.code)).size, PATH.items.size, "two items with one short name");
 assert.deepStrictEqual(Pack.open({ xp: 3, best: { "th.a": { pct: 1 } } }), { xp: 3, best: { "th.a": { pct: 1 } } }); /* from before */
 assert.strictEqual(Pack.open(null), null);

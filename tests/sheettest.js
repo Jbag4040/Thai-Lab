@@ -24,6 +24,23 @@ for (const [lang, list] of [["th", "ก ข ค ญ ฐ ห อ ธ ๙".split("
   ok(Hand.check(ch, lang, [path_[0].slice(0, 2)]) === "short", `half of ${ch} is not enough`); ok(["off", "start"].includes(Hand.check(ch, lang, [[[900, -300], [1500, 900], [1900, -200]]])), `a scribble is not ${ch}`);
 }
 
+/* From memory, with a hand that shakes, leans and writes too large or small: nearly every letter is known for what it is,
+ * hardly any other passes for it, and a letter with a stroke left out does not count. */
+{
+  let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, G = () => (R() + R() + R() + R() - 2) / 0.58;
+  const hand = (ch, lang, k) => { const b = Hand.lines(lang), T = b.top - b.base, sx = 1 + G() * 0.1 * k, sy = 1 + G() * 0.07 * k, lean = G() * 0.06 * k, dx = G() * T * 0.2, dy = G() * T * 0.05 * k; return Hand.model(ch, lang).map((s) => { const l = Hand.long(s), m = Math.max(1, Math.round(l / 25)), w = 0.006 + R() * 0.006, p = R() * 6, q = R() * 6; return Array.from({ length: m + 1 }, (_, i) => { const d = l * i / m, a = Hand.along(s, d); return [a.x * sx + a.y * lean + dx + Math.sin(d * w + p) * T * 0.03 * k, a.y * sy + dy + Math.sin(d * w + q) * T * 0.03 * k]; }); }); };
+  for (const lang of Langs.ids()) for (const kind of ["letter", "vowel", "number"]) {
+    const D = SHEETS[lang], all = [...new Set(D.sets.filter((s) => s.kind === kind).flatMap((s) => s.items).flatMap((c) => D.info(c).forms))];
+    if (!all.length) continue;
+    const pass = (want, mine) => Hand.check(want, lang, mine, { free: true }) === "good" && Hand.instead(want, lang, mine, all, { free: true }) === null;
+    let right = 0, tried = 0, through = 0, others = 0;
+    for (const ch of all) { ok(pass(ch, Hand.model(ch, lang)), `${ch} written exactly is right`); for (let i = 0; i < 3; i++) { tried++; if (pass(ch, hand(ch, lang, 0.8))) right++; } const mine = hand(ch, lang, 0.8); for (const want of all) if (want !== ch) { others++; if (pass(want, mine)) through++; } }
+    ok(right / tried > 0.93, `${lang} ${kind}: ${right} of ${tried} shaky ones are read`); ok(through / others < 0.006, `${lang} ${kind}: ${through} of ${others} wrong ones pass`);
+    let kept = 0, parts = 0; for (const ch of all) { const m = Hand.model(ch, lang); if (m.length > 1) m.forEach((_, k) => { parts++; if (pass(ch, m.filter((x, i) => i !== k))) kept++; }); }
+    ok(kept <= Math.max(1, parts * 0.05), `${lang} ${kind}: ${kept} of ${parts} pass with a stroke left out`);
+  }
+}
+
 /* ── the sheets ── */
 const box = (svg) => { let out = 0; const [, , W, H] = svg.match(/viewBox="([^"]+)"/)[1].split(" ").map(Number); for (const [, d] of svg.replace(/<g transform.*?<\/g>/g, "").matchAll(/ d="([^"]+)"/g)) { const v = d.match(/-?\d+(\.\d+)?/g); if (!v || /[HVh]/.test(d)) continue; for (let i = 0; i + 1 < v.length; i += 2) if (v[i] < 8 || v[i] > W - 8 || v[i + 1] < 8 || v[i + 1] > H - 16) out++; } return out; };
 for (const lang of Langs.ids()) {

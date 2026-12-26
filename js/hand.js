@@ -122,22 +122,69 @@
   const lines = (lang) => read(lang).lines;
   /** The lowest and highest points of a text, in units above its writing line. */
   const reach = (text, lang) => { const ys = lay(text, lang).parts.flatMap((p) => p.strokes.flatMap((s) => s.map((q) => p.y + q[1]))), b = read(lang).lines.base; return ys.length ? [Math.min(...ys) - b, Math.max(...ys) - b] : [0, 0]; };
+  /* ── what a learner drew ── */
+  const near = (q, list) => { let m = Infinity; for (const r of list) { const d = dist(q, r); if (d < m) m = d; } return m; };
+  const box = (pts) => { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (const [x, y] of pts) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return [a, b, c, d]; };
+  const even = (s, step) => { const l = long(s), n = Math.max(1, Math.round(l / step)); return Array.from({ length: n + 1 }, (_, i) => { const q = along(s, l * i / n); return [q.x, q.y]; }); };
+  /** The strokes of a text as lists of points in units, measured from its writing line, by letter. */
+  const model = (text, lang) => { const b = read(lang).lines.base; return lay(text, lang).parts.flatMap((p) => p.strokes.map((s) => s.map((q) => [p.x + q[0], p.y + q[1] - b]))); };
+  /** Written from memory, nobody hits the exact spot: move what was drawn onto the letter and even out its size. Only so
+   * far, because a c as tall as a C is a C, and a mark beside its letter is in the wrong place. */
+  function settle(mine, want, tall, stiff) {
+    const a = box(mine.flat()), b = box(want.flat()), w = Math.max(a[2] - a[0], 1), h_ = Math.max(a[3] - a[1], 1), hold = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const W = Math.max(b[2] - b[0], 1), H = Math.max(b[3] - b[1], 1), sx = stiff || W < tall * 0.2 ? 1 : hold(W / w, 0.6, 1.6), sy = stiff || H < tall * 0.2 ? 1 : hold(H / h_, 0.72, 1.4);
+    const give = stiff ? 0.06 : 0.4, up = hold((b[1] + b[3]) / 2 - (a[1] + a[3]) / 2, -tall * give, tall * give), mx = (a[0] + a[2]) / 2, my = (a[1] + a[3]) / 2, tx = (b[0] + b[2]) / 2, ty = my + up;
+    return mine.map((s) => s.map(([x, y]) => [tx + (x - mx) * sx, ty + (y - my) * sy]));
+  }
   /** What a learner drew, against the path of the pen. mine: strokes of [x, y] in the units of the letter, measured from the
-   * writing line. "good", or what to do about it: "start", "off", "short", "dir" (drawn the other way round). */
-  function check(text, lang, mine) {
-    const b = read(lang).lines, tol = (b.top - b.base) * 0.15, step = tol / 2;
-    const even = (s) => { const n = Math.max(1, Math.round(long(s) / step)); return Array.from({ length: n + 1 }, (_, i) => { const q = along(s, long(s) * i / n); return [q.x, q.y]; }); };
-    const model = lay(text, lang).parts.flatMap((p) => p.strokes.map((s) => even(s.map((q) => [p.x + q[0], p.y + q[1] - b.base])))), drawn = mine.filter((s) => s.length).map(even), all = model.flat(), pts = drawn.flat();
-    if (!pts.length) return "short";
-    const near = (q, list) => list.reduce((m, r) => Math.min(m, dist(q, r)), Infinity);
-    const on = pts.filter((q) => near(q, all) < tol).length / pts.length, done = all.filter((q) => near(q, pts) < tol).length / all.length;
-    if (on < 0.8) return dist(pts[0], model[0][0]) > tol * 2 ? "start" : "off";
-    if (done < 0.85) return "short";
+   * writing line. "good", or what to do about it: "start", "off", "short", "dir" (drawn the other way round).
+   * free: written without a guide, so place and size may differ. */
+  function check(text, lang, mine, { free = false } = {}) {
+    const b = read(lang).lines, tall = b.top - b.base, tol = tall * 0.15, step = tol / 2, want = model(text, lang);
+    let own = mine.filter((s) => s.length);
+    if (!own.length) return "short";
+    /* Fewer strokes than the letter has: either some were joined, or one is missing. Then the size is left as it is, or a
+     * line without its dot would be stretched until it fits. */
+    if (free) own = settle(own, want, tall, own.length < want.length);
+    const M = want.map((s) => even(s, step)), drawn = own.map((s) => even(s, step)), all = M.flat(), pts = drawn.flat();
+    const on = pts.filter((q) => near(q, all) < tol).length / pts.length;
+    /* Traced a little to one side, but well made: that counts too. */
+    if (!free && on < 0.97 && apart(text, lang, mine) < 0.2 && check(text, lang, mine, { free: true }) === "good") return "good";
+    if (on < 0.8) return !free && dist(pts[0], M[0][0]) > tol * 2 ? "start" : "off";
+    /* A short stroke between two others, like the bar of an A, is near them all along: its middle has to be drawn, and drawn
+     * in its own direction. */
+    const lines_ = drawn.flatMap((s) => s.slice(1).map((q, i) => [(q[0] + s[i][0]) / 2, (q[1] + s[i][1]) / 2, Math.atan2(q[1] - s[i][1], q[0] - s[i][0])]));
+    const lost = (s) => { const from = Math.floor(s.length * 0.25), to = Math.max(from + 2, Math.ceil(s.length * 0.75)); let hit = 0, of = 0; for (let i = Math.max(1, from); i < Math.min(s.length, to); i++) { const x = (s[i][0] + s[i - 1][0]) / 2, y = (s[i][1] + s[i - 1][1]) / 2, a = Math.atan2(s[i][1] - s[i - 1][1], s[i][0] - s[i - 1][0]); of++; if (lines_.some((q) => Math.hypot(q[0] - x, q[1] - y) < tol * 1.25 && Math.abs(Math.sin(q[2] - a)) < 0.75)) hit++; } return of > 0 && hit / of < 0.5; };
+    /* Every stroke has to be there, the dot of an i and the smallest tone mark too. */
+    /* A little stroke, such as a tail, a dot or a mark, only counts with ink that lies nearer to it than to anything else. */
+    const whose = pts.map((q) => M.reduce((n, m, k) => (near(q, m) < near(q, M[n]) ? k : n), 0));
+    if (M.length > 1 && M.some((s, k) => { const size = long(want[k]); if (size > tol * 4.2) return lost(s) || s.filter((q) => near(q, pts) < tol).length / s.length < 0.7; const own_ = pts.filter((_, i) => whose[i] === k); return !own_.length || s.filter((q) => near(q, own_) < tol * (size < 5 ? 1.5 : 0.95)).length / s.length < 0.62; })) return "short";
+    if (all.filter((q) => near(q, pts) < tol).length / all.length < 0.85) return "short";
     /* The way round: along the first stroke, does the pen move on more often than back? */
     let ahead = 0, back = 0;
-    const m = model[0], u = drawn[0];
+    const m = M[0], u = drawn[0];
     for (let i = 1; i < u.length; i++) { const at = (q) => m.reduce((n, r, j) => (dist(q, r) < dist(q, m[n]) ? j : n), 0), k = at(u[i - 1]); if (dist(u[i], m[k]) > tol * 3) continue; const f = m[Math.min(m.length - 1, k + 1)], e = m[Math.max(0, k - 1)], v = [u[i][0] - u[i - 1][0], u[i][1] - u[i - 1][1]], way = v[0] * (f[0] - e[0]) + v[1] * (f[1] - e[1]); if (way > 0) ahead++; else if (way < 0) back++; }
     return ahead < back ? "dir" : "good";
   }
-  g.Hand = { check, reach, line, knows, lay, draw, width, lines, along, long, read };
+  const TURN = 0.3, LIKE = 0.165; /* tried on thousands of letters with a shaky hand: tests/sheettest.js */
+  /* Little pieces of the line: where they are and which way they run. */
+  const pieces = (strokes, step) => strokes.flatMap((s) => { if (long(s) < 5) return [[s[0][0], s[0][1], null]]; const e = even(s, step); return e.slice(1).map((q, i) => [(q[0] + e[i][0]) / 2, (q[1] + e[i][1]) / 2, Math.atan2(q[1] - e[i][1], q[0] - e[i][0])]); });
+  /** How far what was drawn lies from a text, as a share of the height of a letter: 0 is on the line. A piece of line that
+   * lies in the right place but runs the wrong way is far off too, which is what tells most letters apart. */
+  function apart(text, lang, mine, { free = false } = {}) {
+    const b = read(lang).lines, tall = b.top - b.base, step = tall * 0.07, want = model(text, lang), turn = tall * TURN;
+    let own = mine.filter((s) => s.length);
+    if (!own.length) return Infinity;
+    if (free) own = settle(own, want, tall);
+    const A = pieces(want, step), B = pieces(own, step), far = (q, list) => { let m = Infinity; for (const r of list) { const d = Math.hypot(q[0] - r[0], q[1] - r[1]); if (d >= m) continue; const v = d + (q[2] === null || r[2] === null ? 0 : turn * Math.abs(Math.sin(q[2] - r[2]))); if (v < m) m = v; } return m; }, mean = (p, l) => p.reduce((n, x) => n + far(x, l) ** 2, 0) / p.length;
+    return Math.sqrt((mean(A, B) + mean(B, A)) / 2) / tall;
+  }
+  /** Which of the others was written instead, if one fits better than the text itself; "" if it is like none of them. */
+  function instead(text, lang, mine, others, o = {}) {
+    const own = apart(text, lang, mine, o);
+    let best = null, least = own;
+    for (const c of others) { if (c === text || !knows(lang, c)) continue; const d = apart(c, lang, mine, o); if (d < least * 0.94) { best = c; least = d; } }
+    return best && least < LIKE ? best : own > LIKE ? "" : null;
+  }
+  g.Hand = { check, apart, instead, model, reach, line, knows, lay, draw, width, lines, along, long, read };
 })(typeof window !== "undefined" ? window : globalThis);

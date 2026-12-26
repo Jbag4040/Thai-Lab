@@ -52,7 +52,8 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
   to show someone; a **word list** with search, strength, example sentences and the reason for each tone.
 - **Answers that teach.** After the second try, a wrong choice shows what that word means, beside the right one, with both to hear.
 - **Reading room** with tap-a-word meanings and read-along sound. **Alphabet area** with letter lessons and tone rules.
-- **Writing sheets and sound drills** for both alphabets, [described below](#writing-sheets-and-sound-drills).
+- **Writing on the screen** with a stylus or a finger, so nobody needs a printer, and **writing sheets and sound drills**, for both
+  alphabets: [described below](#writing-sheets-and-sound-drills).
 - **Find my level**, a three-minute check that lets people skip ahead. **Progress** page. Works offline once opened,
   and can be installed like an app (`sw.js`, `manifest.webmanifest`).
 - **An app on an iPhone** without the App Store: open the site in Safari, Share, Add to Home Screen, Open as Web App on.
@@ -62,13 +63,22 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
 - **AI tab** (signed-in users): spoken missions, free chat, writing correction, fresh drills, and "Why?" on answers.
 - Unfinished lessons are kept and synced (`js/resume.js`); streak freezes; a daily reminder as a calendar file.
 
-## Writing sheets and sound drills
+## Writing, sheets and sound drills
 
-| A sheet to print | Writing on the screen | What the mouth does |
+| Writing on the screen | A sheet to print or fill in | What the mouth does |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/sheet.png" width="260" alt="A printed page: Thai letters with numbered arrows, then dotted, then only a starting dot, then empty lines"> | <img src="docs/screenshots/write.png" width="200" alt="The letter ก with arrows along the path of the pen"> | <img src="docs/screenshots/mouth.png" width="200" alt="A side view of the mouth making the sound of ก, with the steps in words"> |
+| <img src="docs/screenshots/write.png" width="200" alt="The letter ก written with a stylus from memory, with the model behind it and the words Well written"> | <img src="docs/screenshots/sheet.png" width="260" alt="A page: Thai letters with numbered arrows, then dotted, then only a starting dot, then empty lines"> | <img src="docs/screenshots/mouth.png" width="200" alt="A side view of the mouth making the sound of ก, with the steps in words"> |
 
-Both are on the Alphabet page, for Thai and for English.
+All of it is on the Alphabet page, for Thai and for English.
+
+**Writing on the screen** (`#/write`), on a phone or a tablet, with a stylus or a finger:
+
+- Letters, vowels, tone marks, numerals, words and the learner's own words. Each comes three times: with arrows, with dots, then from
+  memory. One big letter at a time, or a row of six as on paper.
+- The app checks where the pen started, which way it went, what is missing, and from memory also which letter was written instead.
+- Tests from memory: letters by their names, numbers by ear, and sums. After a mistake the letter is written once more over the dots.
+- With a stylus the line follows the pressure, the eraser end or the side button rubs out, and the hand resting on the glass leaves no marks.
+- Any of the writing sheets can be filled in on the screen, page by page, and there is blank lined paper that saves as a picture.
 
 **Writing sheets** (`#/sheets`): 18 kinds for Thai and 19 for English, on Letter or A4 paper, in three sizes, for any set of letters, the letters
 learned so far, or the ones a learner keeps missing.
@@ -79,9 +89,6 @@ learned so far, or the ones a learner keeps missing.
 - *Test*: find the letter, match, write from memory, and a dictation that the app reads aloud (a code on the page says which one).
 - *Keep*: cards to cut out, a wall chart, a progress list, and lined paper.
 - **Workbooks**: everything in one PDF, 102 pages for Thai and 84 for English on Letter paper (98 and 78 on A4).
-
-**On the screen** (`#/write/ก`): watch the letter being written, then draw it with arrows, with dots, or from memory. The app
-checks where the pen started, which way it went and what is missing.
 
 **Sound drills** (`#/drills`), 14 for each language: say the alphabet, the vowel map, how the mouth makes each sound, spelling
 aloud, syllable ladders, five tones (Thai) or voice on and off (English), endings, two letters together, sounds that get mixed up, the puff of
@@ -236,7 +243,7 @@ exam and that every question can be answered. The practice for them is `js/data/
 `js/data/strokes.js` holds the path of the pen for every letter. `tools/letters/make_strokes.py` makes it: the Thai letters are the middle
 lines of IBM Plex Sans Thai Looped, with the order and direction of the strokes written by hand; the English ones are drawn in
 `english_letters.py`. `js/hand.js` puts letters and marks together and checks a learner's strokes, `js/sheets.js` draws the pages,
-`js/sheetviews.js` shows them, and `js/data/sheets.js` says which letters and words go on them. After a change to any of these, make the
+`js/sheetviews.js` shows them, `js/pad.js` is the surface for stylus and finger, `js/writeviews.js` the pages for writing on the screen, and `js/data/sheets.js` says which letters and words go on them. After a change to any of these, make the
 workbooks again with `python tools/letters/make_workbooks.py`.
 
 The drills are `js/data/drills.js` (what is said), `js/drills.js` (the pages), `js/phones.js` (what is measured) and `js/mouth.js` (the drawings
@@ -303,8 +310,10 @@ saves nothing. "Labs" in the top bar (on a phone: first screen and Me tab) goes 
 - **Speech checks use the browser's own speech service**, which may send the recording to Google or Apple. The app says so.
 - **Listening questions and other new texts** (`js/data/listenq.js`, `bank7.js`, `bank8.js` to `bank10.js`, `grammar3.js`, `extra.js`, `series.js`) need the native-speaker review too.
 - **The practice exams and the practice for them** (`js/data/exam-*.js`, `train-*.js`) need it most of all: their answers have to be beyond doubt.
-- **The letters' strokes, the sheets and the drills** (`js/data/strokes.js`, `sheets.js`, `drills.js`, `js/i18n5.js`) have not been checked by a teacher of
+- **The letters' strokes, the sheets and the drills** (`js/data/strokes.js`, `sheets.js`, `drills.js`, `js/i18n5.js`, `i18n6.js`) have not been checked by a teacher of
   Thai. The usual rule is followed: start at the head; ก and ธ have none and start at the bottom left and on the left side.
+- **Reading handwriting is an estimate too.** With computer-made shaky handwriting, 93 to 100% of right letters were accepted and fewer than
+  1 in 150 wrong ones. It was tried with a simulated stylus in Chrome, not with a real Apple Pencil or S Pen.
 - **What the drills measure is an estimate**, tried on the course's clips through a pretend microphone and not on people. A noisy room or a poor
   microphone will make it wrong more often.
 - **`index.html` has a content policy** that names every server the page may contact. A new one must be added there.

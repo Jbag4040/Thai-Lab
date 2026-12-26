@@ -448,7 +448,7 @@
     toLearn: (level) => PATH[course].filter((s) => s.level === level).flatMap((s) => s.lessons).filter((l) => PATH.core(l) && l.kind !== "checkpoint" && !done(l.id)) }));
   /* The letters met in the alphabet area, and whether each is still missed. */
   const lettersMet = () => { const out = new Map(); for (const l of lessonsIn(true)) for (const it of l.items) { const c = it.c || it.a, m = state.mem[it.id]; if (c && m && L().alphabet.letterKinds.includes(it.kind)) out.set(c.ch, { ch: c.ch, shaky: m[5] > 0 && Memory.strength(m) < 3 }); } return [...out.values()]; };
-  const sheets = window.sheetViews(Object.assign({}, shared, { letters: lettersMet })), drills = window.drillViews(Object.assign({}, shared, { pitch }));
+  const sheets = window.sheetViews(Object.assign({}, shared, { letters: lettersMet })), drills = window.drillViews(Object.assign({}, shared, { pitch })), writing = window.writeViews(Object.assign({}, shared, { letters: lettersMet }));
   const tales = window.taleViews(shared), checkup = window.checkupViews(shared);
   const workshop = window.workshopViews({ h, btn, main: (label, fn) => mainBtn(label, fn), t, course: () => course, rom, L: () => L() });
   /* A row of choices, one of them on. */
@@ -984,7 +984,7 @@
   function onPaper(r) {
     const mine = [...new Set((r.items || []).filter((it) => L().alphabet.letterKinds.includes(it.kind) && (it.c || it.a)).map((it) => (it.c || it.a).ch))], all = (window.SHEETS[course] || { all: [] }).all;
     const list = mine.map((ch) => all.find((x) => x[0] === ch)).filter(Boolean);
-    return r.lessonId && trackOf(r.lessonId) && list.length ? h("div", { class: "row center" }, h("a", { class: "btn", href: "#/sheets/trace/" + encodeURIComponent(list.join(".")) }, "🖨️ " + t().sh.lessonLink), h("a", { class: "btn", href: "#/drills/mouth/" + encodeURIComponent(L().ownScript ? mine[0] : mine[0].toLowerCase()) }, "🗣️ " + t().dr.lessonLink)) : null;
+    return r.lessonId && trackOf(r.lessonId) && list.length ? h("div", { class: "row center" }, h("a", { class: "btn-main", href: "#/write/from/" + encodeURIComponent(list.join(".")) }, "✏️ " + t().wr.lessonLink), h("a", { class: "btn", href: "#/sheets/trace/" + encodeURIComponent(list.join(".")) }, "🖨️ " + t().sh.lessonLink), h("a", { class: "btn", href: "#/drills/mouth/" + encodeURIComponent(L().ownScript ? mine[0] : mine[0].toLowerCase()) }, "🗣️ " + t().dr.lessonLink)) : null;
   }
 
   /* One line per item for the end-of-lesson recap. */
@@ -1143,7 +1143,7 @@
       h("section", { class: "duebox" + (due ? "" : " none") }, h("div", {}, h("h2", {}, due ? t().stepSub.refresh(due) : t().reviewNone), h("p", {}, due > pace().size ? t().capNote(pace().size) : due ? "" : t().nothing)), due ? mainBtn(t().review, startReview) : null),
       h("h2", {}, t().pr.ears), h("div", { class: "tiles" }, card("🎵", t().gymName, (gymDone() ? "✓ " : "") + t().stepSub.ear, startGym), card("👂", t().hear, t().hearSub, "#/hear"), card("📻", t().tale, t().taleSub, "#/tale"), card("🎧", t().listenMode, t().listenSub, "#/listen")),
       h("h2", {}, t().pr.voice), h("div", { class: "tiles" }, card("🎙️", t().studio, t().studioSub, "#/speak"), card("💬", t().talks, t().talksSub, "#/talks"), card("⏱️", t().speed, t().speedSub, "#/speed"), card("✨", t().aiTab, ai.pitch(), "#/ai")),
-      h("h2", {}, t().pr.eyes), h("div", { class: "tiles" }, card("📖", t().room, t().tapWords, "#/read"), card("🗒️", t().phrases, t().phrasesSub, "#/phrases"), card("📊", t().test, t().testSub, "#/test"), exams.levels().length ? card("📝", t().ex.name, t().ex.sub, "#/exam") : null),
+      h("h2", {}, t().pr.eyes), h("div", { class: "tiles" }, window.SHEETS[course] ? card("✏️", t().wr.card, t().wr.sub, "#/write") : null, card("📖", t().room, t().tapWords, "#/read"), card("🗒️", t().phrases, t().phrasesSub, "#/phrases"), card("📊", t().test, t().testSub, "#/test"), exams.levels().length ? card("📝", t().ex.name, t().ex.sub, "#/exam") : null),
       h("h2", {}, t().pr.quick), h("div", { class: "row quick" }, [
         quick("📚", q.words, () => session(words)), quick("✍️", q.type, () => session(words, 3)), voice() ? quick("👂", q.hear, () => session(words, 2)) : null,
         L().tune ? quick("〰️", q.melody, () => session(words, 6)) : null, L().beats && voice() ? quick("🥁", q.beat, () => Quiz.shuffle(learned().concat(all_().slice(0, 40).flatMap((l) => l.items)).filter((it, i, a) => it.kind === "word" && L().beats(it.w) && a.indexOf(it) === i)).slice(0, 12).map((it) => Quiz.question(it, true, 6))) : null, Rec ? quick("🗣️", q.speech, () => session(words, 4)) : null,
@@ -1156,7 +1156,7 @@
   function alphabetArea() {
     const A = L().alphabet, go = (kinds) => () => startRun(session(kinds, undefined, 12, true));
     return h("div", { class: "area" }, h("div", { class: "col pad" }, h("h1", {}, t().letters), h("p", {}, A.intro),
-      h("div", { class: "bigcards" }, window.SHEETS[course] ? sheets.card() : null, window.DRILLS[course] ? drills.card() : null),
+      window.SHEETS[course] ? writing.card() : null, h("div", { class: "bigcards" }, window.SHEETS[course] ? sheets.card() : null, window.DRILLS[course] ? drills.card() : null),
       h("div", { class: "options" }, h("a", { class: "opt link", href: "#/chart" }, A.all), A.checker ? h("a", { class: "opt link", href: "#/tones" }, "🎵 " + t().checker) : null,
         btn(A.letters, go(A.letterKinds), "opt"), btn(A.reading, go(["read"]), "opt"))), home(true));
   }
@@ -1274,7 +1274,7 @@
   function route() {
     if (run && !run.over) { save(); if (run.lessonId) tally("left"); } /* left with the browser's Back button */
     hush();
-    studio.leaveScreen(); workshop.leave(); tales.leave(); checkup.leave(); exams.leave(); sheets.leave(); drills.leave(); sweep();
+    studio.leaveScreen(); workshop.leave(); tales.leave(); checkup.leave(); exams.leave(); sheets.leave(); drills.leave(); writing.leave(); sweep();
     run = null;
     const [, name = "", raw, more] = location.hash.split("/"), arg = decode(raw);
     if (course) weeklyFreeze();
@@ -1288,7 +1288,7 @@
     }
     const pages = { words: () => studio.words(), word: () => studio.word(arg), speak: () => studio.studio(arg), talks: () => studio.talks(arg), hear: () => studio.hear(arg), sound: () => studio.soundPage(), check: () => workshop.check(), record: () => workshop.record(), listen: () => studio.listen(), phrases: () => studio.phrases(), tale: () => tales.tale(arg), speed: () => tales.speed(), test: () => checkup.test(), exam: () => exams.page(arg, decode(more)), progress: () => { const v = studio.progress(), past = checkup.table(); if (past) v.append(h("h2", {}, t().testPast), past); return v; }, place: () => studio.place() };
     const view = Object.hasOwn(pages, name) ? pages[name]() : name === "goal" ? goalView() : name === "cert" ? certView(arg) : name === "read" ? readingRoom() : name === "practice" || name === "practise" || name === "review" ? practiceView() : name === "ai" ? (arg && arg.startsWith("mission-") && LabAI.ready() ? ai.mission(arg.slice(8)) : arg === "write" && LabAI.ready() ? ai.write() : arg && arg.startsWith("talk-") && ai.scenes.includes(arg.slice(5)) && LabAI.ready() ? ai.talk(arg.slice(5)) : ai.menu()) : name === "letters" ? alphabetArea() : name === "chart" ? lettersView() : name === "tones" && L().alphabet.checker ? analyzerView()
-      : name === "write" && arg && window.SHEETS[course] ? sheets.write(arg.slice(0, 1)) : name === "sheets" && window.SHEETS[course] ? (arg ? sheets.sheet(arg, decode(more)) : sheets.shelf()) : name === "drills" && window.DRILLS[course] ? (arg ? drills.view(arg, decode(more)) : drills.menu()) : name === "me" ? accountView() : home();
+      : name === "write" && window.SHEETS[course] ? writing.view(arg, decode(more)) : name === "sheets" && window.SHEETS[course] ? (arg ? sheets.sheet(arg, decode(more)) : sheets.shelf()) : name === "drills" && window.DRILLS[course] ? (arg ? drills.view(arg, decode(more)) : drills.menu()) : name === "me" ? accountView() : home();
     const tab = ["review", "practise", "read", "speak", "talks", "hear", "listen", "phrases", "tale", "speed", "test", "exam"].includes(name) ? "practice" : name === "word" || name === "words" ? "words" : name === "progress" ? name : ["practice", "ai", "letters", "me"].includes(name) ? name : name === "check" || name === "record" || name === "sound" ? "me" : ["write", "tones", "chart", "sheets", "drills"].includes(name) ? "letters" : "";
     setBg(pageSlot(tab));
     app.replaceChildren(view);
