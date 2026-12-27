@@ -2,10 +2,10 @@
 /* Keeps Thai Lab working without a connection. The program itself comes from the network when there is one, so a
  * new version shows at once, and from the last copy when there is not. Voice clips and typefaces never change
  * under the same name, so they are kept after the first use. When a clip is replaced by a recording, the number in
- * AUDIO goes up (tools/voice/import_recordings.py does it) and every copy is fetched again. */
+ * AUDIO goes up, here and in js/app.js (tools/voice/import_recordings.py does it), and every copy is fetched again. */
 "use strict";
 let weak = 0; /* until when the saved copy is used, because the connection is too slow */
-const SHELL = "thailab-shell-6", AUDIO = "thailab-audio-3";
+const SHELL = "thailab-shell-6", AUDIO = "thailab-audio-4";
 const named = (html) => [...html.matchAll(/(?:src|href)="((?:js|css|fonts|icons)\/[^"]+)"/g)].map((m) => m[1]);
 /* A new page is kept only together with every file it names, so that a start without a connection never finds a page
  * whose program is missing. The program of the version before it is then no longer needed. */
@@ -35,7 +35,7 @@ self.addEventListener("fetch", (e) => {
   const path = url.pathname.slice(scope.pathname.length);
   const keep = async (box, r) => { if (r.ok && r.status === 200) { const copy = r.clone(); caches.open(box).then((c) => c.put(e.request, copy)).catch(() => {}); } return r; };
   const saved = async () => (await caches.match(e.request, { ignoreSearch: true })) || (e.request.mode === "navigate" ? caches.match("./") : null);
-  if (/^(audio|fonts)\//.test(path)) return e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => keep(path.startsWith("audio") ? AUDIO : SHELL, r))));
+  if (/^(audio|fonts)\//.test(path)) return e.respondWith(caches.match(e.request).then((hit) => hit || fetch(path.startsWith("audio") ? new Request(e.request, { cache: "no-cache" }) : e.request).then((r) => keep(path.startsWith("audio") ? AUDIO : SHELL, r))));
   /* One bar of signal is worse than none: if the page itself has not come after three seconds, the whole program starts
    * from the saved copy, so that old and new files are never mixed. */
   const page = e.request.mode === "navigate";

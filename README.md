@@ -203,13 +203,18 @@ The look is dark for everyone, whatever the device is set to.
 The Thai clips are computer-made with MakHamTTS "Paradee" from PyThaiNLP (Apache 2.0), an open Thai voice. Every clip's
 tones are checked against the course's romanization before it is written, and one-syllable words are set to clear
 textbook tones. The model itself speaks as high as a child (280 Hz), so its pitch is lowered and its throat lengthened to
-an adult woman's (200 Hz). After adding Thai text, make the missing clips (needs Python and ffmpeg):
+an adult woman's (215 Hz). After adding Thai text, make the missing clips (needs Python and ffmpeg):
 
-    pip install pythaitts onnxruntime praat-parselmouth numpy
+    pip install pythaitts onnxruntime pyworld scipy numpy
     python tools/voice/make_voice.py
 
 The English clips are Kokoro-82M (Apache 2.0) with four American voices; `tools/voice/make_voice_en.py` explains how
 to make them. Word stress comes from the CMU Pronouncing Dictionary (`tools/voice/make_stress.py`).
+
+**Clearness.** Every clip of both languages goes through `tools/voice/clear.py`: the range between 2 and 8 kHz, where consonants are told
+apart, is brought up, soft consonants are raised toward the vowels, and hiss goes down; in the Thai clips the breath before a word is cut
+off. Share of the text a speech recognizer got right with noise as loud as the voice, before and after: Thai woman 73 and 90%, Thai
+man 66 and 86%, American woman 73 and 92%, American man 63 and 80%.
 
 **A native speaker can check them** at `#/check` (linked from the Me page): play, "sounds right" or "something's off",
 and save the list as a spreadsheet. The words that differ only by tone come first.

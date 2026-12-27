@@ -69,7 +69,6 @@
   const SENSE = { low: 0.5, normal: 1, high: 2.5 };
   const sense = () => SENSE[get().mic] || 1;
   let ctx = null, stream = null, plain = false;
-  const phone = () => g.matchMedia && g.matchMedia("(pointer: coarse)").matches;
   /* Safari hands over a far quieter signal when its own voice processing is off. */
   const safari = () => /^((?!chrome|chromium|android|crios|edg).)*safari/i.test(navigator.userAgent);
   /** `even`: false for a recording that will be measured. The browser's own volume control turns a breath before a word up
@@ -116,7 +115,7 @@
       }, 25);
     });
     rec.stop(); await over; node.disconnect();
-    if (phone()) close(); /* with the microphone open, phones play everything through the quiet earpiece */
+    close(); /* with the microphone open, phones play everything through the quiet earpiece, and wireless headphones sound like a telephone */
     const a = await ctx.decodeAudioData(await new Blob(bits, { type: rec.mimeType || "audio/webm" }).arrayBuffer()), x = a.getChannelData(0);
     return { url: URL.createObjectURL(new Blob([wav(level(x, a.sampleRate, Math.max(100, get().voice)), a.sampleRate)], { type: "audio/wav" })), list: g.Tones.track(x, a.sampleRate, sense()), level: meter(top), samples: x, rate: a.sampleRate };
   }
@@ -144,7 +143,7 @@
     const stop = () => { if (rec.state === "recording") rec.stop(); };
     const tick = setInterval(() => { an.getFloatTimeDomainData(buf); const l = loudness(buf); levels.push(l); if (live) live(meter(l)); }, STEP * 1000), limit = setTimeout(stop, max * 1000);
     return { stop, done: over.then(() => {
-      clearInterval(tick); clearTimeout(limit); node.disconnect(); if (phone()) close();
+      clearInterval(tick); clearTimeout(limit); node.disconnect(); close();
       const gate = Math.max(g.Tones.gate(levels.filter((x) => x > 0), sense()) * 1.6, 0.0015);
       return Object.assign({ url: URL.createObjectURL(new Blob(bits, { type: rec.mimeType || "audio/webm" })) }, flow(levels.map((l) => l > gate), STEP));
     }) };

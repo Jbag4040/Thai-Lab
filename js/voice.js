@@ -91,7 +91,7 @@
   function playOne(src, slow, mine, patience = 1800) {
     return new Promise((done, fail) => {
       if (mine !== job) return done(false);
-      player.src = src; player.playbackRate = slow ? 0.62 : 1;
+      player.src = src; player.playbackRate = slow ? 0.72 : 1;
       if ("preservesPitch" in player) player.preservesPitch = true;
       const end = (ok) => () => { player.onended = player.onerror = null; clearInterval(watch); done(ok); };
       let from = Date.now(), at = -1;

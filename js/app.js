@@ -1248,17 +1248,18 @@
   }
 
   /* Save the program and every clip in this browser (sw.js keeps them). */
-  const offlineKey = () => "thailab.offline." + course;
+  const SOUNDS = "thailab-audio-4"; /* the same as in sw.js: what was saved before the clips were remade no longer counts */
+  const offlineKey = () => `thailab.offline.${course}.${SOUNDS.slice(14)}`;
   function offlineBox() {
     if (!("serviceWorker" in navigator) || !window.caches) return null;
     const note = h("p", { class: "muted small", role: "status" }, t().offlineSub);
     const b = btn(t().offline, async () => {
       b.disabled = true;
       try {
-        const all = Voice.allClips(course), box = await caches.open((await caches.keys()).find((k) => k.startsWith("thailab-audio-")) || "thailab-audio-3"); /* the name is set in sw.js */
+        const all = Voice.allClips(course), box = await caches.open(SOUNDS);
         let n = 0;
         const have = new Set((await box.keys()).map((r) => r.url)), left = all.filter((u) => !have.has(u));
-        for (let i = 0; i < left.length; i += 12) { await Promise.all(left.slice(i, i + 12).map(async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u); await box.put(u, r); })); n = Math.min(left.length, i + 12); note.textContent = t().offlineNow(Math.round(100 * n / left.length)); }
+        for (let i = 0; i < left.length; i += 12) { await Promise.all(left.slice(i, i + 12).map(async (u) => { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(u); await box.put(u, r); })); n = Math.min(left.length, i + 12); note.textContent = t().offlineNow(Math.round(100 * n / left.length)); }
         note.textContent = t().offlineDone; write(offlineKey(), all.length);
       } catch (e) { note.textContent = t().offlineFail; b.disabled = false; }
     }, "btn");

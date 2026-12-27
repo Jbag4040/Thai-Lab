@@ -1,7 +1,7 @@
 # Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved.
 """Makes the Thai voice clips in audio/th/ from the texts listed by list.js.
 
-    pip install pythaitts onnxruntime praat-parselmouth numpy     (and ffmpeg)
+    pip install pythaitts onnxruntime pyworld scipy numpy     (and ffmpeg)
     python tools/voice/make_voice.py            # only clips that are missing
     python tools/voice/make_voice.py --all      # everything again
     python tools/voice/make_voice.py --all --only f,f2
@@ -16,9 +16,9 @@ A recording by a person replaces a clip: see import_recordings.py. Files listed 
 import csv, json, os, re, subprocess, sys, unicodedata, warnings
 from concurrent.futures import ThreadPoolExecutor
 warnings.filterwarnings("ignore")
-import numpy as np, parselmouth
-from parselmouth.praat import call
+import numpy as np, pyworld
 import index_js
+from clear import clear
 from pythainlp.corpus import thai_words
 from pythainlp.tokenize import word_tokenize
 from pythainlp.util import Trie
@@ -29,10 +29,10 @@ ROOT = os.path.join(HERE, "..", "..")
 OUT = os.path.join(ROOT, "audio", "th")
 RATE = 24000
 # The model's own voice speaks around 280 Hz, as high as a child, so no clip uses it as it is: "f" is brought down to
-# about 205 Hz, an adult woman, and "f2" to about 175, an older one.
+# about 215 Hz, an adult woman, and "f2" to about 185, an older one. Going lower costs clearness.
 # [vocal tract length, pitch]: both as a share of the original speaker's. The pitch moves by a fixed ratio, so a low
 # tone stays low and a high tone high in every voice.
-VOICES = {"f": (0.93, 0.72), "m": (0.84, 0.45), "f2": (0.88, 0.62), "m2": (0.79, 0.38)}
+VOICES = {"f": (0.96, 0.77), "m": (0.85, 0.47), "f2": (0.91, 0.66), "m2": (0.80, 0.40)}
 MARK = {"mid": "→", "low": "↓", "falling": "↘", "high": "↑", "rising": "↗"}
 NAME = {v: k for k, v in MARK.items()}
 
@@ -62,26 +62,37 @@ def from_rom(rom):
     return ".".join(out)
 
 
-def silence_cut(x):
-    env = np.convolve(np.abs(x), np.ones(240) / 240, "same")
-    on = np.where(env > max(0.006, env.max() * 0.035))[0]
-    if not len(on):
-        return x
-    a, b = max(0, on[0] - int(.03 * RATE)), min(len(x), on[-1] + int(.07 * RATE))
-    x = x[a:b].copy()
-    n = int(.012 * RATE)
-    x[:n] *= np.linspace(0, 1, n); x[-3 * n:] *= np.linspace(1, 0, 3 * n)
-    return x
+# How long the breath of a first sound may be before the voice starts, in seconds; any other sound: 0.05.
+ONSET = {"f": .17, "s": .19, "h": .12, "kʰ": .14, "tʰ": .13, "pʰ": .13, "ʨʰ": .17}
 
 
-def as_voice(x, v):
-    if not VOICES[v]:
-        return x
-    tract, ratio = VOICES[v]
-    s = parselmouth.Sound(x.astype(np.float64), RATE)
-    own = call(s.to_pitch_ac(pitch_floor=120, pitch_ceiling=500), "Get quantile", 0, 0, 0.5, "Hertz")
-    if not own > 0: own = 285
-    return call(s, "Change gender", 120, 500, tract, own * ratio, 1.0, 1.0).values[0].astype(np.float32)
+class Speech:
+    """A clip taken apart once into pitch, colour and breath (WORLD), changed, and put together again once per voice.
+    Doing it in one go keeps far more of the consonants than changing the finished sound several times over."""
+    def __init__(self, x):
+        self.x = x.astype(np.float64)
+        self.f0, self.t = pyworld.harvest(self.x, RATE, f0_floor=110, f0_ceil=520, frame_period=5)
+        self.sp = pyworld.cheaptrick(self.x, self.f0, self.t, RATE)
+        self.ap = pyworld.d4c(self.x, self.f0, self.t, RATE)
+        n = int(RATE * .005)
+        e = np.array([np.sqrt(np.mean(self.x[max(0, i * n - n):i * n + n] ** 2) + 1e-12) for i in range(len(self.f0))])
+        on = (self.f0 > 0) & (e > e.max() * 10 ** (-20 / 20))
+        runs = [r for r in np.split(np.where(on)[0], np.where(np.diff(np.where(on)[0]) > 4)[0] + 1) if len(r) > 7]
+        self.voiced = runs or [np.arange(len(self.f0))]
+        self.e = e
+
+    def cut(self, first):
+        """From just before the first sound to just after the last: the model breathes in before it speaks."""
+        a, b = self.voiced[0][0] * .005 - ONSET.get(first, .05), self.voiced[-1][-1] * .005 + .16
+        late = np.where(self.e > self.e.max() * .05)[0]
+        return max(0, a), min(len(self.x) / RATE, max(b, min(late[-1] * .005 + .03, b + .1)) if len(late) else b)
+
+    def spoken(self, voice):
+        tract, ratio = VOICES[voice]
+        n = self.sp.shape[1]
+        at = np.clip(np.arange(n) / tract, 0, n - 1)
+        warp = lambda A: np.array([np.interp(at, np.arange(n), row) for row in A])
+        return pyworld.synthesize(self.f0 * ratio, np.exp(warp(np.log(self.sp))), np.clip(warp(self.ap), 0, 1), RATE, 5)
 
 
 # Citation shapes of the five tones, in semitones around the speaker's middle pitch. The model lets a mid tone
@@ -91,45 +102,32 @@ SHAPE = {"mid": [0, 0, -.1, -.3, -.6, -.9, -1.3], "low": [-.8, -1.9, -2.8, -3.5,
          "high": [-.5, -.7, -.5, .3, 1.5, 2.8, 3.6], "rising": [-2.5, -3.6, -4.2, -3.8, -2, .8, 3]}
 
 
-def set_tone(x, tone, middle=285):
-    snd = parselmouth.Sound(x.astype(np.float64), RATE)
-    f = snd.to_pitch_ac(time_step=.005, pitch_floor=110, pitch_ceiling=600).selected_array["frequency"]
-    idx = np.where(f > 0)[0]
-    if len(idx) < 8:
-        return x
-    run = max(np.split(idx, np.where(np.diff(idx) > 4)[0] + 1), key=len)
-    dt = snd.get_total_duration() / max(1, len(f))
-    a, b = run[0] * dt, (run[-1] + 1) * dt
-    man = call(snd, "To Manipulation", .005, 110, 600)
-    tier = call(man, "Extract pitch tier")
-    call(tier, "Remove points between", 0, snd.get_total_duration())
-    for t in np.linspace(0, 1, 25):
-        call(tier, "Add point", a + (b - a) * t, middle * 2 ** (np.interp(t, np.linspace(0, 1, 7), SHAPE[tone]) / 12))
-    call([man, tier], "Replace pitch tier")
-    return call(man, "Get resynthesis (overlap-add)").values[0].astype(np.float32)
+def set_tone(s, tone, middle=285):
+    run = max(s.voiced, key=len)
+    idx = np.arange(run[0], run[-1] + 1)
+    s.f0[idx] = middle * 2 ** (np.interp(np.linspace(0, 1, len(idx)), np.linspace(0, 1, 7), SHAPE[tone]) / 12)
 
 
-def hold_end(x, share, drop=1.4):
+def hold_end(s, share, drop=1.4):
     """The last syllable is a mid tone: let it sink by `drop` semitones at most. `share` is its part of the word."""
-    snd = parselmouth.Sound(x.astype(np.float64), RATE)
-    pitch = snd.to_pitch_ac(time_step=.005, pitch_floor=110, pitch_ceiling=600)
-    f, t = pitch.selected_array["frequency"], pitch.xs()
-    idx = np.where(f > 0)[0]
+    idx = np.where(s.f0 > 0)[0]
     if len(idx) < 12:
-        return x
-    start = t[idx[-1]] - (t[idx[-1]] - t[idx[0]]) * share
-    last = [i for i in idx if t[i] >= start]
+        return
+    last = idx[idx >= idx[-1] - (idx[-1] - idx[0]) * share]
     if len(last) < 8:
-        return x
-    base = float(np.median(f[last[:max(4, len(last) // 3)]]))
-    man = call(snd, "To Manipulation", .005, 110, 600)
-    tier = call(man, "Extract pitch tier")
-    call(tier, "Remove points between", t[last[0]], snd.get_total_duration())
-    for k, i in enumerate(last[::2]):
-        floor = base * 2 ** (-drop * (2 * k / len(last)) / 12)
-        call(tier, "Add point", t[i], float(np.clip(f[i], floor, base * 2 ** (1.5 / 12))))
-    call([man, tier], "Replace pitch tier")
-    return call(man, "Get resynthesis (overlap-add)").values[0].astype(np.float32)
+        return
+    base = float(np.median(s.f0[last[:max(4, len(last) // 3)]]))
+    floor = base * 2 ** (-drop * np.linspace(0, 1, len(last)) / 12)
+    s.f0[last] = np.clip(s.f0[last], floor, base * 2 ** (1.5 / 12))
+
+
+def finish(x, a, b):
+    x = clear(x, "th")
+    x = x[int(a * RATE):int(b * RATE)].copy()
+    n = int(.012 * RATE)
+    if len(x) > 6 * n:
+        x[:n] *= np.linspace(0, 1, n); x[-4 * n:] *= np.linspace(1, 0, 4 * n) ** 1.5
+    return level(x)
 
 
 def level(x):
@@ -175,25 +173,29 @@ def main():
     for v in VOICES: os.makedirs(os.path.join(OUT, v), exist_ok=True)
 
     def write(x, path):
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-c:a", "libmp3lame", "-b:a", "40k", "-map_metadata", "-1", path], input=x.astype("<f4").tobytes(), check=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-c:a", "libmp3lame", "-b:a", "48k", "-map_metadata", "-1", path], input=x.astype("<f4").tobytes(), check=True)
 
     todo = []
     only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else list(VOICES)
-    for x, k, ph in jobs:
+    part, parts = (int(n) for n in sys.argv[sys.argv.index("--shard") + 1].split("/")) if "--shard" in sys.argv else (0, 1)  # for running several at once
+    for x, k, ph in jobs[part::parts]:
         need = [v for v in x["v"] if v in only and f"{v}/{k}" not in human and ("--all" in sys.argv or not os.path.exists(os.path.join(OUT, v, k + ".mp3")))]
         if not need: continue
         ids = [0] + [tts._vocab[c] for c in ph if c in tts._vocab] + [0]
         speed = 0.92 if x["kind"] in ("word", "letter", "number") else 0.9
-        raw = silence_cut(tts._session.run(None, {"input_ids": np.array([ids], dtype=np.int64), "speed": np.array([speed], dtype=np.float32)})[0][0])
+        raw = Speech(tts._session.run(None, {"input_ids": np.array([ids], dtype=np.int64), "speed": np.array([speed], dtype=np.float32)})[0][0])
         tone = [NAME[c] for c in ph if c in NAME]
         if x["kind"] == "word" and len(tone) == 1:
-            raw = set_tone(raw, tone[0])
+            set_tone(raw, tone[0])
         elif x["kind"] in ("word", "number") and tone and tone[-1] == "mid":
-            raw = hold_end(raw, 1.15 / (len(tone) + .15))
+            hold_end(raw, 1.15 / (len(tone) + .15))
+        a, b = raw.cut(next((c for c in sorted(ONSET, key=len, reverse=True) if ph.startswith(c)), ""))
         for v in need:
-            todo.append(pool.submit(write, level(as_voice(raw, v)), os.path.join(OUT, v, k + ".mp3"))); made += 1
+            todo.append(pool.submit(write, finish(raw.spoken(v), a, b), os.path.join(OUT, v, k + ".mp3"))); made += 1
     for t in todo: t.result()
 
+    if parts > 1:
+        return print(made, "clips made; run once more without --shard for the index")
     with open(os.path.join(HERE, "script.csv"), "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f); w.writerow(["file", "thai", "romanization", "kind"])
         for x, k, _ in jobs:

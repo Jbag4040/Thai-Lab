@@ -1,7 +1,7 @@
 # Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved.
 """Makes the American English clips in audio/en/ from the texts listed by list-en.js.
 
-    pip install sherpa-onnx numpy cmudict      (and ffmpeg)
+    pip install sherpa-onnx numpy scipy cmudict      (and ffmpeg)
     python tools/voice/make_voice_en.py MODEL_DIR [WHISPER_DIR] [--shard 0/2] [--all]
     python tools/voice/make_voice_en.py MODEL_DIR WHISPER_DIR --check      # listen to every clip again, remake the wrong ones
     python tools/voice/make_voice_en.py --index      # only rewrite js/data/voices-en.js
@@ -14,6 +14,7 @@ it meets one: add it to lexicon-extra.txt in the same sound alphabet as the mode
 """
 import json, os, re, subprocess, sys
 import numpy as np
+from clear import clear
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
@@ -124,7 +125,10 @@ def main():
             h = heard(y); got.append(h.strip())
             if sounds(h) == sounds(t): best = y; got = None; break
         if got: doubt.append(f"{v}/{x['k']}\t{t}\t{' | '.join(got)}")
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-", *(["-af", "atempo=0.93"] if long else []), "-c:a", "libmp3lame", "-b:a", "40k", "-map_metadata", "-1", path], input=best.astype("<f4").tobytes(), check=True)
+        man = v[0] == "m"
+        best = clear(best, "en-" + v, .2 if man else .1, 5 if man else 3)
+        best = best * min(1, 0.95 / max(np.abs(best).max(), 1e-6))
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-", *(["-af", "atempo=0.93"] if long else []), "-c:a", "libmp3lame", "-b:a", "48k", "-map_metadata", "-1", path], input=best.astype("<f4").tobytes(), check=True)
         n += 1
         if n % 50 == 0: print(n, "of", len(jobs), len(doubt), "doubtful", flush=True)
     with open(os.path.join(HERE, f"doubtful-en-{shard[0]}.txt"), "w", encoding="utf8") as f: f.write("\n".join(doubt))

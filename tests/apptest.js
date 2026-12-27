@@ -8,6 +8,7 @@ const text = (f) => fs.readFileSync(path.join(root, f), "utf8"), html = text("in
 /* Width and height from a PNG's header; color type 6 has transparency. */
 const png = (f) => { const b = fs.readFileSync(path.join(root, f)); return [b.readUInt32BE(16), b.readUInt32BE(20), b[25]]; };
 
+ok(text("sw.js").match(/thailab-audio-\d+/)[0] === text("js/app.js").match(/thailab-audio-\d+/)[0], "the saved voices have one name in sw.js and app.js");
 ok(/viewport-fit=cover/.test(html) && /apple-mobile-web-app-capable" content="yes"/.test(html) && /apple-mobile-web-app-title" content="Thai Lab"/.test(html), "opens full screen under its own name");
 const icon = png("icons/icon-180.png");
 ok(/apple-touch-icon" sizes="180x180" href="icons\/icon-180\.png(\?v=\d+)?"/.test(html) && icon[0] === 180 && icon[1] === 180 && icon[2] !== 6, "icon: 180 px, without transparent corners, which an iPhone would turn black");

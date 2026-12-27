@@ -48,9 +48,10 @@ def main():
     names = sorted(index_js.human() | set(done))
     with open(index_js.HUMAN, "w", encoding="utf8", newline="\n") as f: f.write("\n".join(names) + "\n")
     print(index_js.write())
-    sw = os.path.join(index_js.ROOT, "sw.js"); s = open(sw, encoding="utf8").read()
-    s = re.sub(r'thailab-audio-(\d+)', lambda m: f"thailab-audio-{int(m[1]) + 1}", s)
-    with open(sw, "w", encoding="utf8", newline="\n") as f: f.write(s)
+    for name in ("sw.js", "js/app.js"):  # both must say the same
+        file = os.path.join(index_js.ROOT, name); s = open(file, encoding="utf8").read()
+        s = re.sub(r'thailab-audio-(\d+)', lambda m: f"thailab-audio-{int(m[1]) + 1}", s)
+        with open(file, "w", encoding="utf8", newline="\n") as f: f.write(s)
     print(len(done), "recordings in place.", f"Left out, too quiet or too long: {', '.join(skipped)}" if skipped else "")
 
 
