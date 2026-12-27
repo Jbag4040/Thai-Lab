@@ -22,12 +22,10 @@ for (const f of files) fs.readFileSync(path.join(root, f), "utf8").split("\n").f
   line = line.replace(/createAnalyser/g, ""); /* the browser's own name for it */
   for (const re of BRITISH) { checks++; const m = line.match(re); if (m) { fails++; console.log(`FAIL ${f}:${i + 1} "${m[0]}"`); } }
 });
-/* What is said aloud is what people say: "I'm", not "I am"; "my brother", not "my sibling"; "my mom", not "Mother". Full forms are
- * left to the lesson about am, is and are, and to formal letters. */
+/* What is said aloud is what people say: "I'm", not "I am"; "my brother", not "my sibling"; "my mom", not "Mother". The rule is
+ * tools/everyday.js. */
 const spoken = require("child_process").execFileSync(process.execPath, [path.join(root, "tools/voice/list-en.js")], { encoding: "utf8", maxBuffer: 1 << 26 }).trim().split("\n").map((l) => JSON.parse(l).t);
-const FULL = new Set(["I am a student", "She is very tired", "We are at home", "They are my friends"]);
-const STIFF = [/(?<!\b(?:where|what|who|how|when|why|whoever|than|as|which|that|of|or|if) )\b(?:I am|(?:you|we|they) are|(?:he|she|it|that|there) is|(?:do|does|did|is|are|was|were|has|have|had|could|should|would|will) not|cannot) \w/i,
-  /\bsiblings?\b/i, /(?<!^|[.?!"] )\b(Mother|Father)\b/, /\bfaithfully\b/i, /\bwhat a pity\b/i, /\btelephone\b/i];
-for (const t of spoken) if (!FULL.has(t) && !/\bI am writing\b/.test(t)) for (const re of STIFF) { checks++; const m = t.match(re); if (m) { fails++; console.log(`FAIL nobody says "${m[0]}": ${t}`); } }
+const { stiff } = require("../tools/everyday.js");
+for (const t of spoken) { checks++; const m = stiff(t); if (m) { fails++; console.log(`FAIL nobody says "${m}": ${t}`); } }
 console.log(`${checks} checks, ${fails} failures`);
 process.exit(fails ? 1 : 0);

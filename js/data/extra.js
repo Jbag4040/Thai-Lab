@@ -17,6 +17,7 @@
 ชาม ช้อน และ จาน อยู่ บน โต๊ะ | The bowl, the spoon and the plate are on the table
 กุญแจ อยู่ ใน ถุง หรือ บน เตียง | Is the key in the bag or on the bed?
 แมว นอน บน เก้าอี้ ใกล้ ทีวี | The cat sleeps on a chair near the TV
+มี แมว อยู่ ใน บ้าน | There's a cat inside the house
 = travel
 ซื้อ ตั๋ว เรือ ที่ไหน | Where can I buy a boat ticket?
 นั่ง เรือ ไป โรงแรม ใช้เวลา ครึ่ง ชั่วโมง | It takes half an hour to get to the hotel by boat
@@ -81,6 +82,7 @@
 คุณ อยาก เที่ยว ประเทศ ไหน ใน โลก | Which country in the world would you like to visit?
 อาหาร ลาว กับ อาหาร เวียดนาม อร่อย มาก | Lao food and Vietnamese food are delicious
 เขา เคย ไป อินเดีย และ ออสเตรเลีย | He's been to India and Australia
+ฉัน ไม่ เคย ไป ญี่ปุ่น | I've never been to Japan
 = useful
 บาง คน ตอบ ผิด | Some people got it wrong
 บาง คน เลือก ผิด | Some people picked the wrong one

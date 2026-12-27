@@ -1,10 +1,11 @@
 /* Thai Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Learn-to-read lessons. Each adds a few letters and then reads words made only of
  * letters met so far (tests/pathtest.js enforces that).
- * th: new characters | words as syllables;romanization;meaning, separated by commas */
+ * th: new characters | words as syllables;romanization;meaning, separated by commas. Progress is kept under the word
+ * and its meaning: when a meaning is reworded, the first one stays behind it, as in "dad;father". */
 (function (g) {
   "use strict";
-  const P = (title, adds, tip, words) => ({ title, adds, tip, words: words.split(",").map((w) => { const [syl, rom, en] = w.trim().split(";"); return { th: syl.replace(/[|^]/g, ""), syl, rom, en, enth: "" }; }) });
+  const P = (title, adds, tip, words) => ({ title, adds, tip, words: words.split(",").map((w) => { const [syl, rom, en, was] = w.trim().split(";"); return { th: syl.replace(/[|^]/g, ""), syl, rom, en, enth: "", was }; }) });
 
   g.READ_TH = [
     P("Your first letters", "กตอา", "ก is a hard g. ต is a t with no puff of air. า is a long \"aa\" written after the letter.", "กา;gaa;crow, ตา;dtaa;eye, อา;aa;uncle or aunt"),
@@ -24,8 +25,8 @@
     P("More high class", "ผฝถฉ", "ผ and ฝ rise like ข. ฉ begins ฉัน, a woman's word for I.", "ผม;phǒm;I (male), ฉัน;chǎn;I (female), ฝา;fǎa;lid, ถาม;thǎam;ask, ฝน;fǒn;rain, ผัก;phàk;vegetables, ถูก;thùuk;cheap"),
     P("Low class partners", "คชทพ", "ค ช ท พ sound like letters you know, but sit in the low class, so the tone stays flat.", "คน;khon;person, คอ;khaaw;neck, ชา;chaa;tea, ชาม;chaam;bowl, ทอง;thaawng;gold, ทาง;thaang;way, พอ;phaaw;enough"),
     P("Three more", "ซฟฮ", "ซ is s, ฟ is f, ฮ is h.", "ซอย;saawy;lane, ฟัน;fan;tooth, ไฟ;fai;fire, ฮา;haa;funny"),
-    P("First tone mark", "่", "่ (mai ek) sits above the letter and lowers or drops the pitch, depending on class.", "ไก่;gài;chicken, ไข่;khài;egg, พ่อ;phâaw;dad, แม่;mâae;mom, พี่;phîi;older brother or sister, ปู่;bpùu;grandpa, ย่า;yâa;grandma"),
-    P("Second tone mark", "้", "้ (mai tho) falls on middle and high letters and goes high on low letters.", "บ้าน;bâan;house, ข้าว;khâao;rice, ม้า;máa;horse, น้ำ;náam;water, น้อง;náawng;younger brother or sister, ได้;dâai;can, ห้า;hâa;five"),
+    P("First tone mark", "่", "่ (mai ek) sits above the letter and lowers or drops the pitch, depending on class.", "ไก่;gài;chicken, ไข่;khài;egg, พ่อ;phâaw;dad;father, แม่;mâae;mom;mother, พี่;phîi;older brother or sister;older sibling, ปู่;bpùu;grandpa;grandfather, ย่า;yâa;grandma;grandmother"),
+    P("Second tone mark", "้", "้ (mai tho) falls on middle and high letters and goes high on low letters.", "บ้าน;bâan;house, ข้าว;khâao;rice, ม้า;máa;horse, น้ำ;náam;water, น้อง;náawng;younger brother or sister;younger sibling, ได้;dâai;can, ห้า;hâa;five"),
     P("Silent ห", "", "A silent ห in front of a sonorant lets it take high-class tones.", "หมา;mǎa;dog, หมู;mǔu;pig, หนู;nǔu;mouse, ใหม่;mài;new, หมอ;mǎaw;doctor, หนาว;nǎao;cold, หวาน;wǎan;sweet"),
     P("Gliding vowels", "ี", "ัว is \"ua\", เ◌ีย is \"ia\", เ◌ือ is \"uea\". The pieces wrap around the consonant.", "หัว;hǔua;head, วัว;wuua;cow, เรียน;riian;study, เสีย;sǐia;broken, เรือ;ruuea;boat, เสือ;sǔuea;tiger, เมือง;muueang;city"),
     P("Two letters together", "", "Some pairs blend: ปล กล คร กว. The first letter sets the class.", "ปลา;bplaa;fish, กลาง;glaang;middle, ครู;khruu;teacher, กว่า;gwàa;more than, กลัว;gluua;afraid, ตรง;dtrong;straight, ความ;khwaam;sense"),

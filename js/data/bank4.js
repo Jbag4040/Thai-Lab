@@ -75,9 +75,9 @@ f;ได้ ค่ะ ขอบคุณ;That's fine, thank you`);
 ภรร|ยา;phan-rá-yaa;wife;ไวฟ์;👰;พัน|ระ|ยา
 ลูก|ชาย;lûuk-chaai;son;ซัน;👦
 ลูก|สาว;lûuk-sǎao;daughter;ดอ-เทอร์;👧
-ปู่;bpùu;grandpa (dad's dad);แกรนด์-ปา;👴
-ย่า;yâa;grandma (dad's mom);แกรนด์-มา;👵
-ยาย;yaai;grandma (mom's mom);แกรนด์-มา;👵
+ปู่;bpùu;grandpa / grandfather (dad's dad);แกรนด์-ปา;👴
+ย่า;yâa;grandma / grandmother (dad's mom);แกรนด์-มา;👵
+ยาย;yaai;grandma / grandmother (mom's mom);แกรนด์-มา;👵
 ลุง;lung;uncle (parent's older brother);อัง-เคิล;👨‍🦳
 ป้า;bpâa;aunt (parent's older sister);แอนท์;👩‍🦳
 น้า;náa;aunt or uncle (mom's younger brother or sister);แอนท์ ออร์ อัง-เคิล;🧑

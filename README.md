@@ -8,6 +8,8 @@ One button starts the day. The app brings back the words you are about to forget
 listen, speak, talk or read by turns. Every Thai word is drawn as its **melody**, one shape and color for each of the five
 tones, and you can see your own voice drawn over it.
 
+What it teaches is what people say every day, in both languages: "What does your brother do?", not "What does your sibling do for work?"
+
 Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it teaches rests on published research, listed
 [below](#the-research-behind-it) with links. Created by Jonathan Philip Mayo.
 
@@ -21,18 +23,32 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
 
 *Screenshots show sample progress. The recording in the voice studio is a demonstration clip.*
 
+| | Thai, for English speakers | American English, for Thai speakers |
+|---|:---:|:---:|
+| Lessons on the path, and extra practice | 930 and 930 | 923 and 923 |
+| Words | 1,567 | 1,527 |
+| Conversations, stories and readings, episodes of the long story | 156, 24, 26 | 156, 24, 26 |
+| Recordings | 5,479 | 5,574 |
+| Exams and practice for them | A1, A2, B1, B2 | A1, A2, B1, B2 |
+
+Thai Lab is also the **template for a set of language programs**: the engine names no language, and a new one is added as a pack.
+[The guide](docs/new-language.md) says how.
+
 ## What is in it
 
 - **Today's session.** One button on the first page runs the day in order: refresh the words about to be forgotten,
   one new lesson, then listening, speaking, conversation and reading by turns. How many steps depends on the daily
   goal. When more words are fading than two rounds can catch, new words wait a day. One session keeps the streak.
-- **A lesson path** for each course: 931 lessons for Thai and 922 for English, about 1,550 words, each word taught
-  before a sentence uses it. About 930 more practice lessons per course are folded away as extra. Four levels, aimed at A1,
+- **A lesson path** for each course: from the first hello to B2, each word taught before a sentence uses it. As many
+  practice lessons again are folded away as extra. Four levels, aimed at A1,
   A2, B1 and B2, each end with practice for the exam, a checkpoint and a certificate.
 - **Practice exams** at A1, A2, B1 and B2 in both courses, all four skills, [described below](#practice-exams).
-- **A memory schedule for everything taught** (`js/memory.js`): words, letters, and 850 to 900 whole sentences. Each
+- **A memory schedule for everything taught** (`js/memory.js`): words, letters, and about 850 whole Thai sentences or 910 English ones. Each
   comes back when the chance of recalling it falls to about 90%, using the open FSRS model. New words are asked for by
   recognition, better-known ones from memory; sentences are built, then built by ear, then typed or said aloud.
+- **Everyday language.** Sentences are what a person would say in that situation, with the translation a speaker of the other language
+  would use there: "I'm", "my mom", "little brother". Where the languages differ, a note says so: น้อง is a younger brother *or* a younger
+  sister. Formal language is taught where it belongs, in letters, essays and signs.
 - **A second try.** A first wrong answer gets a hint, not the answer: which word was picked, how much of the sentence is
   right, or the first letters. Checkpoints and ear training mark at once.
 - **A story series** (`js/tales.js`, `js/data/series.js`): "The orange cat", 26 episodes in words the course has taught.
@@ -41,8 +57,8 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
 - **Spoken missions** with the AI tutor (`js/data/missions.js`): ten situations with three things to get done out loud.
 - **A check-up** (`js/checkup.js`) at the start, after 30 and after 90 days: words known, listening, writing from memory.
 - **A speed round**: one minute with words already known.
-- **A voice on every device**: 5,477 Thai clips (`audio/th/`) and 5,572 American English ones (`audio/en/`), with four
-  voices each for ear training.
+- **A voice on every device**: a recording of every word and sentence (`audio/th/`, `audio/en/`), women and men, with four
+  voices each for ear training. Saving a course for offline use takes about 55 MB.
 - **The melody line** (`js/tones.js`). Every Thai word is drawn as its tune, one shape and color for each tone.
 - **Word stress** for the English course: every longer word shows which syllable is strong, and the ear training asks.
 - **Voice studio.** Say a word and see your own pitch drawn over the target. Recordings never leave the device.
@@ -112,8 +128,8 @@ exams asked and the course did not teach. Of all the words in each exam, names l
 
 | | A1 | A2 | B1 | B2 |
 |---|:---:|:---:|:---:|:---:|
-| Thai, before and now | 86.7%, 99.0% | 92.7%, 98.8% | 96.4%, 98.8% | 93.8%, 98.5% |
-| English, before and now | 90.5%, 99.8% | 94.0%, 99.7% | 95.5%, 99.5% | 92.7%, 99.3% |
+| Thai, before and now | 86.7%, 98.8% | 92.7%, 98.8% | 96.4%, 98.8% | 93.8%, 98.5% |
+| English, before and now | 90.5%, 99.6% | 94.0%, 99.6% | 95.5%, 99.3% | 92.7%, 98.8% |
 
 `tests/covertest.js` measures this and fails if an exam asks for a kind of task that was not practiced, or if a practice text gives
 away an exam text. Knowing the words of these exams is not the same as knowing all the words of a level: the course teaches about
@@ -137,7 +153,7 @@ building and rewriting are made for how Thai works.
 
 | What the research found | What Thai Lab does with it |
 |---|---|
-| Spacing practice out has a medium-to-large effect on language learning, and longer gaps win when the test comes later [1] | Words, letters and 850 to 900 sentences per course come back on a schedule |
+| Spacing practice out has a medium-to-large effect on language learning, and longer gaps win when the test comes later [1] | Words, letters and 850 to 910 sentences per course come back on a schedule |
 | When to review can be worked out from how people really forget: a model built on 220 million review records [2] | The FSRS model, which grew out of that work, brings a word back at about a 90% chance of recall |
 | The more often a new word is met, the better it is learned; the link is moderate [3] | Extra sentences and a 26-episode story written around the words that would otherwise come up once |
 | A course should balance listening and reading, speaking and writing, study of the language, and fluency [4] | A daily session that takes turns between all four |
@@ -189,6 +205,20 @@ Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages, sharing t
 
 Use port 8080: it is the only localhost origin the account server accepts.
 
+`npm test` runs 23 files. Those that guard the content:
+
+| Test | Fails when |
+|---|---|
+| `pathtest`, `seriestest` | a word is used before it is taught, or is not in the dictionary |
+| `tonetest` | the romanized tones do not match the Thai spelling |
+| `keeptest` | a word, letter or sentence loses the name that learners' progress is stored under |
+| `ustest` | a British form slips in, or something is spoken that nobody says |
+| `voicetest` | a text has no recording, or a recording has no text |
+| `examtest`, `covertest` | an exam question cannot be answered, or asks for what was not taught |
+| `langtest` | the engine names a language, or a pack is incomplete |
+
+After adding content, run `node tests/keeptest.js --save` and commit `tests/kept.txt` with it.
+
 ## Volume and microphone
 
 `js/sound.js` raises every clip to one even level as it is played (about 5 dB louder than the files, and up to 10 at the loudest setting) with a limiter, and
@@ -207,6 +237,8 @@ an adult woman's (215 Hz). After adding Thai text, make the missing clips (needs
 
     pip install pythaitts onnxruntime pyworld scipy numpy
     python tools/voice/make_voice.py
+
+Only missing recordings are made; `tests/voicetest.js` names what is missing or left over.
 
 The English clips are Kokoro-82M (Apache 2.0) with four American voices; `tools/voice/make_voice_en.py` explains how
 to make them. Word stress comes from the CMU Pronouncing Dictionary (`tools/voice/make_stress.py`).
@@ -247,7 +279,11 @@ exam and that every question can be answered. The practice for them is `js/data/
 languages, and the translation is what they would say there, not a word-for-word copy. In English: "I'm", not "I am"; "my mom", not "Mother";
 "What does your brother do?", never "sibling". Thai's น้อง does not say brother or sister, so the English picks one. Full forms stay in the
 lesson about *am, is, are*, and in formal letters and essays, where they belong. `tests/ustest.js` fails when a stiff form
-is spoken anywhere in the course.
+is spoken anywhere in the course; the list of them is `tools/everyday.js`.
+
+**Reword freely, rename never.** Progress is stored under a word's Thai spelling, or a sentence's place in its list. A sentence can be
+rewritten where it stands; a new one goes at the end of its list, and none is taken out. Only the alphabet's reading words carry their meaning in the name: keep the
+first one behind the new, as in `dad;father`. `tests/keeptest.js` checks all of it. After rewording, make the recordings again (see [The voices](#the-voices)).
 
 ## Letters, sheets and drills
 
@@ -258,7 +294,7 @@ lines of IBM Plex Sans Thai Looped, with the order and direction of the strokes 
 workbooks again with `python tools/letters/make_workbooks.py`.
 
 The drills are `js/data/drills.js` (what is said), `js/drills.js` (the pages), `js/phones.js` (what is measured) and `js/mouth.js` (the drawings
-of the mouth). `tests/phonetest.js` runs the measurements over the course's own clips; they are right for 99 of 104.
+of the mouth). `tests/phonetest.js` runs the measurements over the course's own clips; they are right for 102 of 104.
 
 ## Pictures
 
@@ -284,7 +320,9 @@ type is sent to the model to get an answer and is not stored by the worker.
 **Missions need the worker deployed again** (`npx wrangler deploy`). Until then they still run, on the older chat, and
 learners tick off the goals themselves. One mission takes about five to eight requests.
 
-**So does the marking of exam writing.** Until then the AI button says it can't, and learners mark their own text.
+**So does everyday language from the tutor**, which was told to speak as people do on 26 December 2026.
+
+**And the marking of exam writing.** Until then the AI button says it can't, and learners mark their own text.
 
 ## Finding the lessons that lose people
 
@@ -328,10 +366,10 @@ saves nothing. "Labs" in the top bar (on a phone: first screen and Me tab) goes 
 - **What the drills measure is an estimate**, tried on the course's clips through a pretend microphone and not on people. A noisy room or a poor
   microphone will make it wrong more often.
 - **`index.html` has a content policy** that names every server the page may contact. A new one must be added there.
-- **The voice studio estimates.** It hears the right tone in 94% of the course's own clips when it knows the speaker's
+- **The voice studio estimates.** It hears the right tone in 96% of the course's own clips when it knows the speaker's
   usual pitch; real rooms and real learners will do less well. It judges tone, not consonants or vowels.
-- **The content has not been reviewed by a native Thai speaker.** `tests/tonetest.js` checks that the
-  romanized tones match the spelling rules; it cannot check meaning or naturalness.
+- **No native Thai speaker has reviewed the Thai.** All of it was read once more on 26 December 2026 for whether people really talk like that,
+  and stiff lines were rewritten, but only a native speaker can say so for certain. The tests cannot judge meaning or naturalness.
 - **The B2 level is a start, not a full level**: eight topics and nine to eleven grammar lessons, built around what the B2 exam asks.
 - **Much of the newer content was written for this app** and needs the same native-speaker check,
   especially the Thai spellings of English sounds.

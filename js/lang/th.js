@@ -74,7 +74,7 @@
           if (VOWEL_OF[ch] && !(i > 2 && ch === "ี")) { const f = VOWEL_OF[ch]; letters.push(add({ id: "th.v." + f, kind: "vowel", v: Thai.VOWELS.find((v) => v.form === f), letters: f.replace(/อ/g, "") })); }
           if (MARK[ch]) letters.push(add({ id: "th.m." + ch, kind: "mark", ch, name: MARK[ch], letters: ch }));
         }
-        return { id: "read" + i, title: p.title, icon: p.adds[0] || "อ่าน", tip: p.tip, items: [...letters, ...p.words.map((w) => b.read(w, w.th + "." + w.en))] };
+        return { id: "read" + i, title: p.title, icon: p.adds[0] || "อ่าน", tip: p.tip, items: [...letters, ...p.words.map((w) => b.read(w, w.th + "." + (w.was || w.en)))] };
       });
       const tone = (id, title, rules) => {
         const pool = [...DICT.WORDS.values()].filter((w) => !w.syl.includes("|") && Thai.analyze(w.syl));

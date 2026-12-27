@@ -245,7 +245,7 @@ f;ขอบคุณ ค่ะ;Thank you`),
 ใน;nai;in;อิน
 ว่าง;wâang;free (not busy);ฟรี
 หนัง;nǎng;movie;มูฟ-วี
-ที|วี;thii-wii;TV;ที-วี
+ที|วี;thii-wii;TV / television;ที-วี
 พบ;phóp;meet;มีท
 ปวด;bpùuat;ache;เอค
 ท้อง;tháawng;stomach;สตั๊ม-มัค

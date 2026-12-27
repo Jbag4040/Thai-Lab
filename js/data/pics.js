@@ -27,7 +27,7 @@
     "fine / well": "😊", "left": "⬅️", "right": "➡️", "straight ahead": "⬆️", "near": "📍", "far": "🔭", "ticket": "🎫", "arrive": "🏁", "go back": "↩️", "price": "🏷️", "baht": "💵",
     "pay": "💳", "fresh": "🌿", "fruit": "🍎", "banana": "🍌", "orange": "🍊", "mango": "🥭", "up": "⬆️", "down": "⬇️", "sit": "🪑", "walk": "🚶", "run": "🏃",
     "ask": "🙋", "see": "👀", "look for": "🔍", "open": "🔓", "close": "🔒", "wait": "⏳", "take a shower": "🚿", "wake up": "⏰", "o'clock": "🕐", "half": "🌗", "cute": "🥰",
-    "turn": "↪️", "movie": "🎬", "TV": "📺", "meet": "🤝", "ache": "🤕", "stomach": "🫃", "heavy": "🏋️", "strong": "💪", "forget": "🫥", "outside": "🌳",
+    "turn": "↪️", "movie": "🎬", "TV / television": "📺", "meet": "🤝", "ache": "🤕", "stomach": "🫃", "heavy": "🏋️", "strong": "💪", "forget": "🫥", "outside": "🌳",
     "pen": "🖊️", "notebook": "📓", "student": "🧑‍🎓", "classroom": "🏫", "exam": "📝", "word": "🔤", "practice": "🔁", "boss": "👔", "start": "▶️", "finished": "🏁",
     "busy": "📆", "send": "📤", "menu": "📜", "order": "📝", "the check, please": "🧾", "fried rice": "🍛", "tom yum soup": "🍲", "beef / meat": "🥩", "shrimp": "🦐",
     "sour": "🍋", "salty": "🧂", "ice": "🧊", "full (from eating)": "😌", "medicine": "💊", "fever": "🤒", "cough": "😷", "drugstore / pharmacy": "💊", "rest": "🛌", "warm": "🧣",
