@@ -21,6 +21,7 @@ ROOT = os.path.join(HERE, "..", "..")
 OUT = os.path.join(ROOT, "audio", "en")
 RATE = 24000
 YEAR, TENS, ONES = {"19": "nineteen", "20": "twenty"}, "  twenty thirty forty fifty sixty seventy eighty ninety".split(" "), " one two three four five six seven eight nine".split(" ")
+TEENS = "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 VOICES = {"f": 3, "m": 16, "f2": 2, "m2": 18}  # af_heart, am_michael, af_bella, am_puck
 
 
@@ -50,7 +51,7 @@ def main():
     tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(num_threads=1, kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
         model=f"{d}/model.onnx", voices=f"{d}/voices.bin", tokens=f"{d}/tokens.txt", data_dir=f"{d}/espeak-ng-data", lexicon=f"{d}/lexicon-us-en.txt,{HERE}/lexicon-extra.txt", lang="en-us"))))
     known = {l.split(" ", 1)[0] for f in (f"{d}/lexicon-us-en.txt", f"{HERE}/lexicon-extra.txt") for l in open(f, encoding="utf8")}
-    def spoken(t): return re.sub(r"\b(19|20)(\d\d)\b", lambda m: f"{YEAR[m[1]]} {TENS[int(m[2][0])]} {ONES[int(m[2][1])]}".strip(), re.sub("[\"\u201c\u201d]", "", t)).strip()
+    def spoken(t): return re.sub(r"\b(19|20)(\d\d)\b", lambda m: f"{YEAR[m[1]]} {TEENS[int(m[2]) - 10] if m[2][0] == '1' else (TENS[int(m[2][0])] + ' ' + ONES[int(m[2][1])]).strip()}", re.sub("[\"\u201c\u201d]", "", t)).strip()
     lost = sorted({x["t"] for x in L if re.search(r"[^A-Za-z.,?!:;' \u2019-]", spoken(x["t"]))})
     if lost: sys.exit("Characters the voice would skip: " + " | ".join(lost))
     lost = sorted({w for x in L for w in re.findall(r"[A-Za-z']+", x["t"].replace("\u2019", "'")) if w not in known and w.lower() not in known})

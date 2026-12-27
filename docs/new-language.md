@@ -30,6 +30,8 @@ Spanish course from nothing but a pack to prove it. Everything about a language 
 4. Add the files to `index.html`, the data before `js/lang/<id>.js`, and that before `js/path.js`.
 5. Run `node tools/check-pack.js <id>`. It lists what is missing, in plain words.
 6. Run `npm test`, then `npm start` and take the first lesson yourself.
+   Write only what people really say, in both languages: translate the situation, not the words. A gap between the languages (Thai has one
+   word for a younger brother and a younger sister) is filled with what a speaker would choose, not with a dictionary word.
 7. Have a native speaker check every sentence before anyone learns from it.
 
 ## What still knows only Thai and English

@@ -49,7 +49,7 @@
 ไข้;khâi;fever;ฟี-เวอร์
 ไอ;ai;cough;คอฟ
 โรง|พยา|บาล;roong-phá-yaa-baan;hospital;ฮอส-พิ-เดิล
-ร้าน|ยา;ráan-yaa;pharmacy;ฟาร์-มา-ซี
+ร้าน|ยา;ráan-yaa;drugstore / pharmacy;ดรัก-สโตร์
 พัก|ผ่อน;phák-phàwn;rest;เรสท์
 แพ้;pháae;allergic / lose;อะ-เลอร์-จิก
 ดื่ม;dùuem;drink;ดริงก์
@@ -90,7 +90,7 @@
 เบอร์;booe;phone number;นัม-เบอร์
 ข้อ|ความ;khâaw-khwaam;message;เมส-เสจ
 ได้|ยิน;dâi-yin;hear;เฮียร์
-อีก|ครั้ง;ìik-khráng;once more;วัน มอร์ ไทม์
+อีก|ครั้ง;ìik-khráng;one more time;วัน มอร์ ไทม์
 ช้า|ช้า;cháa-cháa;slowly;สโลว์-ลี
 สัก|ครู่;sàk-khrûu;a moment;อะ โม-เมนท์
 พูด;phûut;speak;สปีค`);
@@ -115,121 +115,121 @@
   const more = (id, talk) => { const t = g.THEMES.find((x) => x.id === id); (t.more = t.more || []).push(C(talk)); };
 
   theme("school", "School and study", "โรงเรียนและการเรียน", "📚", `
-ฉัน เป็น นักเรียน;I am a student
-หนังสือ เล่ม นี้ ยาก;This book is difficult
-ผม ไม่ เข้าใจ;I do not understand
+ฉัน เป็น นักเรียน;I'm a student
+หนังสือ เล่ม นี้ ยาก;This book is hard
+ผม ไม่ เข้าใจ;I don't understand
 คุณ เรียน ภาษา อะไร;What language are you studying?
 เรา ต้อง ฝึก ทุก วัน;We have to practice every day
 คำ นี้ แปล ว่า อะไร;What does this word mean?`, `
 m;คุณ เรียน ภาษา ไทย ที่ไหน ครับ;Where do you study Thai?
 f;ฉัน เรียน ที่ บ้าน ค่ะ;I study at home
-m;ยาก ไหม ครับ;Is it difficult?
-f;ยาก แต่ สนุก ค่ะ;Difficult but fun
+m;ยาก ไหม ครับ;Is it hard?
+f;ยาก แต่ สนุก ค่ะ;It's hard, but it's fun
 m;ฝึก ทุก วัน นะ ครับ;Practice every day`);
   theme("work", "At work", "ที่ทำงาน", "💼", `
 ผม ทำงาน ที่ โรงเรียน;I work at a school
-วันนี้ งาน ยุ่ง มาก;Work is very busy today
+วันนี้ งาน ยุ่ง มาก;Work is really busy today
 ช่วย ผม หน่อย ได้ ไหม;Can you help me, please?
-งาน เสร็จ แล้ว;The work is finished
+งาน เสร็จ แล้ว;I'm done with my work
 พรุ่งนี้ เรา มี ประชุม;We have a meeting tomorrow
-เจ้านาย ยัง ไม่ มา;The boss has not come yet`, `
+เจ้านาย ยัง ไม่ มา;The boss isn't here yet`, `
 f;คุณ เริ่ม งาน กี่ โมง คะ;What time do you start work?
 m;แปด โมง เช้า ครับ;Eight in the morning
 f;งาน ยุ่ง ไหม คะ;Are you busy at work?
 m;ยุ่ง มาก ครับ;Very busy
 f;พัก บ้าง นะ คะ;Get some rest`);
   theme("restaurant", "At a restaurant", "ที่ร้านอาหาร", "🍽️", `
-ขอ เมนู หน่อย;The menu, please
-ผม ขอ สั่ง ข้าวผัด กุ้ง;I would like to order shrimp fried rice
+ขอ เมนู หน่อย;Can I see a menu, please?
+ผม ขอ สั่ง ข้าวผัด กุ้ง;I'd like the shrimp fried rice
 ไม่ ใส่ เนื้อ;No meat, please
 ต้มยำ เปรี้ยว และ เผ็ด;Tom yum is sour and spicy
-ขอ น้ำแข็ง ด้วย;Ice too, please
-เช็กบิล ด้วย ครับ;The check, please`, `
+ขอ น้ำแข็ง ด้วย;And some ice, please
+เช็กบิล ด้วย ครับ;Can I get the check, please?`, `
 f;กี่ คน คะ;How many people?
-m;สอง คน ครับ;Two people
+m;สอง คน ครับ;Two, please
 f;สั่ง อะไร ดี คะ;What would you like to order?
 m;ขอ ต้มยำ กุ้ง และ ข้าว ครับ;Shrimp tom yum and rice, please
-f;เผ็ด มาก ไหม คะ;Very spicy?
-m;ไม่ เผ็ด มาก ครับ;Not very spicy`);
+f;เผ็ด มาก ไหม คะ;Do you want it very spicy?
+m;ไม่ เผ็ด มาก ครับ;Not too spicy`);
   more("restaurant", `
-f;อร่อย ไหม คะ;Is it tasty?
-m;อร่อย มาก ครับ แต่ อิ่ม แล้ว;Very tasty, but I am full
-f;เอา ของ หวาน ไหม คะ;Would you like something sweet?
-m;ไม่ ครับ เช็กบิล ด้วย;No. The check, please
+f;อร่อย ไหม คะ;Is it good?
+m;อร่อย มาก ครับ แต่ อิ่ม แล้ว;It's delicious, but I'm full
+f;เอา ของ หวาน ไหม คะ;Would you like some dessert?
+m;ไม่ ครับ เช็กบิล ด้วย;No, thanks. Just the check, please
 f;สาม ร้อย บาท ค่ะ;Three hundred baht`);
   theme("health", "At the doctor", "ไปหาหมอ", "🩺", `
 ผม เป็น ไข้;I have a fever
-ฉัน แพ้ กุ้ง;I am allergic to shrimp
-โรงพยาบาล อยู่ ที่ไหน;Where is the hospital?
+ฉัน แพ้ กุ้ง;I'm allergic to shrimp
+โรงพยาบาล อยู่ ที่ไหน;Where's the hospital?
 ดื่ม น้ำ อุ่น มาก มาก;Drink plenty of warm water
-กิน ยา หลัง กิน ข้าว;Take the medicine after eating
-คุณ ต้อง พักผ่อน;You must rest`, `
+กิน ยา หลัง กิน ข้าว;Take the medicine after you eat
+คุณ ต้อง พักผ่อน;You need to rest`, `
 f;มี อาการ อะไร คะ;What are your symptoms?
 m;ผม ปวด หัว และ ไอ ครับ;I have a headache and a cough
 f;มี ไข้ ไหม คะ;Do you have a fever?
 m;มี นิดหน่อย ครับ;A little
-f;กิน ยา และ พักผ่อน นะ คะ;Take medicine and rest`);
+f;กิน ยา และ พักผ่อน นะ คะ;Take some medicine and get some rest`);
   theme("hotel", "At a hotel", "ที่โรงแรม", "🏨", `
-ผม จอง ห้อง แล้ว;I already reserved a room
-มี ห้อง ว่าง ไหม;Do you have a room available?
+ผม จอง ห้อง แล้ว;I have a reservation
+มี ห้อง ว่าง ไหม;Do you have any rooms available?
 ห้อง คืน ละ เท่าไหร่;How much is a room per night?
 ห้อง ของ คุณ อยู่ ชั้น สาม;Your room is on the third floor
 สระ ว่ายน้ำ เปิด กี่ โมง;What time does the pool open?
-ขอ หนังสือเดินทาง ด้วย;Your passport too, please`, `
+ขอ หนังสือเดินทาง ด้วย;And your passport, please`, `
 m;สวัสดี ครับ ผม จอง ห้อง แล้ว;Hello, I have a reservation
-f;ขอ ชื่อ ด้วย ค่ะ;Your name, please
-m;ชื่อ ต้น ครับ;Ton
-f;สอง คืน ใช่ ไหม คะ;Two nights, is that right?
+f;ขอ ชื่อ ด้วย ค่ะ;Can I have your name, please?
+m;ชื่อ ต้น ครับ;It's Ton
+f;สอง คืน ใช่ ไหม คะ;Two nights, right?
 m;ใช่ ครับ;Yes
 f;ห้อง อยู่ ชั้น สาม ค่ะ;The room is on the third floor`);
   theme("hobbies", "Free time", "เวลาว่าง", "⚽", `
 ผม ชอบ เล่น ฟุตบอล;I like playing soccer
 ฉัน ฟัง เพลง ทุก วัน;I listen to music every day
-เขา ร้องเพลง เพราะ มาก;He sings very beautifully
+เขา ร้องเพลง เพราะ มาก;He has a beautiful singing voice
 คุณ ชอบ เที่ยว ไหม;Do you like to travel?
 เรา ไป ถ่ายรูป กัน;Let's go take pictures
-ผม เบื่อ แล้ว;I am bored now`, `
+ผม เบื่อ แล้ว;I'm bored`, `
 f;เวลา ว่าง คุณ ทำ อะไร คะ;What do you do in your free time?
 m;ผม เล่น กีฬา ครับ;I play sports
-f;เล่น บ่อย ไหม คะ;Do you play often?
+f;เล่น บ่อย ไหม คะ;Do you play a lot?
 m;ทุก เย็น ครับ;Every evening
-f;ฉัน ชอบ วาด รูป ค่ะ;I like drawing pictures`);
+f;ฉัน ชอบ วาด รูป ค่ะ;I like drawing`);
   theme("phone", "On the phone", "คุยโทรศัพท์", "📞", `
-ขอ เบอร์ ของ คุณ ได้ ไหม;May I have your number?
+ขอ เบอร์ ของ คุณ ได้ ไหม;Can I have your number?
 พูด ช้าช้า หน่อย;Please speak slowly
-ผม ไม่ ได้ยิน;I cannot hear
+ผม ไม่ ได้ยิน;I can't hear you
 พูด อีกครั้ง ได้ ไหม;Can you say it again?
-รอ สักครู่ นะ;Wait a moment
-ฉัน จะ โทร พรุ่งนี้;I will call tomorrow`, `
+รอ สักครู่ นะ;Just a moment
+ฉัน จะ โทร พรุ่งนี้;I'll call you tomorrow`, `
 m;สวัสดี ครับ คุณ แดง อยู่ ไหม;Hello, is Daeng there?
 f;รอ สักครู่ นะ คะ;One moment, please
 m;ขอโทษ ครับ พูด อีกครั้ง ได้ ไหม;Sorry, can you say that again?
-f;รอ สักครู่ ค่ะ;Please wait a moment
+f;รอ สักครู่ ค่ะ;Please hold on a moment
 m;ได้ ครับ;Okay`);
   theme("festival", "Festivals and temples", "เทศกาลและวัด", "🪷", `
 สงกรานต์ เป็น ปี ใหม่ ไทย;Songkran is the Thai New Year
 คน ไทย ไป ทำบุญ ที่ วัด;Thai people make merit at the temple
-เด็ก ชอบ สาดน้ำ;Children like splashing water
+เด็ก ชอบ สาดน้ำ;Kids love splashing water
 เรา ไหว้ พระ;We pay respect to the monk
-ลอยกระทง สวยงาม มาก;Loy Krathong is very beautiful
+ลอยกระทง สวยงาม มาก;Loy Krathong is so beautiful
 นี่ เป็น ประเพณี ไทย;This is a Thai tradition`, `
-f;สงกรานต์ คุณ จะ ไป ไหน คะ;Where will you go for Songkran?
-m;ผม จะ กลับ บ้าน ครับ;I will go home
-f;ไป วัด ไหม คะ;Will you go to the temple?
-m;ไป ครับ ไป ทำบุญ กับ แม่;Yes, to make merit with my mother
+f;สงกรานต์ คุณ จะ ทำ อะไร คะ;What are you doing for Songkran?
+m;ผม จะ กลับ บ้าน ครับ;I'm going home
+f;ไป วัด ไหม คะ;Are you going to the temple?
+m;ไป ครับ ไป ทำบุญ กับ แม่;Yes, to make merit with my mom
 f;สนุก นะ คะ;Have fun`);
 
   more("hello", `
 f;ยินดี ที่ ได้ รู้จัก ค่ะ;Nice to meet you
 m;ยินดี ครับ;Nice to meet you too
 f;คุณ มา จาก ไหน คะ;Where are you from?
-m;ผม มา จาก เชียงใหม่ ครับ;I am from Chiang Mai
+m;ผม มา จาก เชียงใหม่ ครับ;I'm from Chiang Mai
 f;แล้ว พบ กัน ใหม่ นะ คะ;See you again`);
   more("numbers", `
 m;เสื้อ ตัว นี้ เท่าไหร่ ครับ;How much is this shirt?
 f;สอง ร้อย ห้า สิบ บาท ค่ะ;Two hundred and fifty baht
-m;มี สี อื่น ไหม ครับ;Do you have another color?
-f;มี สี ขาว และ สี ดำ ค่ะ;White and black
+m;มี สี อื่น ไหม ครับ;Do you have it in another color?
+f;มี สี ขาว และ สี ดำ ค่ะ;Yes, in white and black
 m;เอา สี ขาว สอง ตัว ครับ;Two white ones, please`);
   more("travel", `
 m;ไป สนามบิน เท่าไหร่ ครับ;How much is it to the airport?
@@ -262,33 +262,33 @@ m;ไป เลย ครับ;Let's go`);
   g.STORIES = [
     S("st-family", 2, "Story: my family", "เรื่องสั้น: ครอบครัวของฉัน",
       "ฉันชื่อมะลิ บ้านของฉันมีสี่คน มีพ่อ แม่ น้อง และฉัน พ่อเป็นครู แม่เป็นหมอ น้องชอบเล่นกับแมว ตอนเย็นเรากินข้าวด้วยกัน",
-      "My name is Mali. There are four people in my home: my father, my mother, my younger sibling, and me. My father is a teacher and my mother is a doctor. My sibling likes playing with the cat. In the evening we eat together.",
-      [["How many people live in the home?", ["Four", "Three", "Five"]], ["What does the mother do?", ["She is a doctor", "She is a teacher", "She sells food"]]],
+      "My name is Mali. There are four of us at home: my mom, my dad, my little brother, and me. My dad is a teacher and my mom is a doctor. My little brother likes playing with the cat. We eat dinner together every night.",
+      [["How many people live in the home?", ["Four", "Three", "Five"]], ["What does Mali's mom do?", ["She's a doctor", "She's a teacher", "She sells food"]]],
       [["ในบ้านมีกี่คน", ["สี่คน", "สามคน", "ห้าคน"]], ["แม่ทำงานอะไร", ["เป็นหมอ", "เป็นครู", "ขายอาหาร"]]]),
     S("st-market", 2, "Story: at the market", "เรื่องสั้น: ที่ตลาด",
       "เช้านี้แม่ไปตลาด แม่ซื้อปลาหนึ่งตัว ไข่สิบฟอง และมะม่วงสามลูก มะม่วงแพง แต่หวานมาก แม่จ่ายเงินสองร้อยบาท แล้วกลับบ้าน",
-      "This morning Mother went to the market. She bought one fish, ten eggs, and three mangoes. The mangoes were expensive but very sweet. She paid two hundred baht and then went home.",
+      "This morning my mom went to the market. She bought a fish, ten eggs, and three mangoes. The mangoes were expensive, but they were really sweet. She paid two hundred baht and went home.",
       [["What did she buy ten of?", ["Eggs", "Mangoes", "Fish"]], ["What were the mangoes like?", ["Expensive but sweet", "Cheap and sour", "Small and cheap"]]],
       [["แม่ซื้ออะไรสิบฟอง", ["ไข่", "มะม่วง", "ปลา"]], ["มะม่วงเป็นอย่างไร", ["แพงแต่หวาน", "ถูกและเปรี้ยว", "เล็กและถูก"]]]),
     S("st-sick", 3, "Story: a sick day", "เรื่อง: วันที่ไม่สบาย",
       "เมื่อคืนผมนอนไม่หลับ เช้านี้ผมปวดหัวและมีไข้ ผมจึงโทรบอกเจ้านายว่าวันนี้ไปทำงานไม่ได้ แม่พาผมไปหาหมอ หมอให้ยาและบอกว่าต้องพักสองวัน",
-      "Last night I could not sleep. This morning I had a headache and a fever, so I called my boss to say I could not go to work today. My mother took me to the doctor. The doctor gave me medicine and said I had to rest for two days.",
-      [["Who did he call?", ["His boss", "The doctor", "His mother"]], ["How long must he rest?", ["Two days", "One week", "One night"]]],
+      "I couldn't sleep last night. This morning I had a headache and a fever, so I called my boss and told him I couldn't come in today. My mom took me to the doctor. The doctor gave me some medicine and told me to rest for two days.",
+      [["Who did he call?", ["His boss", "The doctor", "His mom"]], ["How long does he have to rest?", ["Two days", "One week", "One night"]]],
       [["เขาโทรหาใคร", ["เจ้านาย", "หมอ", "แม่"]], ["เขาต้องพักกี่วัน", ["สองวัน", "หนึ่งสัปดาห์", "หนึ่งคืน"]]]),
     S("st-trip", 3, "Story: a trip north", "เรื่อง: ไปเที่ยวภาคเหนือ",
       "เดือนที่แล้วเราไปเที่ยวเชียงใหม่โดยรถไฟ รถไฟออกตอนเย็นและถึงตอนเช้า อากาศที่นั่นเย็นกว่ากรุงเทพ เราขึ้นไปดูวัดบนภูเขา แล้วกินข้าวซอยที่ตลาด ทุกคนบอกว่าอยากกลับไปอีก",
-      "Last month we went to Chiang Mai by train. The train left in the evening and arrived in the morning. The weather there was cooler than in Bangkok. We went up to see a temple on the mountain, then ate khao soi at the market. Everyone said they wanted to go back.",
-      [["How did they travel?", ["By train", "By plane", "By bus"]], ["Where was the temple?", ["On a mountain", "By the sea", "In the market"]]],
+      "Last month we took the train to Chiang Mai. The train left in the evening and got there in the morning. It was cooler there than in Bangkok. We went up the mountain to see a temple, and then we had khao soi at the market. Everyone said they wanted to go back.",
+      [["How did they get there?", ["By train", "By plane", "By bus"]], ["Where was the temple?", ["On a mountain", "By the sea", "In the market"]]],
       [["พวกเขาเดินทางอย่างไร", ["โดยรถไฟ", "โดยเครื่องบิน", "โดยรถบัส"]], ["วัดอยู่ที่ไหน", ["บนภูเขา", "ริมทะเล", "ในตลาด"]]]),
     S("st-city", 4, "Reading: city and countryside", "บทอ่าน: เมืองกับชนบท",
       "หลายคนย้ายเข้ามาอยู่ในเมืองเพราะมีงานให้เลือกมากกว่า อย่างไรก็ตาม ชีวิตในเมืองมีค่าใช้จ่ายสูงและการจราจรติดขัด บางคนจึงตัดสินใจกลับไปอยู่ต่างจังหวัด ซึ่งอากาศดีกว่าและได้อยู่ใกล้ครอบครัว ปัจจุบันอินเทอร์เน็ตช่วยให้หลายคนทำงานจากบ้านได้",
-      "Many people move to the city because there is more choice of work. However, city life is expensive and the traffic is heavy. Some therefore decide to move back to the provinces, where the air is better and they can be near their families. Today the internet lets many people work from home.",
-      [["Why do people move to the city?", ["More choice of work", "Better air", "Cheaper living"]], ["What helps people work from home?", ["The internet", "The traffic", "Their families"]]],
+      "A lot of people move to the city because there are more jobs. But city life is expensive, and the traffic is terrible. That's why some people decide to move back to their hometowns, where the air is better and they can be close to their families. These days, the internet lets many people work from home.",
+      [["Why do people move to the city?", ["There are more jobs", "The air is better", "It's cheaper"]], ["What helps people work from home?", ["The internet", "The traffic", "Their families"]]],
       [["ทำไมคนย้ายเข้าเมือง", ["มีงานให้เลือกมากกว่า", "อากาศดีกว่า", "ค่าครองชีพถูกกว่า"]], ["อะไรช่วยให้ทำงานจากบ้านได้", ["อินเทอร์เน็ต", "การจราจร", "ครอบครัว"]]]),
     S("st-language", 4, "Reading: learning a language", "บทอ่าน: การเรียนภาษา",
       "การเรียนภาษาใหม่ไม่ได้อาศัยความจำเพียงอย่างเดียว ผู้เรียนควรฟังและพูดอย่างสม่ำเสมอ แม้ว่าจะผิดบ้างก็ตาม การฝึกวันละสิบห้านาทีมักได้ผลดีกว่าการเรียนหลายชั่วโมงเพียงสัปดาห์ละครั้ง สิ่งสำคัญที่สุดคือความอดทน",
-      "Learning a new language does not rely on memory alone. Learners should listen and speak regularly, even if they make some mistakes. Practicing fifteen minutes a day often works better than studying for several hours once a week. The most important thing is patience.",
-      [["What often works better?", ["Fifteen minutes a day", "Several hours once a week", "Reading only"]], ["What matters most?", ["Patience", "A good memory", "Never making mistakes"]]],
+      "Learning a new language isn't just about having a good memory. You should listen and speak often, even if you make mistakes. Practicing for fifteen minutes a day usually works better than studying for hours once a week. The most important thing is to be patient.",
+      [["What often works better?", ["Fifteen minutes a day", "Several hours once a week", "Reading only"]], ["What matters most?", ["Being patient", "A good memory", "Never making mistakes"]]],
       [["อะไรมักได้ผลดีกว่า", ["ฝึกวันละสิบห้านาที", "เรียนหลายชั่วโมงสัปดาห์ละครั้ง", "อ่านอย่างเดียว"]], ["อะไรสำคัญที่สุด", ["ความอดทน", "ความจำดี", "ไม่ทำผิดเลย"]]]),
   ];
 })(typeof window !== "undefined" ? window : globalThis);

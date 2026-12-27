@@ -41,7 +41,7 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
 - **Spoken missions** with the AI tutor (`js/data/missions.js`): ten situations with three things to get done out loud.
 - **A check-up** (`js/checkup.js`) at the start, after 30 and after 90 days: words known, listening, writing from memory.
 - **A speed round**: one minute with words already known.
-- **A voice on every device**: 5,478 Thai clips (`audio/th/`) and 5,537 American English ones (`audio/en/`), with four
+- **A voice on every device**: 5,477 Thai clips (`audio/th/`) and 5,572 American English ones (`audio/en/`), with four
   voices each for ear training.
 - **The melody line** (`js/tones.js`). Every Thai word is drawn as its tune, one shape and color for each tone.
 - **Word stress** for the English course: every longer word shows which syllable is strong, and the ear training asks.
@@ -242,6 +242,12 @@ The practice exams are `js/data/exam-a1.js` to `exam-b2.js`, both languages side
 lines. That file reads and marks them, `js/exam.js` shows them, and `tests/examtest.js` checks that each keeps the parts of the real
 exam and that every question can be answered. The practice for them is `js/data/train-a1.js` to `train-b2.js`, in the same format;
 `tests/covertest.js` checks that lessons and practice cover each exam. A paper being taken stays in the browser; only the best points for each skill are synced.
+
+**Write what people say, not what the words add up to.** Each sentence must be one a person would really say in that situation, in both
+languages, and the translation is what they would say there, not a word-for-word copy. In English: "I'm", not "I am"; "my mom", not "Mother";
+"What does your brother do?", never "sibling". Thai's น้อง does not say brother or sister, so the English picks one. Full forms stay in the
+lesson about *am, is, are*, and in formal letters and essays, where they belong. `tests/ustest.js` fails when a stiff form
+is spoken anywhere in the course.
 
 ## Letters, sheets and drills
 

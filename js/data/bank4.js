@@ -44,27 +44,27 @@
 เม็ด;mét;classifier: pills, seeds, chilies;
 ช่าง;châang;repairman / technician;รี-แพร์-แมน;🔧
 ของ|เล่น;khǎawng-lên;toy;ทอย;🧸`, `
-คุณ ไป ทำงาน อย่างไร;How do you go to work?
+คุณ ไป ทำงาน อย่างไร;How do you get to work?
 จริง หรือ;Really?
-ผม พูด ได้ แค่ นิดหน่อย;I can only speak a little
+ผม พูด ได้ แค่ นิดหน่อย;I only speak a little
 เชิญ นั่ง ครับ;Please have a seat
 คุณ พูด ไทย เก่ง มาก;You speak Thai very well
-นม หมด แล้ว;The milk is all gone
-เขา ชอบ คุย กับ เพื่อน;He likes to chat with friends
+นม หมด แล้ว;We're out of milk
+เขา ชอบ คุย กับ เพื่อน;He likes talking with his friends
 เมื่อ เช้า ฝน ตก;It rained this morning
-ช่วย ยก โต๊ะ หน่อย;Please help lift the table`, `
+ช่วย ยก โต๊ะ หน่อย;Can you help me lift this table?`, `
 f;คุณ พูด ไทย เก่ง มาก ค่ะ;You speak Thai very well
-m;ขอบคุณ ครับ พูด ได้ แค่ นิดหน่อย;Thank you. I can only speak a little
+m;ขอบคุณ ครับ พูด ได้ แค่ นิดหน่อย;Thank you. I only speak a little
 f;เรียน อย่างไร คะ;How do you study?
 m;ผม คุย กับ เพื่อน ทุก วัน ครับ;I talk with friends every day
 f;ดี มาก ค่ะ;Very good
 m;แล้ว คุณ ล่ะ ครับ เรียน ภาษา อะไร;And you? What language are you studying?`, `
 m;เชิญ นั่ง ครับ ดื่ม กาแฟ ไหม;Please sit down. Would you like some coffee?
 f;ดื่ม ค่ะ ใส่ นม ด้วย;Yes, please, with milk
-m;ขอโทษ ครับ นม หมด แล้ว;Sorry, the milk is all gone
-f;ไม่เป็นไร ค่ะ;Never mind
+m;ขอโทษ ครับ นม หมด แล้ว;Sorry, we're out of milk
+f;ไม่เป็นไร ค่ะ;It's okay
 m;ชา ล่ะ ครับ;How about tea?
-f;ได้ ค่ะ ขอบคุณ;That is fine, thank you`);
+f;ได้ ค่ะ ขอบคุณ;That's fine, thank you`);
 
   theme("relatives", ["Relatives", "ญาติพี่น้อง"], "👵", ["I can talk about my husband or wife, brothers, sisters, grandparents, uncles and aunts.", "ฉันพูดถึงญาติพี่น้องของฉันเป็นภาษาอังกฤษได้"], `
 พี่|ชาย;phîi-chaai;older brother;โอล-เดอร์ บรา-เธอร์;👦
@@ -75,37 +75,37 @@ f;ได้ ค่ะ ขอบคุณ;That is fine, thank you`);
 ภรร|ยา;phan-rá-yaa;wife;ไวฟ์;👰;พัน|ระ|ยา
 ลูก|ชาย;lûuk-chaai;son;ซัน;👦
 ลูก|สาว;lûuk-sǎao;daughter;ดอ-เทอร์;👧
-ปู่;bpùu;grandfather (father's father);แกรนด์-ฟา-เธอร์;👴
-ย่า;yâa;grandmother (father's mother);แกรนด์-มา-เธอร์;👵
-ยาย;yaai;grandmother (mother's mother);แกรนด์-มา-เธอร์;👵
+ปู่;bpùu;grandpa (dad's dad);แกรนด์-ปา;👴
+ย่า;yâa;grandma (dad's mom);แกรนด์-มา;👵
+ยาย;yaai;grandma (mom's mom);แกรนด์-มา;👵
 ลุง;lung;uncle (parent's older brother);อัง-เคิล;👨‍🦳
 ป้า;bpâa;aunt (parent's older sister);แอนท์;👩‍🦳
-น้า;náa;aunt or uncle (mother's younger sibling);แอนท์ ออร์ อัง-เคิล;🧑
-อา;aa;aunt or uncle (father's younger sibling);แอนท์ ออร์ อัง-เคิล;🧑
+น้า;náa;aunt or uncle (mom's younger brother or sister);แอนท์ ออร์ อัง-เคิล;🧑
+อา;aa;aunt or uncle (dad's younger brother or sister);แอนท์ ออร์ อัง-เคิล;🧑
 หลาน;lǎan;grandchild / niece / nephew;แกรนด์-ไชลด์;🧒
 ผู้|ชาย;phûu-chaai;man;แมน;👨
 ผู้|หญิง;phûu-yǐng;woman;วู-เมิน;👩`, `
 นี่ สามี ของ ฉัน;This is my husband
 ภรรยา ของ ผม เป็น ครู;My wife is a teacher
 พี่สาว ของ เขา สวย มาก;His older sister is very beautiful
-ยาย ทำ ขนม อร่อย;Grandma makes delicious snacks
+ยาย ทำ ขนม อร่อย;My grandma makes delicious snacks
 ลุง มี ลูก สอง คน;My uncle has two children
 น้องชาย ชอบ เล่น ฟุตบอล;My younger brother likes playing soccer
-ปู่ กับ ย่า อยู่ ที่ เชียงใหม่;Grandpa and Grandma live in Chiang Mai
-ลูกสาว ของ คุณ ชื่อ อะไร;What is your daughter's name?
-ผู้หญิง คน นี้ เป็น ใคร;Who is this woman?`, `
-f;ผู้ชาย คน นี้ เป็น ใคร คะ;Who is this man?
-m;ลุง ของ ผม ครับ;He is my uncle
+ปู่ กับ ย่า อยู่ ที่ เชียงใหม่;My grandpa and grandma live in Chiang Mai
+ลูกสาว ของ คุณ ชื่อ อะไร;What's your daughter's name?
+ผู้หญิง คน นี้ เป็น ใคร;Who's this woman?`, `
+f;ผู้ชาย คน นี้ เป็น ใคร คะ;Who's this man?
+m;ลุง ของ ผม ครับ;He's my uncle
 f;ลุง ทำงาน อะไร คะ;What does your uncle do?
-m;เป็น หมอ ครับ;He is a doctor
+m;เป็น หมอ ครับ;He's a doctor
 f;ลุง มี ลูก ไหม คะ;Does he have any children?
 m;มี ลูกชาย หนึ่ง คน ครับ;He has one son`, `
 m;วันนี้ คุณ จะ ไป ไหน ครับ;Where are you going today?
 f;ไป บ้าน ยาย ค่ะ;To my grandma's house
 m;ไป กับ ใคร ครับ;Who are you going with?
 f;ไป กับ น้องสาว ค่ะ;With my younger sister
-m;ยาย สบายดี ไหม ครับ;Is your grandma well?
-f;สบายดี ค่ะ ขอบคุณ;She is fine, thank you`);
+m;ยาย สบายดี ไหม ครับ;How's your grandma?
+f;สบายดี ค่ะ ขอบคุณ;She's fine, thank you`);
 
   theme("numbers2", ["Bigger numbers", "ตัวเลขที่มากขึ้น"], "💯", ["I can count past ten, say prices in the thousands, and say first, second and last.", "ฉันนับเลขมากกว่าสิบ บอกราคาหลักพัน และบอกลำดับได้"], `
 ศูนย์;sǔun;zero;ซี-โร;0️⃣
@@ -130,25 +130,25 @@ f;สบายดี ค่ะ ขอบคุณ;She is fine, thank you`);
 โหล;lǒo;dozen;ดัซ-เซิน;🥚`, `
 อัน นี้ ยี่สิบ บาท;This one is twenty baht
 รองเท้า คู่ นี้ ห้าสิบ บาท;This pair of shoes is fifty baht
-ผม เคย มา สอง ครั้ง;I have come here twice
+ผม เคย มา สอง ครั้ง;I've been here twice
 ทั้งหมด เท่าไหร่ คะ;How much is it in total?
-เจ็ด บวก สี่ เท่ากับ สิบเอ็ด;Seven plus four equals eleven
-สิบสอง ลบ สอง เท่ากับ สิบ;Twelve minus two equals ten
+เจ็ด บวก สี่ เท่ากับ สิบเอ็ด;Seven plus four is eleven
+สิบสอง ลบ สอง เท่ากับ สิบ;Twelve minus two is ten
 รถ คัน นี้ ราคา สาม แสน บาท;This car costs three hundred thousand baht
 ขอ ไข่ หนึ่ง โหล;A dozen eggs, please
 วันนี้ เป็น วัน สุดท้าย;Today is the last day`, `
 f;มะม่วง ทั้งหมด เท่าไหร่ คะ;How much are all the mangoes?
 m;สาม ร้อย ห้าสิบ บาท ครับ;Three hundred fifty baht
-f;ลด หน่อย ได้ ไหม คะ;Can you lower the price a little?
+f;ลด หน่อย ได้ ไหม คะ;Can you give me a discount?
 m;สาม ร้อย ครับ;Three hundred
-f;ได้ ค่ะ เอา ทั้งหมด;Okay. I will take them all
+f;ได้ ค่ะ เอา ทั้งหมด;Okay. I'll take them all
 m;ขอบคุณ ครับ;Thank you`, `
 m;คุณ มา เมือง ไทย กี่ ครั้ง แล้ว ครับ;How many times have you been to Thailand?
-f;ครั้ง นี้ เป็น ครั้ง ที่สอง ค่ะ;This is the second time
-m;ครั้ง แรก มา เมื่อไหร่ ครับ;When was the first time?
+f;ครั้ง นี้ เป็น ครั้ง ที่สอง ค่ะ;This is my second time
+m;ครั้ง แรก มา เมื่อไหร่ ครับ;When was your first time?
 f;สอง ปี ก่อน ค่ะ;Two years ago
 m;ชอบ ไหม ครับ;Do you like it?
-f;ชอบ มาก ค่ะ;I like it very much`);
+f;ชอบ มาก ค่ะ;I like it a lot`);
 
   theme("fruitveg", ["Fruit and vegetables", "ผักและผลไม้"], "🍉", ["I can name fruit and vegetables and buy them at a market.", "ฉันบอกชื่อผักและผลไม้และซื้อที่ตลาดได้"], `
 แตง|โม;dtaaeng-moo;watermelon;วอ-เดอร์-เมล-เลิน;🍉
@@ -171,17 +171,17 @@ f;ชอบ มาก ค่ะ;I like it very much`);
 ถั่ว;thùua;bean / nut;บีน;🥜
 ผัก|บุ้ง;phàk-bûng;morning glory (a vegetable);มอร์-นิง กลอ-รี;🥬
 สุก;sùk;ripe / cooked;ไรพ์;🍌`, `
-แตงโม นี้ หวาน มาก;This watermelon is very sweet
+แตงโม นี้ หวาน มาก;This watermelon is really sweet
 มะพร้าว ราคา เท่าไหร่;How much is the coconut?
 ฉัน ชอบ สับปะรด;I like pineapple
-มะม่วง ยัง ไม่ สุก;The mango is not ripe yet
-แม่ ซื้อ มะเขือเทศ ที่ ตลาด;Mother buys tomatoes at the market
-ผม ไม่ กิน เห็ด;I do not eat mushrooms
-ทุเรียน แพง แต่ อร่อย;Durian is expensive but delicious
-ใส่ มะนาว ด้วย;Put in some lime too
+มะม่วง ยัง ไม่ สุก;The mango isn't ripe yet
+แม่ ซื้อ มะเขือเทศ ที่ ตลาด;My mom buys tomatoes at the market
+ผม ไม่ กิน เห็ด;I don't eat mushrooms
+ทุเรียน แพง แต่ อร่อย;Durian is expensive, but it's delicious
+ใส่ มะนาว ด้วย;Add some lime too
 ผัก ที่ ร้าน นี้ สด มาก;The vegetables at this store are very fresh`, `
-f;วันนี้ มี อะไร สด คะ;What is fresh today?
-m;มี แตงโม กับ องุ่น ครับ;There are watermelons and grapes
+f;วันนี้ มี อะไร สด คะ;What's fresh today?
+m;มี แตงโม กับ องุ่น ครับ;We have watermelons and grapes
 f;แตงโม หวาน ไหม คะ;Is the watermelon sweet?
 m;หวาน มาก ครับ;Very sweet
 f;ขอ หนึ่ง ลูก ค่ะ;One, please
@@ -189,8 +189,8 @@ m;ห้าสิบ บาท ครับ;Fifty baht`, `
 m;คุณ เคย กิน ทุเรียน ไหม ครับ;Have you ever eaten durian?
 f;ยัง ไม่ เคย ค่ะ อร่อย ไหม คะ;Not yet. Is it good?
 m;ผม ชอบ มาก ครับ;I like it a lot
-f;แต่ ราคา แพง นะ คะ;But it is expensive
-m;วันนี้ ลด ราคา ครับ;The price is lower today
+f;แต่ ราคา แพง นะ คะ;But it's expensive
+m;วันนี้ ลด ราคา ครับ;They're on sale today
 f;เรา ไป ซื้อ กัน ค่ะ;Let's go buy some`);
 
   theme("kitchen", ["In the kitchen", "ในครัว"], "🍳", ["I can name what is in a kitchen and say how food is cooked.", "ฉันบอกชื่อของในครัวและวิธีทำอาหารได้"], `
@@ -214,27 +214,27 @@ f;เรา ไป ซื้อ กัน ค่ะ;Let's go buy some`);
 ผัด;phàt;stir-fry;สเตอร์ ฟราย;🥘
 หั่น;hàn;slice;สไลซ์;🔪
 ชิม;chim;taste (try food);เทสท์;👅`, `
-แม่ ทำอาหาร ใน ครัว;Mother is cooking in the kitchen
+แม่ ทำอาหาร ใน ครัว;My mom is cooking in the kitchen
 น้ำ อยู่ ใน ตู้เย็น;The water is in the refrigerator
-ใส่ เกลือ นิดหน่อย;Put in a little salt
-ขอ ส้อม กับ ช้อน หน่อย;A fork and a spoon, please
+ใส่ เกลือ นิดหน่อย;Add a little salt
+ขอ ส้อม กับ ช้อน หน่อย;Can I have a fork and a spoon, please?
 หั่น กระเทียม ก่อน;Slice the garlic first
 ต้ม ไข่ ห้า ใบ;Boil five eggs
 มีด อยู่ บน โต๊ะ;The knife is on the table
 ฉัน ชอบ ปลา ทอด;I like fried fish
 ไม่ ใส่ น้ำตาล นะ;No sugar, please`, `
 f;ทำ อะไร อยู่ คะ;What are you making?
-m;ผัด ผัก ครับ;I am stir-frying vegetables
+m;ผัด ผัก ครับ;I'm stir-frying vegetables
 f;ใส่ พริก ไหม คะ;Are you putting in chili?
 m;ใส่ นิดหน่อย ครับ;Just a little
 f;ชิม ได้ ไหม คะ;Can I taste it?
 m;ได้ ครับ อร่อย ไหม;Sure. Is it good?`, `
-m;กระทะ อยู่ ที่ไหน ครับ;Where is the pan?
-f;อยู่ บน เตา ค่ะ;It is on the stove
-m;มี น้ำปลา ไหม ครับ;Do we have fish sauce?
-f;ไม่ มี แล้ว ค่ะ;There is none left
-m;ผม ไป ซื้อ ที่ ร้าน ครับ;I will go buy some at the store
-f;ซื้อ น้ำตาล ด้วย นะ คะ;Buy some sugar too`);
+m;กระทะ อยู่ ที่ไหน ครับ;Where's the pan?
+f;อยู่ บน เตา ค่ะ;It's on the stove
+m;มี น้ำปลา ไหม ครับ;Do we have any fish sauce?
+f;ไม่ มี แล้ว ค่ะ;No, we're out
+m;ผม ไป ซื้อ ที่ ร้าน ครับ;I'll go buy some at the store
+f;ซื้อ น้ำตาล ด้วย นะ คะ;Get some sugar too`);
 
   theme("town", ["Places in town", "สถานที่ในเมือง"], "🏙️", ["I can ask where the bank, the station or the library is.", "ฉันถามทางไปธนาคาร สถานี หรือห้องสมุดได้"], `
 ธ|นา|คาร;thá-naa-khaan;bank;แบงค์;🏦
@@ -250,7 +250,7 @@ f;ซื้อ น้ำตาล ด้วย นะ คะ;Buy some sugar too`
 สะ|พาน;sà-phaan;bridge;บริดจ์;🌉
 ตึก;dtùek;building;บิล-ดิง;🏢
 พิพิธภัณฑ์;phí-phít-thá-phan;museum;มิว-ซี-เอิม;🏛️;พิ|พิด|ทะ|พัน
-มหาวิทยาลัย;má-hǎa-wít-thá-yaa-lai;university;ยู-นิ-เวอร์-ซิ-ที;🎓;มะ|หา|วิด|ทะ|ยา|ลัย
+มหาวิทยาลัย;má-hǎa-wít-thá-yaa-lai;college / university;คอล-ลิจ;🎓;มะ|หา|วิด|ทะ|ยา|ลัย
 ปั๊ม|น้ำ|มัน;bpám-nám-man;gas station;แก๊ส สเต-ชัน;⛽
 แผน|ที่;phǎaen-thîi;map;แมพ;🗺️
 ตรง|ข้าม;dtrong-khâam;across from;อะ-ครอส ฟรอม;↔️
@@ -258,25 +258,25 @@ f;ซื้อ น้ำตาล ด้วย นะ คะ;Buy some sugar too`
 มุม;mum;corner;คอร์-เนอร์;📐
 หมู่|บ้าน;mùu-bâan;village;วิล-เลจ;🏘️`, `
 ธนาคาร อยู่ ข้าง ไปรษณีย์;The bank is beside the post office
-สถานี อยู่ ไกล ไหม;Is the station far?
+สถานี อยู่ ไกล ไหม;Is the station far from here?
 ห้องสมุด ปิด ห้า โมง เย็น;The library closes at five in the evening
 ร้านกาแฟ อยู่ ตรงข้าม โรงเรียน;The coffee shop is across from the school
 ผม เดิน ใน สวนสาธารณะ ทุก เช้า;I walk in the park every morning
 พิพิธภัณฑ์ เปิด กี่ โมง;What time does the museum open?
 เรา อยู่ ใน หมู่บ้าน เล็ก;We live in a small village
 ตึก นี้ มี สิบสอง ชั้น;This building has twelve floors
-พี่ เรียน ที่ มหาวิทยาลัย;My older sibling studies at a university`, `
+พี่ เรียน ที่ มหาวิทยาลัย;My older brother goes to college`, `
 f;ขอโทษ ค่ะ ธนาคาร อยู่ ที่ไหน คะ;Excuse me, where is the bank?
-m;อยู่ ข้าง ห้าง ครับ;It is beside the mall
+m;อยู่ ข้าง ห้าง ครับ;It's next to the mall
 f;เดิน ไป ได้ ไหม คะ;Can I walk there?
-m;ได้ ครับ ไม่ ไกล;Yes, it is not far
+m;ได้ ครับ ไม่ ไกล;Yes, it's not far
 f;เลี้ยว ซ้าย ที่ มุม นี้ ไหม คะ;Do I turn left at this corner?
 m;ใช่ ครับ;Yes`, `
 m;พรุ่งนี้ ไป ไหน ดี ครับ;Where should we go tomorrow?
 f;ไป พิพิธภัณฑ์ ไหม คะ;How about the museum?
-m;ดี ครับ อยู่ ใกล้ สถานี ไหม;Good. Is it near the station?
-f;ใกล้ ค่ะ ฉัน มี แผนที่;Yes, it is. I have a map
-m;แล้ว ไป ร้านกาแฟ กัน นะ ครับ;Then let's go to a coffee shop
+m;ดี ครับ อยู่ ใกล้ สถานี ไหม;Sounds good. Is it near the station?
+f;ใกล้ ค่ะ ฉัน มี แผนที่;Yes, and I have a map
+m;แล้ว ไป ร้านกาแฟ กัน นะ ครับ;Then let's go to a coffee shop after that
 f;ได้ ค่ะ;Okay`);
 
   theme("routine", ["My day", "กิจวัตรประจำวัน"], "🪥", ["I can describe my day from waking up to going to bed.", "ฉันเล่ากิจวัตรตั้งแต่ตื่นนอนจนเข้านอนได้"], `
@@ -301,27 +301,27 @@ f;ได้ ค่ะ;Okay`);
 ส|บู่;sà-bùu;soap;โซพ;🧼
 ผ้า|เช็ด|ตัว;phâa-chét-dtuua;towel;ทาว-เวิล;🧖
 ยา|สี|ฟัน;yaa-sǐi-fan;toothpaste;ทูธ-เพสท์;🪥`, `
-ผม ตื่น หก โมง เช้า;I wake up at six in the morning
-ฉัน แปรงฟัน แล้ว ล้างหน้า;I brush my teeth and then wash my face
+ผม ตื่น หก โมง เช้า;I get up at six in the morning
+ฉัน แปรงฟัน แล้ว ล้างหน้า;I brush my teeth and wash my face
 เรา กิน อาหารเช้า ด้วย กัน;We eat breakfast together
 เขา ออก จาก บ้าน เจ็ด โมง;He leaves home at seven
-วันนี้ ฉัน มา สาย;I came late today
-รถไฟ มา ตรงเวลา;The train came on time
-พ่อ กลับ บ้าน สอง ทุ่ม;Father gets home at eight in the evening
-ฉัน นอน ตอน เที่ยงคืน;I go to sleep at midnight
+วันนี้ ฉัน มา สาย;I was late today
+รถไฟ มา ตรงเวลา;The train was on time
+พ่อ กลับ บ้าน สอง ทุ่ม;My dad gets home at eight in the evening
+ฉัน นอน ตอน เที่ยงคืน;I go to bed at midnight
 รอ สิบ นาที ได้ ไหม;Can you wait ten minutes?`, `
-f;คุณ ตื่น กี่ โมง คะ;What time do you wake up?
+f;คุณ ตื่น กี่ โมง คะ;What time do you get up?
 m;หก โมง เช้า ครับ;At six in the morning
-f;ตื่น แล้ว ทำ อะไร คะ;What do you do after you wake up?
+f;ตื่น แล้ว ทำ อะไร คะ;What do you do after you get up?
 m;อาบน้ำ แล้ว แต่งตัว ครับ;I take a shower and get dressed
 f;กิน อาหารเช้า ไหม คะ;Do you eat breakfast?
 m;กิน ทุกวัน ครับ;Yes, every day`, `
-m;ขอโทษ ครับ ผม มา สาย;Sorry I am late
-f;ไม่เป็นไร ค่ะ;Never mind
+m;ขอโทษ ครับ ผม มา สาย;Sorry I'm late
+f;ไม่เป็นไร ค่ะ;It's okay
 m;รอ นาน ไหม ครับ;Did you wait long?
 f;แค่ ห้า นาที ค่ะ;Only five minutes
 m;ไป กิน อาหารกลางวัน กัน ครับ;Let's go have lunch
-f;ไป ค่ะ หิว แล้ว;Let's go. I am hungry`);
+f;ไป ค่ะ หิว แล้ว;Let's go. I'm hungry`);
 
   theme("dates", ["Days and months", "วันและเดือน"], "📅", ["I can say the days, the months, and when my birthday is.", "ฉันบอกวัน เดือน และวันเกิดของฉันได้"], `
 วัน|จันทร์;wan-jan;Monday;มัน-เดย์;;วัน|จัน
@@ -353,21 +353,21 @@ f;ไป ค่ะ หิว แล้ว;Let's go. I am hungry`);
 วันเกิด ของ คุณ เดือน อะไร;What month is your birthday?
 ผม เกิด เดือน เมษายน;I was born in April
 ฉัน เรียน ภาษา ไทย ทุก วันพุธ;I study Thai every Wednesday
-เรา จะ ไป ทะเล วันเสาร์;We will go to the beach on Saturday
-เดือน ธันวาคม อากาศ เย็น;In December the weather is cool
+เรา จะ ไป ทะเล วันเสาร์;We're going to the beach on Saturday
+เดือน ธันวาคม อากาศ เย็น;The weather is cool in December
 หนึ่ง สัปดาห์ มี เจ็ด วัน;There are seven days in a week`, `
 f;วันเกิด ของ คุณ เมื่อไหร่ คะ;When is your birthday?
 m;วัน ที่ สิบ เดือน มีนาคม ครับ;March tenth
-f;วันอาทิตย์ นี้ ใช่ ไหม คะ;It is this Sunday, right?
+f;วันอาทิตย์ นี้ ใช่ ไหม คะ;It's this Sunday, right?
 m;ใช่ ครับ มา กิน ข้าว กัน นะ;Yes. Come eat with us
-f;ไป ค่ะ กี่ โมง คะ;I will. What time?
+f;ไป ค่ะ กี่ โมง คะ;I'd love to. What time?
 m;หก โมง เย็น ครับ;Six in the evening`, `
 m;วันศุกร์ คุณ ว่าง ไหม ครับ;Are you free on Friday?
 f;ไม่ ว่าง ค่ะ ต้อง ทำงาน;No, I have to work
 m;วันเสาร์ ล่ะ ครับ;How about Saturday?
-f;วันเสาร์ ว่าง ค่ะ;Saturday I am free
+f;วันเสาร์ ว่าง ค่ะ;I'm free on Saturday
 m;ไป ดู หนัง กัน ไหม ครับ;Do you want to go see a movie?
-f;ไป ค่ะ อยาก ดู มาก;Yes, I would love to`);
+f;ไป ค่ะ อยาก ดู มาก;Yes, I'd love to`);
 
   theme("countries", ["Countries and people", "ประเทศและผู้คน"], "🌏", ["I can say where I come from and which languages I speak.", "ฉันบอกได้ว่ามาจากประเทศไหนและพูดภาษาอะไร"], `
 อ|เม|ริ|กา;à-mee-rí-gaa;America;อะ-เม-ริ-กา;🇺🇸
@@ -385,25 +385,25 @@ f;ไป ค่ะ อยาก ดู มาก;Yes, I would love to`);
 ชาวต่างชาติ;chaao-dtàang-châat;foreigner;ฟอ-เรน-เนอร์;🧳;ชาว|ต่าง|ชาด
 โลก;lôok;world;เวิร์ลด์;🌍
 ธง;thong;flag;แฟลก;🚩`, `
-ผม มา จาก อเมริกา;I come from America
+ผม มา จาก อเมริกา;I'm from America
 คุณ มา จาก ประเทศ อะไร;What country are you from?
-เขา เป็น คนไทย;He is Thai
+เขา เป็น คนไทย;He's Thai
 ฉัน พูด ภาษา ญี่ปุ่น ได้;I can speak Japanese
 เรา อยู่ ที่ กรุงเทพ;We live in Bangkok
 อาหาร จีน อร่อย;Chinese food is delicious
 ลาว อยู่ ใกล้ ไทย;Laos is near Thailand
-ฉัน อยาก ไป เที่ยว เวียดนาม;I want to travel to Vietnam
+ฉัน อยาก ไป เที่ยว เวียดนาม;I want to go to Vietnam
 ธง ไทย มี สาม สี;The Thai flag has three colors`, `
 f;คุณ มา จาก ไหน คะ;Where are you from?
-m;มา จาก อเมริกา ครับ แล้ว คุณ ล่ะ;From America. And you?
-f;ฉัน เป็น คนไทย ค่ะ;I am Thai
+m;มา จาก อเมริกา ครับ แล้ว คุณ ล่ะ;I'm from America. And you?
+f;ฉัน เป็น คนไทย ค่ะ;I'm Thai
 m;อยู่ กรุงเทพ ไหม ครับ;Do you live in Bangkok?
 f;ใช่ ค่ะ คุณ พูด ไทย เก่ง มาก;Yes. You speak Thai very well
 m;ขอบคุณ ครับ พูด ได้ นิดหน่อย;Thank you. I only speak a little`, `
-m;คุณ เคย ไป เที่ยว ประเทศ อื่น ไหม ครับ;Have you ever traveled to another country?
-f;เคย ไป ญี่ปุ่น ค่ะ;I have been to Japan
+m;คุณ เคย ไป เที่ยว ประเทศ อื่น ไหม ครับ;Have you ever been to another country?
+f;เคย ไป ญี่ปุ่น ค่ะ;I've been to Japan
 m;ชอบ ไหม ครับ;Did you like it?
-f;ชอบ มาก ค่ะ อาหาร อร่อย;I liked it a lot. The food was delicious
+f;ชอบ มาก ค่ะ อาหาร อร่อย;Yes, a lot. The food was delicious
 m;ผม อยาก ไป เกาหลี ครับ;I want to go to Korea
 f;ไป ด้วย กัน นะ คะ;Let's go together`);
 })(typeof window !== "undefined" ? window : globalThis);

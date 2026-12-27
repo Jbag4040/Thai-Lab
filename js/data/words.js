@@ -20,7 +20,7 @@
 ส|วัส^|ดี;sà-wàt-dii;hello;เฮล-โล
 ขอบ|คุณ;khàawp-khun;thank you;แธงค์-คิว
 ขอ|โทษ;khǎaw-thôot;sorry;ซอ-รี่
-ไม่|เป็น|ไร;mâi-bpen-rai;never mind;เนฟ-เวอร์ ไมนด์
+ไม่|เป็น|ไร;mâi-bpen-rai;it's okay / you're welcome;อิทส์ โอ-เค
 ใช่;châi;yes;เยส
 ไม่;mâi;not / no;น็อท
 ครับ;khráp;polite word (male speaker);โพ-ไลท์ เวิร์ด
@@ -37,10 +37,10 @@
 คุณ;khun;you;ยู
 เขา;khǎo;he / she;ฮี / ชี
 เรา;rao;we;วี
-พ่อ;phâaw;father;ฟา-เธอร์
-แม่;mâae;mother;มา-เธอร์
-พี่;phîi;older sibling;โอล-เดอร์ บรา-เธอร์
-น้อง;náawng;younger sibling;ยัง-เกอร์ ซิส-เทอร์
+พ่อ;phâaw;dad / father;แดด
+แม่;mâae;mom / mother;มาม
+พี่;phîi;older brother or sister;โอล-เดอร์ บรา-เธอร์ ออร์ ซิส-เทอร์
+น้อง;náawng;younger brother or sister;ยัง-เกอร์ บรา-เธอร์ ออร์ ซิส-เทอร์
 ลูก;lûuk;child (son or daughter);ไชลด์
 เพื่อน;phûuean;friend;เฟรนด์
 ครู;khruu;teacher;ที-เชอร์

@@ -46,7 +46,7 @@ const history = (list) => (Array.isArray(list) ? list : []).slice(-12)
 export function buildPrompt(body) {
   const { target, base } = langs(body.course);
   const level = ["beginner", "intermediate", "advanced"].includes(body.level) ? body.level : "beginner";
-  const who = `You are a patient ${target} teacher for a ${level} learner whose own language is ${base}. Only help with learning ${target}; politely decline anything else. All English must be American: American spelling, words and phrasing.`;
+  const who = `You are a patient ${target} teacher for a ${level} learner whose own language is ${base}. Only help with learning ${target}; politely decline anything else. All English must be American: American spelling, words and phrasing. Speak the way people really talk every day: in English use contractions, "mom" and "dad", and "brother" or "sister", never "sibling"; in Thai use everyday spoken words. Never translate word for word.`;
   const json = "Reply with one JSON object and nothing else.";
   const romRule = target === "Thai" ? '"rom" is its romanization with tone marks' : '"rom" is an empty string';
   if (body.mode === "chat") {

@@ -12,17 +12,17 @@
 * take a taxi to Nan's house ;; นั่งแท็กซี่ไปบ้านแนน
 - wait for Nan at the station ;; รอแนนที่สถานี
 - pay for Nan's taxi ;; จ่ายค่าแท็กซี่ให้แนน
-~ LIBRARY. This Friday we close at 5 p.m. because of a staff meeting. On Saturday we are open as usual, 9 a.m. to 8 p.m. ;; ห้องสมุด วันศุกร์นี้ปิดห้าโมงเย็น เพราะพนักงานมีประชุม วันเสาร์เปิดตามปกติ เก้าโมงเช้าถึงสองทุ่ม
-? What is different this week? ;; สัปดาห์นี้มีอะไรไม่เหมือนเดิม
+~ LIBRARY. This Friday we close at 5 p.m. because of a staff meeting. On Saturday we're open as usual, 9 a.m. to 8 p.m. ;; ห้องสมุด วันศุกร์นี้ปิดห้าโมงเย็น เพราะพนักงานมีประชุม วันเสาร์เปิดตามปกติ เก้าโมงเช้าถึงสองทุ่ม
+? What's different this week? ;; สัปดาห์นี้มีอะไรไม่เหมือนเดิม
 * The library closes early on Friday. ;; วันศุกร์ห้องสมุดปิดเร็ว
 - The library is closed all day on Friday. ;; วันศุกร์ห้องสมุดปิดทั้งวัน
 - The library opens late on Saturday. ;; วันเสาร์ห้องสมุดเปิดสาย
 ~ FOR SALE: child's bicycle, blue, almost new. My son is too big for it now. Call Ton after 6 p.m. ;; ขายจักรยานเด็ก สีฟ้า เกือบใหม่ ลูกชายตัวโตเกินไปแล้ว โทรหาต้นหลังหกโมงเย็น
 ? Why is Ton selling the bicycle? ;; ทำไมต้นขายจักรยาน
 * His son needs a bigger one. ;; ลูกชายตัวใหญ่กว่าจักรยานแล้ว
-- It is old and broken. ;; จักรยานเก่าและเสีย
-- His son does not like the color. ;; ลูกชายไม่ชอบสี
-~ Take one tablet after breakfast and one after dinner. Do not drive after taking this medicine. ;; กินครั้งละหนึ่งเม็ด หลังอาหารเช้าและหลังอาหารเย็น กินยาแล้วอย่าขับรถ
+- It's old and broken. ;; จักรยานเก่าและเสีย
+- His son doesn't like the color. ;; ลูกชายไม่ชอบสี
+~ Take one tablet after breakfast and one after dinner. Don't drive after taking this medicine. ;; กินครั้งละหนึ่งเม็ด หลังอาหารเช้าและหลังอาหารเย็น กินยาแล้วอย่าขับรถ
 ? You should take this medicine ;; ยานี้ต้องกิน
 * twice a day, after eating. ;; วันละสองครั้ง หลังอาหาร
 - twice a day, before eating. ;; วันละสองครั้ง ก่อนอาหาร
@@ -32,16 +32,16 @@
 * use the elevator ;; ใช้ลิฟต์
 - use the stairs ;; ใช้บันได
 - go into the kitchen ;; เข้าครัว
-~ Mom, I've gone to Ann's house to do my homework. There is soup in the fridge. I'll be back at nine. Mai ;; แม่คะ หนูไปทำการบ้านที่บ้านแอน มีแกงในตู้เย็น หนูจะกลับสามทุ่มค่ะ ใหม่
+~ Mom, I've gone to Ann's house to do my homework. There's soup in the fridge. I'll be back at nine. Mai ;; แม่คะ หนูไปทำการบ้านที่บ้านแอน มีแกงในตู้เย็น หนูจะกลับสามทุ่มค่ะ ใหม่
 ? Mai wants to tell her mother ;; ใหม่อยากบอกแม่ว่า
 * where she is and when she will be home. ;; เธออยู่ที่ไหนและจะกลับเมื่อไหร่
 - that Ann is coming for dinner. ;; แอนจะมากินข้าวเย็น
 - to make some soup. ;; ให้แม่ทำแกง
 
 = r match ;; Three people write about learning to cook. For each question, choose A, B or C. ;; คนสามคนเขียนเรื่องการเรียนทำอาหาร เลือก A, B หรือ C ในแต่ละข้อ
-: Pim. When I was a child, I helped my grandmother in the kitchen every day. She never used a book. She just tasted the food and knew. Now she is old, so I cook for her. My curry is good, but hers was better. One day I want to write down all her recipes for my daughter. ;; พิม ตอนเด็กฉันช่วยยายทำอาหารทุกวัน ยายไม่เคยใช้หนังสือ ยายชิมแล้วก็รู้ ตอนนี้ยายแก่แล้ว ฉันจึงทำอาหารให้ยาย แกงของฉันอร่อย แต่แกงของยายอร่อยกว่า วันหนึ่งฉันอยากเขียนวิธีทำอาหารของยายไว้ให้ลูกสาว
+: Pim. When I was a child, I helped my grandmother in the kitchen every day. She never used a book. She just tasted the food and knew. Now she's old, so I cook for her. My curry is good, but hers was better. One day I want to write down all her recipes for my daughter. ;; พิม ตอนเด็กฉันช่วยยายทำอาหารทุกวัน ยายไม่เคยใช้หนังสือ ยายชิมแล้วก็รู้ ตอนนี้ยายแก่แล้ว ฉันจึงทำอาหารให้ยาย แกงของฉันอร่อย แต่แกงของยายอร่อยกว่า วันหนึ่งฉันอยากเขียนวิธีทำอาหารของยายไว้ให้ลูกสาว
 : Max. I couldn't cook at all before I moved to another city. Restaurants were expensive, so I started to watch videos on my phone. The first week I burned the rice three times! Now my friends come to eat at my place every Saturday, and they bring dessert. ;; แม็กซ์ ก่อนย้ายไปอยู่เมืองอื่น ผมทำอาหารไม่เป็นเลย ร้านอาหารแพง ผมจึงเริ่มดูวิดีโอในโทรศัพท์ สัปดาห์แรกผมทำข้าวไหม้สามครั้ง ตอนนี้เพื่อนมากินข้าวที่ห้องผมทุกวันเสาร์ และเพื่อนเอาขนมมาด้วย
-: Joe. My wife gave me a cooking class for my birthday. I was the only man there, and I was very shy at first. But the teacher was funny, and I learned to make six dishes in one day. I like to cook on my own now, with music on. My wife says it is the best present she ever bought. ;; โจ ภรรยาให้ของขวัญวันเกิดผมเป็นชั้นเรียนทำอาหาร ผมเป็นผู้ชายคนเดียวในห้อง ตอนแรกผมอายมาก แต่ครูตลก และผมเรียนทำอาหารหกอย่างในวันเดียว ตอนนี้ผมชอบทำอาหารคนเดียวและเปิดเพลงฟัง ภรรยาบอกว่าเป็นของขวัญที่ดีที่สุดที่เธอเคยซื้อ
+: Joe. My wife gave me a cooking class for my birthday. I was the only man there, and I was very shy at first. But the teacher was funny, and I learned to make six dishes in one day. I like to cook on my own now, with music on. My wife says it's the best present she ever bought. ;; โจ ภรรยาให้ของขวัญวันเกิดผมเป็นชั้นเรียนทำอาหาร ผมเป็นผู้ชายคนเดียวในห้อง ตอนแรกผมอายมาก แต่ครูตลก และผมเรียนทำอาหารหกอย่างในวันเดียว ตอนนี้ผมชอบทำอาหารคนเดียวและเปิดเพลงฟัง ภรรยาบอกว่าเป็นของขวัญที่ดีที่สุดที่เธอเคยซื้อ
 ? Who learned from someone in the family? ;; ใครเรียนจากคนในครอบครัว
 * A
 ? Who had problems at the beginning with rice? ;; ใครมีปัญหากับการทำข้าวตอนเริ่มต้น
@@ -163,7 +163,7 @@ m Hi Lin, are you free on Saturday? Would you like to go to the night market wit
 = w write 35 ;; Look at the three pictures. Write the story they show, in 35 words or more. ;; ดูภาพสามภาพ เขียนเรื่องจากภาพ 35 คำขึ้นไป
 p A fruit stall | Monsoon rain in the city | A family dinner
 ? Write the story. ;; เขียนเรื่อง
-m One afternoon Nok went to the market to buy fruit for her family. When she was walking home, it suddenly started to rain very hard. She did not have an umbrella, so she ran home. Her clothes were wet, but the mangoes were fine. That evening the whole family ate dinner together and laughed about it. ;; บ่ายวันหนึ่งนกไปตลาดเพื่อซื้อผลไม้ให้ครอบครัว ตอนเดินกลับบ้าน ฝนก็ตกหนักมาก นกไม่มีร่ม เธอจึงวิ่งกลับบ้าน เสื้อผ้าของเธอเปียก แต่มะม่วงไม่เป็นไร เย็นนั้นทุกคนในครอบครัวกินข้าวด้วยกันและหัวเราะเรื่องนี้
+m One afternoon Nok went to the market to buy fruit for her family. When she was walking home, it suddenly started to rain very hard. She didn't have an umbrella, so she ran home. Her clothes were wet, but the mangoes were fine. That evening the whole family ate dinner together and laughed about it. ;; บ่ายวันหนึ่งนกไปตลาดเพื่อซื้อผลไม้ให้ครอบครัว ตอนเดินกลับบ้าน ฝนก็ตกหนักมาก นกไม่มีร่ม เธอจึงวิ่งกลับบ้าน เสื้อผ้าของเธอเปียก แต่มะม่วงไม่เป็นไร เย็นนั้นทุกคนในครอบครัวกินข้าวด้วยกันและหัวเราะเรื่องนี้
 
 @ L 30
 = l mc ;; You will hear five short conversations. Choose the right picture. ;; คุณจะได้ยินบทสนทนาสั้น ๆ ห้าบท เลือกภาพที่ถูกต้อง
@@ -204,11 +204,11 @@ m One afternoon Nok went to the market to buy fruit for her family. When she was
 
 = l gap ;; You will hear a woman talking about a boat trip. Write one word or a number in each gap. ;; คุณจะได้ยินผู้หญิงพูดเรื่องทัวร์เรือ เติมคำเดียวหรือตัวเลขในแต่ละช่อง
 # Boat trip ;; ทัวร์เรือ
->> f2: Good morning, everyone. My name is Som, and I would like to tell you about tomorrow's boat trip. ;; สวัสดีตอนเช้าค่ะทุกคน ฉันชื่อส้ม ขอบอกเรื่องทัวร์เรือพรุ่งนี้นะคะ
+>> f2: Good morning, everyone. My name is Som, and I'd like to tell you about tomorrow's boat trip. ;; สวัสดีตอนเช้าค่ะทุกคน ฉันชื่อส้ม ขอบอกเรื่องทัวร์เรือพรุ่งนี้นะคะ
 >> f2: Please meet in front of the hotel at seven fifteen. The bus leaves at seven thirty, so don't be late. ;; เจอกันหน้าโรงแรมตอนเจ็ดโมงสิบห้านาที รถจะออกเจ็ดโมงครึ่ง อย่ามาสายนะคะ
->> f2: We will visit three islands. On the first one you can go swimming, and on the second one we will have lunch. ;; เราจะไปสามเกาะ เกาะแรกว่ายน้ำได้ เกาะที่สองเราจะกินข้าวเที่ยง
+>> f2: We'll visit three islands. On the first one you can go swimming, and on the second one we'll have lunch. ;; เราจะไปสามเกาะ เกาะแรกว่ายน้ำได้ เกาะที่สองเราจะกินข้าวเที่ยง
 >> f2: Lunch is seafood, but if you don't eat fish, please tell me today. We can make you some vegetables. ;; ข้าวเที่ยงเป็นอาหารทะเล แต่ถ้าใครไม่กินปลา บอกฉันวันนี้นะคะ เราจะทำผักให้
->> f2: It will be very sunny, so bring a hat. You don't need to bring a towel. We have towels on the boat. ;; พรุ่งนี้แดดแรงมาก เอาหมวกมาด้วยนะคะ ไม่ต้องเอาผ้าเช็ดตัวมา เพราะบนเรือมีแล้ว
+>> f2: It'll be very sunny, so bring a hat. You don't need to bring a towel. We have towels on the boat. ;; พรุ่งนี้แดดแรงมาก เอาหมวกมาด้วยนะคะ ไม่ต้องเอาผ้าเช็ดตัวมา เพราะบนเรือมีแล้ว
 >> f2: The trip costs nine hundred for adults and four hundred fifty for children. You can pay me now. Thank you! ;; ผู้ใหญ่คนละเก้าร้อยบาท เด็กคนละสี่ร้อยห้าสิบบาท จ่ายตอนนี้ได้เลยค่ะ ขอบคุณค่ะ
 ? The bus leaves at: ___ ;; รถออกเวลา: ___
 + 7:30 / 7.30 / 730 / seven thirty / half past seven ;; 7:30 / 7.30 / 730 / เจ็ดโมงครึ่ง / เจ็ดโมงสามสิบนาที
@@ -238,24 +238,24 @@ m One afternoon Nok went to the market to buy fruit for her family. When she was
 - on a boat ;; เรือ
 ? Why did Bee leave her old job? ;; ทำไมบีออกจากงานเก่า
 * She wanted to meet people. ;; อยากคุยกับคน
-- She did not earn enough. ;; เงินเดือนน้อย
+- She didn't earn enough. ;; เงินเดือนน้อย
 - It was too far away. ;; อยู่ไกลเกินไป
 ? What does Bee like most? ;; บีชอบทำอะไรมากที่สุด
 * planning trips for guests ;; วางแผนเที่ยวให้แขก
 - working with computers ;; ทำงานกับคอมพิวเตอร์
 - eating at the hotel ;; กินข้าวที่โรงแรม
-? What is the problem with the new job? ;; งานใหม่มีปัญหาอะไร
+? What's the problem with the new job? ;; งานใหม่มีปัญหาอะไร
 * It starts very early. ;; เริ่มงานเช้ามาก
 - It finishes late at night. ;; เลิกงานดึก
-- The guests are not friendly. ;; แขกไม่ใจดี
+- The guests aren't friendly. ;; แขกไม่ใจดี
 ? When will Ann and Bee meet? ;; แอนกับบีจะเจอกันวันไหน
 * on Sunday ;; วันอาทิตย์
 - on Saturday ;; วันเสาร์
 - on Friday ;; วันศุกร์
 
 = l mc ;; You will hear five short recordings. Choose the right answer. ;; คุณจะได้ยินเสียงสั้น ๆ ห้าเรื่อง เลือกคำตอบที่ถูกต้อง
-> m: Attention, please. The ten o'clock train to the north will leave from platform four, not platform two. We are sorry for the change. ;; โปรดทราบ รถไฟสิบโมงไปภาคเหนือจะออกจากชานชาลาที่สี่ ไม่ใช่ชานชาลาที่สอง ขอโทษด้วยครับ
-? What is different? ;; มีอะไรเปลี่ยนไป
+> m: Attention, please. The ten o'clock train to the north will leave from platform four, not platform two. We're sorry for the change. ;; โปรดทราบ รถไฟสิบโมงไปภาคเหนือจะออกจากชานชาลาที่สี่ ไม่ใช่ชานชาลาที่สอง ขอโทษด้วยครับ
+? What's different? ;; มีอะไรเปลี่ยนไป
 * the platform ;; ชานชาลา
 - the time ;; เวลา
 - the city ;; เมืองที่ไป
@@ -270,7 +270,7 @@ m One afternoon Nok went to the market to buy fruit for her family. When she was
 * give the dog its food ;; ให้ข้าวหมา
 - make dinner ;; ทำอาหารเย็น
 - buy some food ;; ไปซื้ออาหาร
-> m2: Excuse me, I bought this shirt here yesterday, but there is a hole in it. ;; ขอโทษครับ เมื่อวานผมซื้อเสื้อตัวนี้ที่นี่ แต่เสื้อขาดครับ
+> m2: Excuse me, I bought this shirt here yesterday, but there's a hole in it. ;; ขอโทษครับ เมื่อวานผมซื้อเสื้อตัวนี้ที่นี่ แต่เสื้อขาดครับ
 > f: I'm so sorry. Would you like a new one, or your money back? ;; ขอโทษด้วยค่ะ จะเปลี่ยนตัวใหม่หรือเอาเงินคืนคะ
 > m2: A new one, please. ;; เปลี่ยนตัวใหม่ครับ
 ? What does the man want? ;; ผู้ชายต้องการอะไร
@@ -279,12 +279,12 @@ m One afternoon Nok went to the market to buy fruit for her family. When she was
 - a bigger size ;; เสื้อตัวใหญ่กว่า
 > f: Are you ready for the exam tomorrow? ;; พร้อมสอบพรุ่งนี้หรือยังคะ
 > m: I studied every day this week. I'm just worried that I won't sleep tonight. ;; สัปดาห์นี้ผมอ่านหนังสือทุกวันครับ กลัวแต่ว่าคืนนี้จะนอนไม่หลับ
-? What is the man worried about? ;; ผู้ชายกังวลเรื่องอะไร
+? What's the man worried about? ;; ผู้ชายกังวลเรื่องอะไร
 * not sleeping ;; นอนไม่หลับ
 - not studying enough ;; อ่านหนังสือไม่พอ
 - getting up late ;; ตื่นสาย
 
-= l match ;; You will hear two friends planning a party. What will each person bring? There are three things you do not need. ;; คุณจะได้ยินเพื่อนสองคนวางแผนงานเลี้ยง แต่ละคนจะเอาอะไรมา มีสามอย่างที่ไม่ต้องใช้
+= l match ;; You will hear two friends planning a party. What will each person bring? There are three things you don't need. ;; คุณจะได้ยินเพื่อนสองคนวางแผนงานเลี้ยง แต่ละคนจะเอาอะไรมา มีสามอย่างที่ไม่ต้องใช้
 : cake ;; เค้ก
 : chairs ;; เก้าอี้
 : drinks ;; เครื่องดื่ม
@@ -293,10 +293,10 @@ m One afternoon Nok went to the market to buy fruit for her family. When she was
 : ice ;; น้ำแข็ง
 : a guitar ;; กีตาร์
 : a camera ;; กล้อง
->> m: So the party is on Friday. Who is bringing what? ;; งานเลี้ยงวันศุกร์นี้ ใครจะเอาอะไรมาบ้างครับ
+>> m: So the party is on Friday. Who's bringing what? ;; งานเลี้ยงวันศุกร์นี้ ใครจะเอาอะไรมาบ้างครับ
 >> f: Let's see. Lin wanted to make a cake, but she's too busy. She'll bring fruit from her garden. ;; เดี๋ยวนะคะ ลินอยากทำเค้ก แต่เขายุ่งมาก เขาจะเอาผลไม้จากสวนมาค่ะ
 >> m: Good. And Tom? Is he playing the guitar again? ;; ดีครับ แล้วทอมล่ะ จะเล่นกีตาร์อีกไหม
->> f: No, his guitar is broken. But he has a car, so he will bring the chairs. ;; ไม่ค่ะ กีตาร์เสีย แต่เขามีรถ เขาจะเอาเก้าอี้มาค่ะ
+>> f: No, his guitar is broken. But he has a car, so he'll bring the chairs. ;; ไม่ค่ะ กีตาร์เสีย แต่เขามีรถ เขาจะเอาเก้าอี้มาค่ะ
 >> m: What about your sister May? ;; แล้วเมย์น้องสาวคุณล่ะครับ
 >> f: May works in a bakery now. She'll bring the cake. ;; เมย์ทำงานที่ร้านขนมปัง เขาจะเอาเค้กมาค่ะ
 >> m: Great. Paul asked me what we need. I told him flowers. ;; ดีเลยครับ พอลถามผมว่าต้องการอะไร ผมบอกเขาว่าดอกไม้
@@ -324,7 +324,7 @@ m I work in an office. I usually start at eight and finish at five. ;; ทำง
 > m: What did you do last weekend? ;; วันหยุดที่แล้วคุณทำอะไรครับ
 m I visited my parents. We cooked together, and on Sunday we went to the temple. ;; ฉันไปหาพ่อแม่ค่ะ เราทำอาหารด้วยกัน แล้ววันอาทิตย์เราไปวัด
 > m: Tell me something about your best friend. ;; เล่าเรื่องเพื่อนสนิทของคุณให้ฟังหน่อยครับ
-m My best friend is Ann. She is tall and very funny. We have known each other since school, and we like to travel together. ;; เพื่อนสนิทของฉันชื่อแอนค่ะ เขาตัวสูงและตลกมาก เรารู้จักกันตั้งแต่อยู่โรงเรียน และเราชอบไปเที่ยวด้วยกันค่ะ
+m My best friend is Ann. She's tall and very funny. We've known each other since school, and we like to travel together. ;; เพื่อนสนิทของฉันชื่อแอนค่ะ เขาตัวสูงและตลกมาก เรารู้จักกันตั้งแต่อยู่โรงเรียน และเราชอบไปเที่ยวด้วยกันค่ะ
 = s say ;; Look at the pictures of things to do on vacation. Talk with the examiner, who plays your partner. ;; ดูภาพกิจกรรมในวันหยุด คุยกับผู้สอบซึ่งเล่นเป็นคู่ของคุณ
 t 10 40
 p A floating market | A train journey | Pine forest camping
@@ -332,12 +332,12 @@ p A floating market | A train journey | Pine forest camping
 m I like the floating market because the food is good and you can take nice photos. I also like trains. But I don't like camping, because there are insects and I can't sleep. ;; ผมชอบตลาดน้ำครับ เพราะอาหารอร่อยและถ่ายรูปสวย ผมชอบรถไฟด้วย แต่ไม่ชอบกางเต็นท์ เพราะมีแมลงและผมนอนไม่หลับครับ
 t 0 25
 > f: I think camping is the best. It's cheap and quiet. What do you think? ;; ฉันว่ากางเต็นท์ดีที่สุดค่ะ ถูกและเงียบด้วย คุณคิดว่ายังไงคะ
-m You're right, it is cheap. But I think a small hotel near the forest is better, because then we have a bathroom. ;; จริงครับ ถูกดี แต่ผมคิดว่าโรงแรมเล็ก ๆ ใกล้ป่าดีกว่า เพราะมีห้องน้ำครับ
+m You're right, it's cheap. But I think a small hotel near the forest is better, because then we have a bathroom. ;; จริงครับ ถูกดี แต่ผมคิดว่าโรงแรมเล็ก ๆ ใกล้ป่าดีกว่า เพราะมีห้องน้ำครับ
 > f: Which of these do you like best? ;; คุณชอบอันไหนมากที่สุดคะ
 m I like the train best, because you can see the country and talk to people. ;; ผมชอบรถไฟมากที่สุดครับ เพราะได้ดูวิวและได้คุยกับคน
 > f: Do you prefer to go on vacation with friends or with your family? Why? ;; คุณชอบไปเที่ยวกับเพื่อนหรือกับครอบครัวมากกว่า เพราะอะไรคะ
 m With friends, because we like the same things. But once a year I go to the sea with my family. ;; กับเพื่อนครับ เพราะเราชอบเหมือนกัน แต่ปีละครั้งผมไปทะเลกับครอบครัวครับ
 > f: Where would you like to go next year? ;; ปีหน้าคุณอยากไปเที่ยวที่ไหนคะ
-m I would like to go to the mountains in the north, because it is cool there and I have never seen them. ;; ผมอยากไปภูเขาทางเหนือครับ เพราะอากาศเย็นและผมยังไม่เคยไป
+m I'd like to go to the mountains in the north, because it's cool there and I've never seen them. ;; ผมอยากไปภูเขาทางเหนือครับ เพราะอากาศเย็นและผมยังไม่เคยไป
 `;
 })(typeof window !== "undefined" ? window : globalThis);

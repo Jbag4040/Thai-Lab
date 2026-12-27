@@ -228,8 +228,8 @@
 ? What was the old man's real reason for refusing the operation? ;; เหตุผลจริงที่ชายแก่ไม่อยากผ่าตัดคืออะไร
 * There was nobody to look after his animals. ;; ไม่มีใครดูแลสัตว์ของเขา
 - He was afraid of the risks. ;; เขากลัวความเสี่ยง
-- He did not trust such a young doctor. ;; เขาไม่เชื่อใจหมอที่ยังหนุ่ม
-- He could not pay for it. ;; เขาไม่มีเงินจ่าย
+- He didn't trust such a young doctor. ;; เขาไม่เชื่อใจหมอที่ยังหนุ่ม
+- He couldn't pay for it. ;; เขาไม่มีเงินจ่าย
 ? What does the writer suggest about the doctor? ;; ผู้เขียนบอกเป็นนัยอย่างไรเกี่ยวกับหมอ
 * He behaved better than she might have expected. ;; เขาทำดีกว่าที่เธอคาดไว้
 - He was annoyed with her for the rest of the day. ;; เขาโกรธเธอตลอดวัน
@@ -237,11 +237,11 @@
 - He was more interested in the birds than in the patient. ;; เขาสนใจนกมากกว่าคนไข้
 ? What do we learn from Mrs. Orn's final words? ;; เรารู้อะไรจากคำพูดสุดท้ายของคุณอร
 * She has broken her own rule in the past. ;; เธอก็เคยทำผิดกฎของตัวเอง
-- She is planning to leave the job. ;; เธอกำลังจะออกจากงาน
+- She's planning to leave the job. ;; เธอกำลังจะออกจากงาน
 - She thinks the writer has a lot to learn. ;; เธอคิดว่าผู้เขียนยังต้องเรียนรู้อีกมาก
-- She does not believe the story. ;; เธอไม่เชื่อเรื่องที่เล่า
+- She doesn't believe the story. ;; เธอไม่เชื่อเรื่องที่เล่า
 
-= r match x2 ;; Six sentences are missing from the article. Choose the sentence (A to G) that fits each gap. There is one you do not need. ;; มีหกประโยคหายไปจากบทความ เลือกประโยค A ถึง G ที่เหมาะกับแต่ละช่อง มีหนึ่งประโยคที่ไม่ต้องใช้
+= r match x2 ;; Six sentences are missing from the article. Choose the sentence (A to G) that fits each gap. There's one you don't need. ;; มีหกประโยคหายไปจากบทความ เลือกประโยค A ถึง G ที่เหมาะกับแต่ละช่อง มีหนึ่งประโยคที่ไม่ต้องใช้
 # The otters who came back ;; นากที่กลับมา
 | For forty years nobody had seen an otter in the old canal. The water was brown, it smelled, and the only things that lived in it were rats and shopping bags. (1) So when a night guard sent the local newspaper a blurry photo of a wet, whiskered face, most people assumed that it was a joke. ;; สี่สิบปีแล้วที่ไม่มีใครเห็นนากในคลองเก่าแห่งนี้ น้ำเป็นสีน้ำตาล มีกลิ่น และสิ่งที่อยู่ในคลองมีแค่หนูกับถุงพลาสติก (1) เพราะฉะนั้นเมื่อยามกลางคืนส่งรูปมัว ๆ ของหน้าเปียก ๆ ที่มีหนวดไปให้หนังสือพิมพ์ คนส่วนใหญ่จึงคิดว่าเป็นเรื่องตลก
 | Dr. Kanya, a biologist at the city's university, did not laugh. She put six cameras along the water and waited. (2) By the end of the month she had counted a family of five, including two young ones who appeared to be learning to swim beside a parking garage. ;; ดร.กัญญา นักชีววิทยาของมหาวิทยาลัยในเมือง ไม่ได้หัวเราะ เธอติดกล้องหกตัวริมน้ำแล้วรอ (2) พอสิ้นเดือน เธอนับได้ห้าตัวเป็นครอบครัวเดียวกัน รวมทั้งลูกสองตัวที่ดูเหมือนกำลังหัดว่ายน้ำข้างอาคารจอดรถ
@@ -270,10 +270,10 @@
 * A
 
 = r match ;; Four people write about changing their careers. For each question, choose A, B, C or D. ;; คนสี่คนเขียนเรื่องการเปลี่ยนอาชีพ เลือก A, B, C หรือ D ในแต่ละข้อ
-: Araya. I was a lawyer for eleven years, and I was good at it. People assume that I left because of the stress, but in fact I left because I was bored. One lunchtime I walked past a school where a teacher was explaining the moon with an orange, and I stood there until my meal got cold. Retraining took two years, and I had to move back in with my parents, which at thirty-six is an education in itself. I earn a third of what I used to. My old colleagues think I am brave; my students think I am strict. They are the ones who are right. ;; อารยา ฉันเป็นทนายความสิบเอ็ดปีและทำได้ดี คนมักคิดว่าฉันลาออกเพราะเครียด แต่จริง ๆ แล้วฉันลาออกเพราะเบื่อ เที่ยงวันหนึ่งฉันเดินผ่านโรงเรียน ครูกำลังใช้ส้มอธิบายเรื่องดวงจันทร์ ฉันยืนดูจนข้าวเที่ยงเย็น ฉันเรียนใหม่สองปีและต้องย้ายกลับไปอยู่กับพ่อแม่ ซึ่งตอนอายุสามสิบหกก็เป็นบทเรียนอย่างหนึ่ง ตอนนี้ฉันมีรายได้แค่หนึ่งในสามของเดิม เพื่อนร่วมงานเก่าคิดว่าฉันกล้า ส่วนนักเรียนคิดว่าฉันดุ นักเรียนคิดถูกแล้ว
+: Araya. I was a lawyer for eleven years, and I was good at it. People assume that I left because of the stress, but in fact I left because I was bored. One lunchtime I walked past a school where a teacher was explaining the moon with an orange, and I stood there until my meal got cold. Retraining took two years, and I had to move back in with my parents, which at thirty-six is an education in itself. I earn a third of what I used to. My old colleagues think I'm brave; my students think I'm strict. They're the ones who are right. ;; อารยา ฉันเป็นทนายความสิบเอ็ดปีและทำได้ดี คนมักคิดว่าฉันลาออกเพราะเครียด แต่จริง ๆ แล้วฉันลาออกเพราะเบื่อ เที่ยงวันหนึ่งฉันเดินผ่านโรงเรียน ครูกำลังใช้ส้มอธิบายเรื่องดวงจันทร์ ฉันยืนดูจนข้าวเที่ยงเย็น ฉันเรียนใหม่สองปีและต้องย้ายกลับไปอยู่กับพ่อแม่ ซึ่งตอนอายุสามสิบหกก็เป็นบทเรียนอย่างหนึ่ง ตอนนี้ฉันมีรายได้แค่หนึ่งในสามของเดิม เพื่อนร่วมงานเก่าคิดว่าฉันกล้า ส่วนนักเรียนคิดว่าฉันดุ นักเรียนคิดถูกแล้ว
 : Brian. I didn't choose to change. The factory where I had worked since school closed on a Friday, and on Monday I had nothing to get up for. For months I told my neighbors I was on vacation. Then my daughter gave me her old camera, mostly to get me out of the house. I photographed bridges, because bridges don't mind waiting. A man from a building company saw the pictures in a café and asked if I was a professional. I said yes. It was the first lie of my new career, and luckily it was also the last. ;; ไบรอัน ผมไม่ได้เลือกที่จะเปลี่ยน โรงงานที่ผมทำงานมาตั้งแต่เรียนจบปิดลงในวันศุกร์ พอวันจันทร์ผมก็ไม่มีเหตุผลที่จะตื่น หลายเดือนที่ผมบอกเพื่อนบ้านว่ากำลังลาพักร้อน แล้วลูกสาวก็ให้กล้องเก่ามา ส่วนใหญ่ก็เพื่อให้ผมออกจากบ้านบ้าง ผมถ่ายรูปสะพาน เพราะสะพานไม่รังเกียจที่จะรอ ผู้ชายจากบริษัทก่อสร้างเห็นรูปในร้านกาแฟและถามว่าผมเป็นมืออาชีพหรือเปล่า ผมตอบว่าใช่ มันเป็นคำโกหกแรกในอาชีพใหม่ และโชคดีที่เป็นคำสุดท้ายด้วย
-: Chai. I loved cooking until I opened a restaurant. Then I spent my days looking at bills, and my nights shouting at people I liked. My doctor told me to choose between the business and my heart. Now I drive a school bus in the mornings and the afternoons, and in between I cook lunch for whoever is at home. The children sing the whole way. I have never slept so well, and I only regret not listening to my wife, who had said all this two years earlier. ;; ชัย ผมรักการทำอาหารจนกระทั่งเปิดร้าน หลังจากนั้นกลางวันผมก็นั่งดูบิล กลางคืนก็ตะโกนใส่คนที่ผมชอบ หมอบอกให้เลือกระหว่างธุรกิจกับหัวใจ ตอนนี้ผมขับรถโรงเรียนตอนเช้ากับตอนบ่าย ระหว่างนั้นก็ทำข้าวเที่ยงให้ใครก็ตามที่อยู่บ้าน เด็ก ๆ ร้องเพลงกันตลอดทาง ผมไม่เคยหลับสบายเท่านี้ และเสียดายอย่างเดียวที่ไม่ฟังภรรยา ซึ่งพูดเรื่องนี้ไว้ตั้งแต่สองปีก่อน
-: Diana. Everyone told me that it was too late to study medicine at forty. I made a list of the reasons, stuck it on the fridge, and crossed them out one at a time. The hardest one was not my age or the money, but the examinations: I had forgotten how to learn. I recorded my notes and listened to them while I was running. I qualified last spring. Some patients think that I have thirty years of experience, and I have to correct them, although I admit that I sometimes wait a moment before I do. ;; ไดอาน่า ทุกคนบอกว่าอายุสี่สิบสายเกินไปที่จะเรียนหมอ ฉันเขียนเหตุผลทั้งหมดติดไว้ที่ตู้เย็น แล้วขีดออกทีละข้อ ข้อที่ยากที่สุดไม่ใช่อายุหรือเงิน แต่เป็นการสอบ ฉันลืมไปแล้วว่าต้องเรียนยังไง ฉันอัดเสียงบทเรียนไว้ฟังตอนวิ่ง และเรียนจบเมื่อต้นปีนี้ คนไข้บางคนคิดว่าฉันมีประสบการณ์สามสิบปี ฉันต้องบอกความจริง แต่ก็ยอมรับว่าบางครั้งฉันรอสักครู่ก่อนบอก
+: Chai. I loved cooking until I opened a restaurant. Then I spent my days looking at bills, and my nights shouting at people I liked. My doctor told me to choose between the business and my heart. Now I drive a school bus in the mornings and the afternoons, and in between I cook lunch for whoever is at home. The children sing the whole way. I've never slept so well, and I only regret not listening to my wife, who had said all this two years earlier. ;; ชัย ผมรักการทำอาหารจนกระทั่งเปิดร้าน หลังจากนั้นกลางวันผมก็นั่งดูบิล กลางคืนก็ตะโกนใส่คนที่ผมชอบ หมอบอกให้เลือกระหว่างธุรกิจกับหัวใจ ตอนนี้ผมขับรถโรงเรียนตอนเช้ากับตอนบ่าย ระหว่างนั้นก็ทำข้าวเที่ยงให้ใครก็ตามที่อยู่บ้าน เด็ก ๆ ร้องเพลงกันตลอดทาง ผมไม่เคยหลับสบายเท่านี้ และเสียดายอย่างเดียวที่ไม่ฟังภรรยา ซึ่งพูดเรื่องนี้ไว้ตั้งแต่สองปีก่อน
+: Diana. Everyone told me that it was too late to study medicine at forty. I made a list of the reasons, stuck it on the fridge, and crossed them out one at a time. The hardest one wasn't my age or the money, but the examinations: I had forgotten how to learn. I recorded my notes and listened to them while I was running. I qualified last spring. Some patients think that I have thirty years of experience, and I have to correct them, although I admit that I sometimes wait a moment before I do. ;; ไดอาน่า ทุกคนบอกว่าอายุสี่สิบสายเกินไปที่จะเรียนหมอ ฉันเขียนเหตุผลทั้งหมดติดไว้ที่ตู้เย็น แล้วขีดออกทีละข้อ ข้อที่ยากที่สุดไม่ใช่อายุหรือเงิน แต่เป็นการสอบ ฉันลืมไปแล้วว่าต้องเรียนยังไง ฉันอัดเสียงบทเรียนไว้ฟังตอนวิ่ง และเรียนจบเมื่อต้นปีนี้ คนไข้บางคนคิดว่าฉันมีประสบการณ์สามสิบปี ฉันต้องบอกความจริง แต่ก็ยอมรับว่าบางครั้งฉันรอสักครู่ก่อนบอก
 ? Who left a job because it was no longer interesting? ;; ใครออกจากงานเพราะงานไม่น่าสนใจแล้ว
 * A
 ? Who hid the truth from the people next door? ;; ใครปิดบังความจริงจากเพื่อนบ้าน
@@ -286,9 +286,9 @@
 * B
 ? Who had to live with family again? ;; ใครต้องกลับไปอยู่กับครอบครัว
 * A
-? Who did not follow good advice at first? ;; ใครไม่ฟังคำแนะนำที่ดีในตอนแรก
+? Who didn't follow good advice at first? ;; ใครไม่ฟังคำแนะนำที่ดีในตอนแรก
 * C
-? Who is sometimes thought to be more experienced than is true? ;; ใครที่บางครั้งคนคิดว่ามีประสบการณ์มากกว่าความจริง
+? Who's sometimes thought to be more experienced than is true? ;; ใครที่บางครั้งคนคิดว่ามีประสบการณ์มากกว่าความจริง
 * D
 ? Who agrees with a criticism? ;; ใครยอมรับคำวิจารณ์ว่าถูกต้อง
 * A
@@ -310,7 +310,7 @@ o Report. Your town has money for one new thing for young people. Write a report
 . use the right style for the reader ;; ใช้ภาษาให้เหมาะกับผู้อ่าน
 . put your ideas in paragraphs ;; แบ่งย่อหน้าให้ชัดเจน
 . use a range of words and structures ;; ใช้คำและประโยคหลายแบบ
-m Dear Sir or Madam, I am writing to complain about a phone which I bought from your website on May 3. The phone arrived two days late, and when I opened the box I found that the screen did not work at all. I charged it overnight and followed all the instructions in the booklet, but nothing changed. I sent a message to your customer service team on the same day and attached three photos. More than two weeks have now passed, and I have still not received a reply. This is particularly disappointing because your website promises an answer within twenty-four hours. As I need the phone for my work, I have had to borrow one from a friend. I would therefore like you to send me a new phone by the end of this week, or, if this is not possible, to return my money in full, including the cost of delivery. I would also be grateful if you could explain why my first message was ignored. I look forward to hearing from you soon. Yours faithfully, Somchai Dee ;; เรียน ผู้จัดการ ดิฉันเขียนอีเมลฉบับนี้เพื่อร้องเรียนเรื่องโทรศัพท์ที่ซื้อจากเว็บไซต์ของท่านเมื่อวันที่ 3 พฤษภาคม โทรศัพท์มาถึงช้าสองวัน และเมื่อเปิดกล่องก็พบว่าหน้าจอใช้งานไม่ได้เลย ดิฉันชาร์จไฟไว้ทั้งคืนและทำตามคู่มือทุกขั้นตอนแล้ว แต่ก็ไม่ดีขึ้น วันเดียวกันนั้นดิฉันส่งข้อความถึงฝ่ายบริการลูกค้าพร้อมรูปถ่ายสามรูป ตอนนี้ผ่านไปกว่าสองสัปดาห์แล้ว ดิฉันยังไม่ได้รับคำตอบ ซึ่งน่าผิดหวังมาก เพราะเว็บไซต์ของท่านสัญญาว่าจะตอบภายในยี่สิบสี่ชั่วโมง ดิฉันจำเป็นต้องใช้โทรศัพท์ในการทำงาน จึงต้องยืมของเพื่อนมาใช้ ดิฉันจึงขอให้ท่านส่งโทรศัพท์เครื่องใหม่มาให้ภายในสัปดาห์นี้ หากทำไม่ได้ ขอให้คืนเงินเต็มจำนวนรวมทั้งค่าส่ง และขอให้ชี้แจงด้วยว่าเหตุใดจึงไม่มีการตอบข้อความแรก หวังว่าจะได้รับคำตอบจากท่านในเร็ววัน ขอแสดงความนับถือ สมหญิง ดีใจ
+m Dear Sir or Madam, I am writing to complain about a phone which I bought from your website on May 3. The phone arrived two days late, and when I opened the box I found that the screen did not work at all. I charged it overnight and followed all the instructions in the booklet, but nothing changed. I sent a message to your customer service team on the same day and attached three photos. More than two weeks have now passed, and I have still not received a reply. This is particularly disappointing because your website promises an answer within twenty-four hours. As I need the phone for my work, I have had to borrow one from a friend. I would therefore like you to send me a new phone by the end of this week, or, if this is not possible, to return my money in full, including the cost of delivery. I would also be grateful if you could explain why my first message was ignored. I look forward to hearing from you soon. Sincerely, Somchai Dee ;; เรียน ผู้จัดการ ดิฉันเขียนอีเมลฉบับนี้เพื่อร้องเรียนเรื่องโทรศัพท์ที่ซื้อจากเว็บไซต์ของท่านเมื่อวันที่ 3 พฤษภาคม โทรศัพท์มาถึงช้าสองวัน และเมื่อเปิดกล่องก็พบว่าหน้าจอใช้งานไม่ได้เลย ดิฉันชาร์จไฟไว้ทั้งคืนและทำตามคู่มือทุกขั้นตอนแล้ว แต่ก็ไม่ดีขึ้น วันเดียวกันนั้นดิฉันส่งข้อความถึงฝ่ายบริการลูกค้าพร้อมรูปถ่ายสามรูป ตอนนี้ผ่านไปกว่าสองสัปดาห์แล้ว ดิฉันยังไม่ได้รับคำตอบ ซึ่งน่าผิดหวังมาก เพราะเว็บไซต์ของท่านสัญญาว่าจะตอบภายในยี่สิบสี่ชั่วโมง ดิฉันจำเป็นต้องใช้โทรศัพท์ในการทำงาน จึงต้องยืมของเพื่อนมาใช้ ดิฉันจึงขอให้ท่านส่งโทรศัพท์เครื่องใหม่มาให้ภายในสัปดาห์นี้ หากทำไม่ได้ ขอให้คืนเงินเต็มจำนวนรวมทั้งค่าส่ง และขอให้ชี้แจงด้วยว่าเหตุใดจึงไม่มีการตอบข้อความแรก หวังว่าจะได้รับคำตอบจากท่านในเร็ววัน ขอแสดงความนับถือ สมหญิง ดีใจ
 
 @ L 40
 = l mc ;; You will hear people talking in eight different situations. Choose the best answer. ;; คุณจะได้ยินคนพูดในแปดสถานการณ์ เลือกคำตอบที่ดีที่สุด
@@ -331,7 +331,7 @@ m Dear Sir or Madam, I am writing to complain about a phone which I bought from 
 - It was damaged by bad weather. ;; บ้านเสียหายเพราะพายุ
 - It cost too much to keep. ;; ค่าใช้จ่ายสูงเกินไป
 > m: This is a message for guests in the east building. Because of work on the water pipes, there will be no hot water between nine and noon. Guests are welcome to use the showers at the pool, and breakfast has been extended to eleven to say sorry. ;; เรียนแขกอาคารตะวันออกทุกท่าน เนื่องจากมีการซ่อมท่อน้ำ จะไม่มีน้ำร้อนตั้งแต่เก้าโมงถึงเที่ยง ท่านสามารถใช้ห้องอาบน้ำที่สระว่ายน้ำได้ และเราขยายเวลาอาหารเช้าถึงสิบเอ็ดโมงเพื่อเป็นการขอโทษครับ
-? What is the speaker doing? ;; ผู้พูดกำลังทำอะไร
+? What's the speaker doing? ;; ผู้พูดกำลังทำอะไร
 * warning people about a problem ;; แจ้งเตือนเรื่องปัญหา
 - advertising the hotel's new pool ;; โฆษณาสระว่ายน้ำใหม่
 - explaining why breakfast is late ;; อธิบายว่าทำไมอาหารเช้ามาช้า
@@ -342,25 +342,25 @@ m Dear Sir or Madam, I am writing to complain about a phone which I bought from 
 - annoyed about losing her Saturday ;; ไม่พอใจที่ต้องเสียวันเสาร์
 > m2: You've read the report, haven't you? What did you make of it? ;; อ่านรายงานแล้วใช่ไหมครับ คิดว่าเป็นยังไงบ้าง
 > f2: The figures are fine, and the photos are lovely. But I got to the last page and I still didn't know what they want us to do. ;; ตัวเลขก็ดี รูปก็สวยค่ะ แต่อ่านถึงหน้าสุดท้ายแล้วยังไม่รู้เลยว่าเขาอยากให้เราทำอะไร
-? What is wrong with the report, in the woman's opinion? ;; ผู้หญิงคิดว่ารายงานมีปัญหาอะไร
-* It does not say what should happen next. ;; ไม่ได้บอกว่าควรทำอะไรต่อไป
+? What's wrong with the report, in the woman's opinion? ;; ผู้หญิงคิดว่ารายงานมีปัญหาอะไร
+* It doesn't say what should happen next. ;; ไม่ได้บอกว่าควรทำอะไรต่อไป
 - It contains mistakes in the numbers. ;; มีตัวเลขผิด
-- It is much too long. ;; ยาวเกินไปมาก
+- It's much too long. ;; ยาวเกินไปมาก
 > f2: When my grandmother died, we found forty-one umbrellas in her house. Not one of them was broken. We laughed until we cried, and then we just cried. I kept the ugliest one. It's in my bag now, and there isn't a cloud in the sky. ;; ตอนคุณยายเสีย เราเจอร่มสี่สิบเอ็ดคันในบ้าน ไม่มีคันไหนพังเลย เราหัวเราะจนน้ำตาไหล แล้วก็ร้องไห้กันจริง ๆ ฉันเก็บคันที่น่าเกลียดที่สุดไว้ ตอนนี้อยู่ในกระเป๋า ทั้งที่วันนี้ฟ้าไม่มีเมฆสักก้อน
 ? Why does the woman carry the umbrella? ;; ทำไมผู้หญิงจึงพกร่ม
 * It reminds her of someone. ;; ร่มทำให้นึกถึงคนคนหนึ่ง
-- She thinks that it will rain. ;; คิดว่าฝนจะตก
-- She thinks that it is beautiful. ;; คิดว่าร่มสวย
+- She thinks that it'll rain. ;; คิดว่าฝนจะตก
+- She thinks that it's beautiful. ;; คิดว่าร่มสวย
 > m: The council says the new bicycle lanes are a success, because twice as many people are cycling. Fair enough. But twice as many as what? I counted yesterday morning. Four bicycles, two of them mine and my wife's. ;; เทศบาลบอกว่าทางจักรยานใหม่ประสบความสำเร็จ เพราะคนปั่นจักรยานเพิ่มเป็นสองเท่า ก็ดีครับ แต่สองเท่าของเท่าไหร่ล่ะ เมื่อวานเช้าผมนับดู มีสี่คัน สองคันเป็นของผมกับภรรยา
-? What is the speaker's attitude to the council's claim? ;; ผู้พูดรู้สึกอย่างไรกับสิ่งที่เทศบาลบอก
+? What's the speaker's attitude to the council's claim? ;; ผู้พูดรู้สึกอย่างไรกับสิ่งที่เทศบาลบอก
 * He doubts that it means very much. ;; สงสัยว่าไม่ได้มีความหมายอะไรมาก
-- He is proud of the result. ;; ภูมิใจกับผลที่ออกมา
-- He is angry that lanes were built. ;; โกรธที่มีการสร้างทางจักรยาน
+- He's proud of the result. ;; ภูมิใจกับผลที่ออกมา
+- He's angry that lanes were built. ;; โกรธที่มีการสร้างทางจักรยาน
 
 = l gap ;; You will hear a woman called Nida talking about keeping bees on a city roof. Write one or two words, or a number, in each gap. ;; คุณจะได้ยินผู้หญิงชื่อนิดาพูดเรื่องการเลี้ยงผึ้งบนดาดฟ้าในเมือง เติมหนึ่งหรือสองคำ หรือตัวเลขในแต่ละช่อง
 # Bees on the roof ;; ผึ้งบนดาดฟ้า
 >> f: Hello, everyone. I'm Nida, and I keep sixty thousand animals on top of an office building. I used to be an accountant, and I still am, three days a week. The rest of the time I look after bees. ;; สวัสดีค่ะทุกคน ฉันชื่อนิดา ฉันเลี้ยงสัตว์หกหมื่นตัวไว้บนตึกสำนักงาน เมื่อก่อนฉันเป็นนักบัญชี และตอนนี้ก็ยังเป็นอยู่ สัปดาห์ละสามวัน เวลาที่เหลือฉันเลี้ยงผึ้งค่ะ
->> f: People always ask me the same thing. Why the city, and not the countryside? The answer surprises them. In the countryside there is often only one kind of plant for miles. ;; คนมักถามฉันเหมือนกันหมดว่า ทำไมต้องเป็นในเมือง ไม่ใช่ชนบท คำตอบทำให้หลายคนแปลกใจ ในชนบทมักมีพืชแค่ชนิดเดียวกว้างไปหลายกิโล
+>> f: People always ask me the same thing. Why the city, and not the countryside? The answer surprises them. In the countryside there's often only one kind of plant for miles. ;; คนมักถามฉันเหมือนกันหมดว่า ทำไมต้องเป็นในเมือง ไม่ใช่ชนบท คำตอบทำให้หลายคนแปลกใจ ในชนบทมักมีพืชแค่ชนิดเดียวกว้างไปหลายกิโล
 >> f: In the city there are parks, balconies and gardens, so my bees have flowers from January to December. The honey tastes different every month. My favorite is the one from April, when the trees along the railroad are in flower. ;; แต่ในเมืองมีสวนสาธารณะ ระเบียง และสวนหน้าบ้าน ผึ้งของฉันจึงมีดอกไม้ตั้งแต่มกราคมถึงธันวาคม น้ำผึ้งแต่ละเดือนรสไม่เหมือนกัน ที่ฉันชอบที่สุดคือของเดือนเมษายน ตอนที่ต้นไม้ริมทางรถไฟออกดอก
 >> f: I started seven years ago, with one box and a book. The book didn't help much. What helped was an old man called Uncle Sing, who sold honey outside my office. He let me work with him every Sunday for a year. ;; ฉันเริ่มเมื่อเจ็ดปีก่อน มีแค่กล่องเดียวกับหนังสือหนึ่งเล่ม หนังสือไม่ค่อยช่วยเท่าไหร่ คนที่ช่วยคือลุงสิงห์ที่ขายน้ำผึ้งหน้าสำนักงาน ลุงให้ฉันไปทำงานด้วยทุกวันอาทิตย์เป็นเวลาหนึ่งปี
 >> f: The first thing he taught me was to move slowly. Bees don't mind people, but they hate wind and sudden movements. The second thing was never to wear perfume. I forgot that once. Only once. ;; สิ่งแรกที่ลุงสอนคือให้เคลื่อนไหวช้า ๆ ผึ้งไม่ได้เกลียดคน แต่เกลียดลมและการเคลื่อนไหวเร็ว ๆ สิ่งที่สองคืออย่าใส่น้ำหอม ฉันเคยลืมครั้งหนึ่ง ครั้งเดียวเท่านั้นค่ะ
@@ -389,15 +389,15 @@ m Dear Sir or Madam, I am writing to complain about a phone which I bought from 
 ? Nida's advice is to join a ___ before you buy bees ;; นิดาแนะนำให้เข้า___ก่อนซื้อผึ้ง
 + club ;; ชมรม
 
-= l match ;; You will hear five people talking about something they gave up. Choose what each speaker says (A to H). There are three you do not need. ;; คุณจะได้ยินคนห้าคนพูดถึงสิ่งที่เลิกทำ เลือกว่าแต่ละคนพูดอะไร (A ถึง H) มีสามข้อที่ไม่ต้องใช้
+= l match ;; You will hear five people talking about something they gave up. Choose what each speaker says (A to H). There are three you don't need. ;; คุณจะได้ยินคนห้าคนพูดถึงสิ่งที่เลิกทำ เลือกว่าแต่ละคนพูดอะไร (A ถึง H) มีสามข้อที่ไม่ต้องใช้
 : I did it to win a bet. ;; ฉันทำเพราะพนันกับเพื่อน
 : I discovered that I had more time than I thought. ;; ฉันพบว่ามีเวลามากกว่าที่คิด
 : I started again after a short time. ;; ฉันกลับไปทำอีกหลังจากหยุดไม่นาน
 : I did it because of an illness. ;; ฉันเลิกเพราะป่วย
 : It changed how I get on with my family. ;; มันทำให้ความสัมพันธ์กับครอบครัวเปลี่ยนไป
-: I did not tell anyone about it. ;; ฉันไม่ได้บอกใคร
+: I didn't tell anyone about it. ;; ฉันไม่ได้บอกใคร
 : I saved enough money for something special. ;; ฉันเก็บเงินได้พอสำหรับสิ่งพิเศษ
-: I would not advise other people to do the same. ;; ฉันไม่แนะนำให้คนอื่นทำตาม
+: I wouldn't advise other people to do the same. ;; ฉันไม่แนะนำให้คนอื่นทำตาม
 > f: Everyone says that giving up coffee changes your life. I managed four days. On the fifth I was so rude to a customer that my own boss went out and bought me one. I've been happy ever since. ;; ใคร ๆ ก็บอกว่าเลิกกาแฟแล้วชีวิตจะเปลี่ยน ฉันทำได้สี่วันค่ะ วันที่ห้าฉันพูดไม่ดีกับลูกค้า จนหัวหน้าต้องเดินไปซื้อกาแฟมาให้เอง ตั้งแต่นั้นฉันก็มีความสุขดี
 ? Speaker 1 ;; คนที่ 1
 * C
@@ -473,13 +473,13 @@ m If everything goes well, I'll have finished my degree and started my own small
 t 10 60
 p The Bangkok skytrain | A river ferry
 > m2: Here are two pictures of people traveling in a city. Compare them, and say why the people might have chosen to travel in these ways. ;; นี่คือภาพการเดินทางในเมืองสองแบบ เปรียบเทียบสองภาพ และบอกว่าทำไมคนจึงเลือกเดินทางแบบนั้นครับ
-m Both pictures show public transportation in a big city, but the feeling is completely different. In the first one there is a modern train above the street. It must be fast, and it isn't affected by the traffic, so the passengers are probably on their way to work and don't want to be late. In the second one people are crossing a river by boat. It looks slower, but also more pleasant, since you get some fresh air and a view. Some of them may be tourists, while others might simply live on the other side. If I were in a hurry, I would take the train, but on a free day I'd definitely choose the boat. ;; ทั้งสองภาพเป็นการขนส่งสาธารณะในเมืองใหญ่ แต่ให้ความรู้สึกต่างกันมาก ภาพแรกเป็นรถไฟฟ้าทันสมัยวิ่งเหนือถนน คงเร็วและไม่ต้องเจอรถติด ผู้โดยสารน่าจะกำลังไปทำงานและไม่อยากสาย ส่วนภาพที่สองคนกำลังข้ามแม่น้ำด้วยเรือ ดูช้ากว่าแต่น่าสบายกว่า เพราะได้รับลมและชมวิว บางคนอาจเป็นนักท่องเที่ยว บางคนอาจแค่อยู่อีกฝั่ง ถ้าดิฉันรีบก็จะเลือกรถไฟฟ้า แต่ถ้าเป็นวันหยุดจะเลือกเรือแน่นอนค่ะ
+m Both pictures show public transportation in a big city, but the feeling is completely different. In the first one there's a modern train above the street. It must be fast, and it isn't affected by the traffic, so the passengers are probably on their way to work and don't want to be late. In the second one people are crossing a river by boat. It looks slower, but also more pleasant, since you get some fresh air and a view. Some of them may be tourists, while others might simply live on the other side. If I were in a hurry, I would take the train, but on a free day I'd definitely choose the boat. ;; ทั้งสองภาพเป็นการขนส่งสาธารณะในเมืองใหญ่ แต่ให้ความรู้สึกต่างกันมาก ภาพแรกเป็นรถไฟฟ้าทันสมัยวิ่งเหนือถนน คงเร็วและไม่ต้องเจอรถติด ผู้โดยสารน่าจะกำลังไปทำงานและไม่อยากสาย ส่วนภาพที่สองคนกำลังข้ามแม่น้ำด้วยเรือ ดูช้ากว่าแต่น่าสบายกว่า เพราะได้รับลมและชมวิว บางคนอาจเป็นนักท่องเที่ยว บางคนอาจแค่อยู่อีกฝั่ง ถ้าดิฉันรีบก็จะเลือกรถไฟฟ้า แต่ถ้าเป็นวันหยุดจะเลือกเรือแน่นอนค่ะ
 t 0 30
 > m2: Which of these would you enjoy more, and why? ;; คุณจะชอบแบบไหนมากกว่ากัน เพราะอะไรครับ
 m The boat, without a doubt. I spend enough time underground and in stations, and being on the water always calms me down. ;; เรือแน่นอนค่ะ ดิฉันอยู่ในสถานีมากพอแล้ว และการได้อยู่บนน้ำทำให้ใจสงบ
 = s say ;; Talk about the question with the examiner, who plays your partner. ;; คุยเรื่องนี้กับผู้สอบซึ่งเล่นเป็นคู่ของคุณ
 t 15 60
-> f2: A town wants to get more people to use their free time well. Here are some ideas: a library that is open all night, free sports classes, a community garden, and a stage for local musicians. How might each of these help people? ;; เมืองหนึ่งอยากให้คนใช้เวลาว่างให้เป็นประโยชน์ มีความคิดดังนี้ ห้องสมุดที่เปิดทั้งคืน คลาสกีฬาฟรี สวนชุมชน และเวทีสำหรับนักดนตรีท้องถิ่น แต่ละอย่างจะช่วยคนได้อย่างไรคะ
+> f2: A town wants to get more people to use their free time well. Here are some ideas: a library that's open all night, free sports classes, a community garden, and a stage for local musicians. How might each of these help people? ;; เมืองหนึ่งอยากให้คนใช้เวลาว่างให้เป็นประโยชน์ มีความคิดดังนี้ ห้องสมุดที่เปิดทั้งคืน คลาสกีฬาฟรี สวนชุมชน และเวทีสำหรับนักดนตรีท้องถิ่น แต่ละอย่างจะช่วยคนได้อย่างไรคะ
 m Let me start with the library. It would be ideal for students who can't study at home, although it might be expensive to keep it open at night. Sports classes would obviously be good for people's health, and if they're free, everybody can join. What I like about the garden is that old and young people would meet there. A stage might be fun, but it would only be used on weekends, wouldn't it? ;; ขอเริ่มที่ห้องสมุดนะคะ เหมาะมากสำหรับนักเรียนที่อ่านหนังสือที่บ้านไม่ได้ แต่การเปิดทั้งคืนอาจใช้เงินมาก ส่วนคลาสกีฬาดีต่อสุขภาพแน่นอน และถ้าฟรีทุกคนก็เข้าร่วมได้ สิ่งที่ชอบในสวนชุมชนคือคนแก่กับเด็กจะได้เจอกัน ส่วนเวทีก็สนุกดี แต่คงได้ใช้แค่วันหยุดใช่ไหมคะ
 t 0 30
 > m: I see what you mean, but don't you think music brings more people together than a garden? ;; ผมเข้าใจนะ แต่คุณไม่คิดเหรอว่าดนตรีทำให้คนมารวมกันได้มากกว่าสวน

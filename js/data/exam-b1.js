@@ -16,7 +16,7 @@
 ? What happens to things that people forget? ;; ของที่ลืมไว้จะเป็นอย่างไร
 * You have seven days to get them back. ;; มีเวลาเจ็ดวันมารับคืน
 - They stay in the locker for a week. ;; อยู่ในตู้ต่ออีกหนึ่งสัปดาห์
-- They are thrown away the same night. ;; ถูกทิ้งในคืนนั้นเลย
+- They're thrown away the same night. ;; ถูกทิ้งในคืนนั้นเลย
 ~ To: Drama club. We've sold more tickets than we expected, so Saturday's show has moved from Room 12 to the main hall. It still starts at 7. Please tell your families! ;; ถึงชมรมละคร เราขายบัตรได้มากกว่าที่คิด การแสดงวันเสาร์จึงย้ายจากห้อง 12 ไปที่หอประชุมใหญ่ เริ่มหนึ่งทุ่มเหมือนเดิม ช่วยบอกครอบครัวด้วยนะ
 ? Why has the show moved? ;; ทำไมการแสดงต้องย้ายที่
 * More people are coming than they thought. ;; คนจะมาดูมากกว่าที่คิดไว้
@@ -34,13 +34,13 @@
 ? Why is Win writing to Fon? ;; วินเขียนถึงฝนทำไม
 * He needs help with something he can't read. ;; มีส่วนที่อ่านไม่ออกและอยากให้ช่วย
 - He wants to borrow her notes again. ;; อยากยืมสมุดอีกครั้ง
-- He is sorry that he drew on her notes. ;; ขอโทษที่วาดรูปในสมุด
+- He's sorry that he drew on her notes. ;; ขอโทษที่วาดรูปในสมุด
 
-= r match ;; These five people want to take a weekend class. Choose the best class (A to H) for each person. There are three you do not need. ;; คนห้าคนนี้อยากเรียนอะไรในวันหยุด เลือกชั้นเรียน A ถึง H ที่เหมาะกับแต่ละคนที่สุด มีสามข้อที่ไม่ต้องใช้
+= r match ;; These five people want to take a weekend class. Choose the best class (A to H) for each person. There are three you don't need. ;; คนห้าคนนี้อยากเรียนอะไรในวันหยุด เลือกชั้นเรียน A ถึง H ที่เหมาะกับแต่ละคนที่สุด มีสามข้อที่ไม่ต้องใช้
 : Clay and Coffee. Make your own cups and bowls. No experience needed. Classes are small, with six people at most, on Saturday afternoons. Everything is included, and you take your work home after two weeks. ;; ปั้นดินกับกาแฟ ปั้นแก้วและชามเอง ไม่ต้องมีประสบการณ์ ห้องเล็ก ไม่เกินหกคน บ่ายวันเสาร์ รวมอุปกรณ์ทุกอย่าง รับผลงานกลับบ้านหลังจากนั้นสองสัปดาห์
 : Early Birds. Walk through the national park with an expert and learn to recognize forty birds. We start at 5 a.m. on Sundays. Bring strong shoes. Children over ten are welcome with an adult. ;; ดูนกตอนเช้า เดินในอุทยานกับผู้เชี่ยวชาญ เรียนรู้จักนกสี่สิบชนิด เริ่มตีห้าวันอาทิตย์ ใส่รองเท้าดี ๆ มา เด็กอายุเกินสิบขวบมากับผู้ใหญ่ได้
 : Phone Photographer. You don't need an expensive camera! Learn to take and edit better pictures with your phone. Four Sunday evenings online, so you can join from anywhere. ;; ถ่ายรูปด้วยมือถือ ไม่ต้องมีกล้องแพง เรียนถ่ายและแต่งรูปให้สวยด้วยโทรศัพท์ เรียนออนไลน์เย็นวันอาทิตย์สี่ครั้ง เรียนจากที่ไหนก็ได้
-: Speak Up! Do you get nervous when you have to talk in front of people? In this one-day course for working adults you will give three short talks and get advice after each one. ;; กล้าพูด ตื่นเต้นเวลาต้องพูดต่อหน้าคนมาก ๆ ไหม คอร์สหนึ่งวันสำหรับคนทำงาน คุณจะได้พูดสั้น ๆ สามครั้ง และได้คำแนะนำทุกครั้ง
+: Speak Up! Do you get nervous when you have to talk in front of people? In this one-day course for working adults you'll give three short talks and get advice after each one. ;; กล้าพูด ตื่นเต้นเวลาต้องพูดต่อหน้าคนมาก ๆ ไหม คอร์สหนึ่งวันสำหรับคนทำงาน คุณจะได้พูดสั้น ๆ สามครั้ง และได้คำแนะนำทุกครั้ง
 : Market to Table. Meet our cook at the morning market, choose the food, then prepare five dishes and eat them together. Vegetarian group on Sundays. ;; จากตลาดถึงโต๊ะ เจอเชฟที่ตลาดเช้า เลือกซื้อของ แล้วทำอาหารห้าอย่างกินด้วยกัน วันอาทิตย์มีกลุ่มมังสวิรัติ
 : Fix It Yourself. Don't throw it away! Bring a broken lamp, chair or bicycle and our team will show you how to repair it. Free, every Saturday morning. ;; ซ่อมเองได้ อย่าเพิ่งทิ้ง เอาโคมไฟ เก้าอี้ หรือจักรยานที่เสียมา ทีมของเราจะสอนวิธีซ่อม เรียนฟรี ทุกเช้าวันเสาร์
 : Deep Water. Learn to dive in three weekends, first in the pool and then in the sea. You must be able to swim 200 meters. You get an international card at the end. ;; ดำน้ำลึก เรียนดำน้ำสามวันหยุด เริ่มในสระแล้วไปทะเล ต้องว่ายน้ำได้ 200 เมตร เรียนจบได้บัตรที่ใช้ได้ทั่วโลก
@@ -51,7 +51,7 @@
 * B
 ? Jane doesn't eat meat. She has learned to cook from videos, but now she would like to meet people and learn how to buy good vegetables. ;; เจนไม่กินเนื้อสัตว์ เธอเรียนทำอาหารจากวิดีโอ แต่ตอนนี้อยากเจอคนและอยากรู้วิธีเลือกซื้อผักดี ๆ
 * E
-? Pong has little money at the moment. His bicycle has not worked since last month and a new one is too expensive. ;; ช่วงนี้ป้องมีเงินน้อย จักรยานของเขาเสียตั้งแต่เดือนที่แล้ว คันใหม่ก็แพงเกินไป
+? Pong has little money at the moment. His bicycle hasn't worked since last month and a new one is too expensive. ;; ช่วงนี้ป้องมีเงินน้อย จักรยานของเขาเสียตั้งแต่เดือนที่แล้ว คันใหม่ก็แพงเกินไป
 * F
 ? Nok often travels for work, so she can't always be in the same place. She wants the pictures from her trips to look better. ;; นกเดินทางไปทำงานบ่อย จึงไม่ได้อยู่ที่เดิมทุกสัปดาห์ เธออยากให้รูปจากการเดินทางสวยขึ้น
 * C
@@ -64,14 +64,14 @@
 | Now I have been here for six years. My grandfather is too old to work, but he sits in the shade and watches. We sell only five or six boats a year, mostly to hotels. It is not enough, so on weekends I teach visitors to make small model boats. At first I felt ashamed of this, because it was not "real" work. Then a girl of nine wrote to me. She said that she wanted to be a boat maker too. ;; ตอนนี้ผมอยู่ที่นี่มาหกปีแล้ว ปู่แก่เกินกว่าจะทำงาน แต่ยังนั่งดูอยู่ในร่ม เราขายเรือได้แค่ปีละห้าหกลำ ส่วนใหญ่ขายให้โรงแรม รายได้ไม่พอ วันเสาร์อาทิตย์ผมจึงสอนนักท่องเที่ยวทำเรือจำลองลำเล็ก ๆ ตอนแรกผมรู้สึกอาย เพราะคิดว่าไม่ใช่งาน "จริง" แล้ววันหนึ่งเด็กผู้หญิงอายุเก้าขวบเขียนจดหมายมา เธอบอกว่าเธอก็อยากเป็นช่างต่อเรือ
 | People ask me if I miss the city. I miss my friends, and I miss being able to buy a pizza at midnight. But I don't miss looking at the clock. Here I stop when the light goes. ;; คนชอบถามว่าผมคิดถึงเมืองไหม ผมคิดถึงเพื่อน และคิดถึงการซื้อพิซซ่าตอนเที่ยงคืน แต่ผมไม่คิดถึงการนั่งดูนาฬิกา ที่นี่ผมหยุดงานเมื่อแสงหมด
 ? How did the writer's parents feel about his plan? ;; พ่อแม่ของผู้เขียนรู้สึกอย่างไรกับแผนของเขา
-* They were not happy about it. ;; ไม่พอใจ
+* They weren't happy about it. ;; ไม่พอใจ
 - They thought it was funny. ;; คิดว่าตลก
 - They had expected it. ;; คิดไว้อยู่แล้ว
 - They wanted to come with him. ;; อยากไปด้วย
 ? What did the grandfather think about plastic boats? ;; ปู่คิดอย่างไรกับเรือพลาสติก
-* They are useful, but people don't care about them in the same way. ;; ใช้ได้ดี แต่คนไม่ได้รักเหมือนเรือไม้
-- They are dangerous and should not be sold. ;; อันตรายและไม่ควรขาย
-- They are harder to look after than wooden boats. ;; ดูแลยากกว่าเรือไม้
+* They're useful, but people don't care about them in the same way. ;; ใช้ได้ดี แต่คนไม่ได้รักเหมือนเรือไม้
+- They're dangerous and shouldn't be sold. ;; อันตรายและไม่ควรขาย
+- They're harder to look after than wooden boats. ;; ดูแลยากกว่าเรือไม้
 - They were the reason he became angry with his neighbors. ;; ทำให้ปู่โกรธเพื่อนบ้าน
 ? When the writer made mistakes, his grandfather ;; เวลาผู้เขียนทำผิด ปู่ทำอย่างไร
 * let him try again without saying much. ;; ให้ลองใหม่โดยไม่พูดมาก
@@ -87,9 +87,9 @@
 * "I earn less and I miss some things, but my time belongs to me." ;; "รายได้น้อยลงและคิดถึงบางอย่าง แต่เวลาเป็นของผมเอง"
 - "I should have stayed in the city with my friends." ;; "ผมน่าจะอยู่ในเมืองกับเพื่อนต่อไป"
 - "Building boats has made me rich, as I always knew it would." ;; "การต่อเรือทำให้ผมรวยอย่างที่คิดไว้"
-- "I am waiting for the right moment to find another job." ;; "ผมกำลังรอเวลาหางานใหม่"
+- "I'm waiting for the right moment to find another job." ;; "ผมกำลังรอเวลาหางานใหม่"
 
-= r match ;; Five sentences are missing from the text. Choose the sentence (A to H) that fits each gap. There are three you do not need. ;; มีห้าประโยคหายไปจากเรื่องนี้ เลือกประโยค A ถึง H ที่เหมาะกับแต่ละช่อง มีสามประโยคที่ไม่ต้องใช้
+= r match ;; Five sentences are missing from the text. Choose the sentence (A to H) that fits each gap. There are three you don't need. ;; มีห้าประโยคหายไปจากเรื่องนี้ เลือกประโยค A ถึง H ที่เหมาะกับแต่ละช่อง มีสามประโยคที่ไม่ต้องใช้
 # A week without my phone ;; หนึ่งสัปดาห์โดยไม่มีโทรศัพท์
 | Last month I decided to live without my phone for a week. I gave it to my neighbor and asked her not to give it back to me. (1) The first morning I was late for work, because my phone is also my alarm clock. ;; เดือนที่แล้วฉันตัดสินใจอยู่โดยไม่มีโทรศัพท์หนึ่งสัปดาห์ ฉันเอาโทรศัพท์ไปฝากเพื่อนบ้านและขอไม่ให้เธอคืนให้ (1) เช้าวันแรกฉันไปทำงานสาย เพราะโทรศัพท์เป็นนาฬิกาปลุกของฉันด้วย
 | On the bus I didn't know what to do with my hands. Everyone around me was looking at a screen. (2) I saw a small park that I had never noticed before, although I had passed it every day for two years. ;; บนรถเมล์ฉันไม่รู้จะเอามือไปทำอะไร ทุกคนรอบตัวมองหน้าจอ (2) ฉันเห็นสวนเล็ก ๆ ที่ไม่เคยสังเกตมาก่อน ทั้งที่ผ่านทุกวันมาสองปี
@@ -102,7 +102,7 @@
 : I bought a new one the next day. ;; วันต่อมาฉันก็ซื้อเครื่องใหม่
 : They had all moved to another place, but I couldn't know that. ;; ทุกคนย้ายไปร้านอื่นแล้ว แต่ฉันไม่มีทางรู้
 : The food there was better than I expected. ;; อาหารที่นั่นอร่อยกว่าที่คิด
-: That is why I never take the bus. ;; นั่นคือเหตุผลที่ฉันไม่เคยนั่งรถเมล์
+: That's why I never take the bus. ;; นั่นคือเหตุผลที่ฉันไม่เคยนั่งรถเมล์
 ? (1)
 * C
 ? (2)
@@ -198,13 +198,13 @@
 
 @ W 45
 = w write 100 ;; You must answer this question. Write about 100 words. ;; ทุกคนต้องทำข้อนี้ เขียนประมาณ 100 คำ
-~ Hi! Great news: I'm coming to your city for a week in December! Where should I stay, in the center or somewhere quieter? I'd love to do one thing that tourists don't usually do. Any ideas? Also, my brother may come with me. He is 10. Is that okay? Write soon! Robin ;; สวัสดี มีข่าวดี เดือนธันวาคมเราจะไปเที่ยวเมืองของเธอหนึ่งสัปดาห์ เราควรพักที่ไหนดี กลางเมืองหรือที่เงียบ ๆ หน่อย เราอยากทำอะไรสักอย่างที่นักท่องเที่ยวไม่ค่อยทำ มีอะไรแนะนำไหม แล้วน้องชายอาจจะไปด้วย น้องอายุ 10 ขวบ ไปได้ไหม ตอบเร็ว ๆ นะ โรบิน
+~ Hi! Great news: I'm coming to your city for a week in December! Where should I stay, in the center or somewhere quieter? I'd love to do one thing that tourists don't usually do. Any ideas? Also, my brother may come with me. He's 10. Is that okay? Write soon! Robin ;; สวัสดี มีข่าวดี เดือนธันวาคมเราจะไปเที่ยวเมืองของเธอหนึ่งสัปดาห์ เราควรพักที่ไหนดี กลางเมืองหรือที่เงียบ ๆ หน่อย เราอยากทำอะไรสักอย่างที่นักท่องเที่ยวไม่ค่อยทำ มีอะไรแนะนำไหม แล้วน้องชายอาจจะไปด้วย น้องอายุ 10 ขวบ ไปได้ไหม ตอบเร็ว ๆ นะ โรบิน
 ? Read the email from your friend Robin. Write your answer, using all the notes. ;; อ่านอีเมลจากเพื่อนชื่อโรบิน เขียนตอบโดยใช้ทุกข้อด้านล่าง
-. say that you are happy ;; บอกว่าดีใจ
+. say that you're happy ;; บอกว่าดีใจ
 . say where to stay, and why ;; บอกว่าควรพักที่ไหน เพราะอะไร
 . suggest something unusual to do ;; แนะนำกิจกรรมที่ไม่ธรรมดา
 . answer the question about the brother ;; ตอบเรื่องน้องชาย
-m Hi Robin! That's wonderful news. I can't wait to see you! I think you should stay near the river, not in the center. It's quieter there, and there are some small hotels that aren't too expensive. You can take a boat into the city in twenty minutes. If you want to do something different, we could go to the flower market at four in the morning. It's cold and dark, but it is beautiful, and there are hardly any tourists. Of course your brother can come! My cousin is the same age, so they can play together. Does he like spicy food? Tell me when your plane arrives, and I'll pick you up. See you soon, Nan ;; สวัสดีโรบิน ดีใจมากเลย อยากเจอเร็ว ๆ เราว่าเธอควรพักใกล้แม่น้ำ ไม่ใช่กลางเมือง เพราะเงียบกว่า และมีโรงแรมเล็ก ๆ ที่ไม่แพงมาก นั่งเรือเข้าเมืองแค่ยี่สิบนาที ถ้าอยากทำอะไรที่ไม่เหมือนคนอื่น เราไปตลาดดอกไม้ตอนตีสี่กันไหม อากาศเย็นและมืด แต่สวยมาก และแทบไม่มีนักท่องเที่ยวเลย ส่วนน้องชายมาได้แน่นอน ลูกพี่ลูกน้องของเราอายุเท่ากัน เล่นด้วยกันได้ น้องกินเผ็ดได้ไหม บอกเราด้วยว่าเครื่องบินถึงกี่โมง เราจะไปรับ แล้วเจอกันนะ แนน
+m Hi Robin! That's wonderful news. I can't wait to see you! I think you should stay near the river, not in the center. It's quieter there, and there are some small hotels that aren't too expensive. You can take a boat into the city in twenty minutes. If you want to do something different, we could go to the flower market at four in the morning. It's cold and dark, but it's beautiful, and there are hardly any tourists. Of course your brother can come! My cousin is the same age, so they can play together. Does he like spicy food? Tell me when your plane arrives, and I'll pick you up. See you soon, Nan ;; สวัสดีโรบิน ดีใจมากเลย อยากเจอเร็ว ๆ เราว่าเธอควรพักใกล้แม่น้ำ ไม่ใช่กลางเมือง เพราะเงียบกว่า และมีโรงแรมเล็ก ๆ ที่ไม่แพงมาก นั่งเรือเข้าเมืองแค่ยี่สิบนาที ถ้าอยากทำอะไรที่ไม่เหมือนคนอื่น เราไปตลาดดอกไม้ตอนตีสี่กันไหม อากาศเย็นและมืด แต่สวยมาก และแทบไม่มีนักท่องเที่ยวเลย ส่วนน้องชายมาได้แน่นอน ลูกพี่ลูกน้องของเราอายุเท่ากัน เล่นด้วยกันได้ น้องกินเผ็ดได้ไหม บอกเราด้วยว่าเครื่องบินถึงกี่โมง เราจะไปรับ แล้วเจอกันนะ แนน
 = w write 100 ;; Choose ONE of these. Write about 100 words. ;; เลือกทำข้อเดียว เขียนประมาณ 100 คำ
 ? Write one of these texts. ;; เขียนข้อความหนึ่งแบบต่อไปนี้
 o Story. Your story must begin with this sentence: "When I opened the door, there was a small dog sitting outside." ;; เรื่องสั้น เริ่มเรื่องด้วยประโยคนี้ "เมื่อฉันเปิดประตู มีหมาตัวเล็กนั่งอยู่ข้างนอก"
@@ -265,18 +265,18 @@ m When I opened the door, there was a small dog sitting outside. It was raining,
 > m: I thought the noise from the street would drive me crazy, but I don't even hear it now. What I can't get used to is the kitchen. There's no room to put anything! ;; ผมคิดว่าเสียงถนนจะทำให้เป็นบ้า แต่ตอนนี้ไม่ได้ยินแล้วครับ ที่ยังไม่ชินคือครัว ไม่มีที่วางของเลย
 ? What does the man not like about his apartment? ;; ผู้ชายไม่ชอบอะไรในห้องใหม่
 * The kitchen is too small. ;; ครัวเล็กเกินไป
-- It is too noisy. ;; เสียงดังเกินไป
-- It is too far from the street. ;; อยู่ไกลถนน
+- It's too noisy. ;; เสียงดังเกินไป
+- It's too far from the street. ;; อยู่ไกลถนน
 > m2: You were great in the show last night! ;; เมื่อคืนคุณแสดงเก่งมากเลยครับ
 > f2: Really? I forgot two whole lines. Didn't you notice? ;; จริงเหรอคะ ฉันลืมบทสองประโยคเลย คุณไม่เห็นเหรอ
 > m2: Nobody did. You just smiled, and we thought it was part of the play. ;; ไม่มีใครเห็นหรอกครับ คุณแค่ยิ้ม เราเลยคิดว่าเป็นส่วนหนึ่งของเรื่อง
 ? What do we learn about the woman's show? ;; เรารู้อะไรเกี่ยวกับการแสดงของผู้หญิง
-* She made a mistake that people did not see. ;; เธอทำผิดแต่ไม่มีใครรู้
+* She made a mistake that people didn't see. ;; เธอทำผิดแต่ไม่มีใครรู้
 - She laughed at the wrong moment. ;; เธอหัวเราะผิดเวลา
 - She had only two lines to say. ;; เธอมีบทพูดแค่สองประโยค
 > f: Are you really going to walk to work every day? It's an hour! ;; จะเดินไปทำงานทุกวันจริงเหรอ ตั้งหนึ่งชั่วโมงนะ
 > m: In the car it's fifty minutes, because of the traffic. And I don't have to pay for parking. My doctor will be happy too, but honestly, I'm doing it for my wallet. ;; ขับรถก็ห้าสิบนาทีเพราะรถติด แล้วก็ไม่ต้องจ่ายค่าที่จอดรถ หมอคงดีใจด้วย แต่จริง ๆ ผมทำเพื่อกระเป๋าเงิน
-? What is the man's main reason for walking? ;; เหตุผลหลักที่ผู้ชายเดินไปทำงานคืออะไร
+? What's the man's main reason for walking? ;; เหตุผลหลักที่ผู้ชายเดินไปทำงานคืออะไร
 * to save money ;; ประหยัดเงิน
 - to save time ;; ประหยัดเวลา
 - to get healthier ;; ให้สุขภาพดี
@@ -296,18 +296,18 @@ m When I opened the door, there was a small dog sitting outside. It was raining,
 > m2: No, he sleeps like an angel. It's my sister. She's staying with us, and she talks on the phone until two in the morning! ;; ไม่ใช่ครับ ลูกหลับดีมาก น้องสาวต่างหาก เขามาพักด้วย แล้วคุยโทรศัพท์ถึงตีสองทุกคืน
 ? Why is the man tired? ;; ทำไมผู้ชายถึงเหนื่อย
 * Someone in the house is noisy at night. ;; มีคนในบ้านเสียงดังตอนกลางคืน
-- His baby does not sleep. ;; ลูกไม่ยอมนอน
+- His baby doesn't sleep. ;; ลูกไม่ยอมนอน
 - He works until late. ;; เขาทำงานดึก
 
 = l gap ;; You will hear a man talking to volunteers at an animal hospital. Write one or two words, or a number, in each gap. ;; คุณจะได้ยินผู้ชายพูดกับอาสาสมัครที่โรงพยาบาลสัตว์ เติมหนึ่งหรือสองคำ หรือตัวเลขในแต่ละช่อง
 # Elephant hospital ;; โรงพยาบาลช้าง
 >> m: Good morning, and welcome to the elephant hospital. Thank you for giving us a week of your time. ;; สวัสดีครับ ยินดีต้อนรับสู่โรงพยาบาลช้าง ขอบคุณที่มาช่วยเราหนึ่งสัปดาห์
 >> m: This hospital was opened in nineteen ninety-three. It was the first of its kind in the world. ;; โรงพยาบาลนี้เปิดเมื่อสามสิบกว่าปีก่อน เป็นโรงพยาบาลช้างแห่งแรกในโลก
->> m: At the moment we are looking after six elephants. The youngest is only two years old. She hurt her foot in the forest. ;; ตอนนี้เราดูแลช้างหกเชือก ตัวที่เล็กที่สุดอายุแค่สองปี เธอเจ็บเท้ามาจากในป่า
+>> m: At the moment we're looking after six elephants. The youngest is only two years old. She hurt her foot in the forest. ;; ตอนนี้เราดูแลช้างหกเชือก ตัวที่เล็กที่สุดอายุแค่สองปี เธอเจ็บเท้ามาจากในป่า
 >> m: Your day will start at six thirty with breakfast. Not yours, theirs! Each elephant eats about two hundred kilos of food a day. ;; งานของคุณเริ่มหกโมงครึ่ง เริ่มจากอาหารเช้า ไม่ใช่ของคุณนะครับ ของช้าง ช้างหนึ่งเชือกกินอาหารวันละประมาณสองร้อยกิโล
 >> m: Most of it is grass, but they also get bananas. We hide their medicine inside the bananas, because they don't like the taste. ;; ส่วนใหญ่เป็นหญ้า แต่เราให้กล้วยด้วย เราซ่อนยาไว้ในกล้วย เพราะช้างไม่ชอบรสยา
 >> m: After that we walk with them to the river for their bath. This is what visitors enjoy most, but please be careful. Never stand behind an elephant. ;; หลังจากนั้นเราเดินพาช้างไปอาบน้ำที่แม่น้ำ นักท่องเที่ยวชอบตรงนี้มากที่สุด แต่ระวังด้วยนะครับ อย่ายืนข้างหลังช้าง
->> m: In the afternoon it is too hot to work outside, so you will help in the office, or paint the new wall. ;; ตอนบ่ายร้อนเกินกว่าจะทำงานข้างนอก คุณจะช่วยงานในสำนักงาน หรือทาสีกำแพงใหม่
+>> m: In the afternoon it's too hot to work outside, so you'll help in the office, or paint the new wall. ;; ตอนบ่ายร้อนเกินกว่าจะทำงานข้างนอก คุณจะช่วยงานในสำนักงาน หรือทาสีกำแพงใหม่
 >> m: One last thing. You can take as many photos as you like, but please don't use a flash. It frightens them. ;; เรื่องสุดท้ายครับ ถ่ายรูปได้มากเท่าที่ต้องการ แต่อย่าใช้แฟลช เพราะช้างจะตกใจ
 ? Number of elephants there now: ___ ;; ตอนนี้มีช้าง ___ เชือก
 + 6 / six ;; 6 / หก
@@ -319,7 +319,7 @@ m When I opened the door, there was a small dog sitting outside. It was raining,
 + bananas / banana / the bananas ;; กล้วย
 ? Never stand ___ an elephant ;; อย่ายืน___ช้าง
 + behind ;; ข้างหลัง / หลัง / ด้านหลัง
-? When you take photos, do not use a ___ ;; เวลาถ่ายรูป ห้ามใช้___
+? When you take photos, don't use a ___ ;; เวลาถ่ายรูป ห้ามใช้___
 + flash ;; แฟลช
 
 = l mc ;; You will hear an interview with a young woman, Dao, who opened a restaurant on a train. Choose the best answer. ;; คุณจะได้ยินการสัมภาษณ์ผู้หญิงชื่อดาวที่เปิดร้านอาหารในตู้รถไฟ เลือกคำตอบที่ดีที่สุด
@@ -348,12 +348,12 @@ m When I opened the door, there was a small dog sitting outside. It was raining,
 - the bank. ;; ธนาคาร
 - her university. ;; มหาวิทยาลัย
 ? How does Dao feel now about having a small menu? ;; ตอนนี้ดาวรู้สึกอย่างไรที่มีอาหารไม่กี่อย่าง
-* She thinks it is a good thing. ;; คิดว่าเป็นข้อดี
-- She is still sorry about it. ;; ยังเสียดายอยู่
+* She thinks it's a good thing. ;; คิดว่าเป็นข้อดี
+- She's still sorry about it. ;; ยังเสียดายอยู่
 - She wants to change it soon. ;; อยากเปลี่ยนเร็ว ๆ นี้
 ? Some customers complain because ;; ลูกค้าบางคนบ่นเพราะอะไร
 * they hurt themselves at the door. ;; หัวชนประตู
-- they cannot read the sign. ;; อ่านป้ายไม่ออก
+- they can't read the sign. ;; อ่านป้ายไม่ออก
 - other people use their phones. ;; คนอื่นเล่นโทรศัพท์
 ? What does Dao want to do next? ;; ต่อไปดาวอยากทำอะไร
 * improve the restaurant she has ;; ทำร้านที่มีอยู่ให้ดีขึ้น
@@ -369,12 +369,12 @@ m I live in a small town about an hour from the capital. I share a house with tw
 m I like it when I suddenly understand something, for example a song. The grammar is less fun, but talking to people makes it worth it. ;; ผมชอบตอนที่อยู่ดี ๆ ก็เข้าใจ เช่น ฟังเพลงแล้วรู้เรื่อง ไวยากรณ์ไม่ค่อยสนุก แต่ได้คุยกับคนก็คุ้มครับ
 > f2: What did you do yesterday evening? ;; เมื่อวานตอนเย็นคุณทำอะไรคะ
 m I was going to go to the gym, but it was raining, so I stayed at home and called my sister instead. ;; ผมตั้งใจจะไปฟิตเนส แต่ฝนตก เลยอยู่บ้านโทรคุยกับพี่สาวแทนครับ
-> f2: Do you think you will still live in the same place in five years? Why? ;; อีกห้าปีคุณคิดว่าจะยังอยู่ที่เดิมไหม เพราะอะไรคะ
+> f2: Do you think you'll still live in the same place in five years? Why? ;; อีกห้าปีคุณคิดว่าจะยังอยู่ที่เดิมไหม เพราะอะไรคะ
 m Probably not. I'd like to work in another country for a while, because I think I would learn a lot. ;; คงไม่ครับ ผมอยากไปทำงานต่างประเทศสักพัก เพราะคิดว่าจะได้เรียนรู้มาก
 = s say ;; Describe the picture. Talk for about one minute. ;; บรรยายภาพ พูดประมาณหนึ่งนาที
 t 5 60
 p A night market
-> f2: Here is your picture. Please tell us what you can see. ;; นี่คือภาพของคุณ ช่วยบรรยายสิ่งที่เห็นด้วยค่ะ
+> f2: Here's your picture. Please tell us what you can see. ;; นี่คือภาพของคุณ ช่วยบรรยายสิ่งที่เห็นด้วยค่ะ
 m This picture shows a market at night. There are a lot of lights, and there are small shops where people sell things, probably food. I think it's quite warm, because nobody is wearing a coat. In the front I can see some people who are walking around and looking. They might be tourists, or maybe a family on their day off. It looks busy, but everyone seems relaxed. I'd like to go there, because I love trying different kinds of food. ;; ภาพนี้เป็นตลาดตอนกลางคืน มีไฟเยอะมาก มีร้านเล็ก ๆ ขายของ น่าจะเป็นของกิน อากาศคงร้อน เพราะไม่มีใครใส่เสื้อหนาว ข้างหน้ามีคนเดินดูของอยู่ อาจจะเป็นนักท่องเที่ยว หรือครอบครัวที่มาเที่ยววันหยุด ดูคนเยอะ แต่ทุกคนดูสบาย ๆ ผมอยากไปเหมือนกัน เพราะชอบลองอาหารหลาย ๆ อย่างครับ
 = s say ;; Talk about the situation with the examiner, who plays your partner. ;; คุยเรื่องนี้กับผู้สอบซึ่งเล่นเป็นคู่ของคุณ
 t 15 45

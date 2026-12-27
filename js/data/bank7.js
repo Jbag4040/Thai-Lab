@@ -27,25 +27,25 @@
 สมัย;sà-mǎi;era;เอีย-รา;🏺;สะ|ไหม
 ทัน;than;in time;อิน ไทม์;🏁
 เลื่อน;lûuean;postpone;โพสท์-โพน;📅`, `
-ตอนนี้ กี่ โมง แล้ว;What time is it now?
+ตอนนี้ กี่ โมง แล้ว;What time is it?
 ผม เพิ่ง ตื่น;I just woke up
-เธอ มา สาย เสมอ;She always comes late
+เธอ มา สาย เสมอ;She's always late
 อาหาร เกือบ เสร็จ แล้ว;The food is almost ready
 รอ ประมาณ สิบ นาที;Wait about ten minutes
 คุณ พร้อม หรือ ยัง;Are you ready yet?
-เรา ไป ไม่ ทัน รถไฟ;We did not make it in time for the train
-ใน อนาคต ฉัน อยาก เป็น หมอ;In the future I want to be a doctor
-เลื่อน ประชุม เป็น พรุ่งนี้;Postpone the meeting to tomorrow`, `
-f;ตอนนี้ คุณ อยู่ ที่ไหน คะ;Where are you now?
+เรา ไป ไม่ ทัน รถไฟ;We missed the train
+ใน อนาคต ฉัน อยาก เป็น หมอ;I want to be a doctor someday
+เลื่อน ประชุม เป็น พรุ่งนี้;Let's move the meeting to tomorrow`, `
+f;ตอนนี้ คุณ อยู่ ที่ไหน คะ;Where are you right now?
 m;ผม เพิ่ง ออก จาก บ้าน ครับ;I just left home
 f;หนัง จะ เริ่ม แล้ว ค่ะ;The movie is about to start
-m;ไป ไม่ ทัน แน่;I will not make it in time
-f;เรา ดู รอบ ต่อไป ได้ ค่ะ;We can watch the next showing
-m;ดี ครับ อีก ประมาณ ยี่สิบ นาที ผม ถึง;Good. I will be there in about twenty minutes`, `
-m;วันนี้ วันที่ เท่าไหร่ ครับ;What is the date today?
-f;วันที่ สิบ ค่ะ;The tenth
+m;ไป ไม่ ทัน แน่;I'm not going to make it
+f;เรา ดู รอบ ต่อไป ได้ ค่ะ;We can see the next one
+m;ดี ครับ อีก ประมาณ ยี่สิบ นาที ผม ถึง;Great. I'll be there in about twenty minutes`, `
+m;วันนี้ วันที่ เท่าไหร่ ครับ;What's the date today?
+f;วันที่ สิบ ค่ะ;It's the tenth
 m;เรา ประชุม วันนี้ ใช่ ไหม ครับ;We have a meeting today, right?
-f;เลื่อน เป็น วันศุกร์ แล้ว ค่ะ;It has been postponed to Friday
+f;เลื่อน เป็น วันศุกร์ แล้ว ค่ะ;It's been moved to Friday
 m;งาน เกือบ เสร็จ แล้ว ครับ;The work is almost finished
 f;ดี ค่ะ มี เวลา อีก สอง วัน;Good. You have two more days`);
 
@@ -74,26 +74,26 @@ f;ดี ค่ะ มี เวลา อีก สอง วัน;Good. You h
 หาง;hǎang;tail;เทล;🐕
 ลูก|โป่ง;lûuk-bpòong;balloon;บัล-ลูน;🎈
 เค้ก;khéek;cake;เคค;🎂`, `
-เด็ก กำลัง ร้องไห้;The child is crying
-อย่า หัวเราะ ฉัน;Do not laugh at me
+เด็ก กำลัง ร้องไห้;The baby is crying
+อย่า หัวเราะ ฉัน;Don't laugh at me
 ผม หลับ ใน รถเมล์;I fell asleep on the bus
-เมื่อ คืน ฉัน ฝัน แปลก;Last night I had a strange dream
-แม่ สอน ผม ทำอาหาร;My mother taught me to cook
-แบ่ง ขนม ให้ น้อง ด้วย;Share the snack with your younger sibling
+เมื่อ คืน ฉัน ฝัน แปลก;I had a strange dream last night
+แม่ สอน ผม ทำอาหาร;My mom taught me how to cook
+แบ่ง ขนม ให้ น้อง ด้วย;Share your snacks with your little brother
 เรา ต้อง รีบ;We have to hurry
-ผลัก ประตู ไม่ ใช่ ดึง;Push the door, do not pull it
-เขา ยืน อยู่ หน้า ร้าน;He is standing in front of the store`, `
-f;ทำไม น้อง ร้องไห้ คะ;Why is the little one crying?
-m;แมว หนี ไป ครับ;The cat ran away
-f;มอง ใต้ โต๊ะ หรือ ยัง คะ;Have you looked under the table yet?
-m;เจอ แล้ว มัน ซ่อน อยู่ ที่นั่น;Found it. It is hiding there
-f;อย่า ดึง หาง มัน นะ คะ;Do not pull its tail
-m;ครับ ผม จะ จับ ช้าช้า;Okay. I will pick it up slowly`, `
-m;เรา ต้อง เตรียม อะไร บ้าง ครับ;What do we have to prepare?
+ผลัก ประตู ไม่ ใช่ ดึง;Push the door, don't pull it
+เขา ยืน อยู่ หน้า ร้าน;He's standing in front of the store`, `
+f;ทำไม น้อง ร้องไห้ คะ;Why is he crying?
+m;แมว หนี ไป ครับ;His cat ran away
+f;มอง ใต้ โต๊ะ หรือ ยัง คะ;Did you look under the table?
+m;เจอ แล้ว มัน ซ่อน อยู่ ที่นั่น;I found it. It's hiding under there
+f;อย่า ดึง หาง มัน นะ คะ;Don't pull its tail
+m;ครับ ผม จะ จับ ช้าช้า;Okay. I'll pick it up slowly`, `
+m;เรา ต้อง เตรียม อะไร บ้าง ครับ;What do we need to get ready?
 f;ผูก ลูกโป่ง แล้ว ตัด เค้ก ค่ะ;Tie the balloons, then cut the cake
-m;ผม จะ ผูก ลูกโป่ง ครับ;I will tie the balloons
-f;รีบ นะ คะ เพื่อน จะ มา แล้ว;Hurry. Our friends are about to arrive
-m;ใคร จะ แบ่ง เค้ก ครับ;Who will share out the cake?
+m;ผม จะ ผูก ลูกโป่ง ครับ;I'll tie the balloons
+f;รีบ นะ คะ เพื่อน จะ มา แล้ว;Hurry up. Our friends are almost here
+m;ใคร จะ แบ่ง เค้ก ครับ;Who's going to cut the cake for everyone?
 f;ฉัน เอง ค่ะ;I will`);
 
   theme("describe3", ["More ways to describe", "คำบรรยายเพิ่มเติม"], "📐", ["I can say whether something is wide, dry, dark, fragrant or fake.", "ฉันบอกลักษณะของสิ่งของได้ละเอียดขึ้น"], `
@@ -119,25 +119,25 @@ f;ฉัน เอง ค่ะ;I will`);
 ลำ|บาก;lam-bàak;difficult (life);ดิฟ-ฟิ-คัลท์`, `
 ถนน นี้ แคบ มาก;This street is very narrow
 กระเป๋า ใบ นี้ เบา;This bag is light
-ผ้า ยัง ไม่ แห้ง;The clothes are not dry yet
-ข้างนอก มืด แล้ว;It is dark outside already
-ดอกไม้ หอม มาก;The flowers are very fragrant
-รถเมล์ เต็ม แล้ว;The bus is full already
-ขยะ เหม็น;The trash is smelly
-แหวน นี้ แท้ หรือ ปลอม;Is this ring genuine or fake?
-ห้อง นี้ สว่าง และ กว้าง;This room is bright and spacious`, `
-m;เตียง นี้ เป็น อย่างไร ครับ;How is this bed?
-f;แข็ง ไป หน่อย ค่ะ;It is a little too hard
-m;แล้ว เตียง นั้น ล่ะ ครับ;And how about that bed?
-f;นุ่ม ดี ค่ะ แต่ แพง;Nice and soft, but expensive
-m;ห้อง เรา แคบ ด้วย ครับ;Our room is narrow too
-f;เอา เตียง เล็ก ดีกว่า ค่ะ;A small bed is better`, `
-f;กระเป๋า นี้ แท้ ไหม คะ;Is this bag genuine?
+ผ้า ยัง ไม่ แห้ง;The clothes aren't dry yet
+ข้างนอก มืด แล้ว;It's already dark outside
+ดอกไม้ หอม มาก;The flowers smell really good
+รถเมล์ เต็ม แล้ว;The bus is already full
+ขยะ เหม็น;The trash stinks
+แหวน นี้ แท้ หรือ ปลอม;Is this ring real or fake?
+ห้อง นี้ สว่าง และ กว้าง;This room is bright and roomy`, `
+m;เตียง นี้ เป็น อย่างไร ครับ;How's this bed?
+f;แข็ง ไป หน่อย ค่ะ;It's a little too hard
+m;แล้ว เตียง นั้น ล่ะ ครับ;How about that one?
+f;นุ่ม ดี ค่ะ แต่ แพง;It's nice and soft, but it's expensive
+m;ห้อง เรา แคบ ด้วย ครับ;Our room is small too
+f;เอา เตียง เล็ก ดีกว่า ค่ะ;A small bed would be better`, `
+f;กระเป๋า นี้ แท้ ไหม คะ;Is this bag real?
 m;แท้ ครับ;Yes, it is
-f;ทำไม ราคา ต่ำ มาก คะ;Why is the price so low?
-m;เพราะ เป็น ของ เก่า ครับ;Because it is an old one
-f;ชื่อ บน กระเป๋า ไม่ ชัด ค่ะ;The name on the bag is not clear
-m;ขอ ดู หน่อย ครับ จริง ด้วย มัน ปลอม;Let me see. You are right, it is fake`);
+f;ทำไม ราคา ถูก มาก คะ;Why is it so cheap?
+m;เพราะ เป็น ของ เก่า ครับ;Because it's an old one
+f;ชื่อ บน กระเป๋า ไม่ ชัด ค่ะ;The name on the bag isn't clear
+m;ขอ ดู หน่อย ครับ จริง ด้วย มัน ปลอม;Let me see. You're right, it's a fake`);
 
   theme("feel2", ["Hopes and worries", "ความหวังและความกังวล"], "💭", ["I can talk about hope, stress, pride and what interests me.", "ฉันพูดถึงความหวัง ความเครียด และสิ่งที่สนใจได้"], `
 ใจ;jai;heart / mind;ฮาร์ท;❤️
@@ -160,27 +160,27 @@ m;ขอ ดู หน่อย ครับ จริง ด้วย มัน
 อาย;aai;embarrassed;เอ็ม-แบร์-รัสท์;😳
 เดา;dao;guess;เกส;🎲
 กัง|วล;gang-won;anxious;แองค์-เชิส;😰;กัง|วน`, `
-ผม สนใจ ประเพณี ไทย;I am interested in Thai traditions
-เด็ก ตื่นเต้น มาก;The children are very excited
-อย่า เครียด;Do not be stressed
+ผม สนใจ ประเพณี ไทย;I'm interested in Thai traditions
+เด็ก ตื่นเต้น มาก;The kids are so excited
+อย่า เครียด;Don't stress about it
 พ่อ ภูมิใจ ใน ตัว คุณ;Dad is proud of you
-ฉัน หวัง ว่า ฝน จะ ไม่ ตก;I hope it will not rain
+ฉัน หวัง ว่า ฝน จะ ไม่ ตก;I hope it doesn't rain
 แม่ เป็นห่วง คุณ;Mom is worried about you
 คุณ ต้องการ อะไร;What do you need?
-ฉัน เหงา ตอน กลางคืน;I am lonely at night
-ลอง เดา ราคา;Try to guess the price`, `
+ฉัน เหงา ตอน กลางคืน;I'm lonely at night
+ลอง เดา ราคา;Guess how much it was`, `
 m;คุณ ดู เครียด ครับ;You look stressed
-f;ค่ะ พรุ่งนี้ มี ข้อสอบ;Yes. There is an exam tomorrow
-m;คุณ เรียน เก่ง อย่า กังวล ครับ;You are a good student. Do not be anxious
-f;ฉัน หวัง ว่า จะ ทำ ได้ ค่ะ;I hope I can do it
-m;ทำ ได้ แน่ พ่อแม่ จะ ภูมิใจ ครับ;You surely can. Your parents will be proud
+f;ค่ะ พรุ่งนี้ มี ข้อสอบ;Yes. I have a test tomorrow
+m;คุณ เรียน เก่ง อย่า กังวล ครับ;You're a good student. Don't worry
+f;ฉัน หวัง ว่า จะ ทำ ได้ ค่ะ;I hope I do okay
+m;ทำ ได้ แน่ พ่อแม่ จะ ภูมิใจ ครับ;You will. Your parents are going to be so proud
 f;ขอบคุณ ค่ะ รู้สึก ดี ขึ้น;Thank you. I feel better`, `
 f;เพื่อน ชวน ฉัน ไป ทะเล ค่ะ;A friend invited me to go to the beach
 m;คุณ สนใจ ไหม ครับ;Are you interested?
-f;สนใจ ค่ะ แต่ เป็นห่วง แมว;Yes, but I am worried about my cat
+f;สนใจ ค่ะ แต่ เป็นห่วง แมว;Yes, but I'm worried about my cat
 m;ผม ดู แมว ให้ ได้ ครับ;I can watch your cat for you
-f;จริง หรือ คะ ดีใจ มาก;Really? I am so glad
-m;ไป เที่ยว ให้ สนุก ครับ;Go and have fun`);
+f;จริง หรือ คะ ดีใจ มาก;Really? That makes me so happy
+m;ไป เที่ยว ให้ สนุก ครับ;Go have fun`);
 
   theme("help2", ["Agreeing and helping", "ตกลงและช่วยเหลือ"], "🤝", ["I can agree, refuse politely, make an appointment and ask how something is done.", "ฉันตกลง ปฏิเสธอย่างสุภาพ และนัดหมายได้"], `
 ตก|ลง;dtòk-long;agree / okay;อะ-กรี;👌
@@ -207,26 +207,26 @@ m;ไป เที่ยว ให้ สนุก ครับ;Go and have fun`
 แน่;nâae;surely;ชัวร์-ลี
 กรุณา;gà-rú-naa;please (formal);พลีส;;กะ|รุ|นา`, `
 ห้าม จอด รถ ที่นี่;No parking here
-แน่นอน ผม จะ ช่วย คุณ;Of course I will help you
+แน่นอน ผม จะ ช่วย คุณ;Of course I'll help you
 คุณ มี คำถาม ไหม;Do you have any questions?
-ผม มี นัด กับ หมอ;I have an appointment with the doctor
+ผม มี นัด กับ หมอ;I have a doctor's appointment
 ช่วย เตือน ฉัน ด้วย;Please remind me
-ใคร ดูแล เด็ก;Who takes care of the children?
-มัน ไม่ จำเป็น;It is not necessary
-ผม ไม่ รู้ คำตอบ;I do not know the answer
-ทุกคน ตกลง แล้ว;Everyone has agreed`, `
-f;พรุ่งนี้ ไป กิน ข้าว กัน ไหม คะ;Would you like to go eat together tomorrow?
+ใคร ดูแล เด็ก;Who's taking care of the kids?
+ไม่ จำเป็น;You don't have to
+ผม ไม่ รู้ คำตอบ;I don't know the answer
+ทุกคน ตกลง แล้ว;Everyone agreed`, `
+f;พรุ่งนี้ ไป กิน ข้าว กัน ไหม คะ;Do you want to go get something to eat tomorrow?
 m;ตกลง ครับ กี่ โมง;Okay. What time?
-f;หก โมง เย็น ได้ ไหม คะ;Is six in the evening all right?
+f;หก โมง เย็น ได้ ไหม คะ;Is six in the evening okay?
 m;ผม มี นัด ตอน ห้า โมง ครับ;I have an appointment at five
-f;หนึ่ง ทุ่ม ดีกว่า ไหม คะ;Is seven better?
+f;หนึ่ง ทุ่ม ดีกว่า ไหม คะ;Would seven be better?
 m;แน่นอน ครับ;Of course`, `
-m;ขอ ถ่ายรูป ใน นี้ ได้ ไหม ครับ;May I take pictures in here?
-f;ขอโทษ ค่ะ ห้าม ถ่ายรูป;Sorry, taking pictures is not allowed
+m;ขอ ถ่ายรูป ใน นี้ ได้ ไหม ครับ;Can I take pictures in here?
+f;ขอโทษ ค่ะ ห้าม ถ่ายรูป;Sorry, you can't take pictures
 m;ผม ต้อง ถอด รองเท้า ไหม ครับ;Do I have to take off my shoes?
-f;ค่ะ จำเป็น ค่ะ;Yes, it is necessary
+f;ค่ะ จำเป็น ค่ะ;Yes, you do
 m;ผม มี คำถาม อีก ครับ;I have another question
-f;เชิญ ถาม ได้ ค่ะ;Please go ahead and ask`);
+f;เชิญ ถาม ได้ ค่ะ;Sure, go ahead`);
 
   /* ── B1 ── */
   theme("society", ["People and society", "ผู้คนและสังคม"], "🏛️", ["I can talk about family, religion, law and life in a community.", "ฉันพูดถึงครอบครัว ศาสนา กฎหมาย และชุมชนได้"], `
@@ -252,26 +252,26 @@ f;เชิญ ถาม ได้ ค่ะ;Please go ahead and ask`);
 ประชาชน;bprà-chaa-chon;the public;เดอะ พับ-ลิค;;ประ|ชา|ชน
 นับ|ถือ;náp-thǔue;respect / believe in;รี-สเปคท์
 พุทธ;phút;Buddhist;บุด-ดิสท์;🪷;พุด`, `
-ชีวิต ใน เมือง ไม่ ง่าย;Life in the city is not easy
+ชีวิต ใน เมือง ไม่ ง่าย;Life in the city isn't easy
 พ่อแม่ ของ ผม อยู่ จังหวัด อื่น;My parents live in another province
-เรา ต้อง ทำตาม กฎหมาย;We must follow the law
+เรา ต้อง ทำตาม กฎหมาย;We have to follow the law
 ทุกคน มี สิทธิ พูด;Everyone has the right to speak
-ผม สนใจ วัฒนธรรม ญี่ปุ่น;I am interested in Japanese culture
-อย่า ไป กับ คนแปลกหน้า;Do not go with strangers
+ผม สนใจ วัฒนธรรม ญี่ปุ่น;I'm interested in Japanese culture
+อย่า ไป กับ คนแปลกหน้า;Don't go anywhere with strangers
 เศรษฐกิจ ปี นี้ ดี ขึ้น;The economy is better this year
-ผู้ใหญ่ มี หน้าที่ ดูแล เด็ก;Adults have a duty to take care of children
+ผู้ใหญ่ มี หน้าที่ ดูแล เด็ก;Adults have a responsibility to take care of children
 ชาวบ้าน ช่วย กัน ทำความสะอาด วัด;The villagers cleaned the temple together`, `
 f;พ่อแม่ คุณ อยู่ จังหวัด อะไร คะ;Which province do your parents live in?
 m;เชียงใหม่ ครับ;Chiang Mai
-f;ชีวิต ที่นั่น เป็น อย่างไร คะ;What is life like there?
-m;เงียบ ครับ ชาวบ้าน รู้จัก กัน ทุกคน;Quiet. The villagers all know each other
+f;ชีวิต ที่นั่น เป็น อย่างไร คะ;What's life like there?
+m;เงียบ ครับ ชาวบ้าน รู้จัก กัน ทุกคน;It's quiet. Everyone in the village knows each other
 f;คุณ อยาก กลับ ไป อยู่ ไหม คะ;Do you want to move back?
-m;ใน อนาคต ครับ ตอนนี้ งาน อยู่ ที่นี่;In the future. For now my job is here`, `
+m;ใน อนาคต ครับ ตอนนี้ งาน อยู่ ที่นี่;Someday. Right now my job is here`, `
 m;คน ไทย นับถือ ศาสนา อะไร มาก ที่สุด ครับ;What religion do most Thai people follow?
 f;ศาสนา พุทธ ค่ะ;Buddhism
-m;เด็ก ต้อง เรียน เรื่อง นี้ ไหม ครับ;Do children have to study it?
-f;เรียน ที่ โรงเรียน ค่ะ;They study it at school
-m;น่าสนใจ มาก ครับ;Very interesting
+m;เด็ก ต้อง เรียน เรื่อง นี้ ไหม ครับ;Do kids have to learn about it?
+f;เรียน ที่ โรงเรียน ค่ะ;They learn about it in school
+m;น่าสนใจ มาก ครับ;That's really interesting
 f;วัฒนธรรม กับ ศาสนา อยู่ ด้วย กัน ค่ะ;Culture and religion go together`);
 
   theme("learn2", ["Knowledge and study", "ความรู้และการศึกษา"], "🎓", ["I can talk about school subjects, results, and what words mean.", "ฉันพูดถึงวิชาเรียน ผลสอบ และความหมายของคำได้"], `
@@ -296,25 +296,25 @@ f;วัฒนธรรม กับ ศาสนา อยู่ ด้วย �
 ระ|ดับ;rá-dàp;level;เลฟ-เวิล;🪜
 ตั้ง|แต่;dtâng-dtàae;since;ซินซ์`, `
 คำ นี้ หมายถึง อะไร;What does this word mean?
-ผม ไม่ เข้าใจ ความหมาย;I do not understand the meaning
-วิชา ที่ ฉัน ชอบ คือ ศิลปะ;The subject I like is art
-เขา เรียน ประวัติศาสตร์ ที่ มหาวิทยาลัย;He studies history at the university
-ผล สอบ ออก แล้ว;The exam results are out
-ฉัน ต้อง ส่ง รายงาน วันศุกร์;I have to turn in the report on Friday
-ผม อยู่ ที่นี่ ตั้งแต่ ปี ที่ แล้ว;I have been here since last year
+ผม ไม่ เข้าใจ ความหมาย;I don't understand what it means
+วิชา ที่ ฉัน ชอบ คือ ศิลปะ;My favorite subject is art
+เขา เรียน ประวัติศาสตร์ ที่ มหาวิทยาลัย;He's studying history in college
+ผล สอบ ออก แล้ว;The test results are out
+ฉัน ต้อง ส่ง รายงาน วันศุกร์;I have to turn in my report on Friday
+ผม อยู่ ที่นี่ ตั้งแต่ ปี ที่ แล้ว;I've been here since last year
 การศึกษา สำคัญ มาก;Education is very important
-อาจารย์ อธิบาย ชัด;The professor explains clearly`, `
-f;คุณ เรียน วิชา อะไร คะ;What subject do you study?
+อาจารย์ อธิบาย ชัด;The professor explains things clearly`, `
+f;คุณ เรียน วิชา อะไร คะ;What are you studying?
 m;วิทยาศาสตร์ ครับ;Science
 f;ยาก ไหม คะ;Is it hard?
-m;ยาก ครับ แต่ อาจารย์ สอน ดี;It is, but the professor teaches well
-f;สอบ เมื่อไหร่ คะ;When is the exam?
-m;สัปดาห์ หน้า ครับ ผม ยัง ไม่ พร้อม;Next week. I am not ready yet`, `
-m;คุณ มี ประสบการณ์ สอน ไหม ครับ;Do you have teaching experience?
-f;มี ค่ะ ฉัน สอน ภาษา ตั้งแต่ อายุ ยี่สิบ;Yes. I have taught languages since I was twenty
+m;ยาก ครับ แต่ อาจารย์ สอน ดี;Yes, but the professor is a good teacher
+f;สอบ เมื่อไหร่ คะ;When's your test?
+m;สัปดาห์ หน้า ครับ ผม ยัง ไม่ พร้อม;Next week. I'm not ready yet`, `
+m;คุณ มี ประสบการณ์ สอน ไหม ครับ;Do you have any teaching experience?
+f;มี ค่ะ ฉัน สอน ภาษา ตั้งแต่ อายุ ยี่สิบ;Yes. I've been teaching languages since I was twenty
 m;นักเรียน อยู่ ระดับ ไหน ครับ;What level were your students?
-f;ทุก ระดับ ค่ะ ทั้ง เด็ก และ ผู้ใหญ่;Every level, both children and adults
-m;ดี มาก ครับ เริ่ม งาน ได้ เมื่อไหร่;Very good. When can you start?
+f;ทุก ระดับ ค่ะ ทั้ง เด็ก และ ผู้ใหญ่;All levels, both kids and adults
+m;ดี มาก ครับ เริ่ม งาน ได้ เมื่อไหร่;Great. When can you start?
 f;วันจันทร์ หน้า ค่ะ;Next Monday`);
 
   theme("work2", ["Getting things done", "ทำงานให้สำเร็จ"], "📈", ["I can talk about plans, documents, quality and who is responsible.", "ฉันพูดเรื่องแผนงาน เอกสาร และความรับผิดชอบได้"], `
@@ -325,7 +325,7 @@ f;วันจันทร์ หน้า ค่ะ;Next Monday`);
 แผน;phǎaen;plan;แพลน;🗓️
 เป้า|หมาย;bpâo-mǎai;goal;โกล;🎯
 ราย|ได้;raai-dâai;income;อิน-คัม;💵
-สิน|ค้า;sǐn-kháa;goods;กูดส์;📦
+สิน|ค้า;sǐn-kháa;product / goods;พรอ-ดักท์;📦
 บริการ;baaw-rí-gaan;service;เซอร์-วิส;🛎️;บอ|ริ|กาน
 คุณภาพ;khun-ná-phâap;quality;ควอ-ลิ-ที;⭐;คุน|นะ|พาบ
 จำนวน;jam-nuuan;amount;อะ-เมาท์;🔢;จำ|นวน
@@ -335,30 +335,30 @@ f;วันจันทร์ หน้า ค่ะ;Next Monday`);
 ตรวจ;dtrùuat;check;เชค;🔍
 รับ|ผิด|ชอบ;ráp-phìt-châawp;be responsible for;บี เรส-พอน-ซิ-เบิล ฟอร์;🫡
 จด|หมาย;jòt-mǎai;letter (mail);เลท-เทอร์;✉️
-โฆษณา;khôot-sà-naa;advertisement;แอด-เวอร์-ไทซ์-เมินท์;📺;โคด|สะ|นา
-ลา|ออก;laa-àawk;resign;รี-ไซน์;🚪
+โฆษณา;khôot-sà-naa;ad / advertisement;แอด;📺;โคด|สะ|นา
+ลา|ออก;laa-àawk;quit a job / resign;ควิท อะ จ็อบ;🚪
 พัฒนา;phát-thá-naa;develop;ดี-เวล-ลัพ;🌱;พัด|ทะ|นา`, `
-หัวหน้า ยัง ไม่ มา;The supervisor has not come yet
-กรุณา ตรวจ เอกสาร ก่อน เซ็น;Please check the document before signing
+หัวหน้า ยัง ไม่ มา;My supervisor isn't here yet
+กรุณา ตรวจ เอกสาร ก่อน เซ็น;Please check the document before you sign it
 เรา มี แผน ใหม่;We have a new plan
-สินค้า นี้ คุณภาพ ดี;These goods are good quality
-โรงงาน ผลิต รถ วัน ละ ร้อย คัน;The factory produces a hundred cars a day
-เป้าหมาย ของ เรา คือ เพิ่ม รายได้;Our goal is to increase income
-ใคร รับผิดชอบ งาน นี้;Who is responsible for this work?
-เขา ลาออก เดือน ที่ แล้ว;He resigned last month
-ฉัน ได้รับ จดหมาย จาก ธนาคาร;I received a letter from the bank`, `
+สินค้า นี้ คุณภาพ ดี;These products are good quality
+โรงงาน ผลิต รถ วัน ละ ร้อย คัน;The factory makes a hundred cars a day
+เป้าหมาย ของ เรา คือ เพิ่ม รายได้;Our goal is to make more money
+ใคร รับผิดชอบ งาน นี้;Who's in charge of this?
+เขา ลาออก เดือน ที่ แล้ว;He quit last month
+ฉัน ได้รับ จดหมาย จาก ธนาคาร;I got a letter from the bank`, `
 m;เอกสาร เสร็จ หรือ ยัง ครับ;Are the documents finished yet?
-f;เกือบ เสร็จ แล้ว ค่ะ;They are almost finished
-m;หัวหน้า ต้องการ วันนี้ ครับ;The supervisor needs them today
-f;ฉัน จะ ส่ง ก่อน เที่ยง ค่ะ;I will send them before noon
-m;ให้ ผม ช่วย ตรวจ ไหม ครับ;Should I help check them?
+f;เกือบ เสร็จ แล้ว ค่ะ;Almost
+m;หัวหน้า ต้องการ วันนี้ ครับ;The boss needs them today
+f;ฉัน จะ ส่ง ก่อน เที่ยง ค่ะ;I'll send them before noon
+m;ให้ ผม ช่วย ตรวจ ไหม ครับ;Do you want me to help you check them?
 f;ดี มาก ค่ะ ขอบคุณ;That would be great. Thank you`, `
-f;ปี นี้ เป้าหมาย ของ เรา คือ อะไร คะ;What is our goal this year?
-m;เพิ่ม จำนวน ลูกค้า ครับ;To increase the number of customers
-f;เรา ควร ทำ โฆษณา ใหม่ ไหม คะ;Should we make a new advertisement?
-m;ควร ครับ และ พัฒนา บริการ ด้วย;We should, and develop our service too
-f;ใคร จะ รับผิดชอบ คะ;Who will be responsible?
-m;คุณ ครับ ผม ไว้ใจ คุณ;You. I trust you`);
+f;ปี นี้ เป้าหมาย ของ เรา คือ อะไร คะ;What's our goal this year?
+m;เพิ่ม จำนวน ลูกค้า ครับ;To get more customers
+f;เรา ควร ทำ โฆษณา ใหม่ ไหม คะ;Should we make a new ad?
+m;ควร ครับ และ พัฒนา บริการ ด้วย;Yes, and we should improve our service too
+f;ใคร จะ รับผิดชอบ คะ;Who's going to be in charge?
+m;คุณ ครับ ผม ไว้ใจ คุณ;You are. I trust you`);
 
   theme("link2", ["Connecting what you say", "เชื่อมสิ่งที่พูด"], "🔗", ["I can give examples, compare, and explain what caused what.", "ฉันยกตัวอย่าง เปรียบเทียบ และอธิบายสาเหตุได้"], `
 อย่าง;yàang;kind / way;ไคนด์
@@ -381,27 +381,27 @@ m;คุณ ครับ ผม ไว้ใจ คุณ;You. I trust you`);
 ส่วน|ใหญ่;sùuan-yài;mostly;โมสท์-ลี
 สิ่ง;sìng;thing;ธิง;📦
 สาเหตุ;sǎa-hèet;cause;คอส;🔎;สา|เหด`, `
-ผม ชอบ ผลไม้ เช่น มะม่วง และ มังคุด;I like fruit, for example mangoes and mangosteens
+ผม ชอบ ผลไม้ เช่น มะม่วง และ มังคุด;I like fruit, like mangoes and mangosteens
 นี่ คือ ของขวัญ สำหรับ คุณ;This is a present for you
-หนังสือ เล่ม นี้ เกี่ยวกับ อะไร;What is this book about?
-ฝน ทำให้ รถติด;The rain causes traffic jams
+หนังสือ เล่ม นี้ เกี่ยวกับ อะไร;What's this book about?
+ฝน ทำให้ รถติด;The rain is causing traffic jams
 ฉัน ดื่ม ชา แทน กาแฟ;I drink tea instead of coffee
-ในที่สุด เรา ก็ ถึง บ้าน;Finally we got home
-พี่ กับ น้อง คล้าย กัน มาก;The siblings are very similar
+ในที่สุด เรา ก็ ถึง บ้าน;We finally got home
+พี่ กับ น้อง คล้าย กัน มาก;The two brothers are a lot alike
 บางครั้ง ผม ทำอาหาร เอง;Sometimes I cook for myself
-ที่จริง ผม ไม่ ชอบ เผ็ด;Actually, I do not like spicy food`, `
+ที่จริง ผม ไม่ ชอบ เผ็ด;Actually, I don't like spicy food`, `
 f;สอง แบบ นี้ แตกต่าง กัน อย่างไร คะ;How are these two styles different?
-m;แบบ นี้ เหมาะ สำหรับ เด็ก ครับ;This one is suitable for children
+m;แบบ นี้ เหมาะ สำหรับ เด็ก ครับ;This one is good for kids
 f;แล้ว แบบ นั้น ล่ะ คะ;And that one?
-m;สำหรับ ผู้ใหญ่ ครับ ใหญ่ กว่า;For adults. It is bigger
+m;สำหรับ ผู้ใหญ่ ครับ ใหญ่ กว่า;That one's for adults. It's bigger
 f;ราคา รวม ภาษี ไหม คะ;Does the price include tax?
 m;รวม แล้ว ครับ;Yes, it does`, `
-m;ทำไม คุณ เลือก เรียน ภาษา ไทย ครับ;Why did you choose to study Thai?
-f;เพราะ เพลง ไทย ทำให้ ฉัน สนใจ ค่ะ;Because Thai songs made me interested
-m;คุณ ฟัง เพลง อย่าง เดียว หรือ ครับ;Do you only listen to songs?
+m;ทำไม คุณ เลือก เรียน ภาษา ไทย ครับ;Why did you decide to learn Thai?
+f;เพราะ เพลง ไทย ทำให้ ฉัน สนใจ ค่ะ;Because I got interested in Thai songs
+m;คุณ ฟัง เพลง อย่าง เดียว หรือ ครับ;So you just listen to songs?
 f;บางครั้ง ก็ ดู หนัง ค่ะ;Sometimes I watch movies too
 m;ยาก ไหม ครับ;Is it hard?
-f;ยาก ค่ะ แต่ ในที่สุด ก็ เข้าใจ;It is, but in the end I understand`);
+f;ยาก ค่ะ แต่ ในที่สุด ก็ เข้าใจ;Yes, but I get it in the end`);
 
   theme("world2", ["News and the wider world", "ข่าวสารและโลกกว้าง"], "🌏", ["I can follow simple news about places, events and changes in the world.", "ฉันเข้าใจข่าวง่าย ๆ เกี่ยวกับสถานที่และเหตุการณ์ได้"], `
 เหตุการณ์;hèet-gaan;event;อี-เวนท์;📌;เหด|กาน
@@ -426,24 +426,24 @@ f;ยาก ค่ะ แต่ ในที่สุด ก็ เข้าใ�
 ประกาศ;bprà-gàat;announce;อะ-เนานซ์;📢;ประ|กาด
 ภาค;phâak;region;รี-เจิน;🗾`, `
 ภาค เหนือ อากาศ เย็น กว่า;The north has cooler weather
-เขา อยาก ไป เรียน ต่างประเทศ;He wants to go study abroad
-พ่อ อ่าน หนังสือพิมพ์ ทุก เช้า;Dad reads the newspaper every morning
+เขา อยาก ไป เรียน ต่างประเทศ;He wants to study abroad
+พ่อ อ่าน หนังสือพิมพ์ ทุก เช้า;My dad reads the newspaper every morning
 รัฐบาล ประกาศ วันหยุด ใหม่;The government announced a new holiday
-หนัง เรื่อง นี้ ได้รับ รางวัล;This movie received a prize
+หนัง เรื่อง นี้ ได้รับ รางวัล;This movie won an award
 ล้าง มือ ป้องกัน โรค ได้;Washing your hands can prevent disease
 เทคโนโลยี เปลี่ยน ชีวิต เรา;Technology changes our lives
-สถานการณ์ น้ำท่วม ดี ขึ้น แล้ว;The flood situation has gotten better
+สถานการณ์ น้ำท่วม ดี ขึ้น แล้ว;The flooding has gotten better
 พระอาทิตย์ ขึ้น ทาง ตะวันออก;The sun rises in the east`, `
-f;คุณ อ่าน ข่าว วันนี้ หรือ ยัง คะ;Have you read the news today?
-m;ยัง ครับ มี อะไร หรือ;Not yet. What is it?
-f;น้ำท่วม ที่ ภาค เหนือ ค่ะ;There is a flood in the north
-m;สถานการณ์ เป็น อย่างไร ครับ;What is the situation like?
+f;คุณ อ่าน ข่าว วันนี้ หรือ ยัง คะ;Did you see the news today?
+m;ยัง ครับ มี อะไร หรือ;Not yet. What happened?
+f;น้ำท่วม ที่ ภาค เหนือ ค่ะ;There's a flood in the north
+m;สถานการณ์ เป็น อย่างไร ครับ;How bad is it?
 f;รัฐบาล กำลัง ช่วย ชาวบ้าน ค่ะ;The government is helping the villagers
-m;หวัง ว่า ทุกคน จะ ปลอดภัย ครับ;I hope everyone will be safe`, `
+m;หวัง ว่า ทุกคน จะ ปลอดภัย ครับ;I hope everyone is safe`, `
 m;พรุ่งนี้ ผม มี สัมภาษณ์ ครับ;I have an interview tomorrow
-f;งาน ที่ไหน คะ;Where is the job?
+f;งาน ที่ไหน คะ;Where's the job?
 m;บริษัท เทคโนโลยี ที่ ยุโรป ครับ;A technology company in Europe
-f;คุณ ต้อง ย้าย ไป ต่างประเทศ ไหม คะ;Will you have to move abroad?
-m;ต้อง ครับ แต่ ผม ตื่นเต้น;Yes, but I am excited
+f;คุณ ต้อง ย้าย ไป ต่างประเทศ ไหม คะ;Do you have to move abroad?
+m;ต้อง ครับ แต่ ผม ตื่นเต้น;Yes, but I'm excited
 f;ขอ ให้ ได้ งาน นะ คะ;I hope you get the job`);
 })(typeof window !== "undefined" ? window : globalThis);

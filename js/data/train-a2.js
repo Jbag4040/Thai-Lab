@@ -53,7 +53,7 @@ i The questions follow the order of the conversation. If you miss one, let it go
 * at the man's office ;; ที่บริษัทของผู้ชาย
 - at the woman's house ;; ที่บ้านของผู้หญิง
 - in a restaurant ;; ที่ร้านอาหาร
-= l match ;; Listen to two people talking about their family. What does each person do in his or her free time? There are two you do not need. ;; ฟังสองคนคุยเรื่องครอบครัว เวลาว่างแต่ละคนทำอะไร มีสองข้อที่ไม่ต้องใช้
+= l match ;; Listen to two people talking about their family. What does each person do in his or her free time? There are two you don't need. ;; ฟังสองคนคุยเรื่องครอบครัว เวลาว่างแต่ละคนทำอะไร มีสองข้อที่ไม่ต้องใช้
 i Cross out each choice as you use it. The people come in the same order as the questions. ;; ใช้ข้อไหนแล้วขีดออก คนจะถูกพูดถึงตามลำดับคำถาม
 : cooking ;; ทำอาหาร
 : swimming ;; ว่ายน้ำ
@@ -61,9 +61,9 @@ i Cross out each choice as you use it. The people come in the same order as the 
 : reading ;; อ่านหนังสือ
 : taking photos ;; ถ่ายรูป
 >> f: What does your father do on weekends? ;; เสาร์อาทิตย์พ่อของคุณทำอะไรคะ
->> m: He used to swim, but now he is always in the kitchen. He tries a new recipe every week. ;; เมื่อก่อนพ่อว่ายน้ำ แต่ตอนนี้อยู่ในครัวตลอด ลองวิธีทำใหม่ทุกสัปดาห์
+>> m: He used to swim, but now he's always in the kitchen. He tries a new recipe every week. ;; เมื่อก่อนพ่อว่ายน้ำ แต่ตอนนี้อยู่ในครัวตลอด ลองวิธีทำใหม่ทุกสัปดาห์
 >> f: And your sister? ;; แล้วพี่สาวล่ะคะ
->> m: She got a camera for her birthday, so she is always outside with it. ;; พี่ได้กล้องเป็นของขวัญวันเกิด เลยออกไปข้างนอกกับกล้องตลอด
+>> m: She got a camera for her birthday, so she's always outside with it. ;; พี่ได้กล้องเป็นของขวัญวันเกิด เลยออกไปข้างนอกกับกล้องตลอด
 >> f: And your brother? He loves music, doesn't he? ;; แล้วน้องชายล่ะ เขาชอบดนตรีใช่ไหม
 >> m: He likes to listen, but what he really does all day is read. ;; เขาชอบฟัง แต่จริง ๆ แล้วเขาอ่านหนังสือทั้งวัน
 ? Father ;; พ่อ
@@ -83,7 +83,7 @@ i The wrong choices use the same words as the text. Choose by meaning, not by th
 ~ FOR SALE: child's bicycle, one year old. My son is too tall for it now! Call Lek. ;; ขายจักรยานเด็ก ใช้มาหนึ่งปี ตอนนี้ลูกชายผมสูงเกินไปแล้ว โทรหาเล็ก
 ? Why is Lek selling the bicycle? ;; ทำไมเล็กขายจักรยาน
 * His son has grown. ;; ลูกชายโตแล้ว
-- It is broken. ;; จักรยานเสีย
+- It's broken. ;; จักรยานเสีย
 - He wants a car. ;; อยากได้รถ
 = r match ;; Three people write about a trip. For each question, choose A, B or C. ;; คนสามคนเขียนเรื่องทริป เลือก A, B หรือ C ในแต่ละข้อ
 i Underline the key word in the question: "first", "alone", "money". Then look for it in all three texts. ;; หาคำสำคัญในคำถาม เช่น ครั้งแรก คนเดียว เงิน แล้วหาในทั้งสามเรื่อง
@@ -140,10 +140,10 @@ i Put each choice into the sentence and read it to yourself. Only one sounds rig
 = w write 25 ;; Write 25 words or more. ;; เขียน 25 คำขึ้นไป
 i Answer every point, one after the other. A missing point costs more than a spelling mistake. ;; ตอบให้ครบทุกข้อ ข้อที่ขาดไปเสียคะแนนมากกว่าคำที่สะกดผิด
 ? Your friend Pat wants to visit you next weekend. Write an email to Pat. ;; เพื่อนชื่อแพทอยากมาหาคุณเสาร์อาทิตย์หน้า เขียนอีเมลถึงแพท
-. say you are happy ;; บอกว่าดีใจ
+. say you're happy ;; บอกว่าดีใจ
 . say how to get to your house ;; บอกว่ามาบ้านคุณยังไง
 . suggest something to do ;; เสนอว่าจะทำอะไรกัน
-m Hi Pat, I'm so happy that you are coming! Take the train to the last station and call me. My house is five minutes from there. On Saturday we can go to the night market and eat seafood. Do you like insects? Ha ha! See you soon, Ann ;; สวัสดีแพท ดีใจมากที่จะมา นั่งรถไฟไปสถานีสุดท้ายแล้วโทรหาฉัน บ้านฉันอยู่ห่างแค่ห้านาที วันเสาร์เราไปตลาดกลางคืนและกินอาหารทะเลกันนะ แพทกินแมลงไหม แล้วเจอกัน แอน
+m Hi Pat, I'm so happy that you're coming! Take the train to the last station and call me. My house is five minutes from there. On Saturday we can go to the night market and eat seafood. Do you like insects? Ha ha! See you soon, Ann ;; สวัสดีแพท ดีใจมากที่จะมา นั่งรถไฟไปสถานีสุดท้ายแล้วโทรหาฉัน บ้านฉันอยู่ห่างแค่ห้านาที วันเสาร์เราไปตลาดกลางคืนและกินอาหารทะเลกันนะ แพทกินแมลงไหม แล้วเจอกัน แอน
 = w write 35 ;; Look at the three pictures. Write the story they show, in 35 words or more. ;; ดูภาพสามภาพ เขียนเรื่องจากภาพ 35 คำขึ้นไป
 i Write at least one sentence for each picture, all in the past, and join them: first, then, suddenly, in the end. ;; เขียนอย่างน้อยภาพละหนึ่งประโยค แล้วเชื่อมด้วยคำว่า ตอนแรก แล้ว ทันใดนั้น สุดท้าย
 p A train journey | A floating market | Pine forest camping
@@ -153,10 +153,10 @@ p A train journey | A floating market | Pine forest camping
 m Last month Tom and his sister went on a trip by train. In the morning they visited a floating market and bought fruit. In the evening they went camping in the forest. Suddenly it started to rain, and their tent was full of water. In the end they slept at the station! ;; เดือนที่แล้วทอมกับพี่สาวไปเที่ยวโดยรถไฟ ตอนเช้าเขาไปตลาดน้ำและซื้อผลไม้ ตอนเย็นเขากางเต็นท์ในป่า ทันใดนั้นฝนก็ตก ในเต็นท์มีแต่น้ำ สุดท้ายเขาไปนอนที่สถานีรถไฟ
 @ s 0
 = s say ;; Answer the questions about yourself. ;; ตอบคำถามเรื่องของคุณ
-i Answer, give a reason with "because", then add an example. That is three sentences. ;; ตอบ ให้เหตุผลด้วยคำว่า เพราะ แล้วยกตัวอย่าง รวมเป็นสามประโยค
+i Answer, give a reason with "because", then add an example. That's three sentences. ;; ตอบ ให้เหตุผลด้วยคำว่า เพราะ แล้วยกตัวอย่าง รวมเป็นสามประโยค
 t 0 20
 > m: What do you like to do on weekends? ;; เสาร์อาทิตย์คุณชอบทำอะไรครับ
-m I like to stay at home, because I am busy all week. I cook something new, and in the evening I call my parents. ;; ฉันชอบอยู่บ้านค่ะ เพราะยุ่งทั้งสัปดาห์ ฉันทำอาหารใหม่ ๆ แล้วตอนเย็นโทรหาพ่อแม่
+m I like to stay at home, because I'm busy all week. I cook something new, and in the evening I call my parents. ;; ฉันชอบอยู่บ้านค่ะ เพราะยุ่งทั้งสัปดาห์ ฉันทำอาหารใหม่ ๆ แล้วตอนเย็นโทรหาพ่อแม่
 > m: Tell me about a trip you enjoyed. ;; เล่าเรื่องทริปที่คุณชอบให้ฟังหน่อยครับ
 m Last year I went to an island with my friends. We swam every day and ate seafood. The view from our room was wonderful. ;; ปีที่แล้วฉันไปเกาะกับเพื่อนค่ะ เราว่ายน้ำทุกวันและกินอาหารทะเล วิวจากห้องยอดเยี่ยมมาก
 = s say ;; Look at the pictures. Talk with the examiner, who plays your partner. ;; ดูภาพ คุยกับผู้สอบซึ่งเล่นเป็นคู่ของคุณ
@@ -165,6 +165,6 @@ i Ask your partner too: "What do you think?" It earns points for conversation. ;
 t 10 40
 p A riverside café | A bicycle ride | A fruit stall
 > f: Here are some things to do on a day off. Which do you like, and why? ;; นี่คือสิ่งที่ทำได้ในวันหยุด คุณชอบอันไหน เพราะอะไรคะ
-m I like the bicycle ride, because it's good for you and it costs nothing. The café is quieter, but it is more expensive. The market is fun if you are hungry. What do you think? ;; ผมชอบปั่นจักรยานครับ เพราะดีต่อสุขภาพและไม่ต้องใช้เงิน ร้านกาแฟเงียบกว่า แต่แพงกว่า ตลาดก็สนุกถ้าหิว คุณคิดว่ายังไงครับ
+m I like the bicycle ride, because it's good for you and it costs nothing. The café is quieter, but it's more expensive. The market is fun if you're hungry. What do you think? ;; ผมชอบปั่นจักรยานครับ เพราะดีต่อสุขภาพและไม่ต้องใช้เงิน ร้านกาแฟเงียบกว่า แต่แพงกว่า ตลาดก็สนุกถ้าหิว คุณคิดว่ายังไงครับ
 `;
 })(typeof window !== "undefined" ? window : globalThis);

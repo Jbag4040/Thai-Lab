@@ -30,7 +30,7 @@
 ช้อน;cháawn;spoon;สปูน
 ไฟ;fai;light / fire;ไลท์
 กุญ|แจ;gun-jaae;key;คีย์
-โทร|ศัพท์;thoo-rá-sàp;telephone;โฟน`);
+โทร|ศัพท์;thoo-rá-sàp;phone;โฟน`);
   D.TOPICS.home.pop();
   D.WORDS.delete("โทรศัพท์");
   D.add("clothes", `
@@ -119,87 +119,87 @@
     theme("hello", "Say hello", "ทักทาย", "👋", ["greetings"], `
 สวัสดี ครับ;Hello
 ขอบคุณ ค่ะ;Thank you
-ขอโทษ ครับ;I am sorry
-ไม่เป็นไร ค่ะ;Never mind
+ขอโทษ ครับ;I'm sorry
+ไม่เป็นไร ค่ะ;It's okay
 สบายดี ไหม;How are you?
-ผม สบายดี;I am fine`, `
+ผม สบายดี;I'm fine`, `
 m;สวัสดี ครับ;Hello
 f;สวัสดี ค่ะ;Hello
 m;สบายดี ไหม ครับ;How are you?
-f;สบายดี ค่ะ ขอบคุณ;I am fine, thank you
+f;สบายดี ค่ะ ขอบคุณ;I'm fine, thank you
 m;ลาก่อน ครับ;Goodbye`),
     theme("people", "People and family", "ผู้คนและครอบครัว", "👨‍👩‍👧", ["people"], `
-นี่ แม่ ของ ฉัน;This is my mother
-พ่อ ของ ผม เป็น ครู;My father is a teacher
-เขา เป็น เพื่อน ของ ผม;He is my friend
-ฉัน มี น้อง;I have a younger sibling
+นี่ แม่ ของ ฉัน;This is my mom
+พ่อ ของ ผม เป็น ครู;My dad is a teacher
+เขา เป็น เพื่อน ของ ผม;He's my friend
+ฉัน มี น้อง;I have a little brother
 คุณ เป็น หมอ ไหม;Are you a doctor?
-เด็ก คน นี้ ชื่อ อะไร;What is this child's name?`, `
-f;คุณ ชื่อ อะไร คะ;What is your name?
+เด็ก คน นี้ ชื่อ อะไร;What's this child's name?`, `
+f;คุณ ชื่อ อะไร คะ;What's your name?
 m;ผม ชื่อ ต้น ครับ;My name is Ton
-f;นี่ ใคร คะ;Who is this?
-m;นี่ น้อง ของ ผม ครับ;This is my younger sibling
-f;น่ารัก มาก ค่ะ;Very cute`),
+f;นี่ ใคร คะ;Who's this?
+m;นี่ น้อง ของ ผม ครับ;This is my little brother
+f;น่ารัก มาก ค่ะ;He's so cute`),
     theme("numbers", "Numbers and prices", "ตัวเลขและราคา", "🔢", ["numbers", "shopping"], `
 อัน นี้ ราคา เท่าไหร่;How much is this?
 ห้า สิบ บาท;Fifty baht
-แพง มาก;Very expensive
-ลด หน่อย ได้ ไหม;Can you lower the price?
-เอา สอง อัน;I will take two
-ขอ กล้วย สาม ใบ;Three bananas, please`, `
+แพง มาก;That's so expensive
+ลด หน่อย ได้ ไหม;Can you give me a discount?
+เอา สอง อัน;I'll take two
+ขอ กล้วย สาม ลูก;Three bananas, please`, `
 f;มะม่วง ราคา เท่าไหร่ คะ;How much are the mangoes?
 m;ร้อย บาท ครับ;One hundred baht
-f;แพง ค่ะ ลด หน่อย ได้ ไหม;That is expensive. Can you lower it?
+f;แพง ค่ะ ลด หน่อย ได้ ไหม;That's expensive. Can you lower the price?
 m;เก้า สิบ บาท ครับ;Ninety baht
-f;เอา ค่ะ;I will take them`),
+f;เอา ค่ะ;I'll take them`),
     theme("food", "Food and drink", "อาหารและเครื่องดื่ม", "🍜", ["food"], `
-ผม หิว ข้าว;I am hungry
-ฉัน ชอบ กิน ผลไม้;I like eating fruit
+ผม หิว ข้าว;I'm hungry
+ฉัน ชอบ กิน ผลไม้;I like fruit
 ขอ น้ำ หนึ่ง แก้ว;A glass of water, please
-ไก่ นี้ อร่อย มาก;This chicken is very tasty
+ไก่ นี้ อร่อย มาก;This chicken is delicious
 คุณ กิน เผ็ด ได้ ไหม;Can you eat spicy food?
 เรา ไป กิน ข้าว กัน;Let's go eat`, `
 m;กิน อะไร ดี ครับ;What should we eat?
 f;ฉัน อยาก กิน ปลา ค่ะ;I want to eat fish
-m;เผ็ด ได้ ไหม ครับ;Is spicy okay?
-f;ได้ ค่ะ แต่ ไม่ เผ็ด มาก;Yes, but not very spicy
-m;อร่อย ไหม ครับ;Is it tasty?
-f;อร่อย มาก ค่ะ;Very tasty`),
+m;เผ็ด ได้ ไหม ครับ;Is spicy food okay?
+f;ได้ ค่ะ แต่ ไม่ เผ็ด มาก;Yes, but not too spicy
+m;อร่อย ไหม ครับ;Is it good?
+f;อร่อย มาก ค่ะ;It's delicious`),
     theme("home", "At home", "ที่บ้าน", "🏠", ["home"], `
 บ้าน ของ ฉัน เล็ก;My house is small
 แมว อยู่ บน เตียง;The cat is on the bed
 เปิด ประตู หน่อย;Please open the door
 ปิด ไฟ ด้วย;Turn off the light too
-กุญแจ อยู่ ที่ไหน;Where is the key?
+กุญแจ อยู่ ที่ไหน;Where's the key?
 นั่ง ที่นี่ ได้;You can sit here`, `
-m;กุญแจ อยู่ ที่ไหน ครับ;Where is the key?
-f;อยู่ บน โต๊ะ ค่ะ;It is on the table
-m;ไม่ เห็น ครับ;I do not see it
-f;หา ใน ถุง;Look in the bag
-m;มี แล้ว ขอบคุณ ครับ;Found it, thank you`),
+m;กุญแจ อยู่ ที่ไหน ครับ;Where's the key?
+f;อยู่ บน โต๊ะ ค่ะ;It's on the table
+m;ไม่ เห็น ครับ;I don't see it
+f;ดู ใน ถุง;Look in the bag
+m;เห็น แล้ว ขอบคุณ ครับ;I see it now. Thank you`),
     theme("travel", "Getting around", "การเดินทาง", "🛺", ["places", "travel"], `
-ห้องน้ำ อยู่ ที่ไหน;Where is the bathroom?
+ห้องน้ำ อยู่ ที่ไหน;Where's the bathroom?
 ตรงไป แล้ว เลี้ยว ซ้าย;Go straight and turn left
 โรงเรียน อยู่ ใกล้ บ้าน;The school is near the house
 สนามบิน ไกล มาก;The airport is very far
-ผม จะ กลับ บ้าน;I will go home
+ผม จะ กลับ บ้าน;I'm going home
 รถไฟ ถึง กี่ โมง;What time does the train arrive?`, `
 f;ขอโทษ ค่ะ ตลาด อยู่ ที่ไหน;Excuse me, where is the market?
 m;ตรงไป แล้ว เลี้ยว ขวา ครับ;Go straight, then turn right
 f;ไกล ไหม คะ;Is it far?
-m;ไม่ ไกล ครับ เดิน ไป ได้;Not far. You can walk
+m;ไม่ ไกล ครับ เดิน ไป ได้;No, it's not. You can walk there
 f;ขอบคุณ มาก ค่ะ;Thank you very much`),
     theme("time", "Time and daily life", "เวลาและกิจวัตร", "⏰", ["time", "verbs"], `
-ผม ตื่น หก โมง;I wake up at six o'clock
+ผม ตื่น หก โมง;I get up at six o'clock
 ฉัน อาบน้ำ ตอน เช้า;I take a shower in the morning
 เขา ทำงาน ทุก วัน;He works every day
-ตอน เย็น เรา ดู ทีวี;In the evening we watch television
+ตอน เย็น เรา ดู ทีวี;In the evening we watch TV
 คุณ นอน กี่ โมง;What time do you go to bed?
-วันนี้ ฉัน ไม่ ทำงาน;Today I am not working`, `
+วันนี้ ฉัน ไม่ ทำงาน;I'm not working today`, `
 m;พรุ่งนี้ ว่าง ไหม ครับ;Are you free tomorrow?
 f;ว่าง ค่ะ ทำไม คะ;Yes. Why?
-m;ไป ดู หนัง กัน ไหม ครับ;Do you want to see a movie?
-f;ดี ค่ะ กี่ โมง;Good. What time?
+m;ไป ดู หนัง กัน ไหม ครับ;Do you want to go see a movie?
+f;ดี ค่ะ กี่ โมง;Sure. What time?
 m;หก โมง เย็น ครับ;Six in the evening`),
     theme("describe", "Describing things", "การบรรยายสิ่งต่าง ๆ", "🎨", ["describing", "colors", "animals"], `
 ช้าง ตัว ใหญ่;The elephant is big
@@ -207,35 +207,35 @@ m;หก โมง เย็น ครับ;Six in the evening`),
 เสื้อ สี แดง สวย;The red shirt is pretty
 หมา วิ่ง เร็ว;The dog runs fast
 รองเท้า ใหม่ แพง;New shoes are expensive
-แมว สี ดำ ของ ใคร;Whose is the black cat?`, `
+แมว สี ดำ ตัว นี้ ของ ใคร;Whose black cat is this?`, `
 f;คุณ ชอบ สี อะไร คะ;What color do you like?
 m;ผม ชอบ สี เขียว ครับ;I like green
 f;เสื้อ ตัว นี้ สวย ไหม คะ;Is this shirt pretty?
-m;สวย ครับ แต่ ใหญ่ มาก;Pretty, but very big
+m;สวย ครับ แต่ ใหญ่ เกินไป;It's pretty, but it's too big
 f;เอา ตัว เล็ก ดี กว่า;The small one is better`),
     theme("feel", "Feelings and health", "ความรู้สึกและสุขภาพ", "💪", ["feelings", "body"], `
-ฉัน ง่วง แล้ว;I am sleepy now
+ฉัน ง่วง แล้ว;I'm sleepy now
 ผม ปวด หัว;I have a headache
-น้อง กลัว หมา;My little sibling is afraid of dogs
-ดีใจ ที่ ได้ พบ คุณ;Glad to meet you
-เขา ป่วย ต้อง ไป หา หมอ;He is sick and has to see a doctor
+น้อง กลัว หมา;My little sister is afraid of dogs
+ดีใจ ที่ ได้ พบ คุณ;I'm happy to meet you
+เขา ป่วย ต้อง ไป หา หมอ;He's sick and has to see a doctor
 คุณ เจ็บ ที่ไหน;Where does it hurt?`, `
-m;คุณ เป็น อะไร ครับ;What is wrong?
+m;คุณ เป็น อะไร ครับ;What's wrong?
 f;ฉัน ปวด ท้อง ค่ะ;I have a stomachache
-m;ไป หา หมอ ไหม ครับ;Will you see a doctor?
-f;ไม่เป็นไร ค่ะ อยาก นอน;It is okay. I want to sleep
-m;หาย เร็ว เร็ว นะ ครับ;Get well soon`),
+m;ไป หา หมอ ไหม ครับ;Are you going to see a doctor?
+f;ไม่เป็นไร ค่ะ อยาก นอน;I'm okay. I just want to sleep
+m;หาย เร็ว เร็ว นะ ครับ;I hope you feel better soon`),
     theme("weather", "Weather and nature", "อากาศและธรรมชาติ", "🌦️", ["weather", "clothes"], `
-วันนี้ อากาศ ดี;The weather is good today
-ฝน ตก หนัก;It is raining heavily
-ลม แรง มาก;The wind is very strong
-ใส่ หมวก เพราะ แดด ร้อน;Wear a hat because the sun is hot
-ฉัน ชอบ ทะเล มาก กว่า ภูเขา;I like the sea more than mountains
-อย่า ลืม ร่ม;Do not forget the umbrella`, `
+วันนี้ อากาศ ดี;The weather is nice today
+ฝน ตก หนัก;It's raining hard
+ลม แรง มาก;It's really windy
+ใส่ หมวก เพราะ แดด ร้อน;Wear a hat. It's really sunny
+ฉัน ชอบ ทะเล มาก กว่า ภูเขา;I like the beach more than the mountains
+อย่า ลืม ร่ม;Don't forget your umbrella`, `
 f;ข้างนอก ฝน ตก ไหม คะ;Is it raining outside?
 m;ตก ครับ;Yes, it is
 f;คุณ มี ร่ม ไหม คะ;Do you have an umbrella?
-m;มี ครับ ไป ด้วย กัน;Yes. Let's go together
+m;มี ครับ ไป ด้วย กัน;Yes. We can share it
 f;ขอบคุณ ค่ะ;Thank you`),
   ];
   D.add("extra2", `
@@ -245,7 +245,7 @@ f;ขอบคุณ ค่ะ;Thank you`),
 ใน;nai;in;อิน
 ว่าง;wâang;free (not busy);ฟรี
 หนัง;nǎng;movie;มูฟ-วี
-ที|วี;thii-wii;television;ที-วี
+ที|วี;thii-wii;TV;ที-วี
 พบ;phóp;meet;มีท
 ปวด;bpùuat;ache;เอค
 ท้อง;tháawng;stomach;สตั๊ม-มัค

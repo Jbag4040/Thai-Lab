@@ -6,51 +6,51 @@
   "use strict";
   const T = (t) => new Map(t.trim().split("\n").map((l) => { const [id, q, ...a] = l.split("|").map((x) => x.trim()); return [id, { q, a }]; }));
   g.LISTENQ = { th: T(`
-signs1.0|What does the sign say?|Smoking is not allowed|The pool is closed|No shoes in the hotel
-signs1.1|How does the man pay?|In cash|By card|He does not pay
-about1.0|Who is Ton?|A new student|A teacher|A musician
+signs1.0|What does the sign say?|No smoking|The pool is closed|No shoes in the hotel
+signs1.1|How does the man pay?|In cash|By card|He doesn't pay
+about1.0|Who's Ton?|A new student|A teacher|A musician
 about1.1|What did the man get twice?|An umbrella|A bag|A cake
-trip2.0|Why does the man prefer camping?|The view is beautiful|It is cheaper|He likes insects
-trip2.1|Why don't they take the stairs?|A bag is too heavy|They are closed|They have lots of time
+trip2.0|Why does the man prefer camping?|The view is beautiful|It's cheaper|He likes insects
+trip2.1|Why don't they take the stairs?|A bag is too heavy|They're closed|They have lots of time
 past2.0|What went wrong before the party?|The cake burned|Nobody came|The bakery was closed
 past2.1|Who had the phone?|A new friend|A thief|The man's sister
 course4.0|Whose equipment will the woman use?|The club's|Her own|Her friend's
-course4.1|When will the man not be at home?|At noon|In the morning|In the evening
+course4.1|When won't the man be home?|At noon|In the morning|In the evening
 mind4.0|What was good about the movie?|The music|The story|The actors
-mind4.1|What is the woman's advice?|To practice|To stay at home|To speak faster
-world4.0|Why do they have to wait?|It is windy|The park is closed|The child is too young
+mind4.1|What's the woman's advice?|To practice|To stay at home|To speak faster
+world4.0|Why do they have to wait?|It's windy|The park is closed|The child is too young
 world4.1|What does the woman study?|Sleep|Languages|Animals
-people5.0|Why hasn't the man told his boss?|He did not want to bother him|He likes the work|His boss is away
-people5.1|What will the woman do about the criticism?|Correct her story|Ignore it|Write a new story
-career5.0|Why did the man quit?|He was bored|He was paid badly|He was ill
+people5.0|Why hasn't the man told his boss?|He didn't want to bother him|He likes the work|His boss is away
+people5.1|What will the woman do about the criticism?|Fix her story|Ignore it|Write a new story
+career5.0|Why did the man quit?|He was bored|The pay was bad|He was sick
 career5.1|What does success mean to the woman now?|Helping other people|Being a manager|Retiring early
 argue5.0|What solution does the man suggest?|Two days a week in the office|Always working from home|Shorter trips
 argue5.1|What does the man think cities need more?|Parks|Roads|Offices
-city5.0|Who is not happy about the otters?|People who keep fish|The city council|The factory
-city5.1|What does the woman miss?|The silence|Her car|Her family
+city5.0|Who isn't happy about the otters?|People who keep fish|The city council|The factory
+city5.1|What does the woman miss?|The quiet|Her car|Her family
 letter5.0|What does the man want?|His money back|A new TV|A visit from a technician
-letter5.1|What is the woman worried about?|Not being polite|Not getting an answer|Writing too much
+letter5.1|What's the woman worried about?|Not being polite|Not getting an answer|Writing too much
 story5.0|Where did they meet?|On the wrong train|At a party|At work
-story5.1|What has the man done with his grandmother's stories?|He has recorded them|He has sold them|He has forgotten them
-health5.0|What will the woman have an operation on?|Her knee|Her arm|Her back
-health5.1|What does the man think boredom is good for?|It makes children think|It helps them sleep|It is not good for anything
-links5.0|Why might the man stay?|He has not found a better place|The rent has gone down|He has a large room
+story5.1|What did the man do with his grandma's stories?|He recorded them|He sold them|He forgot them
+health5.0|What's the woman having surgery on?|Her knee|Her arm|Her back
+health5.1|What does the man think boredom is good for?|It makes children think|It helps them sleep|It's not good for anything
+links5.0|Why might the man stay?|He hasn't found a better place|The rent has gone down|He has a large room
 links5.1|What does the woman decide to do?|Talk to one person at a time|Leave the city|Become more patient
 hello.0|What are the two people doing?|Greeting each other|Buying something|Making an appointment
-hello.1|What do we learn about the man?|He is from Chiang Mai|He is a doctor|He is late
-people.0|Who is with Ton?|His younger sibling|His father|His teacher
-people.1|What does the older sibling do?|Works as a doctor|Works as a teacher|Drives a taxi
+hello.1|What do we find out about the man?|He's from Chiang Mai|He's a doctor|He's late
+people.0|Who's with Ton?|His little brother|His dad|His teacher
+people.1|What does her brother do?|He's a doctor|He's a teacher|He drives a taxi
 numbers.0|What price do they agree on?|90 baht|100 baht|80 baht
 numbers.1|What does the man buy?|Two white shirts|One black shirt|A pair of pants
 food.0|What does the woman want to eat?|Fish|Chicken|Fruit
 food.1|What does the man order?|Coffee with ice|Hot tea|A glass of water
 home.0|Where was the key?|In the bag|On the table|In the car
-home.1|What is the man doing?|Watching television|Cooking|Sleeping
+home.1|What's the man doing?|Watching TV|Cooking|Sleeping
 travel.0|How should the woman get to the market?|Walk there|Take a taxi|Take the train
 travel.1|How long is the ride to the airport?|Half an hour|One hour|Ten minutes
 time.0|What are they planning?|Going to a movie|Going to work|Eating at home
-describe.0|Why does she not want that shirt?|It is too big|It is too expensive|It is the wrong color
-feel.0|What is wrong with the woman?|Her stomach hurts|She has a fever|She is angry
+describe.0|Why doesn't he like the shirt?|It's too big|It's too expensive|It's the wrong color
+feel.0|What's wrong with the woman?|Her stomach hurts|She has a fever|She's angry
 feel.1|Why is the man happy?|He has tomorrow off|He got a present|He won a game
 weather.0|How will they stay dry?|By sharing an umbrella|By taking a taxi|By waiting inside
 weather.1|What will tomorrow be like?|Good weather|Rainy|Cold
@@ -61,82 +61,82 @@ work.1|What does the man need help with?|Sending work to the boss|Finding his ph
 restaurant.0|How many people are eating?|Two|Three|Four
 restaurant.1|What does the man ask for?|The check|Dessert|More rice
 health.0|What does the doctor say to do?|Take medicine and rest|Go to the hospital|Drink coffee
-health.1|What will the man do?|Go to the pharmacy|Call a doctor|Cook soup
+health.1|What will the man do?|Go to the drugstore|Call a doctor|Cook soup
 hotel.0|How many nights will Ton stay?|Two|One|Three
 hotel.1|When is breakfast?|At seven|At six|At eight
 hobbies.0|What does the man do every evening?|Plays sports|Draws|Watches movies
 hobbies.1|What will they do together?|Go sing|Go dancing|Buy music
 phone.0|What does the man ask the woman to do?|Say it again|Call back later|Send a message
 phone.1|What should the man bring home?|Fruit|Rice|Medicine
-festival.0|Who will the man go to the temple with?|His mother|His friend|His boss
+festival.0|Who's the man going to the temple with?|His mom|His friend|His boss
 festival.1|Where will they go this year?|To the river by the temple|To the beach|To Chiang Mai
 small.0|How does the man practice Thai?|By talking with friends|By reading books|By watching TV
 small.1|What does the man drink in the end?|Tea|Coffee with milk|Water
-relatives.0|Who are they talking about?|The man's uncle|The man's father|The woman's boss
-relatives.1|Where is the woman going?|To her grandma's house|To the market|To school
+relatives.0|Who are they talking about?|The man's uncle|The man's dad|The woman's boss
+relatives.1|Where's the woman going?|To her grandma's house|To the market|To school
 numbers2.0|What does the woman pay for all the mangoes?|300 baht|350 baht|250 baht
 numbers2.1|When was her first trip to Thailand?|Two years ago|Last year|Five years ago
 fruitveg.0|What does the woman buy?|A watermelon|Grapes|Mangoes
-fruitveg.1|Why has she not eaten durian yet?|It is expensive|It smells|She does not like fruit
-kitchen.0|What is the man cooking?|Fried vegetables|Fish|Eggs
+fruitveg.1|Why hasn't she tried durian yet?|It's expensive|It smells bad|She doesn't like fruit
+kitchen.0|What's the man cooking?|Stir-fried vegetables|Fish|Eggs
 kitchen.1|What do they need to buy?|Fish sauce and sugar|Rice and eggs|A new pan
-town.0|Where is the bank?|Next to the mall|Across from the temple|Near the station
+town.0|Where's the bank?|Next to the mall|Across from the temple|Near the station
 town.1|What will they do after the museum?|Go to a coffee shop|Go home|Go shopping
 routine.0|When does the man get up?|At six|At seven|At five
 routine.1|How long did the woman wait?|Five minutes|Half an hour|One hour
-dates.0|What is happening on Sunday?|The man's birthday|A meeting|A wedding
+dates.0|What's happening on Sunday?|The man's birthday|A meeting|A wedding
 dates.1|When will they go to the movies?|On Saturday|On Friday|On Sunday
-countries.0|Where is the man from?|America|Thailand|Japan
+countries.0|Where's the man from?|America|Thailand|Japan
 countries.1|What did she like in Japan?|The food|The weather|The trains
 useful.0|What does the man want more of?|Water|Rice|Fish
 useful.1|Where was the key?|Between the books|Under the bed|In a bag
 clothes2.0|Which shirt does she want to try?|The white one|The black one|The red one
 clothes2.1|Why does she try another one?|The first is too loose|The first is too expensive|The first is dirty
 looks.0|What does the brother look like?|Tall, with glasses|Short, with long hair|Old, with a hat
-looks.1|Who is the man looking for?|His daughter|His wife|His cat
-personality.0|What is the new boss like?|Kind and quiet|Loud and funny|Lazy
-personality.1|What is the friend really like?|Talkative and funny|Always quiet|Bad-tempered
+looks.1|Who's the man looking for?|His daughter|His wife|His cat
+personality.0|What's the new boss like?|Nice and quiet|Loud and funny|Lazy
+personality.1|What's the friend really like?|Talkative and funny|Always quiet|Bad-tempered
 animals2.0|How many turtles does he have?|Three|One|Five
 animals2.1|What do they see first?|A crocodile|Butterflies|An elephant
 housework.0|What will the woman do?|Mop the floor|Wash the dishes|Take out the trash
 housework.1|What will they do about the washing machine?|Call a repairman|Buy a new one|Fix it themselves
 transport.0|How long will the ride take?|Fifty minutes|Thirty minutes|Fifteen minutes
-transport.1|Why not take the bus?|There is a traffic jam|It is too expensive|It does not run today
+transport.1|Why not take the bus?|There's a traffic jam|It's too expensive|It doesn't run today
 thaifood.0|How many chilies do they want?|Two|None|Five
 thaifood.1|What does the woman not want in her food?|Fish sauce|Sugar|Peanuts
-jobs.0|What is the woman's job?|Reporter|Engineer|Teacher
+jobs.0|What's the woman's job?|Reporter|Engineer|Teacher
 jobs.1|When will the man start work?|On Monday|Today|Next month
 small2.0|What happened to the man?|He got wet in the rain|He lost his shirt|He fell down
 small2.1|What did the family do in the dark?|Listened to stories|Went to sleep|Played music
-tech.0|What might be wrong with the computer?|The battery is empty|The screen is broken|There is no internet
-tech.1|Where is the password?|On the menu|On the wall|On her phone
+tech.0|What might be wrong with the computer?|The battery is empty|The screen is broken|There's no internet
+tech.1|Where's the password?|On the menu|On the wall|On her phone
 money.0|What does the woman want to do?|Exchange money|Open an account|Buy a ticket
 money.1|How will the man pay?|By bank transfer|By credit card|In cash
 beach.0|What does the tour price include?|Lunch and diving|A hotel room|Dinner
-beach.1|Why should they not swim?|The waves are strong|The water is cold|It is getting dark
+beach.1|Why shouldn't they swim?|The waves are strong|The water is cold|It's getting dark
 renting.0|What does the room cost a month?|8,000 baht|5,000 baht|10,000 baht
-renting.1|What is broken?|The air conditioner|The door|The bed
+renting.1|What's broken?|The air conditioner|The door|The bed
 fitness.0|What does the man do twice a week?|Muay Thai|Swimming|Running
 fitness.1|Who won the game?|The Thai team|The other team|Nobody
-emergency.0|What happened to the friend?|She fell and is bleeding|She lost her bag|She is lost
+emergency.0|What happened to the friend?|She fell and is bleeding|She lost her bag|She's lost
 emergency.1|What did the man lose?|His bag|His car key|His dog
 nature2.0|What does he like about the cool season?|The fog and nice weather|The rain|The long days
 nature2.1|What do they decide to do?|Wait in the cave|Go home|Swim in the waterfall
 love.0|When is the wedding?|In November|In June|Next week
-love.1|What does the man suggest at the end?|Sending a message|Finding new friends|Calling her mother
+love.1|What does the man suggest at the end?|Sending him a text|Finding new friends|Calling her mom
 opinions.0|What does the man say about the movie?|Fun but long|Boring|Too short
-opinions.1|What is the problem?|The customer dislikes the style|The customer has not paid|The work is late
+opinions.1|What's the problem?|The customer doesn't like the style|The customer hasn't paid|The work is late
 now2.0|What will they do?|Watch the next showing|Go home|Watch at home
 now2.1|When is the meeting now?|On Friday|Today|Next month
 doing.0|Why is the child crying?|The cat ran away|The child fell|The food is gone
 doing.1|What are they getting ready for?|A party with cake|A trip|An exam
 describe3.0|Which bed do they choose?|A small one|The hard one|The expensive one
-describe3.1|What do they find out about the bag?|It is fake|It is broken|It is new
-feel2.0|Why is the woman stressed?|She has an exam|She is ill|She lost her job
+describe3.1|What do they find out about the bag?|It's fake|It's broken|It's new
+feel2.0|Why is the woman stressed?|She has an exam|She's sick|She lost her job
 feel2.1|What will the man do for her?|Take care of her cat|Drive her to the beach|Lend her money
 help2.0|What time will they eat?|At seven|At six|At five
-help2.1|What is not allowed there?|Taking pictures|Wearing hats|Talking
-society.0|Why does the man live here and not at home?|His job is here|He does not like home|He is studying
+help2.1|What isn't allowed there?|Taking pictures|Wearing hats|Talking
+society.0|Why doesn't the man live near his parents?|His job is here|He doesn't like home|He's studying
 society.1|What are they talking about?|Religion|Food|Sports
 learn2.0|What does the man study?|Science|Art|History
 learn2.1|What job is the woman applying for?|Teaching|Cooking|Driving
@@ -144,50 +144,50 @@ work2.0|When will the documents be sent?|Before noon|Tomorrow|On Friday
 work2.1|What do they want this year?|More customers|Fewer workers|A new office
 link2.0|Which one is for children?|The smaller one|The bigger one|Neither one
 link2.1|What made her want to learn Thai?|Thai songs|A Thai friend|Her job
-world2.0|What is in the news?|A flood in the north|A big storm at sea|An election
-world2.1|Where is the job?|In Europe|In Bangkok|In Japan
-speak3.0|What is wrong with the man?|His shoulder hurts|He is late|He lost his phone
-speak3.1|What is the man looking for?|The police station|The bridge|A gas station
+world2.0|What's in the news?|A flood in the north|A big storm at sea|An election
+world2.1|Where's the job?|In Europe|In Bangkok|In Japan
+speak3.0|What's wrong with the man?|His shoulder hurts|He's late|He lost his phone
+speak3.1|What's the man looking for?|The police station|The bridge|A gas station
 move3.0|What are they about to do?|Cook|Go to the market|Clean the kitchen
 move3.1|What are they watching?|A bird|A cat|Some children
 thing3.0|What was the sound?|Only the wind|A ghost|A dog
 thing3.1|What are they talking about?|A TV drama|A concert|A book
 people3.0|What kind of group is it?|A dance group|A music group|A soccer team
 people3.1|What does the man like?|A picture|A song|A dress
-think3.0|What is wrong with the project?|The details are not clear|It costs too much|It is too late
+think3.0|What's wrong with the project?|The details aren't clear|It costs too much|It's too late
 think3.1|What does the man want to do first?|Learn from the customers|Hire more people|Close the office
-place3.0|Where is the hotel?|By the river|By the sea|On a mountain
-place3.1|What can people do on the lake?|Row and fish|Swim and dive|Ride a big ship
-life3.0|Why is the man sad?|He broke up with his girlfriend|He lost his job|He is ill
+place3.0|Where's the hotel?|By the river|By the sea|On a mountain
+place3.1|What can people do on the lake?|Go rowing and fishing|Go swimming and diving|Ride a big ship
+life3.0|Why is the man sad?|He broke up with his girlfriend|He lost his job|He's sick
 life3.1|What still stands in the city?|An old temple|An old school|An old bridge
-link3.0|Why is the man late?|His bus broke down|He slept too long|He got lost
-link3.1|What is the same in both parks?|The entry fee|The flowers|The animals
-tale.1|Who is Som?|Ton's cat|Mali's brother|A teacher
+link3.0|Why is the man late?|His bus broke down|He overslept|He got lost
+link3.1|What's the same in both parks?|The entry fee|The flowers|The animals
+tale.1|Who's Som?|Ton's cat|Mali's brother|A teacher
 tale.2|What does Mali buy?|Mangoes and bananas|Fish and rice|A white shirt
 tale.3|Where did the pork go?|The cat ate it|Mali cooked it|Ton forgot to buy it
 tale.4|What are they looking for?|A key|A glass|The cat
 tale.5|Where does Ton end up?|At the airport|At the hotel|At the hospital
 tale.6|What does Ton want to do on the day off?|Sleep|See a movie|Buy shirts
-tale.7|Why does the family come together?|It is Grandma's birthday|There is a wedding|Uncle is ill
+tale.7|Why does the family come together?|It's Grandma's birthday|There's a wedding|Her uncle is sick
 tale.8|Where does this episode take place?|In a garden|In a kitchen|On a boat
-tale.9|Why did Ton not need to hurry?|It was a holiday|He was early|The clock was wrong
+tale.9|Why didn't Ton need to hurry?|It was a holiday|He was early|The clock was wrong
 tale.10|What do Ton and Mali decide to do?|Open a coffee shop|Move to America|Sell their house
-tale.11|Why do they dress up?|They are going to the bank|They are going to a wedding|They are going to work
-tale.12|What is the problem with the man at the bank?|He is allergic to cats|He is angry|He does not like coffee
+tale.11|Why do they dress up?|They're going to the bank|They're going to a wedding|They're going to work
+tale.12|What's the problem with the man at the bank?|He's allergic to cats|He's angry|He doesn't like coffee
 tale.13|What are the neighbors doing?|Helping with the shop|Having a party|Looking for the cat
 tale.14|What happened?|The cat disappeared|The shop flooded|Ton fell in the river
-tale.15|What do they find out about Som?|She has kittens|She is ill|She belongs to someone else
+tale.15|What do they find out about Som?|She has kittens|She's sick|She belongs to someone else
 tale.16|How does Ton sell his coffee?|To drivers stuck in traffic|To children at a school|On a train
-tale.17|What is wrong with Aunt's food?|It does not taste good|It is too expensive|There is not enough
+tale.17|What's wrong with the neighbor's food?|It doesn't taste good|It's too expensive|There's not enough
 tale.18|Who makes the shop famous?|An actress|A police officer|A lawyer
 tale.19|Why can't Ton sleep?|Mali may go back to her old job|The shop is too loud|He drank too much coffee
-tale.20|What is Ton hiding?|A small box|A letter from the bank|A new kitten
+tale.20|What's Ton hiding?|A small box|A letter from the bank|A new kitten
 tale.21|Who does Mali ask for advice?|Her aunt|Her boss|Ton
 tale.22|What does Ton give Mali?|A key to the shop|A new cat|A plane ticket
 tale.23|Who took the ring?|A bird|The cat|A customer
 tale.24|Where do they look for the ring?|In the forest|At the market|In the shop
 tale.25|Where does Ton ask Mali to marry him?|Up in a tree|In the shop|By the lake
-tale.26|Where is the ring in the end?|On the cat's tail|In the curry|In the bank`), en: T(`
+tale.26|Where's the ring in the end?|On the cat's tail|In the curry|In the bank`), en: T(`
 signs1.0|ป้ายบอกว่าอะไร|ห้ามสูบบุหรี่|สระว่ายน้ำปิด|ห้ามใส่รองเท้าในโรงแรม
 signs1.1|ผู้ชายจ่ายเงินยังไง|เงินสด|บัตร|ไม่ได้จ่าย
 about1.0|ต้นเป็นใคร|นักเรียนใหม่|ครู|นักดนตรี
@@ -220,8 +220,8 @@ links5.0|ทำไมผู้ชายอาจจะไม่ย้าย|ย�
 links5.1|ผู้หญิงตัดสินใจทำอะไร|คุยกับคนทีละคน|ออกจากเมือง|ใจเย็นขึ้น
 hello.0|สองคนนี้กำลังทำอะไร|ทักทายกัน|ซื้อของ|นัดหมาย
 hello.1|เรารู้อะไรเกี่ยวกับผู้ชาย|มาจากเชียงใหม่|เป็นหมอ|มาสาย
-people.0|ใครอยู่กับต้น|น้อง|พ่อ|ครู
-people.1|พี่ทำงานอะไร|เป็นหมอ|เป็นครู|ขับแท็กซี่
+people.0|ใครอยู่กับต้น|น้องชาย|พ่อ|ครู
+people.1|พี่ชายของผู้หญิงทำงานอะไร|เป็นหมอ|เป็นครู|ขับแท็กซี่
 numbers.0|ตกลงราคากันที่เท่าไหร่|90 บาท|100 บาท|80 บาท
 numbers.1|ผู้ชายซื้ออะไร|เสื้อสีขาวสองตัว|เสื้อสีดำหนึ่งตัว|กางเกงหนึ่งตัว
 food.0|ผู้หญิงอยากกินอะไร|ปลา|ไก่|ผลไม้

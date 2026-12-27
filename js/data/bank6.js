@@ -26,7 +26,7 @@
 ทั้ง;tháng;the whole;เดอะ โฮล
 เรื่อง;rûueang;story / topic;สตอ-รี;📖`, `
 กาแฟ นี้ หวาน เกินไป;This coffee is too sweet
-ฉัน รู้สึก ดี มาก;I feel very good
+ฉัน รู้สึก ดี มาก;I feel great
 ผม ทำงาน จนถึง หก โมง เย็น;I work until six in the evening
 หนัง จบ กี่ โมง;What time does the movie end?
 หมา กัด รองเท้า ผม;The dog bit my shoe
@@ -41,11 +41,11 @@ m;ตัว นี้ ใหญ่ เกินไป ไหม ครับ;Is 
 f;พอดี ค่ะ;It fits just right
 m;ขอบคุณ มาก ครับ;Thank you very much`, `
 m;เมื่อ คืน ไฟ ดับ ครับ;The power went out last night
-f;ดับ นาน ไหม คะ;Was it out for long?
-m;ดับ จนถึง เที่ยงคืน ครับ;It was out until midnight
+f;ดับ นาน ไหม คะ;Was it out for a long time?
+m;ดับ จนถึง เที่ยงคืน ครับ;Yes, until midnight
 f;คุณ ทำ อะไร คะ;What did you do?
-m;พ่อ เล่า เรื่อง ให้ เรา ฟัง ครับ;Father told us stories
-f;สนุก ดี นะ คะ;That sounds fun`);
+m;พ่อ เล่า เรื่อง ให้ เรา ฟัง ครับ;My dad told us stories
+f;สนุก ดี นะ คะ;That sounds like fun`);
 
   theme("tech", ["Phones and computers", "โทรศัพท์และคอมพิวเตอร์"], "💻", ["I can talk about phones, the internet and passwords, and say what is not working.", "ฉันพูดเรื่องมือถือ อินเทอร์เน็ต และบอกปัญหาเครื่องได้"], `
 คอมพิวเตอร์;khawm-phiu-dtôoe;computer;คอม-พิว-เดอร์;💻;คอม|พิว|เต้อ
@@ -68,26 +68,26 @@ f;สนุก ดี นะ คะ;That sounds fun`);
 แก้;gâae;fix / correct;ฟิกซ์;🛠️
 กด;gòt;press;เพรส;👇
 พิมพ์;phim;type / print;ไทพ์;⌨️`, `
-แบตเตอรี่ จะ หมด แล้ว;The battery is about to run out
-รหัสผ่าน ไวไฟ คือ อะไร;What is the Wi-Fi password?
+แบตเตอรี่ จะ หมด แล้ว;My battery is about to die
+รหัสผ่าน ไวไฟ คือ อะไร;What's the Wi-Fi password?
 ผม ลืม รหัสผ่าน;I forgot my password
-อินเทอร์เน็ต ช้า มาก วันนี้;The internet is very slow today
-หน้าจอ มือถือ ของ ฉัน แตก;My cell phone screen is cracked
+วันนี้ อินเทอร์เน็ต ช้า มาก;The internet is really slow today
+หน้าจอ มือถือ ของ ฉัน แตก;My phone screen is cracked
 กด ที่นี่ เพื่อ ดาวน์โหลด แอป;Press here to download the app
-อย่า ลืม บันทึก งาน;Do not forget to save your work
-ที่ ภูเขา ไม่ มี สัญญาณ;There is no signal in the mountains
-ส่ง อีเมล ให้ ผม ได้ ไหม;Can you send me an email?`, `
-f;คอมพิวเตอร์ ของ ฉัน เสีย ค่ะ;My computer is not working
-m;เป็น อย่างไร ครับ;What is wrong with it?
-f;เปิด ไม่ ได้ ค่ะ;It will not turn on
-m;ชาร์จ แบตเตอรี่ แล้ว หรือ ยัง ครับ;Have you charged the battery?
+อย่า ลืม บันทึก งาน;Don't forget to save your work
+ที่ ภูเขา ไม่ มี สัญญาณ;There's no signal in the mountains
+ส่ง อีเมล ให้ ผม ได้ ไหม;Can you email it to me?`, `
+f;คอมพิวเตอร์ ของ ฉัน เสีย ค่ะ;My computer isn't working
+m;เป็น อะไร ครับ;What's wrong with it?
+f;เปิด ไม่ ได้ ค่ะ;It won't turn on
+m;ชาร์จ แบตเตอรี่ แล้ว หรือ ยัง ครับ;Did you charge the battery?
 f;ยัง ค่ะ;Not yet
 m;ลอง ชาร์จ ก่อน นะ ครับ;Try charging it first`, `
-m;ที่นี่ มี ไวไฟ ไหม ครับ;Is there Wi-Fi here?
-f;มี ค่ะ ฟรี;Yes, it is free
-m;รหัสผ่าน อะไร ครับ;What is the password?
-f;อยู่ บน เมนู ค่ะ;It is on the menu
-m;พิมพ์ แล้ว แต่ ยัง ใช้ ไม่ ได้ ครับ;I typed it, but it still does not work
+m;ที่นี่ มี ไวไฟ ไหม ครับ;Do you have Wi-Fi here?
+f;มี ค่ะ ฟรี;Yes, it's free
+m;รหัสผ่าน อะไร ครับ;What's the password?
+f;อยู่ บน เมนู ค่ะ;It's on the menu
+m;พิมพ์ แล้ว แต่ ยัง ใช้ ไม่ ได้ ครับ;I typed it in, but it still doesn't work
 f;ขอ ดู หน่อย ค่ะ;Let me take a look`);
 
   theme("money", ["Money and banking", "เงินและธนาคาร"], "🏦", ["I can open an account, exchange money, and talk about saving and paying.", "ฉันเปิดบัญชี แลกเงิน และพูดเรื่องเก็บเงินได้"], `
@@ -104,34 +104,34 @@ f;ขอ ดู หน่อย ค่ะ;Let me take a look`);
 แลก|เงิน;lâaek-ngooen;exchange money;เอ็กซ์-เชนจ์ มัน-นี;💱
 เก็บ|เงิน;gèp-ngoen;save money;เซฟ มัน-นี;🐷
 ยืม;yuuem;borrow;บอร์-โรว์;🤲
-คืน|เงิน;khuuen-ngooen;pay back;เพย์ แบ็ก;↩️
+คืน|เงิน;khuuen-ngooen;refund / pay back;รี-ฟันด์;↩️
 หนี้;nîi;debt;เดท;📉
 ค่า;khâa;fee / cost;ฟี;🏷️
 ภา|ษี;phaa-sǐi;tax;แทกซ์;🧾
 รวย;ruuai;rich;ริช;🤑
 จน;jon;poor;พัวร์
 ประ|หยัด;bprà-yàt;thrifty / economical;ธริฟ-ที;🪙`, `
-ผม อยาก เปิด บัญชี;I want to open a bank account
-จ่าย เงินสด หรือ บัตร;Do you pay by cash or card?
-ขอ ใบเสร็จ ด้วย;A receipt too, please
-ฉัน ต้อง ไป ถอนเงิน;I have to go withdraw money
-แลกเงิน ที่ไหน ดี;Where is a good place to exchange money?
-เรา เก็บเงิน เพื่อ ซื้อ บ้าน;We are saving money to buy a house
+ผม อยาก เปิด บัญชี;I'd like to open a bank account
+จ่าย เงินสด หรือ บัตร;Are you paying with cash or a card?
+ขอ ใบเสร็จ ด้วย;And a receipt, please
+ฉัน ต้อง ไป ถอนเงิน;I have to go get some cash
+แลกเงิน ที่ไหน ดี;Where's a good place to exchange money?
+เรา เก็บเงิน เพื่อ ซื้อ บ้าน;We're saving up to buy a house
 ผม ขอ ยืม เงิน หน่อย ได้ ไหม;Could I borrow some money?
-ค่า ตั๋ว เท่าไหร่;How much is the ticket?
-เขา รวย แต่ ประหยัด มาก;He is rich but very thrifty`, `
-f;ฉัน อยาก แลกเงิน ค่ะ;I would like to exchange money
+ค่า ตั๋ว เท่าไหร่;How much is a ticket?
+เขา รวย แต่ ประหยัด มาก;He's rich, but he's careful with his money`, `
+f;ฉัน อยาก แลกเงิน ค่ะ;I'd like to exchange some money
 m;เท่าไหร่ ครับ;How much?
 f;หนึ่ง ร้อย ดอลลาร์ ค่ะ;One hundred dollars
-m;ขอ ดู หนังสือเดินทาง ด้วย ครับ;May I see your passport too?
+m;ขอ ดู หนังสือเดินทาง ด้วย ครับ;Can I see your passport too?
 f;นี่ ค่ะ;Here it is
 m;รอ สักครู่ ครับ;One moment, please`, `
-m;รับ บัตรเครดิต ไหม ครับ;Do you accept credit cards?
-f;ไม่ รับ ค่ะ เงินสด เท่านั้น;No, only cash
-m;ผม มี เงินสด ไม่ พอ ครับ;I do not have enough cash
-f;โอนเงิน ก็ ได้ ค่ะ;You can transfer the money
-m;ได้ ครับ ขอ ใบเสร็จ ด้วย;Okay. A receipt too, please
-f;นี่ ใบเสร็จ ค่ะ;Here is your receipt`);
+m;รับ บัตรเครดิต ไหม ครับ;Do you take credit cards?
+f;ไม่ รับ ค่ะ เงินสด เท่านั้น;No, cash only
+m;ผม มี เงินสด ไม่ พอ ครับ;I don't have enough cash
+f;โอนเงิน ก็ ได้ ค่ะ;You can also transfer the money
+m;ได้ ครับ ขอ ใบเสร็จ ด้วย;Okay. Can I get a receipt too, please?
+f;นี่ ใบเสร็จ ค่ะ;Here's your receipt`);
 
   theme("beach", ["At the beach", "ที่ชายหาด"], "🏖️", ["I can plan a beach trip, take a boat tour, and stay safe in the sun and sea.", "ฉันวางแผนเที่ยวทะเลและไปทัวร์ทางเรือเป็นภาษาอังกฤษได้"], `
 หาด;hàat;beach;บีช;🏖️
@@ -154,26 +154,26 @@ f;นี่ ใบเสร็จ ค่ะ;Here is your receipt`);
 ลึก;lúek;deep;ดีพ;🕳️
 ตื้น;dtûuen;shallow;แชล-โลว์
 ใส;sǎi;clear;เคลียร์;💧`, `
-น้ำ ทะเล ใส มาก;The sea water is very clear
-อย่า ลืม ใส่ ครีมกันแดด;Do not forget to put on sunscreen
-เรา จะ ไป เกาะ โดย เรือหางยาว;We will go to the island by long-tail boat
-วันนี้ คลื่น แรง;The waves are strong today
-คุณ เคย ดำน้ำ ไหม;Have you ever been diving?
-พระอาทิตย์ตก ที่นี่ สวย มาก;The sunset here is very beautiful
-เด็ก เล่น ทราย อยู่ ที่ หาด;The children are playing in the sand at the beach
-ตรง นี้ น้ำ ลึก อย่า ว่ายน้ำ;The water is deep here. Do not swim
-พ่อ ชอบ ตกปลา;Father likes fishing`, `
+น้ำ ทะเล ใส มาก;The water is so clear
+อย่า ลืม ใส่ ครีมกันแดด;Don't forget to put on sunscreen
+เรา จะ ไป เกาะ โดย เรือหางยาว;We're taking a long-tail boat to the island
+วันนี้ คลื่น แรง;The waves are big today
+คุณ เคย ดำน้ำ ไหม;Have you ever gone diving?
+พระอาทิตย์ตก ที่นี่ สวย มาก;The sunset here is beautiful
+เด็ก เล่น ทราย อยู่ ที่ หาด;The kids are playing in the sand at the beach
+ตรง นี้ น้ำ ลึก อย่า ว่ายน้ำ;The water is deep here. Don't swim
+พ่อ ชอบ ตกปลา;My dad likes fishing`, `
 f;ทัวร์ ไป เกาะ ราคา เท่าไหร่ คะ;How much is the island tour?
 m;แปด ร้อย บาท ครับ;Eight hundred baht
 f;มี อาหารกลางวัน ไหม คะ;Is lunch included?
-m;มี ครับ แล้ว ก็ ดำน้ำ ด้วย;Yes, and diving too
+m;มี ครับ แล้ว ก็ ดำน้ำ ด้วย;Yes, and so is diving
 f;เรือ ออก กี่ โมง คะ;What time does the boat leave?
 m;แปด โมง เช้า ครับ;Eight in the morning`, `
 m;วันนี้ ว่ายน้ำ ได้ ไหม ครับ;Can we swim today?
-f;ไม่ ควร ค่ะ คลื่น แรง มาก;You should not. The waves are very strong
-m;แล้ว ทำ อะไร ดี ครับ;Then what should we do?
+f;ไม่ ควร ค่ะ คลื่น แรง มาก;You shouldn't. The waves are really strong
+m;แล้ว ทำ อะไร ดี ครับ;So what should we do?
 f;นอน เปล อ่าน หนังสือ ค่ะ;Lie in a hammock and read a book
-m;เย็น นี้ ไป ดู พระอาทิตย์ตก กัน นะ ครับ;Let's go see the sunset this evening
+m;เย็น นี้ ไป ดู พระอาทิตย์ตก กัน นะ ครับ;Let's go watch the sunset this evening
 f;ดี ค่ะ;Sounds good`);
 
   theme("renting", ["Renting a place", "เช่าที่พัก"], "🔑", ["I can look for an apartment, ask about the rent, and report a problem.", "ฉันหาอพาร์ตเมนต์ ถามค่าเช่า และแจ้งปัญหาได้"], `
@@ -199,28 +199,28 @@ f;ดี ค่ะ;Sounds good`);
 ย้าย;yáai;move (to a new place);มูฟ;📦`, `
 ค่าเช่า เดือน ละ เท่าไหร่;How much is the rent per month?
 ห้อง นี้ มี แอร์ กับ พัดลม;This room has an air conditioner and a fan
-แอร์ เสีย ช่วย ซ่อม หน่อย;The air conditioner is broken. Please repair it
-ผม จะ ย้าย บ้าน เดือน หน้า;I am moving next month
-เพื่อนบ้าน เสียงดัง ทุก คืน;The neighbors are loud every night
+แอร์ เสีย ช่วย ซ่อม หน่อย;The air conditioner is broken. Can you fix it, please?
+ผม จะ ย้าย บ้าน เดือน หน้า;I'm moving next month
+เพื่อนบ้าน เสียงดัง ทุก คืน;My neighbors are loud every night
 อพาร์ตเมนต์ นี้ มี สอง ห้องนอน;This apartment has two bedrooms
 ต้อง จ่าย มัดจำ สอง เดือน;You have to pay a two-month deposit
-มี ที่จอดรถ ไหม;Is there a parking space?
+มี ที่จอดรถ ไหม;Is there parking?
 จาก ระเบียง เห็น แม่น้ำ;You can see the river from the balcony`, `
-f;ฉัน มา ดู ห้อง ค่ะ;I am here to see the room
-m;เชิญ ครับ ห้อง อยู่ ชั้น สาม;Please come in. It is on the third floor
+f;ฉัน มา ดู ห้อง ค่ะ;I'm here to see the room
+m;เชิญ ครับ ห้อง อยู่ ชั้น สาม;Come on in. It's on the third floor
 f;ค่าเช่า เท่าไหร่ คะ;How much is the rent?
 m;เดือน ละ แปด พัน บาท ครับ;Eight thousand baht a month
 f;มี เฟอร์นิเจอร์ ไหม คะ;Is it furnished?
-m;มี เตียง โต๊ะ และ ตู้เสื้อผ้า ครับ;There is a bed, a table and a closet`, `
-m;สวัสดี ครับ แอร์ ใน ห้อง ผม เสีย;Hello. The air conditioner in my room is broken
-f;เสีย เมื่อไหร่ คะ;When did it break?
-m;เมื่อวาน ครับ ร้อน มาก;Yesterday. It is very hot
-f;พรุ่งนี้ ช่าง จะ มา ซ่อม ค่ะ;A repairman will come fix it tomorrow
-m;มา กี่ โมง ครับ;What time will he come?
+m;มี เตียง โต๊ะ และ ตู้เสื้อผ้า ครับ;There's a bed, a table and a closet`, `
+m;สวัสดี ครับ แอร์ ใน ห้อง ผม เสีย;Hello. The air conditioner in my room isn't working
+f;เสีย เมื่อไหร่ คะ;When did it stop working?
+m;เมื่อวาน ครับ ร้อน มาก;Yesterday. It's really hot in here
+f;พรุ่งนี้ ช่าง จะ มา ซ่อม ค่ะ;Someone will come fix it tomorrow
+m;มา กี่ โมง ครับ;What time are they coming?
 f;ตอน บ่าย ค่ะ;In the afternoon`);
 
   theme("fitness", ["Sports and health", "กีฬาและสุขภาพ"], "🥊", ["I can talk about exercise, watch a match, and join a Muay Thai class.", "ฉันพูดเรื่องออกกำลังกาย ดูการแข่งขัน และเรียนมวยไทยได้"], `
-ออกกำลังกาย;àawk-gam-lang-gaai;exercise;เอ็ก-เซอร์-ไซส์;🏋️;ออก|กำ|ลัง|กาย
+ออกกำลังกาย;àawk-gam-lang-gaai;work out / exercise;เวิร์ก เอาท์;🏋️;ออก|กำ|ลัง|กาย
 ฟิตเนส;fít-nèet;gym;จิม;🏋️;ฟิด|เหนด
 สุขภาพ;sùk-khà-phâap;health;เฮลธ์;❤️;สุก|ขะ|พาบ
 น้ำ|หนัก;nám-nàk;weight;เวท;⚖️
@@ -240,27 +240,27 @@ f;ตอน บ่าย ค่ะ;In the afternoon`);
 กระ|โดด;grà-dòot;jump;จัมพ์;🤸
 ลูก|บอล;lûuk-baawn;ball;บอล;⚽
 บาสเกตบอล;báat-gèt-baawn;basketball;บาส-เคท-บอล;🏀;บ๊าด|เก็ด|บอน`, `
-ฉัน ออกกำลังกาย ทุก เช้า;I exercise every morning
+ฉัน ออกกำลังกาย ทุก เช้า;I work out every morning
 ทีม ของ เรา ชนะ;Our team won
 ผม อยาก เรียน มวยไทย;I want to learn Muay Thai
 วิ่ง ดี ต่อ สุขภาพ;Running is good for your health
 เขา ไป ฟิตเนส สัปดาห์ ละ สาม ครั้ง;He goes to the gym three times a week
-โค้ช บอก ให้ กระโดด;The coach tells us to jump
+โค้ช บอก ให้ กระโดด;The coach told us to jump
 ฉัน เล่น โยคะ กับ เพื่อน;I do yoga with a friend
-พรุ่งนี้ มี แข่ง บาสเกตบอล;There is a basketball game tomorrow
-นักกีฬา ต้อง พักผ่อน ให้ พอ;Athletes must get enough rest`, `
-f;คุณ ออกกำลังกาย บ่อย ไหม คะ;Do you exercise often?
+พรุ่งนี้ มี แข่ง บาสเกตบอล;There's a basketball game tomorrow
+นักกีฬา ต้อง พักผ่อน ให้ พอ;Athletes have to get enough rest`, `
+f;คุณ ออกกำลังกาย บ่อย ไหม คะ;Do you work out a lot?
 m;สัปดาห์ ละ สอง ครั้ง ครับ;Twice a week
 f;ทำ อะไร คะ;What do you do?
 m;เรียน มวยไทย ครับ;I take Muay Thai lessons
 f;เหนื่อย ไหม คะ;Is it tiring?
-m;เหนื่อย มาก แต่ สนุก ครับ;Very tiring, but fun`, `
+m;เหนื่อย มาก แต่ สนุก ครับ;Very, but it's fun`, `
 m;เมื่อวาน ดู ฟุตบอล ไหม ครับ;Did you watch the soccer game yesterday?
-f;ไม่ ได้ ดู ค่ะ ใคร ชนะ คะ;I did not. Who won?
+f;ไม่ ได้ ดู ค่ะ ใคร ชนะ คะ;No, I didn't. Who won?
 m;ทีม ไทย ชนะ ครับ;The Thai team won
 f;คะแนน เท่าไหร่ คะ;What was the score?
 m;สาม ต่อ หนึ่ง ครับ;Three to one
-f;เก่ง มาก ค่ะ;That is great`);
+f;เก่ง มาก ค่ะ;That's great`);
 
   theme("emergency", ["Emergencies", "เหตุฉุกเฉิน"], "🚑", ["I can call for help and explain an accident, a theft or getting lost.", "ฉันขอความช่วยเหลือและอธิบายเหตุฉุกเฉินได้"], `
 ช่วย|ด้วย;chûuai-dûuai;Help!;เฮลพ์;🆘
@@ -284,25 +284,25 @@ f;เก่ง มาก ค่ะ;That is great`);
 หยุด;yùt;stop;สต็อป;🛑
 ด่วน;dùuan;urgent;เออร์-เจินท์;⏩`, `
 ช่วยด้วย ไฟไหม้;Help! Fire!
-โทร เรียก รถพยาบาล ด่วน;Call an ambulance quickly
-ผม หลงทาง;I am lost
-ขโมย เอา กระเป๋า ของ ฉัน ไป;A thief took my bag
-เขา หกล้ม และ มี แผล ที่ เข่า;He fell down and has a wound on his knee
-รถ ชน กัน ที่ สี่แยก;There was a car crash at the intersection
-คุณ ปลอดภัย แล้ว;You are safe now
+โทร เรียก รถพยาบาล ด่วน;Call an ambulance, quick
+ผม หลงทาง;I'm lost
+มี คน ขโมย กระเป๋า ของ ฉัน;Someone stole my bag
+เขา หกล้ม มี แผล ที่ เข่า;He fell and cut his knee
+รถ ชน กัน ที่ สี่แยก;There was a car accident at the intersection
+คุณ ปลอดภัย แล้ว;You're safe now
 ฉัน ต้อง ไป แจ้งความ;I have to go report it to the police
 ระวัง พื้น เปียก;Be careful, the floor is wet`, `
 f;ช่วยด้วย ค่ะ;Help!
 m;เกิด อะไร ขึ้น ครับ;What happened?
-f;เพื่อน ฉัน หกล้ม ค่ะ มี เลือด มาก;My friend fell down. There is a lot of blood
-m;ผม จะ โทร เรียก รถพยาบาล;I will call an ambulance
+f;เพื่อน ฉัน หกล้ม ค่ะ มี เลือด มาก;My friend fell. There's a lot of blood
+m;ผม จะ โทร เรียก รถพยาบาล;I'll call an ambulance
 f;ขอบคุณ ค่ะ เร็ว หน่อย นะ คะ;Thank you. Please hurry
-m;รถพยาบาล จะ มา ใน สิบ นาที ครับ;The ambulance will be here in ten minutes`, `
-m;ผม มา แจ้งความ ครับ กระเป๋า หาย;I am here to make a report. My bag is missing
+m;อีก สิบ นาที รถพยาบาล จะ มา ครับ;The ambulance will be here in ten minutes`, `
+m;ผม มา แจ้งความ ครับ กระเป๋า หาย;I'm here to report something. My bag is missing
 f;หาย ที่ไหน คะ;Where did you lose it?
 m;ที่ ตลาด เมื่อ เช้า ครับ;At the market this morning
 f;ใน กระเป๋า มี อะไร บ้าง คะ;What was in the bag?
-m;มี เงิน มือถือ และ หนังสือเดินทาง ครับ;Money, my cell phone and my passport
+m;มี เงิน มือถือ และ หนังสือเดินทาง ครับ;Money, my phone and my passport
 f;เขียน ชื่อ ที่นี่ นะ คะ;Please write your name here`);
 
   theme("nature2", ["Seasons and nature", "ฤดูและธรรมชาติ"], "🌦️", ["I can describe the seasons, the landscape, and taking care of nature.", "ฉันบรรยายฤดูกาล ภูมิประเทศ และการดูแลธรรมชาติได้"], `
@@ -328,30 +328,30 @@ f;เขียน ชื่อ ที่นี่ นะ คะ;Please write you
 มลพิษ;mon-lá-phít;pollution;พอล-ลู-ชัน;🏭;มน|ละ|พิด`, `
 ประเทศ ไทย มี สาม ฤดู;Thailand has three seasons
 หน้าร้อน ร้อน มาก;Summer is very hot
-หน้าฝน ฝน ตก ทุกวัน;In the rainy season it rains every day
+หน้าฝน ฝน ตก ทุกวัน;It rains every day in the rainy season
 เรา เดิน ไป ดู น้ำตก;We walked to see the waterfall
-เช้า นี้ มี หมอก บน ภูเขา;There is fog on the mountain this morning
-วันนี้ สามสิบ องศา;It is thirty degrees today
-พายุ จะ มา คืน นี้;A storm is coming tonight
-ใน เมือง ใหญ่ มี มลพิษ มาก;There is a lot of pollution in big cities
-เรา ควร รัก ธรรมชาติ;We should love nature`, `
-f;คุณ ชอบ ฤดู อะไร คะ;Which season do you like?
+เช้า นี้ มี หมอก บน ภูเขา;It's foggy on the mountain this morning
+วันนี้ สามสิบ องศา;It's thirty degrees today
+พายุ จะ มา คืน นี้;There's a storm coming tonight
+ใน เมือง ใหญ่ มี มลพิษ มาก;There's a lot of pollution in big cities
+เรา ควร ดูแล ธรรมชาติ;We should take care of nature`, `
+f;คุณ ชอบ ฤดู อะไร คะ;What's your favorite season?
 m;หน้าหนาว ครับ อากาศ ดี;The cool season. The weather is nice
 f;หน้าหนาว ที่ เชียงใหม่ หนาว ไหม คะ;Is it cold in Chiang Mai in the cool season?
-m;ตอน เช้า หนาว ครับ มี หมอก สวย;It is cold in the morning. The fog is beautiful
+m;ตอน เช้า หนาว ครับ มี หมอก สวย;It's cold in the morning. The fog is beautiful
 f;อยาก ไป ดู ค่ะ;I want to go see it
 m;ไป เดือน ธันวาคม ดี ที่สุด ครับ;December is the best time to go`, `
-m;ฟ้าร้อง แล้ว ครับ;It is thundering
-f;ฝน จะ ตก ค่ะ เมฆ ดำ มาก;It is going to rain. The clouds are very dark
+m;ฟ้าร้อง แล้ว ครับ;I hear thunder
+f;ฝน จะ ตก ค่ะ เมฆ ดำ มาก;It's going to rain. The clouds are really dark
 m;เรา ควร กลับ ไหม ครับ;Should we go back?
 f;เข้า ไป ใน ถ้ำ ก่อน ค่ะ;Let's go into the cave first
 m;ปลอดภัย ไหม ครับ;Is it safe?
-f;ปลอดภัย ค่ะ ระวัง หิน นะ คะ;Yes. Be careful of the rocks`);
+f;ปลอดภัย ค่ะ ระวัง หิน นะ คะ;Yes. Watch out for the rocks`);
 
   theme("love", ["Love and friendship", "ความรักและมิตรภาพ"], "💞", ["I can talk about relationships, weddings and feelings for other people.", "ฉันพูดเรื่องความสัมพันธ์ งานแต่งงาน และความรู้สึกได้"], `
 แฟน;faaen;boyfriend / girlfriend;บอย-เฟรนด์;💑
 โสด;sòot;single (not married);ซิง-เกิล
-ที่|รัก;thîi-rák;darling;ดาร์-ลิง;💕
+ที่|รัก;thîi-rák;sweetheart / darling;สวีท-ฮาร์ท;💕
 คิด|ถึง;khít-thǔeng;miss (someone);มิส;💭
 กอด;gàawt;hug;ฮัก;🤗
 จูบ;jùup;kiss;คิส;😘
@@ -369,27 +369,27 @@ f;ปลอดภัย ค่ะ ระวัง หิน นะ คะ;Yes. B
 เลิก|กัน;lôoek-gan;break up;เบรค อัพ;💔
 อก|หัก;òk-hàk;heartbroken;ฮาร์ท-โบร-เคิน;💔
 หึง;hǔeng;jealous (in love);เจล-เลิส;😒`, `
-ผม คิดถึง คุณ มาก;I miss you very much
-เขา สอง คน จะ แต่งงาน ปี หน้า;The two of them are getting married next year
-ฉัน ยัง โสด อยู่;I am still single
-อย่า ทะเลาะ กัน;Do not argue
+ผม คิดถึง คุณ มาก;I miss you so much
+เขา สอง คน จะ แต่งงาน ปี หน้า;They're getting married next year
+ฉัน ยัง โสด อยู่;I'm still single
+อย่า ทะเลาะ กัน;Stop fighting
 แฟน ให้ ของขวัญ วันเกิด ฉัน;My boyfriend gave me a birthday gift
 เธอ ยิ้ม สวย;She has a beautiful smile
-ฉัน ไว้ใจ เพื่อน คน นี้;I trust this friend
-แม่ กอด ลูก ทุก คืน;Mother hugs her child every night
+ฉัน ไว้ใจ เขา;I trust him
+เธอ กอด ลูก ทุก คืน;She hugs her kids every night
 ความสุข สำคัญ กว่า เงิน;Happiness is more important than money`, `
-f;คุณ มี แฟน หรือ ยัง คะ;Do you have a girlfriend yet?
+f;คุณ มี แฟน หรือ ยัง คะ;Do you have a girlfriend?
 m;มี แล้ว ครับ;Yes, I do
 f;เจอ กัน ที่ไหน คะ;Where did you meet?
-m;ที่ มหาวิทยาลัย ครับ;At the university
-f;จะ แต่งงาน เมื่อไหร่ คะ;When will you get married?
+m;ที่ มหาวิทยาลัย ครับ;In college
+f;จะ แต่งงาน เมื่อไหร่ คะ;When are you getting married?
 m;เดือน พฤศจิกายน ครับ เชิญ มา งาน นะ ครับ;In November. Please come to the wedding`, `
 m;ทำไม คุณ เสียใจ ครับ;Why are you sad?
-f;ฉัน ทะเลาะ กับ เพื่อน ค่ะ;I argued with a friend
-m;ลอง คุย กับ เขา อีกครั้ง นะ ครับ;Try talking to him once more
-f;เขา ไม่ รับ โทรศัพท์ ค่ะ;He does not answer the phone
-m;ส่ง ข้อความ ก็ ได้ ครับ;You can send a message
-f;จริง ค่ะ ขอบคุณ นะ คะ;True. Thank you`);
+f;ฉัน ทะเลาะ กับ เพื่อน ค่ะ;I had a fight with a friend
+m;ลอง คุย กับ เขา อีกครั้ง นะ ครับ;Try talking to him again
+f;เขา ไม่ รับ โทรศัพท์ ค่ะ;He's not answering his phone
+m;ส่ง ข้อความ ก็ ได้ ครับ;You could text him
+f;จริง ค่ะ ขอบคุณ นะ คะ;You're right. Thank you`);
 
   theme("opinions", ["Opinions and ideas", "ความคิดเห็น"], "💡", ["I can say what I think, give reasons, agree or disagree, and make a suggestion.", "ฉันแสดงความคิดเห็น ให้เหตุผล และแนะนำเป็นภาษาอังกฤษได้"], `
 ความ|คิด;khwaam-khít;idea / thought;ไอ-เดีย;💡
@@ -412,24 +412,24 @@ f;จริง ค่ะ ขอบคุณ นะ คะ;True. Thank you`);
 ธรรมดา;tham-má-daa;ordinary;ออร์-ดิ-แน-รี;⚪;ทัม|มะ|ดา
 สะ|ดวก;sà-dùuak;convenient;คอน-วี-เนียนท์;🏪`, `
 ผม เห็นด้วย กับ คุณ;I agree with you
-ฉัน ไม่ แน่ใจ;I am not sure
-ช่วย อธิบาย อีกครั้ง ได้ ไหม;Can you explain it once more?
-นี่ เป็น ความคิด ที่ ดี;This is a good idea
-ไป โดย รถไฟฟ้า สะดวก กว่า;Going by skytrain is more convenient
+ฉัน ไม่ แน่ใจ;I'm not sure
+ช่วย อธิบาย อีกครั้ง ได้ ไหม;Can you explain it one more time?
+นี่ เป็น ความคิด ที่ ดี;That's a good idea
+ไป รถไฟฟ้า สะดวก กว่า;It's easier to take the skytrain
 คุณ แนะนำ ร้าน ไหน;Which restaurant do you recommend?
-ปัญหา นี้ ไม่ ยาก;This problem is not hard
-เขา พูด ความจริง;He is telling the truth
-ผม ยัง ตัดสินใจ ไม่ ได้;I still cannot decide`, `
+ปัญหา นี้ ไม่ ยาก;This problem isn't hard
+เขา พูด ความจริง;He's telling the truth
+ผม ยัง ตัดสินใจ ไม่ ได้;I still can't decide`, `
 f;คุณ คิด อย่างไร กับ หนัง นี้ คะ;What do you think of this movie?
-m;สนุก ครับ แต่ ยาว มาก;It is fun, but very long
+m;สนุก ครับ แต่ ยาว มาก;It's fun, but it's really long
 f;ฉัน เห็นด้วย ค่ะ;I agree
-m;คุณ ชอบ ตอน ไหน ที่สุด ครับ;Which part did you like most?
-f;ตอน สุดท้าย ค่ะ แปลก ดี;The last part. It was strange in a good way
-m;เหมือน กัน ครับ;Same here`, `
+m;คุณ ชอบ ตอน ไหน ที่สุด ครับ;What part did you like best?
+f;ตอน สุดท้าย ค่ะ แปลก ดี;The last part. It was strange, but I liked it
+m;เหมือน กัน ครับ;Me too`, `
 m;เรา มี ปัญหา ครับ;We have a problem
-f;ปัญหา อะไร คะ;What problem?
-m;ลูกค้า ไม่ ชอบ แบบ นี้ ครับ;The customer does not like this style
-f;มี เหตุผล ไหม คะ;Is there a reason?
-m;เขา บอก ว่า ธรรมดา มาก ครับ;He says it is very ordinary
-f;เปลี่ยน แบบ ดีกว่า ค่ะ;It is better to change the style`);
+f;ปัญหา อะไร คะ;What's the problem?
+m;ลูกค้า ไม่ ชอบ แบบ นี้ ครับ;The customer doesn't like this style
+f;มี เหตุผล ไหม คะ;Did he say why?
+m;เขา บอก ว่า ธรรมดา มาก ครับ;He says it's too ordinary
+f;เปลี่ยน แบบ ดีกว่า ค่ะ;Then let's change it`);
 })(typeof window !== "undefined" ? window : globalThis);

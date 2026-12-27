@@ -104,11 +104,11 @@
     [["คา", "khaa", "stuck"], ["ข่า", "khàa", "galangal"], ["ค่า", "khâa", "value"], ["ค้า", "kháa", "trade"], ["ขา", "khǎa", "leg"]],
     [["หมอ", "mǎaw", "doctor"], ["หม้อ", "mâaw", "pot"]],
     [["สวย", "sǔuai", "beautiful"], ["ซวย", "suuai", "unlucky"]],
-    [["นา", "naa", "rice field"], ["หน้า", "nâa", "face"], ["น้า", "náa", "mother's younger sibling"]],
+    [["นา", "naa", "rice field"], ["หน้า", "nâa", "face"], ["น้า", "náa", "mom's younger brother or sister"]],
     [["มี", "mii", "have"], ["หมี", "mǐi", "bear"]],
     [["ห้า", "hâa", "five"], ["หา", "hǎa", "look for"]],
     [["ไข่", "khài", "egg"], ["ไข้", "khâi", "fever"]],
-    [["ปู", "bpuu", "crab"], ["ปู่", "bpùu", "grandfather"]],
-    [["ยา", "yaa", "medicine"], ["อย่า", "yàa", "don't"], ["ย่า", "yâa", "grandmother"]],
+    [["ปู", "bpuu", "crab"], ["ปู่", "bpùu", "grandpa"]],
+    [["ยา", "yaa", "medicine"], ["อย่า", "yàa", "don't"], ["ย่า", "yâa", "grandma"]],
   ];
 })(typeof window !== "undefined" ? window : globalThis);

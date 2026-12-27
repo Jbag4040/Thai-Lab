@@ -34,26 +34,26 @@
 ขอ น้ำ อีก หนึ่ง แก้ว;One more glass of water, please
 ผม มี เพื่อน หลาย คน;I have many friends
 คุณ ควร พัก;You should rest
-เดี๋ยว ผม มา;I will be right back
+เดี๋ยว ผม มา;I'll be right back
 เลือก สี ที่ คุณ ชอบ;Choose the color you like
 แมว นอน ใต้ โต๊ะ;The cat sleeps under the table
-ฉัน จำ ชื่อ เขา ไม่ ได้;I cannot remember his name
+ฉัน จำ ชื่อ เขา ไม่ ได้;I can't remember his name
 พรุ่งนี้ ฝน อาจ ตก;It might rain tomorrow
 ฉัน ก็ ชอบ เหมือน กัน;I like it too
-เขา ทำ อาหาร เอง;He cooks the food himself
-กระเป๋า นี้ หนัก ยก ไม่ ไหว;This bag is heavy. I cannot lift it
-พอ แล้ว ขอบคุณ;That is enough, thank you`, `
+เขา ทำ อาหาร เอง;He cooks his own food
+กระเป๋า นี้ หนัก ยก ไม่ ไหว;This bag is heavy. I can't lift it
+พอ แล้ว ขอบคุณ;That's enough, thank you`, `
 f;เอา ข้าว อีก ไหม คะ;Do you want more rice?
-m;พอ แล้ว ครับ อิ่ม มาก;That is enough. I am very full
+m;พอ แล้ว ครับ อิ่ม มาก;That's enough. I'm really full
 f;น้ำ ล่ะ คะ;How about water?
 m;ขอ อีก นิดหน่อย ครับ;A little more, please
-f;เดี๋ยว ไป เอา ให้ ค่ะ;I will go get it for you
+f;เดี๋ยว ไป เอา ให้ ค่ะ;I'll go get it for you
 m;ขอบคุณ ครับ;Thank you`, `
 m;เจอ กุญแจ ไหม ครับ;Did you find the key?
 f;ยัง ไม่ เจอ ค่ะ;Not yet
 m;อาจ อยู่ ใต้ เตียง ครับ;It might be under the bed
 f;เจอ แล้ว ค่ะ อยู่ ระหว่าง หนังสือ;Found it. It was between the books
-m;ดี มาก ครับ;Very good
+m;ดี มาก ครับ;Great
 f;ต้อง วาง ที่ เดียว กัน ทุก ครั้ง;We have to put it in the same place every time`);
 
   theme("clothes2", ["Clothes shopping", "ซื้อเสื้อผ้า"], "👗", ["I can shop for clothes, ask for my size, and say if something fits.", "ฉันซื้อเสื้อผ้า ถามขนาด และบอกว่าใส่พอดีหรือไม่ได้"], `
@@ -87,17 +87,17 @@ f;ต้อง วาง ที่ เดียว กัน ทุก ครั
 ผม ลืม แว่นตา;I forgot my glasses
 ใส่ เสื้อกันหนาว ด้วย นะ;Wear a sweater too`, `
 f;เสื้อ ตัว นี้ มี สี อื่น ไหม คะ;Does this shirt come in another color?
-m;มี สี ขาว กับ สี ดำ ครับ;There is white and black
-f;ขอ ลอง สี ขาว ค่ะ;I would like to try the white one
-m;ขนาด อะไร ครับ;What size?
+m;มี สี ขาว กับ สี ดำ ครับ;Yes, in white and black
+f;ขอ ลอง สี ขาว ค่ะ;Can I try on the white one?
+m;ขนาด อะไร ครับ;What size are you?
 f;ขนาด เล็ก ค่ะ;Small
 m;ได้ ครับ รอ สักครู่;Sure. One moment`, `
-m;เป็น อย่างไร บ้าง ครับ;How is it?
-f;หลวม นิดหน่อย ค่ะ;It is a little loose
+m;เป็น อย่างไร บ้าง ครับ;How does it fit?
+f;หลวม นิดหน่อย ค่ะ;It's a little loose
 m;ลอง ตัว นี้ ไหม ครับ;Would you like to try this one?
-f;ตัว นี้ ดี ค่ะ เท่าไหร่ คะ;This one is good. How much is it?
+f;ตัว นี้ ดี ค่ะ เท่าไหร่ คะ;I like this one. How much is it?
 m;สาม ร้อย บาท ครับ;Three hundred baht
-f;เอา ตัว นี้ ค่ะ;I will take this one`);
+f;เอา ตัว นี้ ค่ะ;I'll take this one`);
 
   theme("looks", ["How people look", "รูปร่างหน้าตา"], "🧔", ["I can name more parts of the body and describe how someone looks.", "ฉันบอกชื่ออวัยวะและบรรยายรูปร่างหน้าตาของคนได้"], `
 เส้น|ผม;sên-phǒm;hair;แฮร์;💇
@@ -127,20 +127,20 @@ f;เอา ตัว นี้ ค่ะ;I will take this one`);
 แขน ของ เขา ยาว;His arms are long
 ผม ปวด ไหล่;My shoulder hurts
 หมา ตัว นี้ ขา สั้น;This dog has short legs
-เขา หล่อ เหมือน พ่อ;He is handsome like his father
-แมว ของ ฉัน อ้วน มาก;My cat is very fat`, `
+เขา หล่อ เหมือน พ่อ;He's handsome, like his dad
+แมว ของ ฉัน อ้วน มาก;My cat is really fat`, `
 f;น้องชาย ของ คุณ เป็น คน ไหน คะ;Which one is your younger brother?
 m;คน ที่ สูง ที่สุด ครับ;The tallest one
 f;คน ที่ ใส่ แว่นตา ใช่ ไหม คะ;The one wearing glasses, right?
 m;ใช่ ครับ;Yes
-f;หล่อ มาก ค่ะ;He is very handsome
+f;หล่อ มาก ค่ะ;He's very handsome
 m;เหมือน ผม ใช่ ไหม ครับ;Like me, right?`, `
 m;คุณ เห็น ลูกสาว ผม ไหม ครับ;Have you seen my daughter?
 f;เธอ เป็น อย่างไร คะ;What does she look like?
-m;เส้นผม ยาว ใส่ เสื้อ สี เหลือง ครับ;She has long hair and is wearing a yellow shirt
-f;เห็น แล้ว ค่ะ อยู่ ข้าง ร้าน ขนม;Yes, I saw her. She is beside the snack store
+m;ผม ยาว ใส่ เสื้อ สี เหลือง ครับ;She has long hair and she's wearing a yellow shirt
+f;เห็น แล้ว ค่ะ อยู่ ข้าง ร้าน ขนม;Yes, I saw her. She's next to the snack shop
 m;ขอบคุณ มาก ครับ;Thank you very much
-f;ไม่เป็นไร ค่ะ;You are welcome`);
+f;ไม่เป็นไร ค่ะ;You're welcome`);
 
   theme("personality", ["What people are like", "นิสัยของคน"], "😄", ["I can describe someone's personality: kind, shy, funny, patient.", "ฉันบรรยายนิสัยคนเป็นภาษาอังกฤษได้ เช่น ใจดี ขี้อาย ตลก"], `
 นิ|สัย;ní-sǎi;personality / habit;เพอร์-ซะ-แน-ลิ-ที;🎭
@@ -164,26 +164,26 @@ f;ไม่เป็นไร ค่ะ;You are welcome`);
 เห็นแก่ตัว;hěn-gàae-dtuua;selfish;เซล-ฟิช;🙄;เห็น|แก่|ตัว
 อา|รมณ์|ดี;aa-rom-dii;cheerful / in a good mood;เชียร์-เฟิล;😄`, `
 ครู ของ เรา ใจดี มาก;Our teacher is very kind
-น้อง ขี้อาย แต่ น่ารัก;My younger sibling is shy but cute
-เขา เป็น คน ตลก;He is a funny person
-นักเรียน คน นี้ ขยัน;This student is hardworking
-วันนี้ ฉัน ขี้เกียจ;I feel lazy today
+น้อง ขี้อาย แต่ น่ารัก;My little sister is shy but cute
+เขา เป็น คน ตลก;He's funny
+นักเรียน คน นี้ ขยัน;This student works hard
+วันนี้ ฉัน ขี้เกียจ;I'm feeling lazy today
 คน สุภาพ พูด ครับ และ ค่ะ;Polite people say khrap and kha
-พ่อ ใจเย็น แต่ แม่ ใจร้อน;Father is calm but Mother is impatient
+พ่อ ใจเย็น แต่ แม่ ใจร้อน;My dad is calm, but my mom is impatient
 เรียน ภาษา ต้อง อดทน;You have to be patient to learn a language
 เด็ก คน นั้น ฉลาด และ กล้า;That child is smart and brave`, `
-f;เจ้านาย ใหม่ เป็น อย่างไร คะ;What is the new boss like?
-m;ใจดี ครับ แต่ พูด น้อย;Kind, but he does not talk much
+f;เจ้านาย ใหม่ เป็น อย่างไร คะ;What's the new boss like?
+m;ใจดี ครับ แต่ พูด น้อย;He's nice, but he doesn't talk much
 f;ขยัน ไหม คะ;Is he hardworking?
-m;ขยัน มาก ครับ มา เช้า ทุกวัน;Very. He comes early every day
-f;ดี นะ คะ;That is good
+m;ขยัน มาก ครับ มา เช้า ทุกวัน;Very. He comes in early every day
+f;ดี นะ คะ;That's great
 m;ครับ ทุก คน ชอบ เขา;Yes. Everyone likes him`, `
-m;เพื่อน ของ คุณ เงียบ มาก นะ ครับ;Your friend is very quiet
-f;เธอ ขี้อาย ค่ะ;She is shy
+m;เพื่อน ของ คุณ เงียบ มาก นะ ครับ;Your friend is really quiet
+f;เธอ ขี้อาย ค่ะ;She's shy
 m;กับ คุณ ก็ เงียบ ไหม ครับ;Is she quiet with you too?
-f;ไม่ ค่ะ พูดมาก และ ตลก;No. She is talkative and funny
+f;ไม่ ค่ะ พูดมาก และ ตลก;No, she's talkative and funny
 m;จริง หรือ ครับ;Really?
-f;จริง ค่ะ เดี๋ยว คุณ ก็ รู้;Really. You will see`);
+f;จริง ค่ะ เดี๋ยว คุณ ก็ รู้;Really. You'll see`);
 
   theme("animals2", ["More animals", "สัตว์ต่าง ๆ"], "🐢", ["I can name farm animals, wild animals and insects, and talk about pets.", "ฉันบอกชื่อสัตว์เลี้ยง สัตว์ป่า และแมลงได้"], `
 สัตว์;sàt;animal;แอ-นิ-เมิล;🐾
@@ -206,25 +206,25 @@ f;จริง ค่ะ เดี๋ยว คุณ ก็ รู้;Really. Y
 แมง|มุม;maaeng-mum;spider;สไป-เดอร์;🕷️
 ผึ้ง;phûeng;bee;บี;🐝
 ยุง;yung;mosquito;มอส-คี-โท;🦟`, `
-คุณ เลี้ยง สัตว์ ไหม;Do you have a pet?
+คุณ เลี้ยง สัตว์ ไหม;Do you have any pets?
 ผม เลี้ยง กระต่าย สอง ตัว;I have two rabbits
 ลุง มี ควาย ห้า ตัว;My uncle has five water buffalo
 เต่า เดิน ช้า มาก;The turtle walks very slowly
 ใน ป่า มี เสือ;There are tigers in the forest
 คืน นี้ ยุง มาก;There are a lot of mosquitoes tonight
-ฉัน กลัว แมงมุม;I am afraid of spiders
-จิ้งจก อยู่ ใน ห้องน้ำ;There is a gecko in the bathroom
-เป็ด ว่ายน้ำ ใน แม่น้ำ;The ducks swim in the river`, `
-f;คุณ ชอบ สัตว์ อะไร คะ;What animal do you like?
+ฉัน กลัว แมงมุม;I'm afraid of spiders
+จิ้งจก อยู่ ใน ห้องน้ำ;There's a gecko in the bathroom
+เป็ด ว่ายน้ำ ใน แม่น้ำ;The ducks are swimming in the river`, `
+f;คุณ ชอบ สัตว์ อะไร คะ;What animals do you like?
 m;ผม ชอบ เต่า ครับ;I like turtles
-f;เลี้ยง เต่า ไหม คะ;Do you keep turtles?
-m;เลี้ยง ครับ ที่ บ้าน มี สาม ตัว;Yes. There are three at home
+f;เลี้ยง เต่า ไหม คะ;Do you have any turtles?
+m;เลี้ยง ครับ ที่ บ้าน มี สาม ตัว;Yes, I have three at home
 f;น่ารัก ไหม คะ;Are they cute?
-m;น่ารัก แต่ ช้า มาก ครับ;Cute, but very slow`, `
-m;นั่น ตัว อะไร ครับ;What is that?
-f;จระเข้ ค่ะ อย่า เดิน ใกล้ นะ คะ;A crocodile. Do not walk near it
-m;ตัว ใหญ่ มาก ครับ;It is very big
-f;คุณ กลัว ไหม คะ;Are you afraid?
+m;น่ารัก แต่ ช้า มาก ครับ;Yes, but they're really slow`, `
+m;นั่น ตัว อะไร ครับ;What's that?
+f;จระเข้ ค่ะ อย่า เดิน ใกล้ นะ คะ;It's a crocodile. Don't go near it
+m;ตัว ใหญ่ มาก ครับ;It's huge
+f;คุณ กลัว ไหม คะ;Are you scared?
 m;กลัว นิดหน่อย ครับ;A little
 f;ไป ดู ผีเสื้อ กัน ค่ะ;Let's go see the butterflies`);
 
@@ -251,31 +251,31 @@ f;ไป ดู ผีเสื้อ กัน ค่ะ;Let's go see the butte
 กำ|แพง;gam-phaaeng;wall;วอลล์;🧱
 สวน;sǔuan;garden / yard;การ์-เดิน;🌻`, `
 ฉัน กวาดบ้าน ทุก เช้า;I sweep the floor every morning
-ใคร จะ ล้างจาน;Who will wash the dishes?
+ใคร จะ ล้างจาน;Who's going to wash the dishes?
 ห้อง นี้ สกปรก มาก;This room is very dirty
 เครื่องซักผ้า พัง แล้ว;The washing machine is broken
-พ่อ ซ่อม ประตู;Father is repairing the door
-อย่า ลืม ทิ้ง ขยะ;Do not forget to throw away the trash
+พ่อ ซ่อม ประตู;My dad is fixing the door
+อย่า ลืม ทิ้ง ขยะ;Don't forget to take out the trash
 ช่วย เปิด หน้าต่าง หน่อย;Please open the window
-แม่ รดน้ำ ต้นไม้ ใน สวน;Mother waters the plants in the garden
+แม่ รดน้ำ ต้นไม้ ใน สวน;My mom is watering the plants in the garden
 เก็บ ของเล่น ก่อน นอน;Put away your toys before bed`, `
-f;วันนี้ ใคร ล้างจาน คะ;Who is washing the dishes today?
-m;ผม ล้าง ครับ;I will
-f;แล้ว ใคร ทิ้ง ขยะ คะ;And who is taking out the trash?
-m;น้อง ทิ้ง แล้ว ครับ;My younger sibling already did
-f;ดี ค่ะ ฉัน จะ ถูพื้น;Good. I will mop the floor
-m;บ้าน สะอาด มาก ครับ;The house is very clean`, `
+f;วันนี้ ใคร ล้างจาน คะ;Who's washing the dishes today?
+m;ผม ล้าง ครับ;I am
+f;แล้ว ใคร ทิ้ง ขยะ คะ;And who's taking out the trash?
+m;น้อง ทิ้ง แล้ว ครับ;My brother already did
+f;ดี ค่ะ ฉัน จะ ถูพื้น;Good. I'll mop the floor
+m;บ้าน สะอาด มาก ครับ;The house is really clean`, `
 m;เครื่องซักผ้า พัง ครับ;The washing machine is broken
-f;ซ่อม ได้ ไหม คะ;Can it be repaired?
-m;ผม ซ่อม เอง ไม่ ได้ ครับ;I cannot fix it myself
-f;โทร ให้ ช่าง มา ดู ไหม คะ;Should we call a repairman to come look?
-m;ดี ครับ เดี๋ยว ผม โทร;Good idea. I will call now
+f;ซ่อม ได้ ไหม คะ;Can you fix it?
+m;ผม ซ่อม เอง ไม่ ได้ ครับ;I can't fix it myself
+f;โทร ให้ ช่าง มา ดู ไหม คะ;Should we call a repairman to come look at it?
+m;ดี ครับ เดี๋ยว ผม โทร;Good idea. I'll call now
 f;ขอบคุณ ค่ะ;Thank you`);
 
   theme("transport", ["On the road", "บนถนน"], "🛵", ["I can use buses, taxis and motorcycles and talk about traffic.", "ฉันใช้รถเมล์ แท็กซี่ และพูดเรื่องการจราจรได้"], `
 รถ|เมล์;rót-mee;bus;บัส;🚌
 มอ|เตอร์|ไซค์;maaw-dtooe-sai;motorcycle;โม-เทอร์-ไซ-เคิล;🏍️
-จักรยาน;jàk-grà-yaan;bicycle;ไบ-ซิ-เคิล;🚲;จัก|กระ|ยาน
+จักรยาน;jàk-grà-yaan;bike / bicycle;ไบค์;🚲;จัก|กระ|ยาน
 แท็ก|ซี่;tháek-sîi;taxi;แทค-ซี;🚕
 ตุ๊ก|ตุ๊ก;dtúk-dtúk;tuk-tuk;ตุ๊ก-ตุ๊ก;🛺
 เครื่อง|บิน;khrûueang-bin;airplane;แอร์-เพลน;✈️
@@ -293,26 +293,26 @@ f;ขอบคุณ ค่ะ;Thank you`);
 ใบ|ขับ|ขี่;bai-khàp-khìi;driver's license;ไดร-เวอร์ส ไล-เซนส์;🪪
 หมวกกันน็อก;mùuak-gan-náwk;helmet;เฮล-เมท;⛑️;หมวก|กัน|น็อก
 อัน|ต|ราย;an-dtà-raai;dangerous;เดน-เจอ-เริส;⚠️`, `
-ฉัน ไป ทำงาน โดย รถเมล์;I go to work by bus
-ขับ ช้าช้า นะ อันตราย;Drive slowly, it is dangerous
-เช้า นี้ รถติด มาก;The traffic is very bad this morning
-เขา ขี่ จักรยาน ไป โรงเรียน;He rides a bicycle to school
+ฉัน นั่ง รถเมล์ ไป ทำงาน;I take the bus to work
+ขับ ช้าช้า นะ อันตราย;Drive slowly. It's dangerous
+เช้า นี้ รถติด มาก;Traffic is really bad this morning
+เขา ขี่ จักรยาน ไป โรงเรียน;He rides his bike to school
 จอด ที่นี่ ได้ ไหม;Can I park here?
 เลี้ยว ขวา ที่ สี่แยก;Turn right at the intersection
-ใส่ หมวกกันน็อก ก่อน ขี่ มอเตอร์ไซค์;Put on a helmet before riding a motorcycle
+ใส่ หมวกกันน็อก ก่อน ขี่ มอเตอร์ไซค์;Put on a helmet before you get on a motorcycle
 รถไฟฟ้า เร็ว กว่า แท็กซี่;The skytrain is faster than a taxi
 คุณ มี ใบขับขี่ ไหม;Do you have a driver's license?`, `
-f;ไป สนามบิน ไหม คะ;Do you go to the airport?
-m;ไป ครับ เชิญ ขึ้น รถ;Yes. Please get in
-f;ใช้ เวลา กี่ นาที คะ;How many minutes does it take?
-m;ห้าสิบ นาที ครับ วันนี้ รถติด;Fifty minutes. The traffic is bad today
+f;ไป สนามบิน ไหม คะ;Can you take me to the airport?
+m;ไป ครับ เชิญ ขึ้น รถ;Sure. Get in
+f;ใช้เวลา นาน ไหม คะ;How long does it take?
+m;ห้าสิบ นาที ครับ วันนี้ รถติด;Fifty minutes. Traffic is bad today
 f;ช่วย ขับ เร็ว หน่อย ได้ ไหม คะ;Can you drive a little faster?
 m;ได้ ครับ;Yes`, `
-m;ไป ห้าง อย่างไร ดี ครับ;What is the best way to the mall?
-f;รถไฟฟ้า ดี ที่สุด ค่ะ;The skytrain is best
+m;ไป ห้าง อย่างไร ดี ครับ;What's the best way to get to the mall?
+f;รถไฟฟ้า ดี ที่สุด ค่ะ;The skytrain is the best way
 m;รถเมล์ ล่ะ ครับ;What about the bus?
-f;ตอน นี้ รถติด ค่ะ;There is a traffic jam right now
-m;สถานี อยู่ ไกล ไหม ครับ;Is the station far?
+f;ตอน นี้ รถติด ค่ะ;There's a traffic jam right now
+m;สถานี อยู่ ไกล ไหม ครับ;Is the station far from here?
 f;ข้าม ถนน แล้ว ตรงไป ค่ะ;Cross the road and go straight`);
 
   theme("thaifood", ["Thai dishes", "อาหารไทย"], "🍜", ["I can name famous Thai dishes, describe their flavor, and order them.", "ฉันแนะนำอาหารไทยและบอกรสชาติเป็นภาษาอังกฤษได้"], `
@@ -336,27 +336,27 @@ f;ข้าม ถนน แล้ว ตรงไป ค่ะ;Cross the road a
 จืด;jùuet;bland;แบลนด์;😐
 ขม;khǒm;bitter;บิท-เทอร์;😖
 มังสวิรัติ;mang-sà-wí-rát;vegetarian;เว-จิ-แท-เรียน;🥦;มัง|สะ|วิ|รัด`, `
-ขอ ผัดไทย หนึ่ง จาน;One plate of pad thai, please
+ขอ ผัดไทย หนึ่ง จาน;One pad thai, please
 ส้มตำ นี้ เผ็ด มาก;This papaya salad is very spicy
-ฉัน กิน มังสวิรัติ;I am a vegetarian
+ฉัน กิน มังสวิรัติ;I'm a vegetarian
 ข้าวเหนียว กับ ไก่ย่าง อร่อย มาก;Sticky rice with grilled chicken is delicious
-แกงเขียวหวาน ไม่ เผ็ด มาก;Green curry is not very spicy
+แกงเขียวหวาน ไม่ เผ็ด มาก;Green curry isn't very spicy
 ยา นี้ ขม;This medicine is bitter
-ตอน เช้า ผม กิน โจ๊ก;In the morning I eat rice porridge
+ตอน เช้า ผม กิน โจ๊ก;I have rice porridge in the morning
 คุณ เคย กิน ลาบ ไหม;Have you ever eaten larb?
-เด็ก ชอบ ไอศกรีม;Children like ice cream`, `
+เด็ก ชอบ ไอศกรีม;Kids like ice cream`, `
 m;สั่ง อะไร ดี ครับ;What should we order?
 f;ฉัน อยาก กิน ส้มตำ ค่ะ;I want papaya salad
-m;ใส่ พริก กี่ เม็ด ครับ;How many chilies?
-f;สอง เม็ด พอ ค่ะ;Two is enough
+m;ใส่ พริก กี่ เม็ด ครับ;How many chilies do you want in it?
+f;สอง เม็ด พอ ค่ะ;Two is fine
 m;เอา ข้าวเหนียว ด้วย ไหม ครับ;Do you want sticky rice too?
 f;เอา ค่ะ แล้ว ก็ ไก่ย่าง;Yes, and grilled chicken`, `
 f;ร้าน นี้ มี อาหาร มังสวิรัติ ไหม คะ;Does this place have vegetarian food?
 m;มี ผัดไทย ไม่ ใส่ กุ้ง ครับ;We have pad thai without shrimp
 f;ใส่ น้ำปลา ไหม คะ;Does it have fish sauce?
 m;ไม่ ใส่ ก็ ได้ ครับ;We can leave it out
-f;ดี ค่ะ เอา หนึ่ง จาน;Good. One plate, please
-m;ได้ ครับ รอ สักครู่;Okay. One moment`);
+f;ดี ค่ะ เอา หนึ่ง จาน;Great. I'll have one
+m;ได้ ครับ รอ สักครู่;Sure. One moment`);
 
   theme("jobs", ["Jobs", "อาชีพ"], "🧑‍🔧", ["I can say what people do for a living and talk about finding a job.", "ฉันบอกอาชีพและพูดเรื่องการหางานได้"], `
 อา|ชีพ;aa-chîip;occupation;อ็อค-คิว-เพ-ชัน;💼
@@ -382,18 +382,18 @@ m;ได้ ครับ รอ สักครู่;Okay. One moment`);
 พี่สาว ของ ผม เป็น พยาบาล;My older sister is a nurse
 เขา ทำงาน ที่ บริษัท ญี่ปุ่น;He works at a Japanese company
 ฉัน อยาก เป็น นักร้อง;I want to be a singer
-ชาวนา ตื่น เช้า มาก;Rice farmers wake up very early
-ผม จะ สมัครงาน ใหม่;I am going to apply for a new job
-เงินเดือน น้อย แต่ งาน สนุก;The salary is low but the work is fun
+ชาวนา ตื่น เช้า มาก;Rice farmers get up very early
+ผม จะ สมัครงาน ใหม่;I'm going to apply for a new job
+เงินเดือน น้อย แต่ งาน สนุก;The pay is low, but the work is fun
 ร้าน นี้ มี ลูกค้า มาก;This store has a lot of customers
-พนักงาน ที่ โรงแรม สุภาพ มาก;The hotel employees are very polite`, `
+พนักงาน ที่ โรงแรม สุภาพ มาก;The people who work at the hotel are very polite`, `
 f;คุณ ทำงาน อะไร คะ;What do you do?
-m;เป็น วิศวกร ครับ แล้ว คุณ ล่ะ;I am an engineer. And you?
-f;ฉัน เป็น นักข่าว ค่ะ;I am a reporter
-m;งาน สนุก ไหม ครับ;Is the work fun?
-f;สนุก แต่ เหนื่อย ค่ะ;Fun but tiring
+m;เป็น วิศวกร ครับ แล้ว คุณ ล่ะ;I'm an engineer. How about you?
+f;ฉัน เป็น นักข่าว ค่ะ;I'm a reporter
+m;งาน สนุก ไหม ครับ;Is it fun?
+f;สนุก แต่ เหนื่อย ค่ะ;It's fun but tiring
 m;เหมือน งาน ผม ครับ;Just like my job`, `
-m;ผม มา สมัครงาน ครับ;I am here to apply for a job
+m;ผม มา สมัครงาน ครับ;I'm here to apply for a job
 f;เคย ทำงาน ที่ ร้านอาหาร ไหม คะ;Have you ever worked at a restaurant?
 m;เคย ครับ ผม เป็น พ่อครัว สาม ปี;Yes. I was a cook for three years
 f;เริ่ม งาน วันจันทร์ ได้ ไหม คะ;Can you start on Monday?

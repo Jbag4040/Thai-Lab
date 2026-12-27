@@ -104,37 +104,37 @@ This food is delicious;อาหารนี้อร่อย
 They are my friends;พวกเขาเป็นเพื่อนของฉัน`) },
     { id: "s-articles", level: 2, title: "a, an, the และพหูพจน์", notes: ["a/an ใช้กับของหนึ่งชิ้นที่ยังไม่เจาะจง (an หน้าเสียงสระ) the ใช้เมื่อรู้ว่าหมายถึงสิ่งไหน"], sentences: S(`
 I have a dog;ฉันมีหมาตัวหนึ่ง
-He eats an egg;เขากินไข่หนึ่งฟอง
+He's eating an egg;เขากินไข่หนึ่งฟอง
 The dog is black;หมาตัวนั้นสีดำ
 I have two cats;ฉันมีแมวสองตัว
 There are three books;มีหนังสือสามเล่ม`) },
     { id: "s-present", level: 2, title: "ปัจจุบัน: present simple และ -ing", notes: ["สิ่งที่ทำเป็นประจำใช้ present simple สิ่งที่กำลังทำใช้ am/is/are + กริยา-ing"], sentences: S(`
 She drinks coffee every morning;เธอดื่มกาแฟทุกเช้า
-I do not eat pork;ฉันไม่กินหมู
+I don't eat pork;ฉันไม่กินหมู
 Do you like tea?;คุณชอบชาไหม
-We are eating now;พวกเรากำลังกินอยู่
+We're eating now;พวกเรากำลังกินอยู่
 What are you doing?;คุณกำลังทำอะไร`) },
     { id: "s-past", level: 2, title: "อดีตและอนาคต", notes: ["อดีตมักเติม -ed แต่หลายคำเปลี่ยนรูป: go → went, eat → ate, buy → bought อนาคตใช้ will + กริยา"], sentences: S(`
 I went to the market yesterday;เมื่อวานฉันไปตลาด
 He bought a new car;เขาซื้อรถคันใหม่
 Did you sleep well?;คุณหลับสบายไหม
-I will call you tomorrow;พรุ่งนี้ฉันจะโทรหาคุณ
-It did not rain;ฝนไม่ได้ตก`) },
+I'll call you tomorrow;พรุ่งนี้ฉันจะโทรหาคุณ
+It didn't rain;ฝนไม่ได้ตก`) },
     { id: "s-question", level: 2, title: "คำถาม", notes: ["คำถามใช่/ไม่ใช่ ให้นำกริยาช่วย (do, does, did, is, can) ขึ้นต้นประโยค คำแสดงคำถามอยู่หน้าสุด"], sentences: S(`
 Where is the bathroom?;ห้องน้ำอยู่ที่ไหน
 How much is this?;อันนี้ราคาเท่าไร
 What is your name?;คุณชื่ออะไร
-When will you go?;คุณจะไปเมื่อไร
+When are you going?;คุณจะไปเมื่อไร
 Can you help me?;คุณช่วยฉันได้ไหม`) },
 
     { id: "s-perfect", level: 3, title: "present perfect", notes: ["have/has + กริยาช่องที่สาม ใช้กับประสบการณ์หรือสิ่งที่ยังส่งผลถึงปัจจุบัน"], sentences: S(`
-I have already eaten;ฉันกินแล้ว
+I've already eaten;ฉันกินแล้ว
 Have you ever been to Japan?;คุณเคยไปญี่ปุ่นไหม
-She has lived here for five years;เธออยู่ที่นี่มาห้าปีแล้ว
-He has not finished his work;เขายังทำงานไม่เสร็จ`) },
+She's lived here for five years;เธออยู่ที่นี่มาห้าปีแล้ว
+He hasn't finished his work;เขายังทำงานไม่เสร็จ`) },
     { id: "s-link", level: 3, title: "เชื่อมประโยค", notes: ["because, if, although, before, after ประโยคที่ขึ้นด้วย although ไม่ต้องมี but"], sentences: S(`
 I stayed home because it was raining;ฉันอยู่บ้านเพราะฝนตก
-If you come, we will eat together;ถ้าคุณมา เราจะกินข้าวด้วยกัน
+If you come, we'll eat together;ถ้าคุณมา เราจะกินข้าวด้วยกัน
 Although he was tired, he kept working;แม้ว่าเขาเหนื่อย เขาก็ยังทำงานต่อ
 Wash your hands before you eat;ล้างมือก่อนกินข้าว`) },
     { id: "r-inter", level: 3, title: "การอ่าน: วันหนึ่งในเมือง", read: {
@@ -145,7 +145,7 @@ Wash your hands before you eat;ล้างมือก่อนกินข้�
 
     { id: "s-adv", level: 4, title: "โครงสร้างขั้นสูง", notes: ["passive (be + กริยาช่องสาม), ประโยคเงื่อนไขสมมติ และ relative clause"], sentences: S(`
 The temple was built two hundred years ago;วัดนี้สร้างเมื่อสองร้อยปีก่อน
-If I had more time, I would travel;ถ้าฉันมีเวลามากกว่านี้ ฉันคงได้เดินทาง
+If I had more time, I'd travel;ถ้าฉันมีเวลามากกว่านี้ ฉันคงได้เดินทาง
 The man who lives next door is a doctor;ผู้ชายที่อยู่บ้านข้าง ๆ เป็นหมอ
 I wish I had studied harder;ฉันน่าจะตั้งใจเรียนมากกว่านี้`) },
     { id: "r-adv", level: 4, title: "การอ่าน: การเรียนภาษา", read: {

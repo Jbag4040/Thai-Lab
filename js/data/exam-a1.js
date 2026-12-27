@@ -17,16 +17,16 @@
 - 7:30
 - 8:15
 > m: My phone number is four one nine, two zero six. ;; เบอร์โทรของผมคือ สี่ หนึ่ง เก้า สอง ศูนย์ หก ครับ
-? What is the phone number? ;; เบอร์โทรอะไร
+? What's the phone number? ;; เบอร์โทรอะไร
 * 419206
 - 419260
 - 491206
 > f2: It's raining today, so take an umbrella. ;; วันนี้ฝนตก เอาร่มไปด้วยนะคะ
-? What is the weather like? ;; วันนี้อากาศเป็นยังไง
+? What's the weather like? ;; วันนี้อากาศเป็นยังไง
 * 🌧️
 - ☀️
 - 🌬️
-> m2: I would like fish and rice, please. ;; ขอปลากับข้าวครับ
+> m2: I'd like fish and rice, please. ;; ขอปลากับข้าวครับ
 ? What does he order? ;; เขาสั่งอะไร
 * 🐟 🍚
 - 🍗 🍚
@@ -37,7 +37,7 @@
 - 👨‍🍳
 - 👨‍🏫
 > m: The cat is under the chair. ;; แมวอยู่ใต้เก้าอี้ครับ
-? Where is the cat? ;; แมวอยู่ที่ไหน
+? Where's the cat? ;; แมวอยู่ที่ไหน
 * under the chair ;; ใต้เก้าอี้
 - on the chair ;; บนเก้าอี้
 - next to the chair ;; ข้างเก้าอี้
@@ -87,7 +87,7 @@
 = l mc ;; You will hear six short conversations. Choose the right answer. ;; คุณจะได้ยินบทสนทนาสั้น ๆ หกบท เลือกคำตอบที่ถูกต้อง
 > f: Excuse me, where is the bank? ;; ขอโทษค่ะ ธนาคารอยู่ที่ไหนคะ
 > m: It's over there, next to the hotel. ;; อยู่ที่นั่นครับ ข้างโรงแรม
-? Where is the bank? ;; ธนาคารอยู่ที่ไหน
+? Where's the bank? ;; ธนาคารอยู่ที่ไหน
 * next to the hotel ;; ข้างโรงแรม
 - behind the market ;; หลังตลาด
 - in front of the school ;; หน้าโรงเรียน
@@ -99,7 +99,7 @@
 - to sleep ;; นอน
 > f: Is that your sister in the picture? ;; คนในรูปเป็นน้องสาวของคุณไหมคะ
 > m: No, that's my wife. ;; ไม่ใช่ครับ เป็นภรรยาของผม
-? Who is in the picture? ;; ใครอยู่ในรูป
+? Who's in the picture? ;; ใครอยู่ในรูป
 * the man's wife ;; ภรรยาของผู้ชาย
 - the man's sister ;; น้องสาวของผู้ชาย
 - the man's mother ;; แม่ของผู้ชาย
@@ -167,7 +167,7 @@
 * fruit ;; ผลไม้
 - shoes ;; รองเท้า
 - water ;; น้ำ
-? My brother is tall, but I am ___. ;; พี่ชายของฉันสูง แต่ฉัน___
+? My brother is tall, but I'm ___. ;; พี่ชายของฉันสูง แต่ฉัน___
 * short ;; เตี้ย
 - old ;; แก่
 - hungry ;; หิว
@@ -188,7 +188,7 @@
 - Where ;; ที่ไหน
 - Who ;; ใคร
 
-= r match ;; Read the text. Choose the words (A to F) that fit each gap. There is one you do not need. ;; อ่านเรื่องนี้ เลือกข้อ A ถึง F เติมในช่องว่าง มีหนึ่งข้อที่ไม่ต้องใช้
+= r match ;; Read the text. Choose the words (A to F) that fit each gap. There's one you don't need. ;; อ่านเรื่องนี้ เลือกข้อ A ถึง F เติมในช่องว่าง มีหนึ่งข้อที่ไม่ต้องใช้
 # My day ;; วันของฉัน
 | My name is Dao. I live in a small house (1). Every morning I get up at six and (2). I go to work (3) because my office is far away. In the evening I cook dinner, and then (4). On Saturdays I don't work, so (5). ;; ฉันชื่อดาว ฉันอยู่บ้านเล็ก (1) ทุกเช้าฉันตื่นหกโมงแล้ว (2) ฉันไปทำงาน (3) เพราะที่ทำงานอยู่ไกล ตอนเย็นฉันทำอาหาร แล้ว (4) วันเสาร์ฉันไม่ทำงาน ฉันจึง (5)
 : I watch TV ;; ดูทีวี
@@ -225,10 +225,10 @@
 * B
 ? Who has children? ;; ใครมีลูก
 * D
-? Who does not like sports? ;; ใครไม่ชอบกีฬา
+? Who doesn't like sports? ;; ใครไม่ชอบกีฬา
 * A
 
-= r match ;; Read the notices (A to I) and the sentences. Which notice says the same thing? There is one you do not need. ;; อ่านป้าย A ถึง I และประโยคด้านล่าง ป้ายไหนมีความหมายเหมือนกัน มีหนึ่งป้ายที่ไม่ต้องใช้
+= r match ;; Read the notices (A to I) and the sentences. Which notice says the same thing? There's one you don't need. ;; อ่านป้าย A ถึง I และประโยคด้านล่าง ป้ายไหนมีความหมายเหมือนกัน มีหนึ่งป้ายที่ไม่ต้องใช้
 : No smoking ;; ห้ามสูบบุหรี่
 : Pool open 6 a.m. to noon ;; สระว่ายน้ำเปิดหกโมงเช้าถึงเที่ยง
 : Please take off your shoes ;; กรุณาถอดรองเท้า
@@ -238,9 +238,9 @@
 : Staff only ;; เฉพาะพนักงาน
 : Cash only ;; รับเงินสดเท่านั้น
 : Parking for customers ;; ที่จอดรถสำหรับลูกค้า
-? You cannot use this. ;; ใช้ไม่ได้
+? You can't use this. ;; ใช้ไม่ได้
 * D
-? You cannot pay by card here. ;; ที่นี่จ่ายด้วยบัตรไม่ได้
+? You can't pay by card here. ;; ที่นี่จ่ายด้วยบัตรไม่ได้
 * H
 ? You must not smoke here. ;; สูบบุหรี่ที่นี่ไม่ได้
 * A
@@ -250,9 +250,9 @@
 * G
 ? You can swim here in the morning. ;; ตอนเช้ามาว่ายน้ำได้
 * B
-? Do not talk loudly. ;; อย่าพูดเสียงดัง
+? Don't talk loudly. ;; อย่าพูดเสียงดัง
 * F
-? Do not wear shoes here. ;; อย่าใส่รองเท้าเข้ามา
+? Don't wear shoes here. ;; อย่าใส่รองเท้าเข้ามา
 * C
 
 = w write 30 ;; Write about 30 words. ;; เขียนประมาณ 30 คำ
@@ -260,12 +260,12 @@
 . who the person is ;; เขาเป็นใคร
 . what he or she does ;; เขาทำอะไร
 . what he or she likes ;; เขาชอบอะไร
-m My best friend is Joy. She is twenty-five and she is a teacher. She lives near the river with her mother. She likes music and Thai food, and we eat together every Sunday. ;; เพื่อนของฉันชื่อจอย เขาอายุยี่สิบห้าและเป็นครู เขาอยู่ใกล้แม่น้ำกับแม่ เขาชอบดนตรีและอาหารไทย เรากินข้าวด้วยกันทุกวันอาทิตย์
+m My best friend is Joy. She's twenty-five and she's a teacher. She lives near the river with her mother. She likes music and Thai food, and we eat together every Sunday. ;; เพื่อนของฉันชื่อจอย เขาอายุยี่สิบห้าและเป็นครู เขาอยู่ใกล้แม่น้ำกับแม่ เขาชอบดนตรีและอาหารไทย เรากินข้าวด้วยกันทุกวันอาทิตย์
 = w write 25 ;; Write 20 to 30 words. ;; เขียน 20 ถึง 30 คำ
 ? Write a message to a friend. Invite your friend to dinner. ;; เขียนข้อความถึงเพื่อน ชวนเพื่อนมากินข้าวเย็น
 . say when ;; บอกว่าเมื่อไหร่
 . say what you will eat ;; บอกว่าจะกินอะไร
-m Hi Nan! Do you want to come to my house for dinner on Friday? Come at seven. We will have fried rice and fish soup. See you! ;; สวัสดีแนน วันศุกร์มากินข้าวเย็นที่บ้านฉันไหม มาตอนหนึ่งทุ่มนะ เราจะกินข้าวผัดกับแกงปลา เจอกันนะ
+m Hi Nan! Do you want to come to my house for dinner on Friday? Come at seven. We'll have fried rice and fish soup. See you! ;; สวัสดีแนน วันศุกร์มากินข้าวเย็นที่บ้านฉันไหม มาตอนหนึ่งทุ่มนะ เราจะกินข้าวผัดกับแกงปลา เจอกันนะ
 
 @ S 6
 = s say ;; The examiner asks about you. ;; ผู้สอบถามเรื่องของคุณ
@@ -286,24 +286,24 @@ t 0 15
 m Hello. Can I have a bottle of water, please? How much is it? ;; สวัสดีครับ ขอน้ำหนึ่งขวดครับ เท่าไหร่ครับ
 > f: I'm your friend. It's my birthday today! ;; ฉันเป็นเพื่อนของคุณ วันนี้เป็นวันเกิดของฉัน
 m Happy birthday! How old are you today? ;; สุขสันต์วันเกิดครับ อายุเท่าไหร่แล้วครับ
-> f: We are on the street. You don't know where the train station is. You start. ;; เราอยู่บนถนน คุณไม่รู้ว่าสถานีรถไฟอยู่ที่ไหน คุณพูดก่อนค่ะ
+> f: We're on the street. You don't know where the train station is. You start. ;; เราอยู่บนถนน คุณไม่รู้ว่าสถานีรถไฟอยู่ที่ไหน คุณพูดก่อนค่ะ
 m Excuse me, where is the train station, please? ;; ขอโทษครับ สถานีรถไฟอยู่ที่ไหนครับ
 = s say ;; Look at the picture and talk about it. ;; ดูภาพแล้วพูดถึงภาพ
 t 0 30
 p A family dinner
 > f: What can you see in this picture? ;; ในภาพนี้คุณเห็นอะไรบ้างคะ
-m I can see a family. They are having dinner. There is rice and soup on the table. They look happy. ;; ผมเห็นครอบครัวหนึ่งครับ เขากินข้าวเย็นด้วยกัน มีข้าวและแกง ทุกคนดูมีความสุขครับ
+m I can see a family. They're having dinner. There's rice and soup on the table. They look happy. ;; ผมเห็นครอบครัวหนึ่งครับ เขากินข้าวเย็นด้วยกัน มีข้าวและแกง ทุกคนดูมีความสุขครับ
 p A fruit stall
-> f: And in this picture? What is the same, and what is different? ;; แล้วภาพนี้ล่ะคะ อะไรเหมือนกัน อะไรไม่เหมือนกัน
-m There is food in both pictures. But here a person sells fruit at a market. In the first picture the people are at home. ;; สองภาพมีอาหารเหมือนกันครับ แต่ภาพนี้มีคนขายผลไม้ที่ตลาด ภาพแรกคนอยู่ที่บ้านครับ
+> f: And in this picture? What's the same, and what is different? ;; แล้วภาพนี้ล่ะคะ อะไรเหมือนกัน อะไรไม่เหมือนกัน
+m There's food in both pictures. But here a person sells fruit at a market. In the first picture the people are at home. ;; สองภาพมีอาหารเหมือนกันครับ แต่ภาพนี้มีคนขายผลไม้ที่ตลาด ภาพแรกคนอยู่ที่บ้านครับ
 = s say ;; You have 30 seconds to get ready. Then talk for 30 seconds. ;; มีเวลาเตรียม 30 วินาที แล้วพูด 30 วินาที
 t 30 30
 > f: Tell me about your home. ;; เล่าเรื่องบ้านของคุณให้ฟังหน่อยค่ะ
-m I live in a small house with my family. It has two bedrooms and a kitchen. My room is small, but I like it because it has a big window. There is a market near my house. ;; บ้านของผมเล็กครับ มีสองห้องนอนและครัว ผมอยู่กับครอบครัว ห้องของผมเล็กแต่ผมชอบ เพราะมีหน้าต่างใหญ่ ใกล้บ้านมีตลาดครับ
+m I live in a small house with my family. It has two bedrooms and a kitchen. My room is small, but I like it because it has a big window. There's a market near my house. ;; บ้านของผมเล็กครับ มีสองห้องนอนและครัว ผมอยู่กับครอบครัว ห้องของผมเล็กแต่ผมชอบ เพราะมีหน้าต่างใหญ่ ใกล้บ้านมีตลาดครับ
 t 0 15
 > f: Who do you live with? ;; คุณอยู่กับใครคะ
 m I live with my parents and my little brother. ;; ผมอยู่กับพ่อแม่และน้องชายครับ
-> f: What is near your home? ;; ใกล้บ้านของคุณมีอะไรบ้างคะ
-m There is a school, a temple and a coffee shop. ;; มีโรงเรียน วัด และร้านกาแฟครับ
+> f: What's near your home? ;; ใกล้บ้านของคุณมีอะไรบ้างคะ
+m There's a school, a temple and a coffee shop. ;; มีโรงเรียน วัด และร้านกาแฟครับ
 `;
 })(typeof window !== "undefined" ? window : globalThis);

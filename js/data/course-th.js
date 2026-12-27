@@ -69,55 +69,55 @@
     /* ───── Elementary: sentences ───── */
     { id: "s-order", level: 2, title: "Basic sentences: subject, verb, object", notes: ["Word order is like English. Descriptions come after the thing described."], sentences: S(`
 ผม กิน ข้าว;I eat rice
-แม่ ดื่ม กาแฟ;Mother drinks coffee
-เขา อ่าน หนังสือ;He reads a book
+แม่ ดื่ม กาแฟ;My mom is drinking coffee
+เขา อ่าน หนังสือ;He's reading a book
 ฉัน ชอบ แมว;I like cats
-บ้าน ใหญ่ มาก;The house is very big
+บ้าน ใหญ่ มาก;The house is really big
 ข้าว นี้ อร่อย;This rice is delicious`) },
     { id: "s-question", level: 2, title: "Asking questions", notes: ["Add ไหม to the end for a yes/no question. Question words stay where the answer would go."], sentences: S(`
 คุณ ชอบ กาแฟ ไหม;Do you like coffee?
-คุณ ชื่อ อะไร;What is your name?
-ห้องน้ำ อยู่ ที่ไหน;Where is the bathroom?
+คุณ ชื่อ อะไร;What's your name?
+ห้องน้ำ อยู่ ที่ไหน;Where's the bathroom?
 อัน นี้ เท่าไหร่;How much is this?
-คุณ จะ ไป เมื่อไหร่;When will you go?
-ทำไม คุณ เรียน ภาษา ไทย;Why do you study Thai?`) },
+คุณ จะ ไป เมื่อไหร่;When are you going?
+ทำไม คุณ เรียน ภาษา ไทย;Why are you learning Thai?`) },
     { id: "s-negation", level: 2, title: "Saying no", notes: ["ไม่ goes before the verb or adjective. ยังไม่ means \"not yet\"; ไม่...เลย means \"not at all\"."], sentences: S(`
-ผม ไม่ เข้าใจ;I do not understand
-ฉัน ไม่ กิน หมู;I do not eat pork
-ข้าว นี้ ไม่ เผ็ด;This rice is not spicy
-เขา ยัง ไม่ มา;He has not come yet
-ผม ไม่ หิว เลย;I am not hungry at all`) },
+ผม ไม่ เข้าใจ;I don't understand
+ฉัน ไม่ กิน หมู;I don't eat pork
+ข้าว นี้ ไม่ เผ็ด;This rice isn't spicy
+เขา ยัง ไม่ มา;He's not here yet
+ผม ไม่ หิว เลย;I'm not hungry at all`) },
     { id: "s-time", level: 2, title: "Past, present and future", notes: ["จะ = will. กำลัง = in the middle of. แล้ว = already. เคย = have ever."], sentences: S(`
-พรุ่งนี้ ผม จะ ไป ตลาด;Tomorrow I will go to the market
-เรา กำลัง กิน ข้าว;We are eating
-ฉัน กิน แล้ว;I have already eaten
+พรุ่งนี้ ผม จะ ไป ตลาด;I'm going to the market tomorrow
+เรา กำลัง กิน ข้าว;We're eating
+ฉัน กิน แล้ว;I already ate
 คุณ เคย ไป วัด ไหม;Have you ever been to a temple?
 เมื่อวาน ฝน ตก;It rained yesterday`) },
     { id: "s-want", level: 2, title: "Want, can, must", notes: ["อยาก and ต้อง go before the verb. ได้ meaning \"can\" goes after it."], sentences: S(`
-ผม อยาก ดื่ม น้ำ;I want to drink water
+ผม อยาก ดื่ม น้ำ;I want some water
 คุณ พูด ภาษา ไทย ได้ ไหม;Can you speak Thai?
-ฉัน ต้อง ไป ทำงาน;I must go to work
+ฉัน ต้อง ไป ทำงาน;I have to go to work
 ช่วย พูด ช้า ช้า หน่อย;Please speak slowly
 เขา อ่าน ภาษา อังกฤษ ได้;He can read English`) },
     { id: "s-class", level: 2, title: "Counting with classifiers", notes: ["The pattern is noun + number + classifier: แมวสองตัว, \"cat two body\". People use คน, animals ตัว, vehicles คัน, books เล่ม, small things อัน."], sentences: S(`
 ผม มี แมว สอง ตัว;I have two cats
 เขา มี ลูก สาม คน;He has three children
-ฉัน ซื้อ หนังสือ ห้า เล่ม;I buy five books
-ขอ กาแฟ หนึ่ง แก้ว;One cup of coffee, please
-บ้าน เรา มี รถ หนึ่ง คัน;Our house has one car`) },
+ฉัน ซื้อ หนังสือ ห้า เล่ม;I'm buying five books
+ขอ กาแฟ หนึ่ง แก้ว;A cup of coffee, please
+บ้าน เรา มี รถ หนึ่ง คัน;We have one car`) },
 
     /* ───── Intermediate ───── */
     { id: "s-compare", level: 3, title: "Comparing", notes: ["X + adjective + กว่า + Y. ที่สุด after the adjective means \"the most\"."], sentences: S(`
 รถไฟ ถูก กว่า รถ;The train is cheaper than the car
 วันนี้ ร้อน กว่า เมื่อวาน;Today is hotter than yesterday
-ภาษา ไทย ยาก แต่ สนุก;Thai is difficult but fun
-เมือง นี้ สวย ที่สุด;This city is the most beautiful`) },
+ภาษา ไทย ยาก แต่ สนุก;Thai is hard but fun
+เมือง นี้ สวย ที่สุด;This is the most beautiful city`) },
     { id: "s-link", level: 3, title: "Joining ideas", notes: ["เพราะ because, ถ้า if, แม้ว่า although, ก่อน before, หลัง after. ก็ often opens the second half of an \"if\" sentence."], sentences: S(`
-ผม ไม่ ไป เพราะ ฝน ตก;I am not going because it is raining
-ถ้า คุณ มา เรา จะ กิน ข้าว กัน;If you come, we will eat together
-แม้ว่า เหนื่อย แต่ เขา ยัง ทำงาน;Although tired, he is still working
-ล้าง มือ ก่อน กิน ข้าว;Wash your hands before eating
-ฉัน คิด ว่า ข้อสอบ ง่าย;I think the exam is easy`) },
+ผม ไม่ ไป เพราะ ฝน ตก;I'm not going because it's raining
+ถ้า คุณ มา เรา จะ กิน ข้าว กัน;If you come, we'll eat together
+เขา เหนื่อย แต่ ยัง ทำงาน อยู่;He's tired, but he's still working
+ล้าง มือ ก่อน กิน ข้าว;Wash your hands before you eat
+ฉัน คิด ว่า ข้อสอบ ง่าย;I think the test is easy`) },
     { id: "r-inter", level: 3, title: "Reading: a day in town", read: {
       th: "วันนี้อากาศดี ผมกับเพื่อนไปตลาดตอนเช้า เราซื้อผลไม้และขนม หลังจากนั้นเราไปกินข้าวที่ร้านใกล้วัด อาหารอร่อยและไม่แพง ตอนเย็นฝนตก เราจึงกลับบ้านโดยรถไฟ",
       en: "The weather was good today. My friend and I went to the market in the morning. We bought fruit and snacks. After that we went to eat at a restaurant near the temple. The food was delicious and not expensive. In the evening it rained, so we went home by train.",

@@ -134,12 +134,12 @@ i Questions follow the text. For "What does the writer suggest", read between th
 | I once asked him why he had chosen the job. "I like it when things stop being wrong," he said. I was fourteen and I thought it was the saddest answer in the world. ;; ครั้งหนึ่งฉันถามพ่อว่าทำไมเลือกงานนี้ "พ่อชอบตอนที่สิ่งต่าง ๆ เลิกผิด" พ่อตอบ ตอนนั้นฉันอายุสิบสี่และคิดว่าเป็นคำตอบที่เศร้าที่สุดในโลก
 | I am an editor now. I spend my days moving commas. Last week a young writer asked me whether I wrote anything myself, and I heard my father's answer come out of my mouth. She gave me exactly the look that I must have given him. ;; ตอนนี้ฉันเป็นบรรณาธิการ วัน ๆ ฉันย้ายเครื่องหมายไปมา สัปดาห์ที่แล้วนักเขียนสาวคนหนึ่งถามว่าฉันเขียนอะไรเองบ้างไหม แล้วคำตอบของพ่อก็หลุดออกจากปากฉัน เธอมองฉันแบบเดียวกับที่ฉันคงเคยมองพ่อ
 ? What surprised people about the writer's father? ;; อะไรเกี่ยวกับพ่อของผู้เขียนที่ทำให้คนแปลกใจ
-* His work with instruments did not come from a love of music. ;; เขาทำงานกับเครื่องดนตรีแต่ไม่ได้รักดนตรี
+* His work with instruments didn't come from a love of music. ;; เขาทำงานกับเครื่องดนตรีแต่ไม่ได้รักดนตรี
 - He played much better than they expected. ;; เขาเล่นเก่งกว่าที่คิด
-- He would not accept anything to drink. ;; เขาไม่ยอมดื่มอะไร
+- He wouldn't accept anything to drink. ;; เขาไม่ยอมดื่มอะไร
 - He worked very quickly. ;; เขาทำงานเร็วมาก
 ? What did the father enjoy about his job? ;; พ่อชอบอะไรในงานของเขา
-* putting right what was not right ;; ทำสิ่งที่ไม่ถูกให้ถูกต้อง
+* putting right what wasn't right ;; ทำสิ่งที่ไม่ถูกให้ถูกต้อง
 - visiting other people's houses ;; ไปบ้านคนอื่น
 - listening to people play ;; ฟังคนเล่นเปียโน
 - working in silence ;; ทำงานในความเงียบ
@@ -148,7 +148,7 @@ i Questions follow the text. For "What does the writer suggest", read between th
 - The writer would like to change her job. ;; ผู้เขียนอยากเปลี่ยนงาน
 - The young writer reminded her of her father. ;; นักเขียนสาวทำให้นึกถึงพ่อ
 - The writer still thinks that the answer was sad. ;; ผู้เขียนยังคิดว่าคำตอบนั้นเศร้า
-= r match x2 ;; Three sentences are missing. Choose the sentence (A to D) that fits each gap. There is one you do not need. Two marks each. ;; มีสามประโยคหายไป เลือกประโยค A ถึง D ที่เหมาะกับแต่ละช่อง มีหนึ่งประโยคที่ไม่ต้องใช้ ข้อละสองคะแนน
+= r match x2 ;; Three sentences are missing. Choose the sentence (A to D) that fits each gap. There's one you don't need. Two marks each. ;; มีสามประโยคหายไป เลือกประโยค A ถึง D ที่เหมาะกับแต่ละช่อง มีหนึ่งประโยคที่ไม่ต้องใช้ ข้อละสองคะแนน
 i Read the sentence before the gap and the one after it. The missing one must fit both. ;; อ่านประโยคก่อนและหลังช่องว่าง ประโยคที่หายไปต้องเข้ากับทั้งสองข้าง
 # A library of things ;; ห้องสมุดสิ่งของ
 | How often do you use your drill? According to one survey, the average drill works for thirteen minutes in its whole life. (1) That was the thought behind the first library of things, which opened in an old shop ten years ago. ;; คุณใช้สว่านบ่อยแค่ไหน การสำรวจหนึ่งพบว่าสว่านหนึ่งตัวทำงานแค่สิบสามนาทีตลอดอายุของมัน (1) นี่คือความคิดเบื้องหลังห้องสมุดสิ่งของแห่งแรก ซึ่งเปิดในร้านเก่าเมื่อสิบปีก่อน
@@ -168,23 +168,23 @@ i Read the sentence before the gap and the one after it. The missing one must fi
 i Read the questions first and mark them in the texts as you go. Each text answers more than one. ;; อ่านคำถามก่อน แล้วหาคำตอบไปทีละเรื่อง แต่ละเรื่องตอบได้มากกว่าหนึ่งข้อ
 : Lena. I learned to swim at fifty, mainly because my grandson laughed at me. My teacher was younger than my shoes, but she never once made me feel foolish. I still can't dive, and I have stopped pretending that I want to. ;; ลีน่า ฉันหัดว่ายน้ำตอนอายุห้าสิบ เหตุผลหลักคือหลานหัวเราะเยาะ ครูอายุน้อยกว่ารองเท้าของฉัน แต่เธอไม่เคยทำให้ฉันรู้สึกโง่เลย ฉันยังดำน้ำไม่เป็น และเลิกแกล้งทำเป็นว่าอยากดำแล้ว
 : Omar. I took up the violin during a long illness. For the first year my family were very polite about it. I practiced in the garage, for their sake. Then one evening the door was open, and I saw my wife sitting on the step outside, listening. ;; โอมาร์ ผมเริ่มเล่นไวโอลินตอนป่วยอยู่นาน ปีแรกครอบครัวสุภาพกับเรื่องนี้มาก ผมซ้อมในโรงรถเพื่อพวกเขา แล้วเย็นวันหนึ่งประตูเปิดอยู่ ผมเห็นภรรยานั่งฟังอยู่ที่บันไดข้างนอก
-: Pim. I studied accounting at night while I was working in a hotel. Everyone said that I would give up. I nearly did, twice. What kept me going was not the money but a bet with my sister, who still owes me a dinner. ;; พิม ฉันเรียนบัญชีตอนกลางคืนขณะที่ทำงานโรงแรม ทุกคนบอกว่าฉันจะเลิก ฉันเกือบเลิกสองครั้ง สิ่งที่ทำให้ไปต่อไม่ใช่เงิน แต่เป็นการพนันกับพี่สาว ซึ่งยังติดข้าวเย็นฉันอยู่หนึ่งมื้อ
+: Pim. I studied accounting at night while I was working in a hotel. Everyone said that I would give up. I nearly did, twice. What kept me going wasn't the money but a bet with my sister, who still owes me a dinner. ;; พิม ฉันเรียนบัญชีตอนกลางคืนขณะที่ทำงานโรงแรม ทุกคนบอกว่าฉันจะเลิก ฉันเกือบเลิกสองครั้ง สิ่งที่ทำให้ไปต่อไม่ใช่เงิน แต่เป็นการพนันกับพี่สาว ซึ่งยังติดข้าวเย็นฉันอยู่หนึ่งมื้อ
 ? Who praises a teacher? ;; ใครชมครู
 * A
 ? Who tried not to disturb other people? ;; ใครพยายามไม่รบกวนคนอื่น
 * B
-? Who was not expected to finish? ;; ใครที่คนคิดว่าจะทำไม่สำเร็จ
+? Who wasn't expected to finish? ;; ใครที่คนคิดว่าจะทำไม่สำเร็จ
 * C
-? Who is honest about something she cannot do? ;; ใครยอมรับตรง ๆ ว่ามีสิ่งที่ทำไม่ได้
+? Who's honest about something she can't do? ;; ใครยอมรับตรง ๆ ว่ามีสิ่งที่ทำไม่ได้
 * A
 @ l 0
 = l mc ;; You will hear people talking in different situations. Choose the best answer. ;; คุณจะได้ยินคนพูดในสถานการณ์ต่าง ๆ เลือกคำตอบที่ดีที่สุด
 i The question may be about the purpose, the attitude or the reason. Speakers show it with their examples, not with one word. ;; คำถามอาจถามจุดประสงค์ ท่าที หรือเหตุผล ผู้พูดแสดงออกผ่านตัวอย่าง ไม่ใช่คำคำเดียว
 > f: They keep telling me that the new office is wonderful. It has a slide! It has bean bags! What it doesn't have is a single door that you can close. ;; เขาบอกฉันอยู่เรื่อยว่าสำนักงานใหม่ยอดเยี่ยม มีสไลเดอร์ มีเบาะนั่งนุ่ม ๆ แต่ที่ไม่มีคือประตูที่ปิดได้สักบาน
 ? What does the woman think about the new office? ;; ผู้หญิงคิดอย่างไรกับสำนักงานใหม่
-* It is hard to work there in peace. ;; ทำงานเงียบ ๆ ที่นั่นยาก
+* It's hard to work there in peace. ;; ทำงานเงียบ ๆ ที่นั่นยาก
 - It was too expensive. ;; แพงเกินไป
-- It is a great improvement. ;; ดีขึ้นมาก
+- It's a great improvement. ;; ดีขึ้นมาก
 > m: I'm calling about the lamp you delivered on Tuesday. It's lovely, really. The trouble is that I ordered a chair. ;; ผมโทรมาเรื่องโคมไฟที่ส่งมาวันอังคารครับ สวยมากจริง ๆ ปัญหาคือผมสั่งเก้าอี้
 ? Why is the man calling? ;; ผู้ชายโทรมาทำไม
 * He has received the wrong thing. ;; ได้ของผิด
@@ -193,9 +193,9 @@ i The question may be about the purpose, the attitude or the reason. Speakers sh
 = l gap ;; You will hear a man talking about repairing clocks. Write one or two words, or a number, in each gap. ;; คุณจะได้ยินผู้ชายพูดเรื่องการซ่อมนาฬิกา เติมหนึ่งหรือสองคำ หรือตัวเลขในแต่ละช่อง
 i Use the time before the recording to guess each answer. The sentences on the page say the same as the speaker in other words. ;; ใช้เวลาก่อนเสียงเริ่มเดาคำตอบแต่ละช่อง ประโยคในกระดาษพูดเรื่องเดียวกับผู้พูดแต่ใช้คำอื่น
 # The clock man ;; ช่างนาฬิกา
->> m: I was trained as an engineer, but I have been repairing old clocks for eighteen years now. ;; ผมเรียนมาเป็นวิศวกร แต่ตอนนี้ซ่อมนาฬิกาเก่ามาสิบแปดปีแล้วครับ
+>> m: I was trained as an engineer, but I've been repairing old clocks for eighteen years now. ;; ผมเรียนมาเป็นวิศวกร แต่ตอนนี้ซ่อมนาฬิกาเก่ามาสิบแปดปีแล้วครับ
 >> m: People think that the difficult part is the small wheels. It isn't. The difficult part is the dust. ;; คนคิดว่าส่วนที่ยากคือล้อเล็ก ๆ ไม่ใช่ครับ ที่ยากคือฝุ่น
->> m: Most of my customers don't bring me a clock because it is valuable. They bring it because of a memory. ;; ลูกค้าส่วนใหญ่ไม่ได้เอานาฬิกามาเพราะมันมีราคา แต่เอามาเพราะความทรงจำ
+>> m: Most of my customers don't bring me a clock because it's valuable. They bring it because of a memory. ;; ลูกค้าส่วนใหญ่ไม่ได้เอานาฬิกามาเพราะมันมีราคา แต่เอามาเพราะความทรงจำ
 >> m: One woman wanted hers to stay five minutes fast, exactly as her grandfather had kept it. ;; มีผู้หญิงคนหนึ่งอยากให้นาฬิกาเดินเร็วไปห้านาที เหมือนที่คุณปู่ตั้งไว้
 ? He has repaired clocks for ___ years ;; เขาซ่อมนาฬิกามา ___ ปี
 + 18 / eighteen ;; 18 / สิบแปด
@@ -205,7 +205,7 @@ i Use the time before the recording to guess each answer. The sentences on the p
 + memory ;; ความทรงจำ
 ? One clock had to stay ___ minutes fast ;; นาฬิกาเรือนหนึ่งต้องเร็วไป ___ นาที
 + 5 / five ;; 5 / ห้า
-= l match ;; You will hear three people talking about a decision. Choose what each speaker says (A to E). There are two you do not need. ;; คุณจะได้ยินคนสามคนพูดเรื่องการตัดสินใจ เลือกว่าแต่ละคนพูดอะไร (A ถึง E) มีสองข้อที่ไม่ต้องใช้
+= l match ;; You will hear three people talking about a decision. Choose what each speaker says (A to E). There are two you don't need. ;; คุณจะได้ยินคนสามคนพูดเรื่องการตัดสินใจ เลือกว่าแต่ละคนพูดอะไร (A ถึง E) มีสองข้อที่ไม่ต้องใช้
 i Listen to the whole speaker before you choose. The first minute often fits two statements, and the last sentence only one. ;; ฟังให้จบทั้งคนก่อนเลือก ช่วงแรกมักตรงกับสองข้อ แต่ประโยคสุดท้ายตรงกับข้อเดียว
 : I asked too many people for advice. ;; ฉันขอคำแนะนำจากคนมากเกินไป
 : I changed my mind at the last moment. ;; ฉันเปลี่ยนใจในนาทีสุดท้าย
@@ -237,11 +237,11 @@ i Tell it in order: why you are writing, what happened, what you want, and by wh
 . what happened ;; เกิดอะไรขึ้น
 . how it affected you ;; มีผลกับคุณอย่างไร
 . what you would like the hotel to do ;; อยากให้โรงแรมทำอะไร
-m Dear Sir or Madam, I am writing to complain about my stay at your hotel from June 12 to June 14. When I booked the room, I was told that it was quiet. In fact, building work was going on directly above it, and the noise continued until three in the morning on both nights. I reported this at the front desk, but I was only offered a room on the same floor. As I had come to the city for an important meeting, I found it very difficult to work after two nights with hardly any sleep. I was also disappointed that nobody apologized when I left. I understand that repairs are sometimes necessary. However, guests should be informed about them before they arrive. I would therefore be grateful if you could return the cost of one night, and explain what you intend to do to prevent this from happening to others. I look forward to receiving your reply within ten days. Yours faithfully, Malee Suk ;; เรียน ผู้จัดการ ดิฉันเขียนมาเพื่อร้องเรียนเรื่องการเข้าพักที่โรงแรมของท่านระหว่างวันที่ 12 ถึง 14 มิถุนายน ตอนจองห้อง ดิฉันได้รับแจ้งว่าห้องเงียบ แต่ที่จริงมีการก่อสร้างอยู่ชั้นบน และเสียงดังจนถึงตีสามทั้งสองคืน ดิฉันแจ้งพนักงานแล้ว แต่ได้รับเพียงข้อเสนอให้ย้ายไปห้องอื่นในชั้นเดียวกัน เนื่องจากดิฉันมาประชุมเรื่องสำคัญ การทำงานหลังจากแทบไม่ได้นอนสองคืนจึงยากมาก และดิฉันรู้สึกผิดหวังที่ไม่มีใครขอโทษตอนที่ดิฉันออกจากโรงแรม ดิฉันเข้าใจว่าบางครั้งจำเป็นต้องซ่อมแซม อย่างไรก็ตาม ควรแจ้งให้แขกทราบก่อนเดินทางมาถึง ดิฉันจึงขอให้ท่านคืนเงินค่าห้องหนึ่งคืน และชี้แจงว่าจะป้องกันไม่ให้เกิดเรื่องนี้กับผู้อื่นอย่างไร หวังว่าจะได้รับคำตอบภายในสิบวัน ขอแสดงความนับถือ มาลี สุข
+m Dear Sir or Madam, I am writing to complain about my stay at your hotel from June 12 to June 14. When I booked the room, I was told that it was quiet. In fact, building work was going on directly above it, and the noise continued until three in the morning on both nights. I reported this at the front desk, but I was only offered a room on the same floor. As I had come to the city for an important meeting, I found it very difficult to work after two nights with hardly any sleep. I was also disappointed that nobody apologized when I left. I understand that repairs are sometimes necessary. However, guests should be informed about them before they arrive. I would therefore be grateful if you could return the cost of one night, and explain what you intend to do to prevent this from happening to others. I look forward to receiving your reply within ten days. Sincerely, Malee Suk ;; เรียน ผู้จัดการ ดิฉันเขียนมาเพื่อร้องเรียนเรื่องการเข้าพักที่โรงแรมของท่านระหว่างวันที่ 12 ถึง 14 มิถุนายน ตอนจองห้อง ดิฉันได้รับแจ้งว่าห้องเงียบ แต่ที่จริงมีการก่อสร้างอยู่ชั้นบน และเสียงดังจนถึงตีสามทั้งสองคืน ดิฉันแจ้งพนักงานแล้ว แต่ได้รับเพียงข้อเสนอให้ย้ายไปห้องอื่นในชั้นเดียวกัน เนื่องจากดิฉันมาประชุมเรื่องสำคัญ การทำงานหลังจากแทบไม่ได้นอนสองคืนจึงยากมาก และดิฉันรู้สึกผิดหวังที่ไม่มีใครขอโทษตอนที่ดิฉันออกจากโรงแรม ดิฉันเข้าใจว่าบางครั้งจำเป็นต้องซ่อมแซม อย่างไรก็ตาม ควรแจ้งให้แขกทราบก่อนเดินทางมาถึง ดิฉันจึงขอให้ท่านคืนเงินค่าห้องหนึ่งคืน และชี้แจงว่าจะป้องกันไม่ให้เกิดเรื่องนี้กับผู้อื่นอย่างไร หวังว่าจะได้รับคำตอบภายในสิบวัน ขอแสดงความนับถือ มาลี สุข
 @ s 0
 = s say ;; Compare the two pictures. Talk for one minute. ;; เปรียบเทียบสองภาพ พูดหนึ่งนาที
 i Don't describe one picture and then the other. Compare from the first sentence: both, while, whereas, on the other hand. ;; อย่าบรรยายทีละภาพ ให้เปรียบเทียบตั้งแต่ประโยคแรก เช่น ทั้งสองภาพ ในขณะที่ ส่วนอีกภาพ
-i Keep half of your minute for the question. It is the part most people forget. ;; เก็บเวลาครึ่งหนึ่งไว้ตอบคำถาม เป็นส่วนที่คนส่วนใหญ่ลืม
+i Keep half of your minute for the question. It's the part most people forget. ;; เก็บเวลาครึ่งหนึ่งไว้ตอบคำถาม เป็นส่วนที่คนส่วนใหญ่ลืม
 t 10 60
 p A family dinner | A riverside café
 > m2: Here are two pictures of people eating. Compare them, and say what the people might enjoy about each place. ;; นี่คือภาพคนกำลังกินอาหารสองภาพ เปรียบเทียบ และบอกว่าคนน่าจะชอบอะไรในแต่ละที่ครับ
@@ -252,9 +252,9 @@ t 15 60
 > f2: A company wants its employees to be healthier. Here are some ideas: a gym in the building, longer lunch breaks, free fruit, and one day a week at home. How might each of these help? ;; บริษัทหนึ่งอยากให้พนักงานมีสุขภาพดีขึ้น มีความคิดดังนี้ ฟิตเนสในตึก พักเที่ยงนานขึ้น ผลไม้ฟรี และทำงานที่บ้านสัปดาห์ละวัน แต่ละอย่างจะช่วยได้อย่างไรคะ
 m I'm not sure about the gym. The people who would use it probably exercise already, so it might not reach the others. A longer lunch break, on the other hand, would help everybody, because you could go for a walk or simply eat more slowly. Free fruit is a nice idea and it costs very little, but on its own it won't change much. Working at home saves travel time, although some people move even less there. Wouldn't you agree that the lunch break is the strongest idea? ;; ดิฉันไม่แน่ใจเรื่องฟิตเนสค่ะ คนที่จะใช้น่าจะออกกำลังกายอยู่แล้ว จึงอาจไม่ถึงคนอื่น แต่พักเที่ยงนานขึ้นช่วยทุกคนได้ เพราะจะได้เดินเล่นหรือกินช้าลง ผลไม้ฟรีก็ดีและใช้เงินน้อย แต่อย่างเดียวคงเปลี่ยนอะไรไม่ได้มาก ส่วนการทำงานที่บ้านประหยัดเวลาเดินทาง แต่บางคนอยู่บ้านแล้วยิ่งไม่ค่อยขยับ คุณเห็นด้วยไหมคะว่าเรื่องพักเที่ยงดีที่สุด
 = s say ;; Discuss the topic. ;; แสดงความเห็นเรื่องนี้
-i Give an opinion, a reason, an example, and then the other side. That is forty-five seconds. ;; บอกความเห็น เหตุผล ตัวอย่าง แล้วพูดถึงอีกด้าน ก็ครบสี่สิบห้าวินาที
+i Give an opinion, a reason, an example, and then the other side. That's forty-five seconds. ;; บอกความเห็น เหตุผล ตัวอย่าง แล้วพูดถึงอีกด้าน ก็ครบสี่สิบห้าวินาที
 t 0 45
 > f2: Is it a company's job to look after the health of its employees? ;; การดูแลสุขภาพพนักงานเป็นหน้าที่ของบริษัทไหมคะ
-m To some extent, yes. If the work itself makes people ill, for example because they sit for ten hours, the company should do something about it. But I wouldn't want my boss to tell me what to eat. There is a line between helping people and controlling them. ;; ในระดับหนึ่งก็ใช่ค่ะ ถ้างานทำให้คนป่วย เช่น ต้องนั่งสิบชั่วโมง บริษัทก็ควรแก้ไข แต่ดิฉันไม่อยากให้เจ้านายมาบอกว่าควรกินอะไร มันมีเส้นแบ่งระหว่างการช่วยกับการควบคุม
+m To some extent, yes. If the work itself makes people ill, for example because they sit for ten hours, the company should do something about it. But I wouldn't want my boss to tell me what to eat. There's a line between helping people and controlling them. ;; ในระดับหนึ่งก็ใช่ค่ะ ถ้างานทำให้คนป่วย เช่น ต้องนั่งสิบชั่วโมง บริษัทก็ควรแก้ไข แต่ดิฉันไม่อยากให้เจ้านายมาบอกว่าควรกินอะไร มันมีเส้นแบ่งระหว่างการช่วยกับการควบคุม
 `;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -4,9 +4,9 @@
 (function (g) {
   "use strict";
   g.PICS = {
-    "hello": "👋", "thank you": "🙏", "sorry": "😔", "never mind": "🤷", "yes": "✅", "not / no": "❌", "name": "📛", "goodbye": "👋",
-    "I (male)": "🙋‍♂️", "I (female or informal)": "🙋‍♀️", "you": "🫵", "he / she": "🧑", "we": "👫", "father": "👨", "mother": "👩", "older sibling": "🧑",
-    "younger sibling": "🧒", "child (son or daughter)": "👶", "friend": "🤝", "teacher": "🧑‍🏫", "doctor": "🧑‍⚕️", "person": "🧍", "kid": "🧒",
+    "hello": "👋", "thank you": "🙏", "sorry": "😔", "it's okay / you're welcome": "🤷", "yes": "✅", "not / no": "❌", "name": "📛", "goodbye": "👋",
+    "I (male)": "🙋‍♂️", "I (female or informal)": "🙋‍♀️", "you": "🫵", "he / she": "🧑", "we": "👫", "dad / father": "👨","dad": "👨", "mom / mother": "👩","mom": "👩", "older brother or sister": "🧑",
+    "younger brother or sister": "🧒", "child (son or daughter)": "👶", "friend": "🤝", "teacher": "🧑‍🏫", "doctor": "🧑‍⚕️", "person": "🧍", "kid": "🧒",
     "one": "1️⃣", "two": "2️⃣", "three": "3️⃣", "four": "4️⃣", "five": "5️⃣", "six": "6️⃣", "seven": "7️⃣", "eight": "8️⃣", "nine": "9️⃣", "ten": "🔟", "hundred": "💯", "thousand": "🔢",
     "rice": "🍚", "water": "💧", "fish": "🐟", "chicken": "🐔", "pork": "🐖", "vegetables": "🥬", "egg": "🥚", "coffee": "☕", "tea": "🍵", "milk": "🥛",
     "snack / sweet": "🍬", "delicious": "😋", "spicy": "🌶️", "sweet": "🍭", "hungry": "🤤", "house / home": "🏠", "store": "🏪", "market": "🧺", "school": "🏫",
@@ -27,15 +27,15 @@
     "fine / well": "😊", "left": "⬅️", "right": "➡️", "straight ahead": "⬆️", "near": "📍", "far": "🔭", "ticket": "🎫", "arrive": "🏁", "go back": "↩️", "price": "🏷️", "baht": "💵",
     "pay": "💳", "fresh": "🌿", "fruit": "🍎", "banana": "🍌", "orange": "🍊", "mango": "🥭", "up": "⬆️", "down": "⬇️", "sit": "🪑", "walk": "🚶", "run": "🏃",
     "ask": "🙋", "see": "👀", "look for": "🔍", "open": "🔓", "close": "🔒", "wait": "⏳", "take a shower": "🚿", "wake up": "⏰", "o'clock": "🕐", "half": "🌗", "cute": "🥰",
-    "turn": "↪️", "movie": "🎬", "television": "📺", "meet": "🤝", "ache": "🤕", "stomach": "🫃", "heavy": "🏋️", "strong": "💪", "forget": "🫥", "outside": "🌳",
+    "turn": "↪️", "movie": "🎬", "TV": "📺", "meet": "🤝", "ache": "🤕", "stomach": "🫃", "heavy": "🏋️", "strong": "💪", "forget": "🫥", "outside": "🌳",
     "pen": "🖊️", "notebook": "📓", "student": "🧑‍🎓", "classroom": "🏫", "exam": "📝", "word": "🔤", "practice": "🔁", "boss": "👔", "start": "▶️", "finished": "🏁",
     "busy": "📆", "send": "📤", "menu": "📜", "order": "📝", "the check, please": "🧾", "fried rice": "🍛", "tom yum soup": "🍲", "beef / meat": "🥩", "shrimp": "🦐",
-    "sour": "🍋", "salty": "🧂", "ice": "🧊", "full (from eating)": "😌", "medicine": "💊", "fever": "🤒", "cough": "😷", "pharmacy": "💊", "rest": "🛌", "warm": "🧣",
+    "sour": "🍋", "salty": "🧂", "ice": "🧊", "full (from eating)": "😌", "medicine": "💊", "fever": "🤒", "cough": "😷", "drugstore / pharmacy": "💊", "rest": "🛌", "warm": "🧣",
     "strong and healthy": "💪", "book / reserve": "📅", "floor / level": "🏢", "suitcase / pocket": "🧳", "passport": "🛂", "elevator": "🛗", "swim": "🏊", "pool": "🏊",
     "free of charge": "🆓", "sing": "🎤", "song": "🎵", "sport": "🏅", "soccer": "⚽", "take photos": "📷", "draw": "🖍️", "travel for fun": "🧳", "bored": "😑",
     "call someone": "📞", "phone number": "☎️", "message": "💬", "hear": "👂", "slowly": "🐢", "a moment": "⏱️", "Songkran (Thai New Year)": "💦",
     "Loy Krathong festival": "🪷", "monk": "🧘", "make merit": "🙏", "greet with palms together": "🙏", "tradition": "🎎", "splash water": "💦", "river": "🏞️",
     "moon": "🌕", "the moon": "🌕", "hour": "⏰", "dessert": "🍮", "picture": "🖼️", "family": "👨‍👩‍👧", "answer": "💬", "noon": "🕛", "hello (on the phone)": "📞",
-    "telephone": "📱", "floating offering": "🪷", "float": "🛟", "food": "🍜", "wash": "🧼", "use": "🛠️", "interesting": "🤩", "Chiang Mai": "⛰️", "from": "🛫",
+    "phone": "📱", "floating offering": "🪷", "float": "🛟", "food": "🍜", "wash": "🧼", "use": "🛠️", "interesting": "🤩", "Chiang Mai": "⛰️", "from": "🛫",
   };
 })(typeof window !== "undefined" ? window : globalThis);

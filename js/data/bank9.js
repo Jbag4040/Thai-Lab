@@ -23,7 +23,7 @@
 สระว่ายน้ำ เปิด เก้า โมง เช้า;The swimming pool opens at nine in the morning
 กรุณา ถอด รองเท้า;Please take off your shoes
 ที่จอดรถ นี้ สำหรับ ลูกค้า เท่านั้น;This parking space is only for customers
-อย่า พูด เสียงดัง ใน ห้องเรียน;Don't talk loudly in the classroom
+อย่า พูด เสียงดัง ใน ห้องเรียน;Don't talk loudly in class
 ห้องน้ำ เสีย ใช้ ไม่ ได้;The bathroom is broken. You can't use it
 รับ เงินสด เท่านั้น ไม่ รับ บัตร;Cash only. We don't take cards
 ร้าน ปิด ตอน เที่ยง;The store closes at noon
@@ -31,30 +31,30 @@
 m;ขอโทษ ครับ ป้าย นี้ บอก ว่า อะไร;Excuse me, what does this sign say?
 f;บอก ว่า ห้าม สูบบุหรี่ ค่ะ;It says you can't smoke here
 m;แล้ว สระว่ายน้ำ อยู่ ที่ไหน ครับ;And where is the swimming pool?
-f;อยู่ ข้างหลัง โรงแรม ค่ะ;It is behind the hotel
+f;อยู่ ข้างหลัง โรงแรม ค่ะ;It's behind the hotel
 m;ปิด กี่ โมง ครับ;What time does it close?
 f;หก โมง เย็น ค่ะ กรุณา ถอด รองเท้า ด้วย;At six in the evening. Please take off your shoes`, `
 f;ยินดีต้อนรับ ค่ะ กี่ คน คะ;Welcome! How many people?
-m;สอง คน ครับ ผม หิวน้ำ มาก;Two. I am very thirsty
+m;สอง คน ครับ ผม หิวน้ำ มาก;Two. I'm very thirsty
 f;ดื่ม น้ำ ส้ม ไหม คะ;Would you like some orange juice?
-m;ครับ แล้ว ขอ ซุป กับ อาหารทะเล;Yes, and soup and seafood, please
-f;จ่าย บัตร หรือ เงินสด คะ;Do you want to pay by card or in cash?
+m;ครับ แล้ว ขอ ซุป กับ อาหารทะเล;Yes, please, and some soup and seafood
+f;จ่าย บัตร หรือ เงินสด คะ;Are you paying by card or in cash?
 m;เงินสด ครับ;In cash`);
   more.signs1 = `
 หมายเลข ห้อง ของ คุณ คือ สี่ ร้อย ห้า;Your room number is four hundred five
-กรุณา เงียบ นักเรียน กำลัง สอบ;Quiet, please. The students are taking an exam
+กรุณา เงียบ นักเรียน กำลัง สอบ;Quiet, please. The students are taking a test
 เฉพาะ พนักงาน เท่านั้น;Staff only
-อย่า เอา สัตว์เลี้ยง เข้า ร้าน;Don't take pets into the store
+อย่า เอา สัตว์เลี้ยง เข้า ร้าน;Don't bring pets into the store
 ลืม ร่ม ไว้ บน รถเมล์;I left my umbrella on the bus
 ยินดีต้อนรับ นักเรียน ใหม่ ของเรา;Welcome to our new students
-ชั้นเรียน อยู่ ข้างหลัง สวน;The class is behind the garden
-วันนี้ ลด ราคา ชิ้น ละ ยี่สิบ บาท;On sale today: twenty baht a piece
+ห้องเรียน อยู่ ข้างหลัง สวน;The classroom is behind the garden
+วันนี้ ลด ราคา ชิ้น ละ ยี่สิบ บาท;On sale today: twenty baht each
 แมว นอน ใต้ โต๊ะ ข้างหน้า หน้าต่าง;The cat sleeps under the table in front of the window
 ป้าย บอก ว่า ห้าม เอา ซุป เข้า ห้องเรียน;The sign says you can't bring soup into the classroom
-ขอ อาหารทะเล กับ น้ำ ผม หิวน้ำ;Seafood and water, please. I am thirsty
-สั่ง แท็กซี่ ทาง โทรศัพท์;Order a taxi by phone
-เบอร์ โทร ของ โรงแรม คือ อะไร;What is the hotel's phone number?
-สัตว์ ใน สวน นี้ ไม่ ใช่ สัตว์เลี้ยง;The animals in this garden are not pets
+ขอ อาหารทะเล กับ น้ำ ผม หิวน้ำ;I'd like some seafood and water, please. I'm thirsty
+โทร เรียก แท็กซี่;Call a taxi
+เบอร์ โทร ของ โรงแรม คือ อะไร;What's the hotel's phone number?
+สัตว์ ใน สวน นี้ ไม่ ใช่ สัตว์เลี้ยง;The animals in this garden aren't pets
 เงิน อยู่ ข้างหลัง หนังสือ เล่ม นี้;The money is behind this book`;
 
   theme("about1", ["Me and my class", "ฉันและเพื่อนในห้อง"], "🧑‍🤝‍🧑", ["I can say more about myself, spell my name, and say what is the same and what is different.", "ฉันเล่าเรื่องตัวเอง สะกดชื่อ และบอกว่าอะไรเหมือนหรือต่างกันได้"], `
@@ -72,42 +72,42 @@ m;เงินสด ครับ;In cash`);
 ซอย;saawy;side street;ไซด์ สตรีท;🏘️`, `
 คุณ สะกด ชื่อ ของ คุณ ยังไง;How do you spell your name?
 ภาพ ทั้งสอง เหมือนกัน;The two pictures are the same
-สี ของ รถ ต่างกัน;The colors of the cars are different
+สี ของ รถ ต่างกัน;The cars are different colors
 พ่อแม่ ของเรา เป็น พยาบาล;Our parents are nurses
 ผม ชอบ ดนตรี เพราะ พี่ เล่น กีตาร์;I like music because my brother plays the guitar
-วันนี้ ฉัน มีความสุข มาก;I am very happy today
-ปกติ ฉัน ไป โรงเรียน โดย รถเมล์;I usually go to school by bus
-เล่า เรื่อง บ้าน ของ คุณ หน่อย;Please tell me about your home
-ชั้นเรียน เริ่ม แปด โมง ครึ่ง;The class starts at half past eight`, `
+วันนี้ ฉัน มีความสุข มาก;I'm very happy today
+ปกติ ฉัน นั่ง รถเมล์ ไป โรงเรียน;I usually take the bus to school
+เล่า เรื่อง บ้าน ของ คุณ หน่อย;Tell me about your home
+ชั้นเรียน เริ่ม แปด โมง ครึ่ง;Class starts at eight thirty`, `
 f;ทุกคน นี่ คือ เพื่อนร่วมห้อง ใหม่ ค่ะ;Everyone, this is your new classmate
 m;สวัสดี ครับ ผม ชื่อ ต้น;Hello. My name is Ton
 f;สะกด ยังไง คะ;How do you spell that?
-m;ผม เขียน ให้ ครับ;I will write it for you
+m;ผม เขียน ให้ ครับ;I'll write it for you
 f;คุณ ชอบ ทำ อะไร บ้าง คะ;What do you like to do?
 m;ผม ชอบ กีฬา กับ ดนตรี ครับ;I like sports and music`, `
-f;สุขสันต์วันเกิด นี่ บางอย่าง ให้ คุณ;Happy birthday! Here is something for you
-m;ร่ม สีน้ำเงิน สวย มาก ครับ;A blue umbrella! It is very pretty
-f;เพราะ ตอนนี้ ฝน ตก ทุก วัน;Because it rains every day now
+f;สุขสันต์วันเกิด นี่ ของขวัญ ให้ คุณ;Happy birthday! This is for you
+m;ร่ม สีน้ำเงิน สวย มาก ครับ;A blue umbrella! It's very pretty
+f;เพราะ ตอนนี้ ฝน ตก ทุก วัน;It rains every day now, so you'll need it
 m;พ่อแม่ ของ ผม ก็ ให้ ร่ม;My parents gave me an umbrella too
 f;สี เหมือนกัน ไหม;Is it the same color?
-m;ต่างกัน ครับ ผม มีความสุข มาก;No, it is different. I am very happy`);
+m;ต่างกัน ครับ ผม มีความสุข มาก;No, it's a different color. I'm so happy`);
   more.about1 = `
 กระเป๋า ใบ แดง อยู่ ใต้ หน้าต่าง;The red bag is under the window
 น้องชาย สูง แต่ พี่ชาย เตี้ย;My little brother is tall, but my big brother is short
 พวกเรา อยู่ ใน ซอย เดียว กัน;We live on the same side street
 อ่าน ข้อความ แล้ว เลือก คำตอบ;Read the message and choose the answer
-อาชีพ ของ คุณ คือ อะไร;What is your job?
-เขา ชวน ฉัน ไป เล่น กีฬา;He is asking me to play sports with him
-ใน ภาพ มี หมา กับ ดาว;There is a dog and a star in the picture
+คุณ ทำ อาชีพ อะไร;What do you do for work?
+เขา ชวน ฉัน ไป เล่น กีฬา;He asked me to play sports with him
+ใน ภาพ มี หมา กับ ดาว;There's a dog and a star in the picture
 คำตอบ ของ เขา สั้น เกินไป;His answer is too short
 ฉัน ชอบ ก๋วยเตี๋ยว เขา ชอบ แกง;I like noodles and he likes curry
-เพื่อนร่วมห้อง พูด ว่า สุขสันต์วันเกิด;My classmates said happy birthday
+เพื่อนร่วมห้อง พูด ว่า สุขสันต์วันเกิด;My classmates wished me a happy birthday
 ตอบ คำถาม เป็น ประโยค;Answer the questions in sentences
-ฉัน อ่าน หนังสือ เกี่ยวกับ สัตว์;I am reading a book about animals
-ปู่ ของ เขา แก่ แล้ว จึง เดิน ช้า;His grandfather is old, so he walks slowly
-รูป นี้ มี ฟ้า กับ แม่น้ำ;There is sky and a river in this picture
+ฉัน อ่าน หนังสือ เกี่ยวกับ สัตว์;I'm reading a book about animals
+ปู่ ของ เขา แก่ แล้ว จึง เดิน ช้า;His grandpa is old, so he walks slowly
+รูป นี้ มี ฟ้า กับ แม่น้ำ;You can see the sky and a river in this picture
 บ้าน ของเรา มี สอง ห้องนอน;Our house has two bedrooms
-เงิน ห้า บาท อยู่ ใน กระเป๋า;There are five baht in the bag
+มี เงิน ห้า บาท อยู่ ใน กระเป๋า;There's five baht in the bag
 ร้าน อยู่ หลัง โรงเรียน ของ เรา;The store is behind our school
 เจอ กัน วันจันทร์ ที่ ร้าน อาหาร;See you on Monday at the restaurant`;
 
@@ -128,21 +128,21 @@ m;ต่างกัน ครับ ผม มีความสุข มา�
 เอา|มา;ao-maa;bring;บริง;🫴
 ชอบ|มาก|กว่า;châawp-mâak-gwàa;prefer;พรี-เฟอร์;💚
 กิ|โล;gì-loo;kilo;คี-โล;⚖️`, `
-เรา วางแผน ทริป ไป เกาะ;We are planning a trip to an island
+เรา วางแผน ทริป ไป เกาะ;We're planning a trip to an island
 รถไฟ จะ ออก จาก ชานชาลา สอง;The train will leave from platform two
-ผู้โดยสาร ต้อง ถือ บัตร;Passengers have to carry a card
+ผู้โดยสาร ต้อง ถือ บัตร;Passengers have to have their cards with them
 ฉัน ไม่ ชอบ กางเต็นท์ เพราะ มี แมลง เยอะ;I don't like camping because there are a lot of insects
-ผม ชอบมากกว่า ถ้า ไป กับ เพื่อน;I prefer to go with friends
-เอามา ให้ ฉัน หน่อย;Please bring it to me
+ผม ชอบ ไป กับ เพื่อน มาก กว่า;I like going with friends better
+เอามา ให้ ฉัน หน่อย;Can you bring it to me, please?
 ลิฟต์ เสีย ใช้ บันได นะ;The elevator is broken. Use the stairs
 แขก ชอบ วิว จาก ห้อง นี้;The guests like the view from this room
-เมื่อวาน เรา นอน ดึก;Yesterday we went to bed late at night`, `
-f;วันหยุดยาว นี้ คุณ จะ ไป ที่ไหน;Where are you going on your vacation?
-m;เรา วางแผน ไป เกาะ ครับ;We are planning to go to an island
+เมื่อ คืน เรา นอน ดึก;We went to bed late last night`, `
+f;วันหยุดยาว นี้ คุณ จะ ไป ที่ไหน;Where are you going on vacation?
+m;เรา วางแผน ไป เกาะ ครับ;We're planning to go to an island
 f;พัก ที่ โรงแรม หรือ กางเต็นท์ คะ;Are you staying at a hotel or camping?
-m;กางเต็นท์ ครับ ชอบมากกว่า เพราะ วิว สวย;Camping. I prefer it because the view is beautiful
+m;กางเต็นท์ ครับ ชอบมากกว่า เพราะ วิว สวย;Camping. I like it better because the view is beautiful
 f;ระวัง แมลง นะ;Watch out for the insects
-m;ครับ ผม จะ เอา ยา ไป ด้วย;Yes, I will take some medicine with me`, `
+m;ครับ ผม จะ เอา ยา ไป ด้วย;Okay, I'll bring some medicine with me`, `
 m;โปรดทราบ รถไฟ ไป เชียงใหม่ มา ช้า สิบ นาที;Attention, please. The train to Chiang Mai is ten minutes late
 f;คุณ ได้ยิน ไหม;Did you hear that?
 m;ได้ยิน ครับ ชานชาลา เดิม หรือ เปล่า;Yes. Is it still the same platform?
@@ -150,21 +150,21 @@ f;ไม่ เรา ต้อง ไป ชานชาลา ห้า;No, we
 m;กระเป๋า ของ ผม หนัก ยี่สิบ กิโล;My bag weighs twenty kilos
 f;งั้น อย่า ใช้ บันได เลย;Then let's not take the stairs`);
   more.trip2 = `
-กล้อง ของ ผม อยู่ กับ แขก;The guest has my camera
-เรา ไป เที่ยว ทริป เดียว สาม เกาะ;We visited three islands on one trip
-ส่ง ข้อความ มา ถ้า เปลี่ยน แผน;Send me a message if you change your plan
-ใน เดือน นี้ มี ทัวร์ เยอะ;There are lots of tours this month
+กล้อง ของ ผม อยู่ กับ แขก;One of the guests has my camera
+เรา ไป เที่ยว ทริป เดียว สาม เกาะ;We went to three islands in one trip
+ส่ง ข้อความ มา ถ้า เปลี่ยน แผน;Send me a message if your plans change
+เดือน นี้ มี ทัวร์ เยอะ;There are a lot of tours this month
 คน ไทย กับ แขก กิน ด้วย กัน;The Thais and their guests ate together
-เงิน จำนวน นี้ ยัง ไม่ พอ;This amount of money is not enough yet
-ผม จะ เอามา สอง ใบ;I will bring two of them
-กิจกรรม นี้ สำหรับ ผู้ใหญ่ เท่านั้น;This activity is only for adults
+เงิน จำนวน นี้ ยัง ไม่ พอ;This isn't enough money yet
+ผม จะ เอามา สอง ใบ;I'll bring two of them
+กิจกรรม นี้ สำหรับ ผู้ใหญ่ เท่านั้น;This activity is for adults only
 โปรดทราบ รถ จะ ออก ใน ห้า นาที;Attention, please. The bus will leave in five minutes
-วันหยุดยาว ปี ที่ ผ่าน มา เรา ไป ทาง เหนือ;On our last vacation we went to the northeast
+วันหยุดยาว ปี ที่ ผ่าน มา เรา ไป ทาง เหนือ;We went up north on our last vacation
 รูป ที่ ฉัน ชอบ อยู่ ใน คอมพิวเตอร์;My favorite picture is on the computer
-ค่า ห้อง ราคา หก พัน ห้า ร้อย บาท;The room costs six thousand five hundred baht`;
+ค่า ห้อง ราคา หก พัน ห้า ร้อย บาท;The room is six thousand five hundred baht`;
 
   theme("past2", ["Telling what happened", "เล่าเรื่องที่เกิดขึ้น"], "📖", ["I can tell a short story: how it began, what happened suddenly, and how it ended.", "ฉันเล่าเรื่องสั้น ๆ ได้ว่าเริ่มยังไง เกิดอะไรขึ้น และจบยังไง"], `
-ตอน|แรก;dtaawn-râaek;in the beginning;อิน เดอะ บี-กิน-นิง;🎬
+ตอน|แรก;dtaawn-râaek;at first;แอท เฟิร์สต์;🎬
 ทัน|ใด|นั้น;than-dai-nán;suddenly;ซัด-เดิน-ลี;⚡
 ครั้ง|หนึ่ง;khráng-nùeng;once;วันซ์;1️⃣
 คน|เดียว;khon-diiao;alone;อะ-โลน;🧍
@@ -179,48 +179,48 @@ f;งั้น อย่า ใช้ บันได เลย;Then let's not t
 ปก|ป้อง;bpòk-bpâwng;protect;โพร-เทคท์;🛡️
 ยอด|เยี่ยม;yâawt-yîiam;wonderful;วัน-เดอร์-ฟูล;🌟
 ลด|รา|คา;lót-raa-khaa;on sale;ออน เซล;🏷️
-ผู้|เขียน;phûu-khǐian;writer;ไรท์-เทอร์;✍️
+ผู้|เขียน;phûu-khǐian;author / writer;ออ-เธอร์;✍️
 ล่า|สุด;lâa-sùt;latest;เล-ทิสท์;🆕
 เหล่า|นี้;lào-níi;these;ดีซ;👇
 มี|ปัญ|หา;mii-bpan-hǎa;have trouble;แฮฟ ทรับ-เบิล;⚠️`, `
-ตอนแรก ผม ทำ อาหาร ไม่ เป็น;In the beginning I couldn't cook
+ตอนแรก ผม ทำ อาหาร ไม่ เป็น;I couldn't cook at first
 ผม ดู วิดีโอ แล้ว ทำ ตาม วิธีทำ;I watched a video and followed the recipe
-ครั้งหนึ่ง ฉัน ทำ ข้าว ไหม้;Once I burned the rice
+ครั้งหนึ่ง ฉัน ทำ ข้าว ไหม้;I burned the rice once
 เขา ชอบ กิน ข้าว คนเดียว;He likes to eat alone
 งานเลี้ยง สนุก มาก ทุกคน มีความสุข;The party was great. Everyone was happy
 ทันใดนั้น ไฟ ก็ ดับ;Suddenly the lights went out
 แม่ ช้าง ปกป้อง ลูก;The mother elephant protects her baby
-น้อง ทำ การบ้าน เสร็จ แล้ว;My little sister has finished her homework
+น้อง ทำ การบ้าน เสร็จ แล้ว;My little sister finished her homework
 เขา มี ร้านขนมปัง ของตัวเอง;He has his own bakery`, `
 f;เมื่อวาน งานเลี้ยง เป็น ยังไง บ้าง;How was the party yesterday?
-m;ตอนแรก ผม ทำ เค้ก ไหม้;In the beginning, I burned the cake
+m;ตอนแรก ผม ทำ เค้ก ไหม้;I burned the cake at first
 f;แล้ว คุณ ทำ ยังไง;So what did you do?
 m;ผม ไป ร้านขนมปัง ซื้อ อัน ใหม่;I went to the bakery and bought a new one
 f;ทุกคน ชอบ ไหม;Did everyone like it?
-m;ชอบ ครับ เขา ว่า ยอดเยี่ยม;Yes. They said it was wonderful`, `
-m;ครั้งหนึ่ง โทรศัพท์ ของ ผม หาย;Once I lost my phone
+m;ชอบ ครับ เขา ว่า ยอดเยี่ยม;Yes. They said it was great`, `
+m;ครั้งหนึ่ง โทรศัพท์ ของ ผม หาย;I lost my phone once
 f;หาย ที่ไหน คะ;Where did you lose it?
-m;บน รถไฟ ครับ ผม นั่ง คนเดียว แล้ว ก็ หลับ;On the train. I was sitting alone and I fell asleep
-f;มี ขโมย หรือ คะ;Was there a thief?
-m;ไม่ ครับ เพื่อน ใหม่ เก็บ ไว้ ให้;No. A new friend kept it for me
+m;บน รถไฟ ครับ ผม นั่ง คนเดียว แล้ว ก็ หลับ;On the train. I was sitting by myself and I fell asleep
+f;มี ขโมย หรือ คะ;Did someone steal it?
+m;ไม่ ครับ เพื่อน ใหม่ เก็บ ไว้ ให้;No. A new friend kept it safe for me
 f;เรื่อง นี้ จบ ดี นะ;That story has a good ending`);
   more.past2 = `
 โทรศัพท์ กับ คอมพิวเตอร์ กำลัง ลดราคา;Phones and computers are on sale
 ช้าง หนัก กว่า สาม พัน กิโล;An elephant weighs more than three thousand kilos
 เด็กทารก นอน ทั้ง วัน;The baby sleeps the whole day
-หัวหน้า ช้าง เป็น ตัว ที่ แก่ ที่สุด;The leader of the elephants is the oldest one
-คน ต้อง ปกป้อง ป่า;People must protect the forest
+หัวหน้า ช้าง เป็น ตัว ที่ แก่ ที่สุด;The oldest elephant is the leader
+คน ต้อง ปกป้อง ป่า;People have to protect the forest
 สุดท้าย พวกเขา กลับบ้าน ด้วย กัน;In the end they went home together
 อย่า ลืม เขียน อีเมล หา เพื่อน สนิท;Don't forget to write an email to your best friend
-วันนี้ ฉัน ยุ่ง เพราะ มี สอบ;I am busy today because I have an exam
+วันนี้ ฉัน ยุ่ง เพราะ มี สอบ;I'm busy today because I have a test
 ทันใดนั้น เด็กทารก ก็ ร้องไห้;Suddenly the baby started to cry
 วิธีทำ ใน วิดีโอ นี้ ง่าย มาก;The recipe in this video is very easy
-ผู้เขียน เล่า เรื่อง นี้ ยอดเยี่ยม;The writer tells this story wonderfully
-หลังจาก ทำ การบ้าน เรา กิน ของหวาน;After doing our homework we ate dessert
-ของ เหล่านี้ ลดราคา ถึง วันศุกร์;These things are on sale until Friday
-ข่าว ล่าสุด บอก ว่า มี พายุ;The latest news says that there is a storm
-ถ้า มีปัญหา โทร หา ผม;If you have trouble, call me
-ผู้เขียน ย้าย ไป อยู่ เกาะ;The writer moved to an island
+ผู้เขียน เล่า เรื่อง นี้ ยอดเยี่ยม;The author tells the story so well
+หลังจาก ทำ การบ้าน เรา กิน ของหวาน;After we did our homework, we had dessert
+ของ เหล่านี้ ลดราคา ถึง วันศุกร์;These are on sale until Friday
+ข่าว ล่าสุด บอก ว่า มี พายุ;The latest news says there's a storm coming
+ถ้า มีปัญหา โทร หา ผม;If you have any problems, call me
+ผู้เขียน ย้าย ไป อยู่ เกาะ;The author moved to an island
 เพลง ล่าสุด ของ เขา เพราะ มาก;His latest song is beautiful
 เขา ซื้อ ของขวัญ ให้ ภรรยา;He bought a gift for his wife`;
 
@@ -248,22 +248,22 @@ f;เรื่อง นี้ จบ ดี นะ;That story has a good ending
 คอร์ส นี้ เรียน ออนไลน์ ได้;You can take this course online
 ใคร ก็ เข้าร่วม ชมรม ได้;Anyone can join the club
 อุปกรณ์ ทุก อย่าง อยู่ ใน ตู้;All the equipment is in the locker
-เรา เปิด ทุก วัน ยกเว้น วันจันทร์;We are open every day except Monday
-ช่างประปา จะ มา พรุ่งนี้ เช้า;The plumber will come tomorrow morning
+เรา เปิด ทุก วัน ยกเว้น วันจันทร์;We're open every day except Monday
+ช่างประปา จะ มา พรุ่งนี้ เช้า;The plumber is coming tomorrow morning
 ฉัน อ่าน บทความ นี้ ใน นิตยสาร;I read this article in a magazine
 ฝาก กระเป๋า ไว้ ที่ โรงแรม ได้ ไหม;Can I leave my bag at the hotel?
 เพื่อน ให้ยืม นาฬิกาปลุก;My friend lent me an alarm clock
 สระว่ายน้ำ ยาว ยี่สิบ ห้า เมตร;The pool is twenty-five meters long`, `
-f;ฉัน อยาก เรียน ถ่ายรูป ค่ะ มี คอร์ส ไหม;I would like to learn photography. Do you have a course?
-m;มี ครับ เรียน ออนไลน์ หรือ ที่ ชมรม;Yes. Do you want to study online or at the club?
+f;ฉัน อยาก เรียน ถ่ายรูป ค่ะ มี คอร์ส ไหม;I'd like to learn photography. Do you have a class?
+m;มี ครับ เรียน ออนไลน์ หรือ ที่ ชมรม;Yes. Do you want to take it online or at the club?
 f;ที่ ชมรม ค่ะ ต้อง มี กล้อง ของตัวเอง ไหม;At the club. Do I need my own camera?
-m;ไม่ ต้อง ครับ เรา ให้ยืม อุปกรณ์;No, we lend you the equipment
+m;ไม่ ต้อง ครับ เรา ให้ยืม อุปกรณ์;No, you can borrow our equipment
 f;ใคร สอน คะ;Who teaches it?
 m;ผู้เชี่ยวชาญ จาก นิตยสาร ครับ;An expert from a magazine`, `
-m;น้ำ ใน ห้องน้ำ ไม่ ไหล ครับ;There is no water in the bathroom
-f;ฉัน จะ โทร หา ช่างประปา ค่ะ;I will call the plumber
+m;น้ำ ใน ห้องน้ำ ไม่ ไหล ครับ;There's no water in the bathroom
+f;ฉัน จะ โทร หา ช่างประปา ค่ะ;I'll call the plumber
 m;เขา มา ได้ เมื่อไหร่ ครับ;When can he come?
-f;พรุ่งนี้ ค่ะ คุณ อยู่ บ้าน ไหม;Tomorrow. Will you be at home?
+f;พรุ่งนี้ ค่ะ คุณ อยู่ บ้าน ไหม;Tomorrow. Will you be home?
 m;อยู่ ครับ ยกเว้น ตอน เที่ยง;Yes, except at noon
 f;งั้น ฝาก กุญแจ ไว้ กับ ฉัน ได้ ค่ะ;Then you can leave the key with me`);
   more.course4 = `
@@ -272,12 +272,12 @@ f;งั้น ฝาก กุญแจ ไว้ กับ ฉัน ได้
 ฉัน เลือก คอร์ส นี้ เพราะ ไม่ แพง;I chose this course because it isn't expensive
 อย่า ลืม คืน หนังสือ ที่ เพื่อน ให้ยืม;Don't forget to give back the books your friend lent you
 บทความ นี้ บรรยาย ชีวิต ของ กัปตัน;This article describes the life of a captain
-เข้าร่วม คอนเสิร์ต ที่ ศูนย์กลาง เมือง ฟรี;Join the concert in the city center for free
+มี คอนเสิร์ต ฟรี ที่ ศูนย์กลาง เมือง;There's a free concert in the city center
 ตั้ง นาฬิกาปลุก ก่อน นอน;Set the alarm clock before you go to bed
 ร้าน อยู่ ห่าง แค่ สิบ เมตร;The store is only ten meters away
 บทเรียน ออนไลน์ มี เกม สำหรับ เด็ก;The online lesson has a game for children
-ช่วย บรรยาย กระเป๋า ที่ หาย หน่อย;Please describe the bag that was lost
-เด็ก เล่น เกม หลังจาก เรียน บทเรียน แรก;The children play a game after the first lesson`;
+ช่วย บรรยาย กระเป๋า ที่ หาย หน่อย;Can you describe the bag you lost?
+เด็ก เล่น เกม หลังจาก เรียน บทเรียน แรก;The kids are playing a game after the first lesson`;
 
   theme("mind4", ["What people think", "สิ่งที่คนคิดและรู้สึก"], "💭", ["I can say what I expected, what went wrong, and why something was worth it.", "ฉันบอกได้ว่าคาดหวังอะไร ผิดหวังเรื่องอะไร และทำไมสิ่งหนึ่งจึงคุ้มค่า"], `
 คาด|ว่า;khâat-wâa;expect;เอ็กซ์-เพ็คท์;🔮
@@ -297,7 +297,7 @@ f;งั้น ฝาก กุญแจ ไว้ กับ ฉัน ได้
 แก้|ปัญ|หา;gâae-bpan-hǎa;solve a problem;โซลฟ์ อะ พรอบ-เบลม;🧩
 คง;khong;probably;พรอบ-บับ-ลี;🤔
 ดู|เหมือน;duu-mǔuean;seem;ซีม;👀
-เสีย|ดาย;sǐia-daai;what a pity;วอท อะ พิ-ที;💔
+เสีย|ดาย;sǐia-daai;that's too bad / what a pity;แดทส์ ทู แบด;💔
 เพลิด|เพลิน;phlôoet-phlooen;enjoy oneself;เอน-จอย วัน-เซลฟ์;🎡
 น่า|จะ;nâa-jà;should (probably);ชู้ด;🤔
 ยอม;yaawm;be willing to;บี วิล-ลิง ทู;🙆
@@ -308,36 +308,36 @@ f;งั้น ฝาก กุญแจ ไว้ กับ ฉัน ได้
 ฉัน ผิดหวัง กับ อาหาร ที่ ร้าน นั้น;I was disappointed with the food at that restaurant
 ทุกอย่าง ขึ้นอยู่กับ อากาศ;Everything depends on the weather
 รอ อย่างน้อย หนึ่ง ชั่วโมง;Wait for at least one hour
-เดิน ไป ใช้ เงิน น้อยกว่า ขับ รถ;Walking costs less than driving
+เดิน ไป ใช้ เงิน น้อยกว่า ขับ รถ;Walking is cheaper than driving
 ทุกคน ทำ ข้อผิดพลาด ได้;Everybody makes mistakes
 ดูเหมือน ว่า เขา ประหม่า;He seems nervous
 เหนื่อย แต่ คุ้มค่า;It was tiring, but it was worth it`, `
 f;หนัง เรื่อง นั้น เป็น ยังไง บ้าง;How was that movie?
 m;ผิดหวัง ครับ ผม คาดว่า จะ สนุก กว่า นี้;I was disappointed. I expected it to be more fun
-f;เสียดาย นะ คน พูด ถึง เยอะ มาก;What a pity. So many people talked about it
-m;ข้อดี คือ เพลง เพราะ;The advantage is that the music is beautiful
+f;เสียดาย นะ คน พูด ถึง เยอะ มาก;That's too bad. So many people were talking about it
+m;ข้อดี คือ เพลง เพราะ;The good thing is that the music is beautiful
 f;แล้ว คุ้มค่า ไหม;So was it worth it?
-m;ขึ้นอยู่กับ ว่า คุณ ชอบ เพลง ไหม;It depends on whether you like music`, `
+m;ขึ้นอยู่กับ ว่า คุณ ชอบ เพลง ไหม;It depends on whether you like the songs`, `
 m;พรุ่งนี้ ผม ต้อง พูด ให้ คน ร้อย คน ฟัง;Tomorrow I have to speak in front of a hundred people
 f;ประหม่า ไหม;Are you nervous?
-m;มาก ครับ ผม กลัว ทำ ข้อผิดพลาด;Very. I am afraid of making mistakes
-f;เป็นไปได้ แต่ คง ไม่ มี ใคร เห็น;It's possible, but probably nobody will notice
-m;คุณ มี วิธี แก้ปัญหา ไหม;Do you have a way to solve the problem?
+m;มาก ครับ ผม กลัว ทำ ข้อผิดพลาด;Very. I'm afraid of making a mistake
+f;เป็นไปได้ แต่ คง ไม่ มี ใคร เห็น;You might, but probably nobody will notice
+m;คุณ มี วิธี แก้ปัญหา ไหม;Do you know how I can fix that?
 f;ฝึก พูด อย่างน้อย สาม ครั้ง;Practice at least three times`);
   more.mind4 = `
 อย่า บ่น เลย เรา ไม่ มี ทางเลือก;Don't complain. We have no choice
-ฉัน แปลกใจ ที่ เขา จำ ฉัน ได้;I was surprised that he remembered me
-เด็ก เด็ก เพลิดเพลิน กับ ของเล่น;The children enjoyed themselves with the toys
-เขา แนะนำ ให้ ฉัน พักผ่อน;He suggested that I relax
+ฉัน แปลกใจ ที่ เขา จำ ฉัน ได้;I was surprised he remembered me
+เด็ก เด็ก เพลิดเพลิน กับ ของเล่น;The kids had fun with the toys
+เขา แนะนำ ให้ ฉัน พักผ่อน;He told me I should relax
 เขา บ่น ว่า หนัง น่าเบื่อ;He complained that the movie was boring
-ข้อดี ของ รถไฟ คือ ไม่ มี รถ ติด;The advantage of the train is that there are no traffic jams
+ข้อดี ของ รถไฟ คือ ไม่ มี รถ ติด;The good thing about the train is that there are no traffic jams
 เป็นไปได้ ไหม ที่ จะ แก้ปัญหา วันนี้;Is it possible to solve the problem today?
-เสียดาย ที่ คุณ ไม่ มา เรา เพลิดเพลิน มาก;What a pity you didn't come. We enjoyed ourselves so much
-ดูเหมือน เรา มี ทางเลือก สอง ทาง;It seems that we have two choices
+เสียดาย ที่ คุณ ไม่ มา เรา เพลิดเพลิน มาก;Too bad you didn't come. We had so much fun
+ดูเหมือน เรา มี ทางเลือก สอง ทาง;It looks like we have two choices
 เขา น่าจะ ถึง แล้ว;He should be there by now
-แม่ ไม่ ยอม ให้ น้อง ไป คนเดียว;Mother isn't willing to let my brother go alone
-รอ เกิน หนึ่ง ชั่วโมง แล้ว;We have waited for more than an hour
-งาน นี้ น่าเบื่อ แต่ เขา ยอม ทำ;This job is boring, but he is willing to do it
+แม่ ไม่ ยอม ให้ น้อง ไป คนเดียว;My mom won't let my little brother go by himself
+รอ เกิน หนึ่ง ชั่วโมง แล้ว;We've been waiting for more than an hour
+งาน นี้ น่าเบื่อ แต่ เขา ยอม ทำ;This job is boring, but he's willing to do it
 คน มา เกิน ร้อย คน น่าจะ พอ แล้ว;More than a hundred people came. That should be enough`;
 
   theme("world4", ["Science, places and journeys", "วิทยาศาสตร์ สถานที่ และการเดินทาง"], "🔬", ["I can follow a text about science, nature or a journey.", "ฉันอ่านเรื่องวิทยาศาสตร์ ธรรมชาติ และการเดินทางเข้าใจ"], `
@@ -364,24 +364,24 @@ f;ฝึก พูด อย่างน้อย สาม ครั้ง;Prac
 ยิ่ง;yîng;the more;เดอะ มอร์;📈
 หิ|มะ;hì-má;snow;สโนว์;❄️`, `
 นักวิทยาศาสตร์ กำลัง ทำ การทดลอง;The scientist is doing an experiment
-ใน อุทยานแห่งชาติ ห้าม ใช้ ถุง พลาสติก;You must not use plastic bags in the national park
-วันนี้ เมฆมาก และ ลมแรง;It is cloudy and windy today
-เมื่อ เห็น คน หาว เรา ก็ หาว;When we see someone yawn, we yawn
+ใน อุทยานแห่งชาติ ห้าม ใช้ ถุง พลาสติก;You can't use plastic bags in the national park
+วันนี้ เมฆมาก และ ลมแรง;It's cloudy and windy today
+เมื่อ เห็น คน หาว เรา ก็ หาว;When we see someone yawn, we yawn too
 กัปตัน บอก ว่า เรือ จะ ออก ช้า;The captain says that the ship will leave late
 ทางรถไฟ ผ่าน ทุ่งนา;The railroad goes past rice fields
 การเดินทาง ไป เมืองหลวง ใช้ เวลา ห้า ชั่วโมง;The journey to the capital takes five hours
 ผู้มาเยือน ชอบ เรือ ไม้ ลำ นี้;Visitors like this wooden boat
 ผม นอน ไม่ หลับ เพราะ เสียงรบกวน;I can't sleep because of the noise`, `
 f;อุทยานแห่งชาติ เปิด กี่ โมง คะ;What time does the national park open?
-m;หก โมง เช้า ครับ แต่ วันนี้ ลมแรง;At six in the morning, but it is windy today
+m;หก โมง เช้า ครับ แต่ วันนี้ ลมแรง;At six in the morning, but it's windy today
 f;เรา ไป เรือ ได้ ไหม;Can we go by boat?
 m;กัปตัน บอก ว่า รอ ก่อน ครับ;The captain says we should wait
-f;ลูก ของ ฉัน อายุ แปด ขวบ ไป ได้ ไหม;My child is eight. Can she go?
-m;ได้ ครับ ผู้มาเยือน ทุกคน ต้อง ใส่ เสื้อ นี้;Yes. All visitors have to wear this`, `
+f;ลูก ของ ฉัน อายุ แปด ขวบ ไป ได้ ไหม;My daughter is eight. Can she go?
+m;ได้ ครับ ผู้มาเยือน ทุกคน ต้อง ใส่ เสื้อ นี้;Yes. All visitors have to wear one of these`, `
 m;คุณ ทำงาน อะไร ครับ;What do you do?
-f;ฉัน เป็น นักวิทยาศาสตร์ ค่ะ;I am a scientist
+f;ฉัน เป็น นักวิทยาศาสตร์ ค่ะ;I'm a scientist
 m;คุณ ทำ การทดลอง เรื่อง อะไร;What are your experiments about?
-f;เรื่อง การ นอน ค่ะ ทำไม คน เรา หาว;About sleep. Why people yawn
+f;เรื่อง การ นอน ค่ะ ทำไม คน เรา หาว;They're about sleep, and why people yawn
 m;ผม หาว ทุก ครั้ง ที่ เรียน ไวยากรณ์;I yawn every time I study grammar
 f;ยิ่ง เบื่อ คน ก็ ยิ่ง หาว;The more bored people are, the more they yawn`);
   more.world4 = `
@@ -389,7 +389,7 @@ f;ยิ่ง เบื่อ คน ก็ ยิ่ง หาว;The more bor
 ใช้ เชือก ผูก เรือ;Use a rope to tie the boat
 ผู้มาเยือน ซื้อ เรือ พลาสติก ลำ เล็ก;The visitor bought a small plastic boat
 ตอน อายุ สิบ ขวบ ผม อยู่ ใกล้ ทางรถไฟ;When I was ten, I lived near the railroad
-เมืองหลวง ของ ประเทศ นี้ เมฆมาก และ มี หิมะ;The capital of this country is cloudy and has snow
+เมืองหลวง ของ ประเทศ นี้ เมฆมาก และ มี หิมะ;The capital of this country is cloudy and snowy
 ฉัน ทำ ข้อผิดพลาด เรื่อง ไวยากรณ์ บ่อย;I often make mistakes in grammar
 เด็ก วิ่ง ผ่าน ทุ่งนา ไป ที่ ทางรถไฟ;The children ran through the rice fields to the railroad
 ผูก เชือก ให้ แน่น ก่อน ลมแรง;Tie the rope tightly before it gets windy

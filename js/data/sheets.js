@@ -66,16 +66,16 @@ n1|Thai numerals|๐ ๑ ๒ ๓ ๔ ๕ ๖ ๗ ๘ ๙|number`),
     get words() { return g.READ_TH.map((u, i) => ({ title: `${i + 1}. ${u.title}`, words: u.words.map((w) => ({ text: w.th, mean: w.en, reading: w.rom, pic: (g.PICS || {})[w.en] || "" })) })).filter((u) => u.words.length); },
     lines: lines(`
 ผมชอบแมว|I like cats (a man speaking)|🐈
-แม่ดื่มกาแฟ|Mother drinks coffee|☕
-วันนี้ร้อนมาก|It is very hot today|☀️
-บ้านใหญ่มาก|The house is very big|🏠
-เรากำลังกินข้าว|We are eating|🍚
+แม่ดื่มกาแฟ|My mom is drinking coffee|☕
+วันนี้ร้อนมาก|It's really hot today|☀️
+บ้านใหญ่มาก|The house is really big|🏠
+เรากำลังกินข้าว|We're eating|🍚
 ปลาอยู่ในน้ำ|The fish is in the water|🐟
 ขอบคุณมากครับ|Thank you very much (a man speaking)|🙏
-พรุ่งนี้ฝนจะตก|It will rain tomorrow|🌧️
+พรุ่งนี้ฝนจะตก|It's going to rain tomorrow|🌧️
 เขามีลูกสามคน|He has three children|👨‍👧‍👦
 ภาษาไทยสนุก|Thai is fun|😊
-น้องชอบดูนก|My little sister likes to watch birds|🐦
+น้องชอบดูนก|My little sister likes watching birds|🐦
 ครูใจดีมาก|The teacher is very kind|🍎`),
     sample: "ชื่อของฉัน",
   };
@@ -141,7 +141,7 @@ I like red apples.|ฉันชอบแอปเปิลแดง|🍎
 My name is Fon.|ฉันชื่อฝน|🙋
 She has a new bag.|เธอมีกระเป๋าใบใหม่|👜
 We go to school.|พวกเราไปโรงเรียน|🏫
-It is hot today.|วันนี้ร้อน|☀️
+It was hot today.|วันนี้ร้อน|☀️
 Where is the dog?|หมาอยู่ที่ไหน|🐕
 Thank you very much.|ขอบคุณมาก|🙏
 He can swim well.|เขาว่ายน้ำเก่ง|🏊
