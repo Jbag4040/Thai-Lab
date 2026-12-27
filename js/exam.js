@@ -90,7 +90,7 @@
     function paper(level, id) {
       const e = exam(level), p = e && E.paperOf(e, id);
       if (!p) return e ? overview(level) : list();
-      const root = h("div", { class: "col pad wide exam paper" }), qs = all(p), mine = turn;
+      const root = h("div", { class: "col pad wide exam exampaper" }), qs = all(p), mine = turn;
       const live = () => mine === turn && (root.isConnected || !root.dataset.shown);
       setTimeout(() => { root.dataset.shown = "1"; }, 0);
       let a = load(level, id);
@@ -359,7 +359,7 @@
     /* ── training: a lesson with the same kinds of task, advice, and the answers after every part ── */
     /** l: the lesson { id, level, paper }. x.pass(l, pct) keeps the result, x.onward(l) gives the buttons that follow. */
     function train(l) {
-      const e = E.training(course(), l.level), p = e && E.paperOf(e, l.paper), root = h("div", { class: "col pad wide exam paper" }), mine = turn;
+      const e = E.training(course(), l.level), p = e && E.paperOf(e, l.paper), root = h("div", { class: "col pad wide exam exampaper" }), mine = turn;
       if (!p) return list();
       const a = { seed: "t" + Date.now() % 1e6, ans: {}, heard: {} }, sum = { got: 0, of: 0 }, live = () => mine === turn;
       const advice = (part) => (part.tips.length ? h("div", { class: "extips" }, part.tips.map((y) => h("p", {}, y.m))) : null);

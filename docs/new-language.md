@@ -4,7 +4,8 @@ Thai Lab is the template for a set of language programs. It is an engine and a s
 memory, listening, the story, retelling, check-ups, exams, writing, sound drills, sync) names no language: `tests/langtest.js` fails if one slips in,
 and builds a small Spanish course from nothing but a pack to prove it. Everything about a language is in its pack.
 
-This guide says what a pack holds, in which order to make it, and the rules that Thai Lab learned the hard way. *Spanish*, `es`, is the example.
+This guide says what a pack holds, in which order to make it, and the rules that Thai Lab learned the hard way. The
+[white paper](white-paper/README.md) explains the design to people who do not write code. *Spanish*, `es`, is the example.
 
 ## Two ways to go
 
@@ -123,7 +124,7 @@ Engine files stay the same in every program, so that an improvement in one can b
 ## Before it is published
 
 - [ ] `node tools/check-pack.js es` says "complete"
-- [ ] `npm test` passes
+- [ ] `npm test` passes, with Chrome or Edge installed, so that `browsertest` opens the new course's pages too
 - [ ] A native speaker has read every sentence and heard the voices
 - [ ] Somebody who does not know the language has taken the first ten lessons without help
 - [ ] It works on an iPhone and an Android phone, with sound, and without a connection after saving

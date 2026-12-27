@@ -55,7 +55,7 @@
       if (extra) return { ...extra, note };
       const others = closeWords(it, L, near);
       if ((variant === 2 || variant === 6) && audio) return { ...q, ask: t.listenPick, hear: say, answer: back, options: closest(back, others.map((x) => x.back)), note };
-      if (variant === 1) return { ...q, ask: t.howSay, big: back, answer: front, options: closest(front, others.map((x) => x.front)), note };
+      if (variant === 1) return { ...q, ask: t.howSay, big: back, answer: front, options: closest(front, others.filter((x, i, a) => !L.ownScript || a.findIndex((y) => y.reading === x.reading) === i).map((x) => x.front)), note }; /* no two that are written alike in the learner's letters */
       return { ...q, ask: t.whatMeans, big: front, say, answer: back, options: closest(back, others.map((x) => x.back)), note };
     }
     /* sentences */

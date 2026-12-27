@@ -410,7 +410,7 @@
       const like = L().alike ? L().alike(w).map((y) => L().word(y)) : [];
       const extra = tune() ? Voice.voicesOf(it.say).filter((v) => v !== "f") : [];
       return page("wide word", back("#/words", t().words),
-        h("div", { class: "whead" }, x.pic(w.en), h("div", {}, h("div", { class: "glyph word" }, L().ownScript ? rom(it.reading) : it.front), x.beatOf(w), L().ownScript ? h("div", { class: "thai big" }, it.front) : it.reading ? h("p", {}, (L().readingLabel || "") + it.reading) : null, h("p", { class: "mean" }, it.back)), star(w)),
+        h("div", { class: "whead" }, x.pic(w.en), h("div", {}, h("div", { class: "glyph word", role: "heading", "aria-level": "1" }, L().ownScript ? rom(it.reading) : it.front), x.beatOf(w), L().ownScript ? h("div", { class: "thai big" }, it.front) : it.reading ? h("p", {}, (L().readingLabel || "") + it.reading) : null, h("p", { class: "mean" }, it.back)), star(w)),
         tuneOf(it.reading, it.say, { height: 74, unit: 56, labels: true }), h("div", { class: "row" }, sound(it.say), met ? h("a", { class: "btn", href: "#/speak/" + encodeURIComponent(it.key) }, "🎙️ " + t().sayAlong) : null),
         extra.length ? h("p", { class: "row" }, h("span", { class: "muted" }, t().otherVoices), extra.map((v, i) => btn(String(i + 1), () => speak(it.say, { who: v }), "btn round"))) : null,
         h("p", { class: "row muted" }, meter(m), m ? `${t().strengthNames[Memory.strength(m)]}. ${t().nextSeen(m[3] - Memory.day())}` : met ? t().meet : "", k ? h("a", { href: "#/words", onclick: () => { find = { q: "", level: "all", topic: k.id }; } }, `${k.icon} ${title(k)}`) : null),

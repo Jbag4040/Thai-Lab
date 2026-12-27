@@ -517,10 +517,12 @@
     const week = h("div", { class: "weekrow" }, t().days.map((name, i) => { const xp = (state.log[today(monday - i)] || [0])[0]; return h("div", { class: (i === monday ? "now" : "") + (xp ? " did" : "") + (i > monday ? " later" : "") }, h("i", {}, xp ? "✓" : ""), h("small", {}, name)); }));
     /* From the section being worked on, so it is a word the learner can use this week. */
     const up = nextUp(false), here = PATH[course].find((s) => s.lessons.includes(up)) || PATH[course][0];
-    const words = [...new Set(here.lessons.flatMap((l) => l.items))].filter((it) => it.kind === "word" && !L().little(it.w)), w = words[(Memory.day() * 7) % words.length];
+    /* A section on grammar has no words of its own: then from the nearest one before it that has. */
+    const wordsIn = (s) => [...new Set(s.lessons.flatMap((l) => l.items))].filter((it) => it.kind === "word" && !L().little(it.w)), before = PATH[course].slice(0, PATH[course].indexOf(here) + 1).reverse();
+    const words = before.map(wordsIn).find((a) => a.length) || PATH[course].map(wordsIn).find((a) => a.length) || [], w = words[(Memory.day() * 7) % words.length];
     return h("aside", { class: "side" }, h("section", {}, h("h3", {}, t().week), week),
       h("section", {}, h("h3", {}, t().memory), studio.memoryBar(), Object.keys(state.mem).some((k) => k.startsWith(course + ".")) ? [h("h4", {}, t().coming), studio.comingBack()] : null, h("a", { href: "#/progress" }, t().seeProgress)),
-      h("section", { class: "wod" }, h("h3", {}, t().wordDay), h("a", { href: "#/word/" + encodeURIComponent(w.key) }, wordFace(w)), tuneOf(w.reading, w.say, { height: 46, unit: 34 }), sound(w.say)));
+      w && h("section", { class: "wod" }, h("h3", {}, t().wordDay), h("a", { href: "#/word/" + encodeURIComponent(w.key) }, wordFace(w)), tuneOf(w.reading, w.say, { height: 46, unit: 34 }), sound(w.say)));
   }
   /* A word on one line: the reading, the word, the meaning. */
   const wordFace = (it) => (L().ownScript ? [h("b", {}, rom(it.reading)), h("span", { class: "thai" }, it.front), h("span", {}, it.back)] : [h("b", {}, it.front), h("span", { class: L().meanType ? "thai" : "" }, it.back)]);
@@ -544,7 +546,7 @@
     secs.forEach((s, si) => {
       const core = s.lessons.filter(PATH.core), more = s.lessons.filter((l) => !PATH.core(l));
       /* A heading where each level starts, with its progress and certificate. */
-      if (s.level && s.level !== lastLevel) { lastLevel = s.level; into = h("details", { class: "level", open: openSec.level === s.level }, levelHead(s.level)); root.append(into); }
+      if (s.level && s.level !== lastLevel) { lastLevel = s.level; into = h("details", { class: "level", open: openSec.level === s.level }, levelHead(s.level), certLink(s.level)); root.append(into); }
       if (!core.length) { into.append(extras(more, s.title, s)); return; } /* a review of the sections before it */
       count++;
       const n = core.filter((l) => done(l.id)).length;
@@ -620,11 +622,12 @@
   function levelHead(id) {
     const L = levelInfo(id), secs = levelSecs(id), n = secs.filter((s) => s.lessons.every((l) => done(l.id) || !PATH.core(l))).length;
     return h("summary", { class: "levelhead" }, h("b", {}, L.name), h("span", {}, `${t().levelAim(id)}. ${t().levelProgress(n, secs.length)}`),
-      cert(id) ? h("a", { class: "btn", href: "#/cert/" + id }, "🏅 " + t().certificate) : null);
+      cert(id) ? h("span", { class: "gotcert" }, "🏅") : null);
   }
+  const certLink = (id) => (cert(id) ? h("p", {}, h("a", { class: "btn", href: "#/cert/" + id }, "🏅 " + t().certificate)) : null);
   function certView(id) {
     const L = levelInfo(id), c = cert(id);
-    if (!L || !c) return h("div", { class: "col pad" }, h("p", {}, t().noCert), h("a", { href: "#/" }, "← " + t().learn));
+    if (!L || !c) return h("div", { class: "col pad" }, h("h1", {}, t().certificate), h("p", {}, t().noCert), h("a", { href: "#/" }, "← " + t().learn));
     const name = h("input", { class: "certname", value: state.settings.name || LabAccount.user() || "", placeholder: t().yourName, "aria-label": t().yourName, onchange: (e) => { state.settings.name = e.target.value.trim(); save(); } });
     return h("div", { class: "col pad certpage" }, h("p", { class: "noprint" }, h("a", { href: "#/" }, "← " + t().learn)),
       h("div", { class: "cert" }, Guide.draw("happy"), h("small", {}, "Thai Lab"), h("h1", {}, t().certTitle), h("p", {}, t().certThat), name,
@@ -773,7 +776,8 @@
     Voice.stop(); hush(); sweep();
     const pct = Math.round(100 * Math.max(run.i, run.far || 0) / run.steps.length);
     const canBack = run.i > 0 && !run.over && !run.waiting;
-    app.replaceChildren(h("div", { class: "lesson col" },
+    const now = run.lessonId && lessons().find((x) => x.id === run.lessonId);
+    app.replaceChildren(h("div", { class: "lesson col" }, now ? h("h1", { class: "unseen" }, now.title) : null,
       h("div", { class: "lbar" }, btn("✕", leave, "lbtn", { "aria-label": t().close, title: t().close }),
         run.story || run.over || run.waiting ? null : btn("‹ " + t().stepBack, goBack, "lbtn", { disabled: !canBack }),
         h("div", { class: "prog" }, h("i", { style: `width:${pct}%` })), volumeMenu(), lessonMenu()),
@@ -882,7 +886,7 @@
       q.gap ? h("div", { class: "bubble gap" }, q.gap.map((w, i) => [i ? " " : "", w === null ? h("span", { class: "blank", "aria-label": "…" }) : show(w)])) : null,
       q.hear ? h("div", { class: "hear" }, btn("🔊", () => speak(q.hear, false, false, q.voice, q.who), "btn ear", { "aria-label": t().listen }), btn("🐢", () => speak(q.hear, true, false, q.voice, q.who), "btn round", { "aria-label": t().slow })) : null];
     if (q.type === "choice") {
-      screen([...head, h("div", { class: "options" + (q.options.some((o) => show(o).length > 26) ? " one" : "") }, q.options.filter((o) => o === q.answer || show(o) !== show(q.answer)).map((o, i) => btn(q.melody ? tuneFace(o) : q.beat ? beatFace(o) : [show(o), under(o)], (e) => judge(o, e.currentTarget), "opt" + (past && o === q.answer ? " right" : ""), { "data-o": o, "data-n": String(i + 1), "aria-label": q.melody ? o.split(" ").map((x) => t().tones[x]).join(", ") : q.beat ? t().beatOf(o.indexOf("1") + 1, o.length) : null })))], foot);
+      screen([...head, h("div", { class: "options" + (q.options.some((o) => show(o).length > 26) ? " one" : "") }, q.options.filter((o, i, all) => o === q.answer || (show(o) !== show(q.answer) && all.findIndex((x) => show(x) === show(o)) === i)).map((o, i) => btn(q.melody ? tuneFace(o) : q.beat ? beatFace(o) : [show(o), under(o)], (e) => judge(o, e.currentTarget), "opt" + (past && o === q.answer ? " right" : ""), { "data-o": o, "data-n": String(i + 1), "aria-label": q.melody ? o.split(" ").map((x) => t().tones[x]).join(", ") : q.beat ? t().beatOf(o.indexOf("1") + 1, o.length) : null })))], foot);
     } else if (q.type === "type") {
       const go = () => { if (box.value.trim()) judge(box.value); };
       const box = h("input", { class: "typein", placeholder: t().typeHere, "aria-label": q.ask, autocomplete: "off", autocapitalize: "off", spellcheck: "false", onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } } }); /* or the same key press would also press Continue, and skip the feedback */
@@ -909,7 +913,7 @@
       const typed = h("input", { class: q.recall ? "typein" : null, placeholder: q.recall ? t().typeHere : t().typeInstead, "aria-label": t().typeInstead, autocomplete: "off", autocapitalize: "off", onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); check(); } } });
       const draw = () => {
         tray.replaceChildren(...picked.map((i, at) => btn(show(q.tiles[i]), () => { if (!answered) { picked.splice(at, 1); draw(); } }, "tile")));
-        bank.replaceChildren(...q.tiles.map((w, i) => btn(show(w), () => { if (!answered && !picked.includes(i)) { picked.push(i); draw(); } }, "tile" + (picked.includes(i) ? " used" : ""))));
+        bank.replaceChildren(...q.tiles.map((w, i) => btn(show(w), () => { if (!answered && !picked.includes(i)) { typed.value = ""; picked.push(i); draw(); } }, "tile" + (picked.includes(i) ? " used" : ""))));
       };
       /* After a wrong try the tiles that are right stay where they are. */
       keepStart = (n) => { if (picked.length) { picked.length = n; draw(); } };
@@ -1163,7 +1167,7 @@
 
   function lettersView() {
     const tile = (label, sub, say, cls, ch) => h("div", { class: "ltile" }, btn([h("span", { class: "g " + (cls || "") }, label), h("small", {}, sub)], () => speak(say), "plain"), ch ? h("a", { href: "#/write/" + encodeURIComponent(ch), title: t().trace, "aria-label": t().trace }, "✏️") : null);
-    return h("div", { class: "col pad" }, h("p", {}, h("a", { href: "#/letters" }, "← " + t().letters)), L().alphabet.chart(tile, h));
+    return h("div", { class: "col pad" }, h("p", {}, h("a", { href: "#/letters" }, "← " + t().letters)), h("h1", {}, L().alphabet.all), L().alphabet.chart(tile, h));
   }
   function analyzerView() {
     const out = h("div", {});
@@ -1203,7 +1207,7 @@
       h("a", { class: "tile2", href: "#/progress" }, h("span", { class: "ic" }, "📈"), h("span", {}, h("b", {}, t().progress), h("small", {}, t().stat.words + ", " + t().activity.toLowerCase()))),
       h("h2", {}, lines().yours), guidePicker(L().page, route),
       h("h2", {}, t().goalTitle), goalPicker(route), h("p", { class: "muted small" }, t().freezes(state.freezes || 0)), h("h2", {}, t().remindTitle2), reminderBox(),
-      h("h2", {}, t().levels), h("div", {}, PATH.levels[course].levels.map((L) => h("details", {}, levelHead(L.id)))), h("h2", {}, t().settings), h("p", {}, h("a", { class: "btn", href: "#/sound" }, "🔊 " + t().soundTitle)), toggle("sounds", "fx"), offlineBox(), window.Device.installed ? h("p", {}, btn("↻ " + t().renew, () => window.Device.renew())) : null, toggle("counts", "counts"), h("p", { class: "muted small" }, t().countsNote), h("p", {}, h("a", { class: "btn", href: "#/place" }, t().place)), h("p", { class: "muted small" }, t().voiceNote + " ", t().keys), L().ownScript ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, h("p", {}, btn(t().switchTo, switchCourse)), h("div", { class: "tiles" }, h("a", { class: "tile2", href: "#/check" }, h("span", { class: "ic", "aria-hidden": "true" }, "🔎"), h("span", {}, h("b", {}, t().checkVoices), h("small", {}, t().checkSub))), h("a", { class: "tile2", href: "#/record" }, h("span", { class: "ic", "aria-hidden": "true" }, "🎤"), h("span", {}, h("b", {}, t().recordVoices), h("small", {}, t().recordSub)))),
+      h("h2", {}, t().levels), h("div", {}, PATH.levels[course].levels.map((L) => h("details", { open: !!cert(L.id) }, levelHead(L.id), certLink(L.id)))), h("h2", {}, t().settings), h("p", {}, h("a", { class: "btn", href: "#/sound" }, "🔊 " + t().soundTitle)), toggle("sounds", "fx"), offlineBox(), window.Device.installed ? h("p", {}, btn("↻ " + t().renew, () => window.Device.renew())) : null, toggle("counts", "counts"), h("p", { class: "muted small" }, t().countsNote), h("p", {}, h("a", { class: "btn", href: "#/place" }, t().place)), h("p", { class: "muted small" }, t().voiceNote + " ", t().keys), L().ownScript ? h("p", {}, btn(`${t().scriptMode}: ${t().scriptModes[mode()]}`, () => { const all = ["learn", "on", "off"]; state.settings.letters = all[(all.indexOf(mode()) + 1) % 3]; save(); route(); })) : null, h("p", {}, btn(t().switchTo, switchCourse)), h("div", { class: "tiles" }, h("a", { class: "tile2", href: "#/check" }, h("span", { class: "ic", "aria-hidden": "true" }, "🔎"), h("span", {}, h("b", {}, t().checkVoices), h("small", {}, t().checkSub))), h("a", { class: "tile2", href: "#/record" }, h("span", { class: "ic", "aria-hidden": "true" }, "🎤"), h("span", {}, h("b", {}, t().recordVoices), h("small", {}, t().recordSub)))),
       h("h2", {}, t().signIn), h("p", { class: "muted" }, t().sharedNote));
     root.append(signInBox());
     const fail = () => tell(t().errors.other);

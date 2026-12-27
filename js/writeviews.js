@@ -200,7 +200,7 @@
         const left = items.some((q) => levelOf(q) < 3);
         wait = setTimeout(() => { if (me !== turn || !holder.isConnected) return; if (row) return go(i + 1, 0); if (lvl < 2) { help = lvl + 1; return show(); } if (!left) return finish(); let n = i + 1; while (levelOf(items[n % items.length]) > 2) n++; go(n); }, 1300);
       }
-      function marks() { put(strip, items.map((it, n) => { const v = levelOf(it), hide = n === i && help === 2 && !row; return btn([h("span", { class: type() }, hide ? "?" : it.text), h("small", { "aria-hidden": "true" }, "●".repeat(v) + "○".repeat(3 - v))], () => go(n), "chip" + (n === i ? " now" : ""), { "aria-label": `${hide ? it.name : it.text} ${v} / 3`, "aria-current": n === i ? "true" : null }); })); const now = strip.children[i]; if (now) strip.scrollTo({ left: now.offsetLeft - strip.clientWidth / 2 + now.offsetWidth / 2, behavior: "smooth" }); }
+      function marks() { put(strip, items.map((it, n) => { const v = levelOf(it), hide = n === i && help === 2 && !row; return btn([h("span", { class: type() }, hide ? "?" : it.text), h("small", { "aria-hidden": "true" }, "●".repeat(v) + "○".repeat(3 - v))], () => go(n), "lchip" + (n === i ? " now" : ""), { "aria-label": `${hide ? it.name : it.text} ${v} / 3`, "aria-current": n === i ? "true" : null }); })); const now = strip.children[i]; if (now) strip.scrollTo({ left: now.offsetLeft - strip.clientWidth / 2 + now.offsetWidth / 2, behavior: "smooth" }); }
       function build() {
         pad = (row ? rowSurface : surface)({ done: onGood, start: still });
         put(holder, pad.svg, pad.says);
@@ -216,7 +216,7 @@
       function finish() { chime("done"); x.reward(8); const n = nextSet(set.id); put(end, h("h2", {}, "🎉 " + T().setDone), h("div", { class: "row center" }, items[0].kept ? h("a", { class: "btn", href: "#/write/test/" + set.id }, "🧠 " + T().testOf) : null, n ? h("a", { class: "btn-main", href: "#/write/" + n.id }, `${T().nextSet}: ${n.title}`) : h("a", { class: "btn-main", href: "#/write" }, T().all))); end.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
       gone.push(still);
       build();
-      const root = page("play", h("div", { class: "row between" }, h("a", { href: "#/write" }, "← " + T().title), h("b", {}, set.title)), strip, info, steps, holder, tools,
+      const root = page("play", h("div", { class: "row between" }, h("a", { href: "#/write" }, "← " + T().title), h("h1", {}, set.title)), strip, info, steps, holder, tools,
         h("div", { class: "row center" }, btn("‹ " + T().prev, () => go(i - 1), "btn"), btn(T().next + " ›", () => go(i + 1), "btn"), items[0].word ? null : btn(row ? "▢ " + T().big : "▦ " + T().row, (e) => { still(); row = like.row = !row; e.currentTarget.textContent = row ? "▢ " + T().big : "▦ " + T().row; build(); show(); }, "btn")), end, penBar());
       show();
       return root;
@@ -260,12 +260,12 @@
     /* ── the learner's own words ── */
     function own() {
       leave();
-      const area = h("textarea", { class: "typein " + type(), rows: 3, maxlength: 200, placeholder: D().sample, "aria-label": T().ownLabel }), note = h("p", { class: "verdict near", role: "status" }, " ");
+      const area = h("textarea", { class: "typein " + type(), rows: 3, maxlength: 200, placeholder: D().sample, "aria-label": T().ownLabel }), note = h("p", { class: "verdict near", role: "status", hidden: true });
       area.value = like.own;
       return page("hub", back("#/write", T().title), h("h1", {}, T().own), h("label", {}, h("span", { class: "muted" }, T().ownLabel), area), note, main(T().ownGo, () => {
         const text = area.value.trim() || D().sample, no = [...new Set([...text].filter((c) => !/\s/.test(c) && !Hand.knows(lang(), c)))];
         like.own = text;
-        if (no.length || !find("own").items.length) { note.textContent = `${T().ownNo} ${no.join(" ")}`; return; }
+        if (no.length || !find("own").items.length) { note.hidden = false; note.textContent = `${T().ownNo} ${no.join(" ")}`; return; }
         g.location.hash = "#/write/own/go";
       }));
     }
@@ -285,7 +285,7 @@
       rule(); pad.tool.rub = false;
       const rub = btn("🧽 " + T().rub, () => { pad.tool.rub = !pad.tool.rub; rub.setAttribute("aria-pressed", String(pad.tool.rub)); }, "btn", { "aria-pressed": "false" });
       const inks = h("div", { class: "seg inks", role: "group", "aria-label": T().color }, COLORS.map((c, n) => btn("", (e) => { like.colors = n; pad.tool.color = c; pad.tool.rub = false; rub.setAttribute("aria-pressed", "false"); for (const b of e.currentTarget.parentNode.children) b.setAttribute("aria-pressed", String(b === e.currentTarget)); }, "inkdot", { "aria-label": T().colors[n], style: `--ink-dot:${c}`, "aria-pressed": String(n === like.colors) })));
-      return page("freepage", h("div", { class: "row between" }, h("a", { href: "#/write" }, "← " + T().title), h("b", {}, T().free)),
+      return page("freepage", h("div", { class: "row between" }, h("a", { href: "#/write" }, "← " + T().title), h("h1", {}, T().free)),
         h("div", { class: "row center freetools" }, inks, x.seg(T().thick, T().thicks.map((n, k) => [k, n]), like.thick, (v) => { like.thick = v; pad.tool.width = WIDTHS[v]; }), x.seg(T().lines, T().linesOf.map((n, k) => [k, n]), like.lines, (v) => { like.lines = v; rule(); })), svg,
         h("div", { class: "row center" }, rub, btn("↶ " + T().undo, () => pad.undo(), "btn"), btn(T().clear, () => pad.clear(), "btn"), btn("💾 " + T().save, async () => { try { await g.Device.save("writing.png", await Pad.picture(svg)); } catch (e) { /* closed */ } }, "btn")), penBar());
     }

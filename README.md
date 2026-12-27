@@ -32,7 +32,9 @@ Open it at **[jmayo-dev.com/Thai-Lab](https://jmayo-dev.com/Thai-Lab/)**. How it
 | Exams and practice for them | A1, A2, B1, B2 | A1, A2, B1, B2 |
 
 Thai Lab is also the **template for a set of language programs**: the engine names no language, and a new one is added as a pack.
-[The guide](docs/new-language.md) says how.
+[The guide](docs/new-language.md) says how, and the [white paper](docs/white-paper/README.md) explains the design and what has and has
+not been shown to work ([中文](docs/white-paper/zh.md), [हिन्दी](docs/white-paper/hi.md), [Español](docs/white-paper/es.md),
+[العربية](docs/white-paper/ar.md), [Français](docs/white-paper/fr.md)).
 
 ## What is in it
 
@@ -205,7 +207,7 @@ Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages, sharing t
 
 Use port 8080: it is the only localhost origin the account server accepts.
 
-`npm test` runs 23 files. Those that guard the content:
+`npm test` runs 24 files. The ones that matter most day to day:
 
 | Test | Fails when |
 |---|---|
@@ -216,6 +218,10 @@ Use port 8080: it is the only localhost origin the account server accepts.
 | `voicetest` | a text has no recording, or a recording has no text |
 | `examtest`, `covertest` | an exam question cannot be answered, or asks for what was not taught |
 | `langtest` | the engine names a language, or a pack is incomplete |
+| `browsertest` | in a real Chrome, a page is blank, too wide, throws an error, or has text too faint to read |
+
+`browsertest` uses the Chrome or Edge on your computer and Node 22 or newer, and takes about six minutes. Without them it says "skipped";
+on GitHub it must run. To run it alone: `node tests/browsertest.js`.
 
 After adding content, run `node tests/keeptest.js --save` and commit `tests/kept.txt` with it.
 
