@@ -422,9 +422,8 @@
       h("span", { class: "chip goal", title: t().goal, style: `--p:${Math.min(100, Math.round(100 * todayXp() / goal()))}%` }, face(`${Math.min(todayXp(), goal())}/${goal()}`, t().chipGoal)),
       voice() ? h("a", { class: "chip", href: "#/sound", title: t().soundTitle }, face("🔊", t().chipSound)) : btn(face("🔇", t().chipSound), () => tell(noVoice()), "chip warn", { "aria-label": `🔇 ${t().chipSound}: ${noVoice()}` })));
     const due = dueIds().length;
-    tabs.replaceChildren(h("a", { class: "brand", href: "#/", "aria-label": "Thai Lab", onclick: (e) => { if (run) { e.preventDefault(); goTo("#/"); } } }, h("span", { class: "mark", "aria-hidden": "true" }), h("b", {}, "Thai Lab")), ...[["", t().learn], ["practice", t().practice], ["words", t().words], ["letters", t().letters], ["ai", t().aiTab], ["progress", t().progress], ["me", t().me]].map(([k, label]) =>
+    tabs.replaceChildren(h("a", { class: "brand", href: "#/", "aria-label": "Thai Lab", onclick: (e) => { if (run) { e.preventDefault(); goTo("#/"); } } }, h("img", { class: "mark", src: "icons/icon-96.png?v=2", width: "36", height: "36", alt: "" }), h("b", {}, "Thai Lab")), ...[["", t().learn], ["practice", t().practice], ["words", t().words], ["letters", t().letters], ["ai", t().aiTab], ["progress", t().progress], ["me", t().me]].map(([k, label]) =>
       h("a", { href: "#/" + k, class: k === "ai" || k === "progress" ? "railonly" : null, onclick: (e) => { if (run) { e.preventDefault(); goTo("#/" + k); } }, "aria-current": k === tab ? "page" : null }, icon(k), h("span", {}, label), k === "practice" && due ? h("b", { class: "badge", "aria-label": t().reviewDueShort(due) }, due > 99 ? "99+" : String(due)) : null)));
-    tabs.querySelector(".mark").innerHTML = Tones.draw("", { tones: "rising mid falling", height: 30, unit: 9, small: true });
   }
 
   /* ── views ── */

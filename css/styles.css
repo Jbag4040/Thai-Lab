@@ -78,7 +78,7 @@ body:not(.start){padding-left:216px}
 .tabs a{flex:none;max-width:none;flex-direction:row;gap:10px;padding:8px 10px;font-size:1rem;border-radius:10px}
 .tabs a[aria-current]{background:var(--sel)}.tabs a[aria-current] .ti{background:none}.tabs a:hover{color:var(--ink)}
 .ti{width:28px}.badge{position:static;margin-left:auto;font-size:.8rem}
-.tabs .brand,.tabs .railonly{display:flex}.tabs .brand{color:var(--ink);font-size:1.2rem;padding:4px 10px 18px}.brand .melody{display:block}.brand b{font-weight:700}
+.tabs .brand,.tabs .railonly{display:flex}.tabs .brand{color:var(--ink);font-size:1.2rem;padding:4px 10px 18px}.brand .mark{width:36px;height:36px;flex:none;display:block}.brand b{font-weight:700}
 .bar-row{max-width:none;justify-content:flex-end;padding:8px 24px}.bar-row .labs{margin-right:auto}
 :root{--tabs:0px}.pad{padding-top:28px}}
 
