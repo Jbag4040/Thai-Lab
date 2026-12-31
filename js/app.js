@@ -16,7 +16,7 @@
   /* Admin mode is switched on at the labs hub and shared through sessionStorage. Every lesson opens and
    * nothing is saved or synced, so a real profile is never touched. It ends with the tab. */
   const ADMIN = (() => { try { return sessionStorage.getItem("labs-admin") === "admin"; } catch (e) { return false; } })();
-  const LABS_HOME = "../"; /* the chooser at jmayo-dev.com, one level above this lab */
+  const LABS_HOME = "../#language-labs"; /* the Language Labs section of jmayo-dev.com, one level above this lab */
   /* What goes on the review schedule when it is taught: words, letters, and the sentences js/path.js marks for review.
    * Tones, sound pairs and lines of conversations join only after a miss. */
   const KEEP = { has: (it) => ["word", "cons", "vowel", "mark", "read", "alpha"].includes(it.kind) || !!it.review };
